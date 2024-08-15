@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Card, CardContent } from '@/components/ui/card'
 import HomeAboutComponent from '@/components/application/home/HomeAbout'
 import HomeServiceComponent from '@/components/application/home/HomeService'
+import CallQuotationComponent from '@/components/application/home/CallQuotation'
  
 export default function Component() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -121,13 +122,13 @@ export default function Component() {
   return (
     <div className="flex flex-col min-h-screen bg-custom-black text-white">
       <header className={`sticky top-0 z-50 w-full border-b border-custom-green bg-white shadow-md transition-all duration-200 ${isScrolled ? 'h-20' : 'h-24'}`}>
-        <div className="container mx-auto px-4 h-full flex items-center justify-between">
+        <div className=" mx-auto px-4 h-full flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2" prefetch={false}>
             <Image
               src="https://networkpcb.com/images/Networkpcb_blacklogo.png"
               alt="Network PCB Logo"
-              width={200}
-              height={75}
+              width={160}
+              height={40}
               className="h-20 w-auto"
             />
           </Link>
@@ -182,7 +183,7 @@ export default function Component() {
       </header>
       <main className="flex-1">
         <section className="relative">
-          <div className="relative h-[600px] w-full overflow-hidden">
+          <div className="relative h-[700px] w-full overflow-hidden">
             {heroImages.map((image, index) => (
               <div
                 key={index}
@@ -232,8 +233,10 @@ export default function Component() {
         {/* Add more sections for About Us, Services, Products, Gallery, Guidance, and Contact Us */}
        <HomeServiceComponent/>
     
+       <CallQuotationComponent/>
+    
       </main>
-      <footer className="bg-custom-black text-white py-6 md:py-0">
+      <footer className="bg-custom-green text-white py-6 md:py-0">
         <div className="container mx-auto px-4 flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
           <div className="flex items-center space-x-4">
             <Link href="#" className="text-white hover:text-custom-green" prefetch={false}>

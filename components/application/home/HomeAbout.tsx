@@ -1,19 +1,16 @@
-
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { Button } from "@/components/ui/button"
-import { CircuitBoard, Cog, Shield, Clock, Cpu, Microscope, Truck, Zap } from 'lucide-react'
-import { motion } from 'framer-motion'
-import { Card, CardContent } from '@/components/ui/card'
+import { CircuitBoard, Cog, Shield, ArrowRight } from 'lucide-react'
+import { motion, useAnimation } from 'framer-motion'
+
 export default function HomeAboutComponent() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [currentSlide, setCurrentSlide] = useState(0)
-  const [isVisible, setIsVisible] = useState(false)
+  const controls = useAnimation()
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true)
+          controls.start("visible")
           observer.unobserve(entry.target)
         }
       },
@@ -26,162 +23,90 @@ export default function HomeAboutComponent() {
     return () => {
       if (section) observer.unobserve(section)
     }
-  }, [])
-
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  }
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
- 
-  const [hoveredCard, setHoveredCard] = useState(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.unobserve(entry.target)
-        }
-      },
-      { threshold: 0.1 }
-    )
-
-    const section = document.querySelector('#services-section')
-    if (section) observer.observe(section)
-
-    return () => {
-      if (section) observer.unobserve(section)
-    }
-  }, [])
-
- 
-
-  const navItems = [
-    { name: 'Home', href: '#' },
-    { name: 'About Us', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Products', href: '#products' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Guidance', href: '#guidance' },
-    { name: 'Contact Us', href: '#contact' },
-  ]
-
-  const heroImages = [
-    { src: "/home/sliders/1.jpg", alt: "PCB Manufacturing Process" },
-    { src: "/home/sliders/2.jpg", alt: "Advanced PCB Technology" },
-    { src: "/home/sliders/3.jpg", alt: "Quality Control in PCB Production" },
-  ]
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % heroImages.length)
-  }
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + heroImages.length) % heroImages.length)
-  }
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.unobserve(entry.target)
-        }
-      },
-      { threshold: 0.1 }
-    )
-
-    const section = document.querySelector('#services-section')
-    if (section) observer.observe(section)
-
-    return () => {
-      if (section) observer.unobserve(section)
-    }
-  }, [])
-
-  const services = [
-    { icon: Cpu, title: "PCB Design", description: "Expert design services for your specific needs." },
-    { icon: Zap, title: "Rapid Prototyping", description: "Quick turnaround for prototype manufacturing." },
-    { icon: Microscope, title: "Quality Assurance", description: "Rigorous testing to ensure top-notch quality." },
-  ]
+  }, [controls])
 
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.1
+        staggerChildren: 0.2
       }
     }
   }
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { 
+        type: "spring",
+        stiffness: 100,
+        damping: 10
+      } 
+    }
   }
 
+  const features = [
+    { title: "Advanced Technology", icon: CircuitBoard },
+    { title: "Quality Assurance", icon: Shield },
+    { title: "Custom Solutions", icon: Cog }
+  ]
+
   return (
-    <section id="welcome-section" className="py-16 md:py-24 lg:py-32 bg-gradient-to-b from-white to-custom-green/10 text-custom-black overflow-hidden">
-    <div className="container mx-auto px-4">
-      <motion.div
-        initial="hidden"
-        animate={isVisible ? "visible" : "hidden"}
-        variants={fadeInUp}
-        transition={{ duration: 0.5 }}
-        className="text-center mb-16"
-      >
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-r from-custom-green to-custom-black">
-          Welcome to Network PCB
-        </h2>
-        <p className="text-xl text-custom-black/80 max-w-3xl mx-auto">
-          Your trusted partner for high-quality network PCB manufacturing solutions. We combine cutting-edge technology with expert craftsmanship to deliver superior PCBs for your innovative designs.
-        </p>
-      </motion.div>
-      <div className="grid md:grid-cols-3 gap-8">
-        {[
-          { title: "Advanced Technology", description: "State-of-the-art equipment and processes for precision manufacturing.", icon: CircuitBoard },
-          { title: "Quality Assurance", description: "Rigorous testing and inspection to ensure the highest quality standards.", icon: Shield },
-          { title: "Custom Solutions", description: "Tailored PCB designs to meet your specific project requirements.", icon: Cog }
-        ].map((item, index) => (
-          <motion.div
-            key={item.title}
-            initial="hidden"
-            animate={isVisible ? "visible" : "hidden"}
-            variants={fadeInUp}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-          >
-            <Card className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-              <CardContent className="p-6">
-                <div className="mb-4 text-custom-green group-hover:scale-110 transition-transform duration-300">
-                  <item.icon size={48} />
-                </div>
-                <h3 className="text-2xl font-semibold mb-2 group-hover:text-custom-green transition-colors duration-300">{item.title}</h3>
-                <p className="text-custom-black/80">{item.description}</p>
-              </CardContent>
-            </Card>
+    <section id="welcome-section" className="py-16 md:py-24 lg:py-32 bg-gray-50 text-gray-800 relative overflow-hidden shadow-sm">
+      {/* PCB Infographics */}
+      <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="pcb-grid" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(0,128,0,0.1)" strokeWidth="1"/>
+          </pattern>
+          <pattern id="pcb-circles" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+            <circle cx="50" cy="50" r="2" fill="rgba(0,128,0,0.2)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#pcb-grid)" />
+        <rect width="100%" height="100%" fill="url(#pcb-circles)" />
+        <path d="M 0 50 Q 25 0, 50 50 T 100 50" stroke="rgba(0,128,0,0.2)" strokeWidth="2" fill="none" />
+        <path d="M 0 70 H 100 M 20 0 V 100 M 80 0 V 100" stroke="rgba(0,128,0,0.1)" strokeWidth="1" fill="none" />
+      </svg>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <motion.div
+          initial="hidden"
+          animate={controls}
+          variants={containerVariants}
+          className="flex flex-col md:flex-row items-center justify-between gap-12"
+        >
+          <motion.div variants={itemVariants} className="md:w-1/2">
+            <h2 className="text-3xl md:text-4xl font-light mb-4 tracking-tight">
+              Your Trusted PCB Partner
+            </h2>
+            <p className="text-lg text-gray-600 mb-6">
+              We deliver high-quality network PCB manufacturing solutions, combining cutting-edge technology with expert craftsmanship.
+            </p>
+            <Button 
+              className="bg-custom-green text-white hover:bg-custom-green/90 px-6 py-2 rounded-full text-sm transition-colors duration-300 inline-flex items-center"
+            >
+              Discover Our Capabilities
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
           </motion.div>
-        ))}
+
+          <motion.div variants={itemVariants} className="md:w-1/2">
+            <div className="grid grid-cols-3 gap-6">
+              {features.map((feature, index) => (
+                <div key={index} className="text-center">
+                  <div className="bg-white p-4 rounded-full inline-block mb-2 shadow-sm">
+                    <feature.icon className="h-6 w-6 text-custom-green" />
+                  </div>
+                  <h3 className="text-sm font-medium">{feature.title}</h3>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
       </div>
-      <motion.div
-        initial="hidden"
-        animate={isVisible ? "visible" : "hidden"}
-        variants={fadeInUp}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="mt-16 text-center"
-      >
-        <Button className="bg-custom-green text-white hover:bg-custom-green/90 text-lg px-8 py-3">
-          Discover Our Capabilities
-        </Button>
-      </motion.div>
-    </div>
-  </section>
+    </section>
   )
 }

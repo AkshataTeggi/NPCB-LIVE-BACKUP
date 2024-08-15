@@ -49,7 +49,7 @@ export default function HomeServiceComponent() {
   }
 
   return (
-    <section id="services-section" className="py-24 lg:py-32 bg-gradient-to-br from-gray-50 to-white">
+    <section id="services-section" className="py-24 lg:py-32 bg-gradient-to-br from-gray-50 to-white shadow-xl">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
