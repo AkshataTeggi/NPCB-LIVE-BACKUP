@@ -54,7 +54,7 @@ export default function HomeAboutComponent() {
   ]
 
   return (
-    <section id="welcome-section" className="py-16 md:py-24 lg:py-32 bg-gray-50 text-gray-800 relative overflow-hidden shadow-sm">
+    <section id="welcome-section" className="py-16 md:py-24 lg:py-16 bg-gray-50 text-gray-800 relative overflow-hidden shadow-sm">
       {/* PCB Infographics */}
       <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -76,9 +76,9 @@ export default function HomeAboutComponent() {
           initial="hidden"
           animate={controls}
           variants={containerVariants}
-          className="flex flex-col md:flex-row items-center justify-between gap-12"
+          className="flex flex-col items-center justify-center gap-12" // Changed to flex-col
         >
-          <motion.div variants={itemVariants} className="md:w-1/2">
+          <motion.div variants={itemVariants} className="md:w-1/2 text-center"> {/* Centered text */}
             <h2 className="text-3xl md:text-4xl font-light mb-4 tracking-tight">
               Your Trusted PCB Partner
             </h2>
@@ -94,7 +94,7 @@ export default function HomeAboutComponent() {
           </motion.div>
 
           <motion.div variants={itemVariants} className="md:w-1/2">
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6"> {/* Adjusted grid for responsiveness */}
               {features.map((feature, index) => (
                 <div key={index} className="text-center">
                   <div className="bg-white p-4 rounded-full inline-block mb-2 shadow-sm">

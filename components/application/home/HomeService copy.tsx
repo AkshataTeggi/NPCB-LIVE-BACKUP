@@ -4,9 +4,9 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Cpu, Zap, Microscope, Truck, Clock, Shield, ArrowRight } from 'lucide-react'
+import { Cpu, Zap, Microscope, ArrowRight } from 'lucide-react'
 
-export default function HomeService() {
+export default function HomeServiceComponent() {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -29,12 +29,9 @@ export default function HomeService() {
   }, [])
 
   const services = [
-    { icon: Cpu, title: "PCB Design", description: "Expert PCB design services tailored to your specific requirements." },
-    { icon: Zap, title: "Prototype Manufacturing", description: "Rapid prototyping to bring your ideas to life quickly." },
-    { icon: Microscope, title: "Quality Testing", description: "Rigorous quality control and testing procedures." },
-    { icon: Truck, title: "Mass Production", description: "Efficient mass production capabilities for large-scale orders." },
-    { icon: Clock, title: "Quick Turnaround", description: "Fast turnaround times to meet your project deadlines." },
-    { icon: Shield, title: "Compliance & Certification", description: "Ensuring all PCBs meet industry standards and certifications." },
+    { icon: Cpu, title: "PCB Design", description: "Expert design services for your specific needs." },
+    { icon: Zap, title: "Rapid Prototyping", description: "Quick turnaround for prototype manufacturing." },
+    { icon: Microscope, title: "Quality Assurance", description: "Rigorous testing to ensure top-notch quality." },
   ]
 
   const containerVariants = {
@@ -52,7 +49,7 @@ export default function HomeService() {
   }
 
   return (
-    <section id="services-section" className="py-16 md:py-24 lg:py-32 bg-gray-50">
+    <section id="services-section" className="py-24 lg:py-32 bg-gradient-to-br from-gray-50 to-white shadow-xl">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -60,11 +57,11 @@ export default function HomeService() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-custom-black">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-custom-black">
             Our Services
           </h2>
-          <p className="text-xl text-custom-black/80 max-w-3xl mx-auto">
-            Discover our comprehensive range of PCB manufacturing services designed to meet all your needs.
+          <p className="text-lg text-custom-black/70 max-w-2xl mx-auto">
+            Comprehensive PCB solutions tailored to your needs
           </p>
         </motion.div>
 
@@ -72,20 +69,18 @@ export default function HomeService() {
           variants={containerVariants}
           initial="hidden"
           animate={isVisible ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8"
         >
           {services.map((service, index) => (
-            <motion.div key={service.title} variants={itemVariants} className="flex items-stretch">
-              <Card className="bg-white shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden group w-full border-l-4 border-custom-green">
-                <CardContent className="p-6 flex flex-col h-full">
-                  <div className="flex items-center mb-4">
-                    <div className="mr-4 text-custom-green group-hover:scale-110 transition-transform duration-300">
-                      <service.icon size={32} />
-                    </div>
-                    <h3 className="text-xl font-semibold group-hover:text-custom-green transition-colors duration-300">
-                      {service.title}
-                    </h3>
+            <motion.div key={service.title} variants={itemVariants}>
+              <Card className="bg-white shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden group">
+                <CardContent className="p-6 flex flex-col items-center text-center h-full">
+                  <div className="mb-4 text-custom-green group-hover:scale-110 transition-transform duration-300">
+                    <service.icon size={40} />
                   </div>
+                  <h3 className="text-xl font-semibold mb-2 group-hover:text-custom-green transition-colors duration-300">
+                    {service.title}
+                  </h3>
                   <p className="text-custom-black/70 mb-4 flex-grow text-sm">{service.description}</p>
                   <Button 
                     variant="ghost" 
@@ -107,7 +102,7 @@ export default function HomeService() {
           className="mt-16 text-center"
         >
           <Button className="bg-custom-green text-white hover:bg-custom-green/90 text-lg px-8 py-3">
-            Request a Quote
+            Explore All Services
           </Button>
         </motion.div>
       </div>
