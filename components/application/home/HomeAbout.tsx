@@ -91,7 +91,7 @@ export default function HomeAboutComponent() {
   <p className="text-sm text-gray-600">
   From design to delivery, we leverage cutting-edge technology and expert craftsmanship to meet diverse PCB needs across various industries. Our commitment to quality and customer satisfaction ensures that every PCB we produce exceeds expectations..
   </p> <p className="text-sm text-gray-600 mt-2">
-  At Network PCB, we're more than just a manufacturer. We're your partners in innovation, combining engineering expertise with cutting-edge technology to deliver high-quality PCB solutions that exceed expectations.
+  At Network PCB, we&apos;re more than just a manufacturer. We&apos;re your partners in innovation, combining engineering expertise with cutting-edge technology to deliver high-quality PCB solutions that exceed expectations.
   </p>
 </div>
             </div>

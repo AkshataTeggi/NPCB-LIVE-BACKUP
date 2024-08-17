@@ -95,7 +95,7 @@ export default function AboutPage() {
   </p>
   <p>
     As we look ahead, we remain committed to pushing the boundaries of PCB manufacturing. With a focus on 
-    sustainability, innovation, and customer-centric solutions, we're excited to continue shaping the future of electronics.
+    sustainability, innovation, and customer-centric solutions, we&apos;re excited to continue shaping the future of electronics.
   </p>
 </motion.section>
         <motion.section

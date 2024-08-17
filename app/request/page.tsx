@@ -62,7 +62,7 @@ export default function Component() {
   </h2>
   <div className="text-center mx-auto w-2/3 mt-4">
   <p className="text-sm text-gray-200 ">
-  Begin your journey towards a successful partnership.Share your requirements below, and we'll promptly respond with tailored solutions.Let's work together to achieve your goals.</p> 
+  Begin your journey towards a successful partnership.Share your requirements below, and we&apos;ll promptly respond with tailored solutions.Let&apos;s work together to achieve your goals.</p> 
      </div>
   </div></div>
       <section className=" container py-3 md:py-6 lg:py-16 bg-background relative overflow-hidden">

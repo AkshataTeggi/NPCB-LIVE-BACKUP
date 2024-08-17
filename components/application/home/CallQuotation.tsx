@@ -51,7 +51,7 @@ export default function Component() {
                 <div className="flex flex-col md:flex-row shadow-lg">
                     <div className="md:w-2/3 bg-primary p-8 text-white relative overflow-hidden">
                         <h3 className="text-2xl font-bold mb-4">Ready to Innovate?</h3>
-                        <p className="mb-6">Let's collaborate on your next PCB project. Get a personalized quote tailored to your specific needs and start your innovation journey today.</p>
+                        <p className="mb-6">Let&apos;s collaborate on your next PCB project. Get a personalized quote tailored to your specific needs and start your innovation journey today.</p>
                         <svg className="absolute bottom-0 right-0 w-32 h-32 opacity-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                             <path d="M7 8.5H10" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>

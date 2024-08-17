@@ -74,7 +74,7 @@ export default function Component() {
           
         </motion.h2>
         <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed text-center mx-auto mb-16">
-        Meet the driving force behind our success. Our team of seasoned professionals brings a wealth of experience and an unwavering passion to every project. We're committed to exceeding your expectations and delivering exceptional results that empower your business to thrive.  </p>
+        Meet the driving force behind our success. Our team of seasoned professionals brings a wealth of experience and an unwavering passion to every project. We&apos;re committed to exceeding your expectations and delivering exceptional results that empower your business to thrive.  </p>
         <div 
           ref={containerRef}
           className="flex space-x-8 overflow-x-scroll scrollbar-hide pb-12 pt-6 px-6 relative"
