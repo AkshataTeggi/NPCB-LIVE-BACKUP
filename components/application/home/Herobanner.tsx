@@ -54,7 +54,7 @@ export   function Herobanner() {
 
   return (
     <section id="hero-section" className="relative">
-      <div className="relative h-[700px] w-full overflow-hidden">
+      <div className=" relative h-[800px] w-full overflow-hidden">
         {heroImages.map((image, index) => (
           <div
             key={index}
@@ -74,14 +74,17 @@ export   function Herobanner() {
       </div>
       <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-4">Network PCB Manufacturing</h2>
+        <h1 className="text-3xl md:text-6xl  mb-4 tracking-tight text-white">
+        Network PCB Manufacturing
+  </h1>
+         
           <p className="text-xl md:text-2xl text-white mb-8">Cutting-edge PCB solutions for your innovative designs</p>
           <Button className="bg-primary text-white hover:bg-primary/90 text-sm px-8 py-3">
             Explore Our Services
           </Button>
         </div>
       </div>
-      <Button
+      {/* <Button
         variant="ghost"
         size="icon"
         className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/20"
@@ -98,7 +101,7 @@ export   function Herobanner() {
       >
         <ChevronRightIcon className="h-8 w-8" />
         <span className="sr-only">Next slide</span>
-      </Button>
+      </Button> */}
       <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
         {heroImages.map((_, index) => (
           <button

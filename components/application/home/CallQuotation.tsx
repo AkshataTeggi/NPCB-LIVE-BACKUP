@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Button } from "@/components/ui/button"
 import { CircuitBoard, Cog, Shield, ArrowRight, Zap } from 'lucide-react'
 import { motion, useAnimation } from 'framer-motion'
+import backgroundImage from '@/public/background-image.svg' // Replace with your actual background image path
 
 export default function Component() {
   const controls = useAnimation()
@@ -40,15 +41,15 @@ export default function Component() {
     }
   }
   return (
-    <section id="services-section" className="py-24 lg:py-32 bg-gradient-to-br from-gray-50 to-white shadow-xl">
+    <section id="services-section" className="py-16 lg:py-16 bg-gradient-to-br from-gray-50 to-white shadow-xl">
     <div className="container grid items-center gap-6 px-4 md:px-6 lg:gap-10">
         
             <motion.div
                 variants={itemVariants}
-                className="bg-white rounded-lg shadow-lg overflow-hidden w-full" // Added w-full here
+                className="  rounded-lg shadow-lg overflow-hidden w-full" // Added w-full here
             >
                 <div className="flex flex-col md:flex-row shadow-lg">
-                    <div className="md:w-2/3 bg-custom-green p-8 text-white relative overflow-hidden">
+                    <div className="md:w-2/3 bg-primary p-8 text-white relative overflow-hidden">
                         <h3 className="text-2xl font-bold mb-4">Ready to Innovate?</h3>
                         <p className="mb-6">Let's collaborate on your next PCB project. Get a personalized quote tailored to your specific needs and start your innovation journey today.</p>
                         <svg className="absolute bottom-0 right-0 w-32 h-32 opacity-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -59,41 +60,39 @@ export default function Component() {
                         </svg>
                     </div>
                     <div className="md:w-1/2 p-8">
-                        <motion.div
-                            className="relative"
-                            onHoverStart={() => setIsHovered(true)}
-                            onHoverEnd={() => setIsHovered(false)}
-                        >
-                          <p className="text-sm text-gray-500 mt-4 mb-4 text-center">
-                            Get your quote within 24 hours
-                        </p>
-                            <Button 
-                                className="w-full bg-custom-green text-white hover:bg-custom-green/90 px-6 py-3 rounded-full text-lg font-semibold transition-all duration-300 overflow-hidden"
-                            >
-                                <span className="relative z-10">Request a Quote</span>
-                            </Button>
-                            <motion.div
-                                className="absolute inset-0 bg-white"
-                                initial={{ scale: 0, opacity: 0 }}
-                                animate={{ scale: isHovered ? 1 : 0, opacity: isHovered ? 1 : 0 }}
-                                transition={{ duration: 0.3 }}
-                                style={{ originX: 0, originY: 0 }}
-                            />
-                            <motion.div
-                                className="absolute inset-0 flex items-center justify-center"
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: isHovered ? 1 : 0 }}
-                                transition={{ duration: 0.3 }}
-                            >
-                                <Zap className="h-6 w-6 text-custom-green" />
-                            </motion.div>
-                        </motion.div>
-                        
-                    </div>   </div>
-            </motion.div>
+                    <motion.div
+          variants={itemVariants}
+          className=" rounded-lg   overflow-hidden w-full"
+        >
+          
+            <div className="   "> {/* Add background color */}
+             
+              <motion.div
+                className="relative"
+                onHoverStart={() => setIsHovered(true)}
+                onHoverEnd={() => setIsHovered(false)}
+              >
+                <p className="text-sm text-gray-500 mt-4 mb-4 text-center">
+                
+                </p>
+                <p className="text-center text-sm text-gray-600 mb-2">
+                Get your quote within 24 hours. Request a quote to get custom pricing. Please take a moment to fill in the form.
+                </p> {/* Added text */}
+                <Button 
+                  className="w-full bg-primary text-white hover:bg-primary/90 px-6 py-3 rounded-full text-md font-semibold transition-all duration-300 overflow-hidden"
+                >
+                  <span className="relative z-10">Request a Quote</span>
+                </Button>
+                {/* ... (hover animation elements remain the same) ... */}
+              </motion.div>
+            </div> 
+          
+        </motion.div>
+      </div></div></motion.div></div>
+    </section>                   
+         
       
-    </div>
-</section>
+  
   )
 }
  

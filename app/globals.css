@@ -67,3 +67,10 @@
     @apply bg-background text-foreground;
   }
 }
+
+.bg-dotted-line {
+  background-image: linear-gradient(to bottom, currentColor 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: right;
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
+}

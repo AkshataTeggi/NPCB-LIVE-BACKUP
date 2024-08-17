@@ -1,29 +1,32 @@
-import { useEffect } from 'react'
-import { Button } from "@/components/ui/button"
-import { CircuitBoard, Cog, Shield, ArrowRight } from 'lucide-react'
-import { motion, useAnimation } from 'framer-motion'
+'use client'
+
+import { useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { CircuitBoard, Cog, Shield, ArrowRight } from 'lucide-react';
+import { motion, useAnimation } from 'framer-motion';
+import Link from 'next/link';
 
 export default function HomeAboutComponent() {
-  const controls = useAnimation()
+  const controls = useAnimation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          controls.start("visible")
-          observer.unobserve(entry.target)
+          controls.start("visible");
+          observer.unobserve(entry.target);
         }
       },
       { threshold: 0.1 }
-    )
+    );
 
-    const section = document.querySelector('#welcome-section')
-    if (section) observer.observe(section)
+    const section = document.querySelector('#welcome-section');
+    if (section) observer.observe(section);
 
     return () => {
-      if (section) observer.unobserve(section)
-    }
-  }, [controls])
+      if (section) observer.unobserve(section);
+    };
+  }, [controls]);
 
   const containerVariants = {
     hidden: {},
@@ -32,7 +35,7 @@ export default function HomeAboutComponent() {
         staggerChildren: 0.2
       }
     }
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -45,13 +48,13 @@ export default function HomeAboutComponent() {
         damping: 10
       } 
     }
-  }
+  };
 
   const features = [
     { title: "Advanced Technology", icon: CircuitBoard },
     { title: "Quality Assurance", icon: Shield },
     { title: "Custom Solutions", icon: Cog }
-  ]
+  ];
 
   return (
     <section id="welcome-section" className="py-16 md:py-24 lg:py-16 bg-gray-50 text-gray-800 relative overflow-hidden shadow-sm">
@@ -76,29 +79,31 @@ export default function HomeAboutComponent() {
           initial="hidden"
           animate={controls}
           variants={containerVariants}
-          className="flex flex-col items-center justify-center gap-12" // Changed to flex-col
+          className="flex flex-col md:flex-row items-center justify-center gap-12"
         >
-          <motion.div variants={itemVariants} className="md:w-1/2 text-center"> {/* Centered text */}
-            <h2 className="text-3xl md:text-4xl font-light mb-4 tracking-tight">
-              Your Trusted PCB Partner
-            </h2>
-            <p className="text-lg text-gray-600 mb-6">
-              We deliver high-quality network PCB manufacturing solutions, combining cutting-edge technology with expert craftsmanship.
-            </p>
-            <Button 
-              className="bg-custom-green text-white hover:bg-custom-green/90 px-6 py-2 rounded-full text-sm transition-colors duration-300 inline-flex items-center"
-            >
-              Discover Our Capabilities
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+          {/* Title, Subtitle, and Button on the Same Row */}
+          <motion.div variants={itemVariants} className="md:w-1/2">
+            <div className="flex flex-col md:flex-row items-center justify-between">
+            <div className="mb-4 md:mb-0 md:mr-4 text-center md:text-left"> {/* Added text-center for smaller screens and text-left for larger screens */}
+  <h2 className="text-3xl md:text-4xl  mb-2 tracking-tight">
+   Innovative PCB Solutions
+  </h2>
+  <p className="text-sm text-gray-600">
+  From design to delivery, we leverage cutting-edge technology and expert craftsmanship to meet diverse PCB needs across various industries. Our commitment to quality and customer satisfaction ensures that every PCB we produce exceeds expectations..
+  </p> <p className="text-sm text-gray-600 mt-2">
+  At Network PCB, we're more than just a manufacturer. We're your partners in innovation, combining engineering expertise with cutting-edge technology to deliver high-quality PCB solutions that exceed expectations.
+  </p>
+</div>
+            </div>
           </motion.div>
 
+          {/* Feature Icons */}
           <motion.div variants={itemVariants} className="md:w-1/2">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6"> {/* Adjusted grid for responsiveness */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {features.map((feature, index) => (
                 <div key={index} className="text-center">
                   <div className="bg-white p-4 rounded-full inline-block mb-2 shadow-sm">
-                    <feature.icon className="h-6 w-6 text-custom-green" />
+                    <feature.icon className="h-6 w-6 text-custom-green" /> {/* Replace 'text-custom-green' with your actual color class */}
                   </div>
                   <h3 className="text-sm font-medium">{feature.title}</h3>
                 </div>
@@ -108,5 +113,5 @@ export default function HomeAboutComponent() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

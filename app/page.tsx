@@ -13,8 +13,7 @@ export default function Component() {
   return (
 
       <main className="flex-1">
-
-        <Herobanner/>
+   <Herobanner/>
         <HomeAboutComponent/>
         {/* Add more sections for About Us, Services, Products, Gallery, Guidance, and Contact Us */}
        <HomeServiceComponent/>
