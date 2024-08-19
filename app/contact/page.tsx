@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Phone, Mail, MapPin, Send, Clock, Globe } from 'lucide-react'
+import GetInTouchForm from '@/components/application/contact/GetInTouchForm';
 
 export default function DynamicContactPage() {
   const [name, setName] = useState('')
@@ -117,46 +118,7 @@ export default function DynamicContactPage() {
 
           {/* Contact Form */}
           <motion.div variants={itemVariants} className="flex justify-center"> {/* Center the form */}
-            <div className="bg-white p-8 rounded-lg shadow-md md:w-3/4"> {/* Adjust width on medium screens */}
-             <h2 className="text-2xl font-semibold mb-6">Send Us a Message</h2>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <Label htmlFor="name">Name</Label>
-                  <Input
-                    id="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your Name"
-                    required
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your.email@example.com"
-                    required
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea
-                    id="message"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="How can we help you?"
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full">
-                  Send Message
-                  <Send className="ml-2 h-4 w-4" />
-                </Button>
-              </form>
-            </div>
+          <GetInTouchForm/>
           </motion.div>
         </div>
 
