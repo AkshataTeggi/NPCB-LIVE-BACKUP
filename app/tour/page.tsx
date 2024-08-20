@@ -1,7 +1,6 @@
-'use client';
 import React, { useState, useRef, useEffect } from 'react'
 import { ReactPhotoSphereViewer } from 'react-photo-sphere-viewer'
-
+import { VirtualTourPlugin } from 'photo-sphere-viewer/dist/plugins/virtual-tour'
 
 interface Room {
   id: number;
@@ -12,10 +11,10 @@ interface Room {
 // Sample data for different rooms in a PCB Manufacturing Unit
 const rooms: Room[] = [
   { id: 1, name: 'Design Room', image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg' },
-  { id: 2, name: 'PCB Printing',  image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg' },
-  { id: 3, name: 'Assembly Line',  image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg' },
-  { id: 4, name: 'Testing Area',  image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg' },
-  { id: 5, name: 'Packaging',  image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg' },
+  { id: 2, name: 'PCB Printing', image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere-2.jpg' },
+  { id: 3, name: 'Assembly Line', image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere-3.jpg' },
+  { id: 4, name: 'Testing Area', image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere-4.jpg' },
+  { id: 5, name: 'Packaging', image: 'https://photo-sphere-viewer-data.netlify.app/assets/sphere-5.jpg' },
 ]
 
 export default function Component() {
@@ -64,11 +63,20 @@ export default function Component() {
         height={viewerHeight}
         width="100%"
         onReady={handleReady}
-        navbar={[]}
+        navbar={[
+          'autorotate',
+          'zoom',
+          'move',
+          'fullscreen',
+        ]}
         defaultZoomLvl={0}
-        mousewheel={false}
-        touchmoveTwoFingers={true}
-        moveInertia={true}
+        moveSpeed={1}
+        plugins={[
+          [VirtualTourPlugin, {
+            positionMode: 'manual',
+            renderMode: 'markers',
+          }],
+        ]}
       />
       <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-70 p-4">
         <h2 className="text-white text-xl font-bold mb-4 text-center">{currentRoom.name}</h2>
