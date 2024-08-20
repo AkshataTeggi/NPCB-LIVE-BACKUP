@@ -9,7 +9,7 @@ export function  ContactBlock() {
         <div className="flex flex-wrap justify-between items-center">
           <div className="flex items-center space-x-2 mb-2 sm:mb-0">
             <Phone className="h-4 w-4" />
-            <span className="text-lg">+1 (555) 123-4567</span>
+            <span className="text-lg">(408) 943-8760</span>
           </div>
           <div className="flex items-center space-x-2 mb-2 sm:mb-0">
             <Mail className="h-4 w-4" />

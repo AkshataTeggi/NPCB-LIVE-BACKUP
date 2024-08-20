@@ -33,15 +33,26 @@ const services = [
 
 export default function Component() {
   return (   
-    <div className="min-h-screen mt-[88px]  bg-gradient-to-br from-gray-900 to-gray-800 text-white">
-      <section className="container mx-auto px-4 py-16">
+    <div className="min-h-screen mt-[88px] to-secondary/10">
+        {/* Services Section */}
+        <div className="bg-primary text-white py-12 relative overflow-hidden">
+    <div className="container mx-auto px-4 relative z-10 text-center"> {/* Centered text */}
+    <h2 className="text-2xl md:text-3xl  mt-2 tracking-tight uppercase">
+    Our Services
+    </h2>
+    <div className="text-center mx-auto w-2/3 mt-4">
+    <p className="text-sm text-gray-200 ">
+    Printed Circuit Board Manufacturing & Assembly Servies.<br/> From prototype to production, we offer comprehensive PCB solutions tailored to your needs.
+    </p> </div>
+    </div></div>
+      <section className="container mx-auto px-4 py-2">
         <motion.h1 
           className="text-3xl md:text-3xl font-bold text-center mb-8"
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-     Printed Circuit Board Manufacturing & Assembly Servies
+   
  
         </motion.h1>
         <motion.p 
@@ -50,23 +61,23 @@ export default function Component() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          From prototype to production, we offer comprehensive PCB solutions tailored to your needs.
+         
         </motion.p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <motion.div
               key={index}
-              className="group relative overflow-hidden rounded-lg bg-gray-800 p-6 hover:bg-gray-700 transition-all duration-300"
+              className="group relative overflow-hidden rounded-lg bg-gray-100 p-6 hover:bg-gray-300 transition-all duration-300"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <div className="mb-4 text-primary">{service.icon}</div>
-              <h3 className="text-2xl font-semibold mb-2">{service.title}</h3>
-              <p className="text-gray-400 group-hover:text-white transition-colors duration-300">{service.description}</p>
+            
+              <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
+              <p className="text-gray-400 group-hover:text-white transition-colors duration-300 mt-6">{service.description}</p>
               <div className="absolute top-0 right-0 p-4">
                 <motion.div
-                  className="w-12 h-12 bg-primary rounded-full flex items-center justify-center"
+                  className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                 >

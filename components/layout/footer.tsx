@@ -69,7 +69,7 @@ export   function LayoutFooter() {
             <ul className="space-y-3">
               <li className="flex items-center text-custom-black/70">
                 <Phone size={14} className="mr-2 flex-shrink-0" />
-                <span>+1 (555) 123-4567</span>
+                <span>(408) 943-8760</span>
               </li>
               <li className="flex items-center text-custom-black/70">
                 <Mail size={14} className="mr-2 flex-shrink-0" />

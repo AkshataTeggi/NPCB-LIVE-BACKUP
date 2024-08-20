@@ -1,9 +1,8 @@
-'use client'
-
-import { useRef } from 'react'
-import Image from 'next/image'
-import { motion, useInView } from 'framer-motion'
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+'use client';
+import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { ArrowDownIcon } from 'lucide-react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const steps = [
   {
@@ -160,81 +159,93 @@ const steps = [
     image: "/design/step/step-1.gif",
     points: ["PCBs packaged for transport to customer"],
   },
-];
-function StepCard({ step, index }:any) {
-    const ref = useRef(null)
-    const isInView = useInView(ref, { once: true, margin: "-50px" })
-  
-    return (
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0, y: 50 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-        transition={{ duration: 0.5, delay: index * 0.1 }}
-        className="flex items-start space-x-4"
-      >
-        <div className="flex flex-col items-center">
-          <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-bold">
-            {step.stepNo}
-          </div>
-          {index < steps.length - 1 && (
-            <div className="w-0.5 h-full bg-dotted-line mt-2" />
-          )}
+]
+export default function Component() {
+  const targetRef = useRef(null)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY
+      const windowHeight = window.innerHeight
+      const fullHeight = document.documentElement.scrollHeight - windowHeight
+      const newProgress = scrollPosition / fullHeight
+      setProgress(newProgress)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  return (
+    <div className="min-h-screen mt-[88px] bg-background" ref={targetRef}>
+      <header className="bg-primary text-white  relative overflow-hidden ">
+      <div className=" container  text-primary-foreground py-4 px-4 sticky top-0 z-10 flex justify-between items-center">
+        <h1 className="text-xl font-bold">PCB Manufacturing Walkthrough</h1>
+        <div className="relative w-12 h-12">
+          <svg className="w-full h-full" viewBox="0 0 32 32">
+            <circle
+              cx="16"
+              cy="16"
+              r="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeOpacity="0.2"
+            />
+            <circle
+              cx="16"
+              cy="16"
+              r="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeDasharray={`${progress * 88} 88`}
+              transform="rotate(-90 16 16)"
+            />
+          </svg>
+          <span className="absolute inset-0 flex items-center justify-center text-sm font-bold">
+            {Math.round(progress * 18)}
+          </span>
+        </div></div>
+      </header>
+
+      <main className="container mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {steps.map((step, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true, margin: "-50px" }}
+            >
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <span className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
+                      {step.stepNo}
+                    </span>
+                    {step.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <img
+                    src={step.image}
+                    alt={`Step ${step.stepNo}: ${step.title}`}
+                    className="rounded-lg shadow-md w-full h-40 object-cover"
+                  />
+                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                    {step.points.map((point, pointIndex) => (
+                      <li key={pointIndex} className="text-muted-foreground">{point}</li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
         </div>
-        <Card className="w-full max-w-2xl mb-8">
-          <CardHeader>
-            <CardTitle>{step.title}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-col md:flex-row gap-4">
-              <Image
-                src={step.image}
-                alt={step.title}
-                width={200}
-                height={150}
-                className="rounded-md object-cover"
-              />
-              <ul className="list-disc list-inside space-y-1 text-sm">
-                {step.points.map((point:any, idx:any) => (
-                  <motion.li
-                    key={idx}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                    transition={{ duration: 0.5, delay: (index * 0.1) + (idx * 0.1) }}
-                  >
-                    {point}
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    )
-  }
-  
-  export default function StepsPage() {
-    return (
-        <div className="min-h-screen mt-[88px] to-secondary/10">
-        {/* Services Section */}
-        <div className="bg-primary text-white py-12 relative overflow-hidden">
-    <div className="container mx-auto px-4 relative z-10 text-center"> {/* Centered text */}
-    <h2 className="text-2xl md:text-3xl  mt-2 tracking-tight uppercase">
-    Board Production – Step-by-Step Process
-    </h2>
-    <div className="text-center mx-auto w-2/3 mt-4">
-    <p className="text-sm text-gray-200 ">
-    The Printed Circuit Board manufacturing involves multiple stages to achieve a end product. The process is more often an integrated process since each stage of the assembly and production must be compatible with the next, and there must be feedback from the output to the input to ensure that the highest quality is maintained & produced.   
-    </p> </div>
-    </div></div>
- 
-        <div className="max-w-3xl mt-8 mx-auto">
-          <div className="space-y-4">
-            {steps.map((step, index) => (
-              <StepCard key={step.stepNo} step={step} index={index} />
-            ))}
-          </div>
-        </div>
-      </div>
-    )
-  }
+      </main>
+    </div>
+  )
+}

@@ -74,50 +74,24 @@ export default function Component() {
   ];
 
   return (
-    <div className="w-full mt-[88px]">
-      <header className="bg-[#1A3636] text-white">
-        <div className="container mx-auto px-8 py-16 relative overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative z-10"
-          >
-            <h1 className="text-3xl font-bold mb-6">PCB Design Guidelines</h1>
-            <p className="text-sm max-w-3xl mb-8 leading-relaxed text-teal-100">
+    <div className="min-h-screen mt-[88px] to-secondary/10">
+    {/* Services Section */}
+    <div className="bg-primary text-white  relative overflow-hidden py-12">
+<div className="container mx-auto px-4 relative z-10 text-center"> {/* Centered text */}
+<h2 className="text-2xl md:text-3xl  mt-2 tracking-tight uppercase">
+PCB Design Guidelines
+</h2>
+<div className="text-center mx-auto w-2/3 mt-4">
+<p className="text-sm max-w-3xl mb-8 leading-relaxed text-teal-100">
               Printed circuit board design is one of the most critical aspects
               for the success of any electronic assembly within a product. It
               requires specialist skills, knowledge of PCB design software, and
               various standards and techniques.
-            </p>
-            <p className="text-sm max-w-3xl mb-4 text-teal-200">
-              We're listing some basic principles of various aspects of a PCB
-              design environment. This is a partial list, and we recommend
-              contacting our specialist team to discuss your specific
-              requirements.
-            </p>
-          </motion.div>
-          <motion.div
-            className="absolute inset-0 opacity-10"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 0.1 }}
-            transition={{ duration: 2, ease: "easeInOut" }}
-          >
-            <svg
-              className="w-full h-full"
-              viewBox="0 0 100 100"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M10,10 L90,10 L90,90 L10,90 Z M20,20 L80,20 M20,40 L80,40 M20,60 L80,60 M20,80 L80,80 M40,20 L40,80 M60,20 L60,80"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.5"
-              />
-            </svg>
-          </motion.div>
-        </div>
-      </header>
+ 
+           
+            </p></div>
+</div></div>
+       
 
       <div className="bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="container mx-auto px-4 py-12">

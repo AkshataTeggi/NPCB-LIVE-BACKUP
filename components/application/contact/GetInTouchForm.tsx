@@ -25,7 +25,7 @@ export default function Component() {
 
   const handleAddRequest = () => {
     // Handle add request logic here
-    console.log('Add request clicked')
+     
   }
 
   return (
@@ -81,12 +81,13 @@ export default function Component() {
         </form>
       </CardContent>
       <CardFooter className="flex flex-col space-y-4">
+       
+        <p className="text-sm text-muted-foreground text-center">
+          If you are looking for a quotation, please fill the request form by clicking the button below.
+        </p>
         <Button variant="outline" className="w-full" onClick={handleAddRequest}>
           Request Quotation
         </Button>
-        <p className="text-sm text-muted-foreground text-center">
-          If you are looking for a quotation, please fill the request form by clicking the button above.
-        </p>
       </CardFooter>
     </Card>
   )
