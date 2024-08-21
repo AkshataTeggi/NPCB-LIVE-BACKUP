@@ -93,16 +93,31 @@ export function LayoutHeader() {
                 </div>
                 <div className="relative group">
                   <button className="px-2 py-1 rounded-md text-sm font-medium text-white hover:bg-accent transition-colors duration-200 flex items-center">
-                    Resources
+                    Design
                     <ChevronDown className="ml-1 h-3 w-3" />
                   </button>
                   <div className="absolute left-0 mt-1 w-40 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out z-10">
                     <div className="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
                       <a href="/design" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Manufacturing Walktrhoug</a>
                       <a href="/design/pcb-design-guideline" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Design Guidelines</a>
-                      <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Manufacturing Walktrhoug Proposition</a>
-                      <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Value Proposition</a>
-                      <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Blog</a>
+                       <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Value Proposition</a>
+                     
+                    </div>
+                  </div>
+                </div>
+                <div className="relative group">
+                  <button className="px-2 py-1 rounded-md text-sm font-medium text-white hover:bg-accent transition-colors duration-200 flex items-center">
+                    Capabilites
+                    <ChevronDown className="ml-1 h-3 w-3" />
+                  </button>
+                  <div className="absolute left-0 mt-1 w-40 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out z-10">
+                    <div className="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                      <a href="/capability" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Specifications & Tolerances</a>
+                      <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Circuit Board Materials</a>
+                       <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Range of Surface Finishes</a>
+                       <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Industry Standards</a>
+                       <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Manufacturing Turnaround Time</a>
+                       <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Quality Practices</a>
                     </div>
                   </div>
                 </div>

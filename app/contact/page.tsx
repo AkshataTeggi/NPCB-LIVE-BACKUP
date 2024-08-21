@@ -78,8 +78,8 @@ export default function DynamicContactPage() {
               </div>
               <div>
                 <h2 className="text-xl font-semibold mb-2">Phone</h2>
-                <p>Sales: +1 (555) 123-4567</p>
-                <p>Support: +1 (555) 987-6543</p>
+                <p>Sales: (408) 943-8760</p>
+                <p>Support: (408) 943-8760</p>
               </div>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
@@ -89,7 +89,7 @@ export default function DynamicContactPage() {
               <div>
                 <h2 className="text-xl font-semibold mb-2">Email</h2>
                 <p>info@networkpcb.com</p>
-                <p>support@networkpcb.com</p>
+                <p>sales@networkpcb.com</p>
               </div>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
@@ -98,8 +98,8 @@ export default function DynamicContactPage() {
               </div>
               <div>
                 <h2 className="text-xl font-semibold mb-2">Address</h2>
-                <p>123 Circuit Board Lane</p>
-                <p>Silicon Valley, CA 94000</p>
+                <p>1371 Old Oakland Rd</p>
+                <p>San Jose, CA, 95112</p>
                 <p>United States</p>
               </div>
             </div>
@@ -110,8 +110,7 @@ export default function DynamicContactPage() {
               <div>
                 <h2 className="text-xl font-semibold mb-2">Business Hours</h2>
                 <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
-                <p>Saturday: 10:00 AM - 4:00 PM</p>
-                <p>Sunday: Closed</p>
+               
               </div>
             </div>
           </motion.div>
