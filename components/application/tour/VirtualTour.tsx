@@ -75,10 +75,8 @@ export default function Component() {
       for (const hotspot of existingHotspots) {
         markersPlugin.removeMarker(hotspot.id); // Pass the hotspot's ID
       }
-
       switch (scenes[sceneIndex].id) {
-      
-        // Add more cases for other scenes as needed
+              // Add more cases for other scenes as needed
       }
     } else {
       console.error('MarkersPlugin not found!');
