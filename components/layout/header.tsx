@@ -100,7 +100,7 @@ export function LayoutHeader() {
             <MenuItem label="Design">
               <SubMenuItem href="/design" label="Manufacturing Walkthrough" />
               <SubMenuItem href="/design/pcb-design-guideline" label="Design Guidelines" />
-              <SubMenuItem href="#" label="Design Service 3" />
+              <SubMenuItem href="#" label="........." />
             </MenuItem>
             <MenuItem label="Capabilities">
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
