@@ -85,7 +85,7 @@ export function LayoutHeader() {
             
                       <div className="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
                       <a href="/gallery" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">Gallery</a>
-                      <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">...</a>
+                      <a href="/product/bib" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">BIB </a>
                       <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">...</a>
                       <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200" role="menuitem">...</a>
                     </div>

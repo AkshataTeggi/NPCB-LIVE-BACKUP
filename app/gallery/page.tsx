@@ -5,17 +5,18 @@ import Image from "next/image";
 import { TruckIcon, CircuitBoardIcon, CpuIcon, FactoryIcon, ZapIcon, ChevronRight, Home, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react";
+import Link from "next/link";
 
 // Product data
 const products = [
-  { id: 1, name: "Burn In Board 1", category: "Burn In Boards", image: "/image/gallery/1.jpg?height=200&width=300" },
-  { id: 2, name: "Probe Card 1", category: "Probe Card", image: "/image/gallery/2.jpg?height=200&width=300" },
-  { id: 3, name: "Back Plane Board 1", category: "Back Plane Board", image: "/image/gallery/1.jpg?height=200&width=300" },
-  { id: 4, name: "HDI Board 1", category: "HDI Boards", image: "/image/gallery/2.jpg?height=200&width=300" },
-  { id: 5, name: "Flex PCB 1", category: "Flex PCB Boards", image: "/image/gallery/1.jpg?height=200&width=300" },
-  { id: 6, name: "RF & Microwave PCB 1", category: "RF & Microwave PCB Boards", image: "/image/gallery/2.jpg?height=200&width=300" },
-  { id: 7, name: "Burn In Board 2", category: "Burn In Boards", image: "/image/gallery/1.jpg?height=200&width=300" },
-  { id: 8, name: "Probe Card 2", category: "Probe Card", image: "/image/gallery/2.jpg?height=200&width=300" },
+  { id: 1, name: "Burn In Board 1", category: "Burn In Boards", image: "/image/gallery/1.jpg?height=200&width=300" ,link:'/product/bib'  },
+  { id: 2, name: "Probe Card 1", category: "Probe Card", image: "/image/gallery/2.jpg?height=200&width=300", link:'#' },
+  { id: 3, name: "Back Plane Board 1", category: "Back Plane Board", image: "/image/gallery/1.jpg?height=200&width=300",link:'#' },
+  { id: 4, name: "HDI Board 1", category: "HDI Boards", image: "/image/gallery/2.jpg?height=200&width=300" ,link:'#' },
+  { id: 5, name: "Flex PCB 1", category: "Flex PCB Boards", image: "/image/gallery/1.jpg?height=200&width=300" ,link:'#' },
+  { id: 6, name: "RF & Microwave PCB 1", category: "RF & Microwave PCB Boards", image: "/image/gallery/2.jpg?height=200&width=300",link:'#' },
+  { id: 7, name: "Burn In Board 2", category: "Burn In Boards", image: "/image/gallery/1.jpg?height=200&width=300" ,link:'#' },
+  { id: 8, name: "Probe Card 2", category: "Probe Card", image: "/image/gallery/2.jpg?height=200&width=300" ,link:'#' },
   // Add more products as needed
 ]
 
@@ -109,6 +110,7 @@ export default function Component() {
 
       <div className=" container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-4">
         {filteredProducts.map((product) => (
+          <Link  href={product.link} key={product.id}>
           <div key={product.id} className="bg-card text-card-foreground rounded-lg overflow-hidden shadow-md">
             <img 
               src={product.image} 
@@ -119,7 +121,7 @@ export default function Component() {
               <h2 className="font-semibold text-lg mb-2">{product.name}</h2>
               <p className="text-sm text-muted-foreground">{product.category}</p>
             </div>
-          </div>
+          </div></Link>
         ))}
       </div>
  
