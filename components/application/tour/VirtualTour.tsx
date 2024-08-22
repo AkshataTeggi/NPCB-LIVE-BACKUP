@@ -1,9 +1,9 @@
 'use client'
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { ReactPhotoSphereViewer } from 'react-photo-sphere-viewer';
-import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Info, AlertCircle } from 'lucide-react';
 import { Viewer } from '@photo-sphere-viewer/core';
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 
@@ -49,39 +49,78 @@ const scenes: Scene[] = [
 
 export default function Component() {
   const [currentScene, setCurrentScene] = useState<number>(0);
-  const [viewer, setViewer] = useState<Viewer | null>(null);
+  const viewerRef = useRef<Viewer | null>(null); 
   const [showInfo, setShowInfo] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isWebGlSupported, setIsWebGlSupported] = useState<boolean>(true);
+
+  useEffect(() => {
+    // Check for WebGL support
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) {
+      setIsWebGlSupported(false);
+      setError('WebGL is not supported in your browser. Please try a different browser.');
+    }
+  }, []);
 
   const handleSceneChange = (index: number) => {
-    setCurrentScene(index);
-    setShowInfo(false);
+    try {
+      setCurrentScene(index);
+      setShowInfo(false);
 
-    if (viewer) {
-      viewer.setPanorama(scenes[index].image);
-      addHotspots(viewer, index);
+      if (viewerRef.current) {
+        viewerRef.current.setPanorama(scenes[index].image);
+        addHotspots(viewerRef.current, index);
+      }
+    } catch (err) {
+      console.error('Error during scene change:', err);
+      setError('An error occurred while changing the scene. Please try again.');
     }
   };
 
   const handleReady = (instance: Viewer) => {
-    setViewer(instance);
-    addHotspots(instance, currentScene);
+    try {
+      viewerRef.current = instance; 
+      addHotspots(instance, currentScene);
+    } catch (err) {
+      console.error('Error during viewer initialization:', err);
+      setError('An error occurred while initializing the viewer. Please try again or refresh the page.');
+    }
   };
 
   const addHotspots = (instance: Viewer, sceneIndex: number) => {
+    try {
       const markersPlugin = instance.getPlugin(MarkersPlugin) as MarkersPlugin | undefined;
 
-    if (markersPlugin) {
-      const existingHotspots = markersPlugin.getMarkers();
-      for (const hotspot of existingHotspots) {
-        markersPlugin.removeMarker(hotspot.id); // Pass the hotspot's ID
+      if (markersPlugin) {
+        const existingHotspots = markersPlugin.getMarkers();
+        for (const hotspot of existingHotspots) {
+          markersPlugin.removeMarker(hotspot.id); 
+        }
+        switch (scenes[sceneIndex].id) {
+          // Add more cases for other scenes as needed
+        }
+      } else {
+        console.error('MarkersPlugin not found!');
+        setError('An internal error occurred. Please try refreshing the page.');
       }
-      switch (scenes[sceneIndex].id) {
-              // Add more cases for other scenes as needed
-      }
-    } else {
-      console.error('MarkersPlugin not found!');
+    } catch (err) {
+      console.error('Error while adding hotspots:', err);
+      setError('An error occurred while adding interactive elements. Please try again.');
     }
   };
+
+  // No need for the useEffect hook to set navbar anymore
+
+  if (!isWebGlSupported) {
+    return (
+      <div className="w-full h-screen flex flex-col items-center justify-center bg-primary-900 text-white mt-16">
+        <AlertCircle className="h-8 w-8 text-red-500 mb-4" />
+        <p className="text-center">{error}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full h-screen flex flex-col relative bg-primary-900 text-white mt-16">
@@ -89,17 +128,13 @@ export default function Component() {
         Virtual Tour: {scenes[currentScene].title}
       </h2>
       <div className="flex-grow relative">
-      <ReactPhotoSphereViewer
+        <ReactPhotoSphereViewer
           src={scenes[currentScene].image}
           height={'100%'}
           width={'100%'}
           littlePlanet={false}
           container={''}
-          navbar={[
-            'autorotate',
-            'zoom',
-            'fullscreen'
-          ]}
+          navbar={['autorotate', 'zoom', 'fullscreen']} // Control navbar visibility here
           plugins={[MarkersPlugin]}
           onReady={handleReady}
         />
@@ -154,6 +189,12 @@ export default function Component() {
           </button>
         ))}
       </div>
+
+      {error && (
+        <div className="absolute top-4 left-4 p-4 bg-red-500/80 text-white rounded-lg">
+          <p>{error}</p>
+        </div>
+      )}
     </div>
   );
 }
