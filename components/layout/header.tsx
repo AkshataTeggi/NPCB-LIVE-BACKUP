@@ -124,8 +124,8 @@ export   function LayoutHeader() {
             <MenuItem label="Home" href="/" />
             <MenuItem label="About">
               <SubMenuItem href="/about" label="Our Journey" />
-              <SubMenuItem href="/about/team" label="Our Team" />
-              <SubMenuItem href="/about/certificates" label="Certificates" />
+             {/*  <SubMenuItem href="/about/team" label="Our Team" />
+              <SubMenuItem href="/about/certificates" label="Certificates" /> */}
               <SubMenuItem href="/about/partners" label="Partners" />
             </MenuItem>
             <MenuItem label="Services" href="/services" />
