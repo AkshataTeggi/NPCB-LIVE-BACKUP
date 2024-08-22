@@ -11,6 +11,7 @@ import {
   Info,
   ChevronRight,
   Home,
+  LogIn,
 } from "lucide-react"
 import { useState, useRef } from "react"
 import { motion } from "framer-motion"
@@ -80,7 +81,7 @@ export default function Component() {
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[25vh] md:h-[30vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image
           src="/about/banner.jpg"
           alt="PCB Manufacturing"
@@ -90,39 +91,39 @@ export default function Component() {
         />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
-            className="container bg-primary text-primary-foreground py-8 px-4"
+            className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-4xl md:text-3xl font-bold py-2">
+              <h1 className="text-2xl md:text-4xl font-bold py-2">
                 Request for Quotation
               </h1>
-              <p className="text-sm md:text-md max-w-md mx-auto">
+              <p className="text-xs md:text-sm max-w-md mx-auto">
                 Begin your journey towards a successful partnership. Share your
                 requirements below, and we&apos;ll promptly respond with
                 tailored solutions. Let&apos;s work together to achieve your goals.
               </p>
             </div>
             {/* Breadcrumb */}
-            <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+            <nav className="relative z-10 flex mt-2 md:mt-4" aria-label="Breadcrumb">
               <ol className="inline-flex items-center space-x-1 md:space-x-3">
                 <li className="inline-flex items-center">
                   <a
                     href="/about"
-                    className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                    className="inline-flex items-center text-xs md:text-sm font-medium text-white hover:text-gray-200"
                   >
-                    <Home className="w-4 h-4 mr-2" />
+                    <Home className="w-3 h-3 md:w-4 md:h-4 mr-2" />
                     Home
                   </a>
                 </li>
                 <li>
                   <div className="flex items-center">
-                    <ChevronRight className="w-4 h-4 text-white" />
+                    <ChevronRight className="w-3 h-3 md:w-4 md:h-4 text-white" />
                     <a
                       href="#"
-                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      className="ml-1 text-xs md:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                     >
                       Contact us
                     </a>
@@ -144,16 +145,16 @@ export default function Component() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
-                <Card className="w-full p-8 mx-auto shadow-xl">
+                <Card className="w-full p-4 md:p-8 mx-auto shadow-xl">
                   <CardContent>
-                    <div className="grid gap-6">
-                      <div className="flex items-center justify-between text-sm text-muted-foreground">
-                        <div className="flex items-center">
-                          <Phone className="h-4 w-4 mr-2" />
+                    <div className="grid gap-4 md:gap-6">
+                      <div className="flex flex-col md:flex-row md:items-center md:justify-between text-xs md:text-sm text-muted-foreground">
+                        <div className="flex items-center mb-2 md:mb-0">
+                          <Phone className="h-3 w-3 md:h-4 md:w-4 mr-2" />
                           <span>(408) 943-8760</span>
                         </div>
                         <div className="flex items-center">
-                          <Mail className="h-4 w-4 mr-2" />
+                          <Mail className="h-3 w-3 md:h-4 md:w-4 mr-2" />
                           <a
                             href="mailto:sales@networkpcb.com"
                             className="hover:underline"
@@ -216,18 +217,18 @@ export default function Component() {
                             accept=".gerber,.gbr,.gbl,.gtl,.gbs,.gts,.gbo,.gto,.gm1,.gko,.gpt,.gpb,.ger,.zip,.rar,.7z"
                           />
                           {fileError && (
-                            <p className="text-sm text-destructive">
+                            <p className="text-xs md:text-sm text-destructive">
                               {fileError}
                             </p>
                           )}
                           {file && (
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-xs md:text-sm text-muted-foreground">
                               Selected file: {file.name} (
                               {(file.size / 1024 / 1024).toFixed(2)} MB)
                             </p>
                           )}
-                          <div className="flex items-center mt-2 text-sm text-muted-foreground">
-                            <Info className="h-4 w-4 mr-2" />
+                          <div className="flex items-center mt-2 text-xs md:text-sm text-muted-foreground">
+                            <Info className="h-3 w-3 md:h-4 md:w-4 mr-2" />
                             <p>
                               To upload files larger than 10MB, please register
                               for an account.
@@ -242,7 +243,7 @@ export default function Component() {
                             checked={agreeToTerms}
                             onCheckedChange={(checked) => setAgreeToTerms(checked as boolean)}
                           />
-                          <Label htmlFor="terms">
+                          <Label htmlFor="terms" className="text-xs md:text-sm">
                             I agree to the{" "}
                             <span
                               className="text-primary underline cursor-pointer"
@@ -263,7 +264,7 @@ export default function Component() {
                               </DialogDescription>
                             </DialogHeader>
                             <div className="max-h-[300px] overflow-y-auto">
-                              <p>
+                              <p className="text-xs md:text-sm">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing
                                 elit. Sed do eiusmod tempor incididunt ut labore et
                                 dolore magna aliqua. Ut enim ad minim veniam, quis
@@ -297,28 +298,26 @@ export default function Component() {
                       </form>
                     </div>
                   </CardContent>
-                  <CardFooter className="flex justify-between items-center">
-                    <p className="text-sm text-muted-foreground max-w-[500px]">
+                  <CardFooter className="flex flex-col md:flex-row justify-between items-center">
+                    <p className="text-xs md:text-sm text-muted-foreground max-w-[500px] mb-2 md:mb-0">
                       Register for exclusive benefits and the ability to upload
                       larger files.
                     </p>
-                    <Link href="/register">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="rounded-full mx-4"
-                      >
-                        Register
-                      </Button>
+                    <Link
+                      href="https://newpcbnetworkui-vinsmarttechs-projects-7577a339.vercel.app/"
+                      className="flex items-center text-primary hover:text-accent transition-colors duration-200 mb-2 md:mb-0"
+                    >
+                      <LogIn className="mr-2 h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
+                      <span className="text-xs md:text-sm font-medium">Register</span>
                     </Link>
-                    <div className="ml-auto flex space-x-2">
+                    <div className="w-full md:w-auto flex justify-center md:justify-end">
                       <Button
-                        className="rounded-full"
+                        className="rounded-full w-full md:w-auto"
                         onClick={handleSubmit}
                         disabled={!agreeToTerms}
                       >
                         Request Quote
-                        <ArrowRight className="ml-2 h-4 w-4" />
+                        <ArrowRight className="ml-2 h-3 w-3 md:h-4 md:w-4" />
                       </Button>
                     </div>
                   </CardFooter>
@@ -329,7 +328,7 @@ export default function Component() {
         </section>
       </div>
       {showAlert && (
-        <Alert className="fixed bottom-4 right-4 w-96">
+        <Alert className="fixed bottom-4 right-4 w-full md:w-96 z-50">
           <AlertTitle>File Size Exceeded</AlertTitle>
           <AlertDescription>
             The selected file is larger than 10MB. Please register to upload larger files.

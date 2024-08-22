@@ -139,7 +139,7 @@ export default function ServicesPage() {
             <p className="text-base text-gray-600 mb-6">
               From design to delivery, we offer a full spectrum of PCB services tailored to meet your specific needs. Our expertise ensures high-quality, reliable circuit boards for every application.
             </p>
-            <Link href="/contact" passHref>
+            <Link href="/services" passHref>
               <Button className="inline-flex items-center">
                 Our Services
                 <ArrowRight className="ml-2 h-4 w-4" />

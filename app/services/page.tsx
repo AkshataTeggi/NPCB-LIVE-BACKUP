@@ -152,7 +152,7 @@ export default function Component() {
                   <h3 className={`font-semibold ${service.featured ? 'text-2xl' : 'text-xl'}`}>{service.title}</h3>
                 </div>
                 <p className={`mb-4 opacity-80 ${service.featured ? 'text-base' : 'text-sm'}`}>{service.description}</p>
-                <Button variant="secondary" className="self-start font-semibold">
+                <Button variant="secondary" className="self-start font-semibold text-white">
                   Learn More
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
