@@ -1,9 +1,12 @@
-'use client';
-import React, { useState } from 'react'
-import { Card, CardContent } from "@/components/ui/card"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
-import { motion } from 'framer-motion';
+'use client'
 
+import { useEffect, useState } from 'react'
+import { motion, useAnimation } from 'framer-motion'
+import { useInView } from 'react-intersection-observer'
+import { Card, CardContent } from "@/components/ui/card"
+import { ChevronRight, Home } from 'lucide-react'
+import Image from 'next/image'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 interface Certificate {
   name: string;
   no: string;
@@ -56,7 +59,25 @@ const certificates: Certificate[] = [
   
 ]
 
+
 export default function Component() {
+  const controls = useAnimation()
+  const [ref, inView] = useInView()
+
+  useEffect(() => {
+    if (inView) {
+      controls.start("visible")
+    }
+  }, [controls, inView])
+
+  const fadeIn = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { duration: 0.6 } 
+    }
+  }
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null)
 
   const openModal = (cert: Certificate) => {
@@ -68,25 +89,60 @@ export default function Component() {
   }
 
   return (
-    <div className=" mt-[88px] to-secondary/10">
-    <div className="  bg-background">
-    <motion.header 
-      className="bg-primary text-primary-foreground py-12 px-4"
-      initial={{ opacity: 0, y: -50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="container mx-auto text-center">
-        <h1 className="text-4xl md:text-4xl font-bold mb-4">
-        Our Certifications
-        </h1>
-        <p className="text-lg md:text-md  mx-auto">
-        We maintain the highest standards in quality, environmental responsibility, and industry-specific certifications.
-        </p>
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    {/* Hero Section with Breadcrumb */}
+    <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <Image
+        src="/about/banner.jpg"
+        alt="PCB Manufacturing"
+        layout="fill"
+        objectFit="cover"
+        quality={100}
+      />
+      <div className=" absolute inset-0 bg-primary opacity-70">
+      <motion.header 
+        className="container bg-primary text-primary-foreground py-8 px-4"
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div className="container mx-auto text-center py-2">
+          <h1 className="text-4xl md:text-3xl font-bold py-2">
+          Certifications
+          </h1>
+          <p className="text-sm md:text-md max-w-md mx-auto">
+          Industry-Standard Compliance - Demonstrating Our Commitment to Quality and Compliance
+          </p>
+        </div>
+ 
+     
+      {/* Breadcrumb */}
+      <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+        <ol className="inline-flex items-center space-x-1 md:space-x-3">
+          <li className="inline-flex items-center">
+            <a href="/about" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
+              <Home className="w-4 h-4 mr-2" />
+              Home
+            </a>
+          </li>
+          <li>
+            <div className="flex items-center">
+              <ChevronRight className="w-4 h-4 text-white" />
+              <a href="/about" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">About</a>
+            </div>
+          </li>
+           <li aria-current="page">
+            <div className="flex items-center">
+              <ChevronRight className="w-4 h-4 text-white" />
+              <span className="ml-1 text-sm font-medium text-gray-300 md:ml-2">Certificates</span>
+            </div>
+          </li>  
+        </ol>
+      </nav>     </motion.header>
       </div>
-    </motion.header>
-    </div>
-      <div className=" container grid grid-cols-3 gap-4 sm:gap-6 my-8 md:gap-8">
+    </section>
+
+    <div className=" container grid grid-cols-3 gap-4 sm:gap-6 py-16 md:gap-8">
         {certificates.map((cert, index) => (
           <Card 
             key={index} 

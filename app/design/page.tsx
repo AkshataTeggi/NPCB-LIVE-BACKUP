@@ -1,8 +1,14 @@
-'use client';
-import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDownIcon } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+import Image from "next/image";
+import {
+  ChevronRight,
+  Home,
+} from "lucide-react";
 
 const steps = [
   {
@@ -108,9 +114,7 @@ const steps = [
     stepNo: 12,
     title: "Outer Layer AOI",
     image: "/design/step/step-1.gif",
-    points: [
-      "Etched panel scanned for design compliance & defect detection",
-    ],
+    points: ["Etched panel scanned for design compliance & defect detection"],
   },
   {
     stepNo: 13,
@@ -134,9 +138,7 @@ const steps = [
     stepNo: 15,
     title: "Profiling Step",
     image: "/design/step/step-1.gif",
-    points: [
-      "PCB cut from production panel using router or milling machine",
-    ],
+    points: ["PCB cut from production panel using router or milling machine"],
   },
   {
     stepNo: 16,
@@ -159,58 +161,81 @@ const steps = [
     image: "/design/step/step-1.gif",
     points: ["PCBs packaged for transport to customer"],
   },
-]
+];
 export default function Component() {
-  const targetRef = useRef(null)
-  const [progress, setProgress] = useState(0)
+  const targetRef = useRef(null);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY
-      const windowHeight = window.innerHeight
-      const fullHeight = document.documentElement.scrollHeight - windowHeight
-      const newProgress = scrollPosition / fullHeight
-      setProgress(newProgress)
-    }
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.documentElement.scrollHeight - windowHeight;
+      const newProgress = scrollPosition / fullHeight;
+      setProgress(newProgress);
+    };
 
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <div className="min-h-screen mt-[88px] bg-background" ref={targetRef}>
-      <header className="bg-primary text-white  relative overflow-hidden ">
-      <div className=" container  text-primary-foreground py-4 px-4 sticky top-0 z-10 flex justify-between items-center">
-        <h1 className="text-xl font-bold">PCB Manufacturing Walkthrough</h1>
-        <div className="relative w-12 h-12">
-          <svg className="w-full h-full" viewBox="0 0 32 32">
-            <circle
-              cx="16"
-              cy="16"
-              r="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4"
-              strokeOpacity="0.2"
-            />
-            <circle
-              cx="16"
-              cy="16"
-              r="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4"
-              strokeDasharray={`${progress * 88} 88`}
-              transform="rotate(-90 16 16)"
-            />
-          </svg>
-          <span className="absolute inset-0 flex items-center justify-center text-sm font-bold">
-            {Math.round(progress * 18)}
-          </span>
-        </div></div>
-      </header>
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+      {/* Hero Section with Breadcrumb */}
+      <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+        <Image
+          src="/about/banner.jpg"
+          alt="PCB Manufacturing"
+          layout="fill"
+          objectFit="cover"
+          quality={100}
+        />
+        <div className=" absolute inset-0 bg-primary opacity-70">
+          <motion.header
+            className="container bg-primary text-primary-foreground py-8 px-4"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="container mx-auto text-center py-2">
+              <h1 className="text-4xl md:text-3xl font-bold py-2">
+               Board Production
+              </h1>
+              
+              <p className="text-sm md:text-md max-w-md mx-auto">
+              Production Walktrhough
+              </p>
+            </div>
+            {/* Breadcrumb */}
+            <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+                <li className="inline-flex items-center">
+                  <a
+                    href="/about"
+                    className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                  >
+                    <Home className="w-4 h-4 mr-2" />
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-4 h-4 text-white" />
+                    <a
+                      href="#"
+                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                    >
+                      Services
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </nav>{" "}
+          </motion.header>
+        </div>
+      </section>
 
-      <main className="container mx-auto px-4 py-8">
+      <section className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {steps.map((step, index) => (
             <motion.div
@@ -237,7 +262,9 @@ export default function Component() {
                   />
                   <ul className="list-disc pl-5 space-y-1 text-sm">
                     {step.points.map((point, pointIndex) => (
-                      <li key={pointIndex} className="text-muted-foreground">{point}</li>
+                      <li key={pointIndex} className="text-muted-foreground">
+                        {point}
+                      </li>
                     ))}
                   </ul>
                 </CardContent>
@@ -245,7 +272,7 @@ export default function Component() {
             </motion.div>
           ))}
         </div>
-      </main>
+      </section>
     </div>
-  )
+  );
 }

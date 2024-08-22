@@ -54,7 +54,7 @@ export   function Herobanner() {
 
   return (
     <section id="hero-section" className="relative">
-      <div className=" relative h-[800px] w-full overflow-hidden">
+      <div className=" relative h-[60vh] w-full overflow-hidden">
         {heroImages.map((image, index) => (
           <div
             key={index}

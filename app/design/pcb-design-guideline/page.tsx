@@ -8,7 +8,13 @@ import {
 } from "@/components/ui/accordion";
 import { motion } from "framer-motion";
 import { Cpu, Layout, Layers, Zap, Thermometer, Radio } from "lucide-react";
+ 
 
+import Image from "next/image";
+import {
+  ChevronRight,
+  Home,
+} from "lucide-react";
 export default function Component() {
   const guidelines = [
     {
@@ -74,24 +80,65 @@ export default function Component() {
   ];
 
   return (
-    <div className="min-h-screen mt-[88px] to-secondary/10">
-    {/* Services Section */}
-    <div className="bg-primary text-white  relative overflow-hidden py-12">
-<div className="container mx-auto px-4 relative z-10 text-center"> {/* Centered text */}
-<h2 className="text-2xl md:text-3xl  mt-2 tracking-tight uppercase">
-PCB Design Guidelines
-</h2>
-<div className="text-center mx-auto w-2/3 mt-4">
-<p className="text-sm max-w-3xl mb-8 leading-relaxed text-teal-100">
-              Printed circuit board design is one of the most critical aspects
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    {/* Hero Section with Breadcrumb */}
+    <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <Image
+        src="/about/banner.jpg"
+        alt="PCB Manufacturing"
+        layout="fill"
+        objectFit="cover"
+        quality={100}
+      />
+      <div className=" absolute inset-0 bg-primary opacity-70">
+        <motion.header
+          className="container bg-primary text-primary-foreground py-8 px-4"
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="container mx-auto text-center py-2">
+            <h1 className="text-4xl md:text-3xl font-bold py-2">
+            PCB Design Guidelines
+            </h1>
+            
+            <p className="text-sm md:text-md max-w-md mx-auto">
+            Printed circuit board design is one of the most critical aspects
               for the success of any electronic assembly within a product. It
               requires specialist skills, knowledge of PCB design software, and
               various standards and techniques.
+            </p>
+          </div>
+          {/* Breadcrumb */}
+          <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+            <ol className="inline-flex items-center space-x-1 md:space-x-3">
+              <li className="inline-flex items-center">
+                <a
+                  href="/about"
+                  className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                >
+                  <Home className="w-4 h-4 mr-2" />
+                  Home
+                </a>
+              </li>
+              <li>
+                <div className="flex items-center">
+                  <ChevronRight className="w-4 h-4 text-white" />
+                  <a
+                    href="#"
+                    className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                  >
+                  
+                     Design Guideline
+                  </a>
+                </div>
+              </li>
+            </ol>
+          </nav>{" "}
+        </motion.header>
+      </div>
+    </section>
  
-           
-            </p></div>
-</div></div>
-       
 
       <div className="bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="container mx-auto px-4 py-12">

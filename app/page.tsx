@@ -11,16 +11,13 @@ export default function Component() {
 
 
   return (
-
-      <main className="flex-1">
-   <Herobanner/>
-        <HomeAboutComponent/>
-        {/* Add more sections for About Us, Services, Products, Gallery, Guidance, and Contact Us */}
-       <HomeServiceComponent/>
-    
-       <CallQuotationComponent/>
-    
-      </main>
+    <div className="min-h-screen mt-16 to-secondary/10">
+         <Herobanner/>
+         <HomeAboutComponent/>
+         {/* Add more sections for About Us, Services, Products, Gallery, Guidance, and Contact Us */}
+         <HomeServiceComponent/>
+      <CallQuotationComponent/>
+    </div>
      
   )
 }

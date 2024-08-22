@@ -1,26 +1,23 @@
-'use client';
-import React, { Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { Sphere, MeshDistortMaterial } from '@react-three/drei';
+"use client";
 
-const Panorama: React.FC = () => {
-  return (
-    <Canvas>
-    <Suspense fallback={null}> 
-      <Sphere args={[500, 60, 40]}>
-        <MeshDistortMaterial
-          color="#f3f3f3" 
-          attach="material"
-          distort={0.4} 
-          speed={2} 
-        >
-          {/* Use attachArray within MeshDistortMaterial */}
-        
-        </MeshDistortMaterial>
-      </Sphere>
-    </Suspense>
-  </Canvas>
-  );
-};
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { TruckIcon, CircuitBoardIcon, CpuIcon, FactoryIcon, ZapIcon, ChevronRight, Home, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import VirtualTour from "@/components/application/tour/VirtualTour";
 
-export default Panorama;
+ 
+export default function Component() {
+ 
+
+  return (<div className="  mt-16 bg-gradient-to-b from-gray-50 to-white">
+
+  <div className="relative w-full" style={{ height: 'calc(100vh - 40vh)' }}>
+ 
+
+ <VirtualTour />
+ </div>
+ </div>
+  )
+}

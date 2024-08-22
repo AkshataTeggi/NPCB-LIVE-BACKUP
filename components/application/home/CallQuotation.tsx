@@ -1,12 +1,14 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 import { Button } from "@/components/ui/button"
-import { CircuitBoard, Cog, Shield, ArrowRight, Zap } from 'lucide-react'
+import { CircuitBoard, Clock, Shield, Zap, ArrowRight } from 'lucide-react'
 import { motion, useAnimation } from 'framer-motion'
-import backgroundImage from '@/public/background-image.svg' // Replace with your actual background image path
 
-export default function Component() {
+export default function CallForQuotationSection() {
   const controls = useAnimation()
   const [isHovered, setIsHovered] = useState(false)
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -18,15 +20,13 @@ export default function Component() {
       { threshold: 0.1 }
     )
   
-    const section = document.querySelector('#welcome-section')
+    const section = document.querySelector('#quotation-section')
     if (section) observer.observe(section)
   
     return () => {
       if (section) observer.unobserve(section)
     }
   }, [controls])
-  
- 
   
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -40,59 +40,97 @@ export default function Component() {
       } 
     }
   }
+
   return (
-    <section id="services-section" className="py-16 lg:py-16 bg-gradient-to-br from-gray-50 to-white shadow-xl">
-    <div className="container grid items-center gap-6 px-4 md:px-6 lg:gap-10">
-        
-            <motion.div
-                variants={itemVariants}
-                className="  rounded-lg shadow-lg overflow-hidden w-full" // Added w-full here
-            >
-                <div className="flex flex-col md:flex-row shadow-lg">
-                    <div className="md:w-2/3 bg-primary p-8 text-white relative overflow-hidden">
-                        <h3 className="text-2xl font-bold mb-4">Ready to Innovate?</h3>
-                        <p className="mb-6">Let&apos;s collaborate on your next PCB project. Get a personalized quote tailored to your specific needs and start your innovation journey today.</p>
-                        <svg className="absolute bottom-0 right-0 w-32 h-32 opacity-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                            <path d="M7 8.5H10" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-                            <path d="M14 8.5H17" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-                            <path d="M7 15.5H17" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                    </div>
-                    <div className="md:w-1/2 p-8">
-                    <motion.div
+    <section id="quotation-section" className="py-16 lg:py-24 bg-gradient-to-br from-gray-900 to-gray-800 text-white relative overflow-hidden">
+      {/* Animated circuit background */}
+      <div className="absolute inset-0 opacity-10">
+        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="circuit-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+              <path d="M 0 50 L 100 50 M 50 0 L 50 100" stroke="currentColor" strokeWidth="0.5" fill="none" />
+              <circle cx="50" cy="50" r="3" fill="currentColor" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#circuit-pattern)" />
+        </svg>
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <motion.div
           variants={itemVariants}
-          className=" rounded-lg   overflow-hidden w-full"
+          initial="hidden"
+          animate={controls}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
         >
-          
-            <div className="   "> {/* Add background color */}
-             
-              <motion.div
-                className="relative"
-                onHoverStart={() => setIsHovered(true)}
-                onHoverEnd={() => setIsHovered(false)}
-              >
-                <p className="text-sm text-gray-500 mt-4 mb-4 text-center">
-                
-                </p>
-                <p className="text-center text-sm text-gray-600 mb-2">
-                Get your quote within 24 hours. Request a quote to get custom pricing. Please take a moment to fill in the form.
-                </p> {/* Added text */}
-                <Button 
-                  className="w-full bg-primary text-white hover:bg-primary/90 px-6 py-3 rounded-full text-md font-semibold transition-all duration-300 overflow-hidden"
+          {/* Left column: Call to Action */}
+          <div className="space-y-6">
+            <h2 className="text-4xl font-bold text-primary-foreground">Get Your Custom PCB Quote Today</h2>
+            <p className="text-gray-300">
+              Ready to bring your PCB designs to life? Our expert team is here to provide you with a tailored quote 
+              that meets your specific requirements. Experience the Network PCB difference - where quality meets innovation.
+            </p>
+            <Button 
+              className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300"
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+            >
+              <span className="relative z-10">Request a Quote</span>
+              <ArrowRight className={`ml-2 h-5 w-5 transition-transform duration-300 ${isHovered ? 'translate-x-1' : ''}`} />
+            </Button>
+          </div>
+
+          {/* Right column: Benefits */}
+          <div className="relative">
+            {/* Animated CircuitBoard icon */}
+            <motion.div
+              className="absolute -top-12 -left-12 text-primary opacity-20"
+              animate={{
+                rotate: [0, 360],
+                scale: [1, 1.1, 1],
+              }}
+              transition={{
+                duration: 20,
+                ease: "linear",
+                repeat: Infinity,
+              }}
+            >
+              <CircuitBoard size={120} />
+            </motion.div>
+
+            {/* Benefits grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-gray-800/50 backdrop-blur-sm p-8 rounded-lg shadow-xl">
+              {[
+                { icon: Clock, title: "Fast Turnaround", description: "Get your PCBs quickly with our efficient production process" },
+                { icon: Shield, title: "Quality Assured", description: "We guarantee high-quality PCBs that meet industry standards" },
+                { icon: Zap, title: "Cutting-Edge Tech", description: "Access to the latest in PCB manufacturing technology" },
+                { icon: CircuitBoard, title: "Custom Solutions", description: "Tailored PCB solutions to fit your unique requirements" },
+              ].map((benefit, index) => (
+                <motion.div 
+                  key={index} 
+                  className="flex flex-col items-center text-center"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: "spring", stiffness: 300 }}
                 >
-                  <span className="relative z-10">Request a Quote</span>
-                </Button>
-                {/* ... (hover animation elements remain the same) ... */}
-              </motion.div>
-            </div> 
-          
+                  <benefit.icon className="w-10 h-10 text-primary mb-3" />
+                  <h3 className="text-lg font-semibold text-primary-foreground mb-2">{benefit.title}</h3>
+                  <p className="text-sm text-gray-400">{benefit.description}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Decorative circuit lines */}
+            <svg className="absolute -bottom-8 -right-8 w-64 h-64 text-primary opacity-20" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <path fill="none" stroke="currentColor" strokeWidth="1"
+                d="M10,10 L190,10 L190,190 L10,190 Z" />
+              <circle cx="10" cy="10" r="5" fill="currentColor" />
+              <circle cx="190" cy="10" r="5" fill="currentColor" />
+              <circle cx="190" cy="190" r="5" fill="currentColor" />
+              <circle cx="10" cy="190" r="5" fill="currentColor" />
+            </svg>
+          </div>
         </motion.div>
-      </div></div></motion.div></div>
-    </section>                   
-         
-      
-  
+      </div>
+    </section>
   )
 }
- 

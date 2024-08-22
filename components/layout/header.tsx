@@ -30,12 +30,12 @@ export function LayoutHeader() {
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out shadow-2xl ${
-      isScrolled && isHomePage ? 'bg-primary py-1 shadow-2xl' : (isHomePage ? 'bg-primary shadow-2xl' : 'bg-primary py-1 shadow-2xl') 
+      isScrolled && isHomePage ? 'bg-primary py-1 shadow-2xl' : (isHomePage ? ' bg-primary shadow-2xl border-secondary border-b-1' : 'bg-primary   shadow-2xl') 
     }`}>
-      <div className="mx-auto   container">
-        <div className="flex items-center justify-between">
+      <div className="container">
+        <div className="   flex items-center justify-between">
           <div className={`flex-shrink-0 flex items-center transition-all duration-300 ${isScrolled ? 'scale-75' : 'scale-90'}`}>
-            <img className="h-20 w-auto" src="/logo.png" alt="Logo" />
+            <img className="h-16 w-auto" src="/logo.png" alt="Logo" />
           </div>
 
           <div className="flex items-center">
@@ -150,9 +150,10 @@ export function LayoutHeader() {
                 Request Quote
               </button>
             </Link>
+            <Link href="https://newpcbnetworkui-vinsmarttechs-projects-7577a339.vercel.app/">
             <button className="ml-3 bg-secondary text-white px-3 py-1 rounded-md text-sm font-medium hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent transition-colors duration-200">
               Login
-            </button>
+            </button></Link>
           </div>
 
           <div className="flex items-center md:hidden">

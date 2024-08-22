@@ -1,4 +1,4 @@
-const { fontFamily } = require("tailwindcss/defaultTheme")
+const { fontFamily } = require("tailwindcss/defaultTheme");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -21,7 +21,7 @@ module.exports = {
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "#1A3636", // Updated
-          foreground: "hsl(var(--primary-foreground))", 
+          foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
           DEFAULT: "#40534C", // Updated
@@ -77,4 +77,4 @@ module.exports = {
     },
   },
   plugins: [require("tailwindcss-animate")],
-}
+};

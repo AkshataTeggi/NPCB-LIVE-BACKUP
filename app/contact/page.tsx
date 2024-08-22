@@ -1,13 +1,9 @@
 'use client';
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Phone, Mail, MapPin, Send, Clock, Globe } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, ChevronRight, Home } from 'lucide-react'
 import GetInTouchForm from '@/components/application/contact/GetInTouchForm';
-
+import Image from "next/image";
 export default function DynamicContactPage() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -42,26 +38,64 @@ export default function DynamicContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 mt-[90px]">
-      {/* Top Banner */}
-      <div className="bg-primary text-white py-12 relative overflow-hidden">
-  <div className="container mx-auto px-4 relative z-10 text-center"> {/* Centered text */}
-  <h2 className="text-2xl md:text-3xl  mb-2 tracking-tight">
-  Connect With Us
-  </h2>
-  <p className="text-lg text-gray-200">
-  Reach out to our dedicated team of experts</p> 
-     
-  </div>
-  <div className="absolute inset-0 opacity-20"> {/* Reduced opacity for a softer background */}
-    <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-      {/* Subtler shapes */}
-      <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" strokeWidth="0.3"/> 
-      <circle cx="50" cy="50" r="30" fill="none" stroke="white" strokeWidth="0.3"/> 
-      <path d="M20,50 Q50,30 80,50 T20,50" fill="none" stroke="white" strokeWidth="0.3"/> 
-    </svg>
-  </div>
-</div>
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    {/* Hero Section with Breadcrumb */}
+    <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <Image
+        src="/about/banner.jpg"
+        alt="PCB Manufacturing"
+        layout="fill"
+        objectFit="cover"
+        quality={100}
+      />
+      <div className=" absolute inset-0 bg-primary opacity-70">
+        <motion.header
+          className="container bg-primary text-primary-foreground py-8 px-4"
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="container mx-auto text-center py-2">
+            <h1 className="text-4xl md:text-3xl font-bold py-2">
+           Get in touch with us
+            </h1>
+            
+            <p className="text-sm md:text-md max-w-md mx-auto">
+            
+            </p>
+          </div>
+          {/* Breadcrumb */}
+          <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+            <ol className="inline-flex items-center space-x-1 md:space-x-3">
+              <li className="inline-flex items-center">
+                <a
+                  href="/about"
+                  className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                >
+                  <Home className="w-4 h-4 mr-2" />
+                  Home
+                </a>
+              </li>
+              <li>
+                <div className="flex items-center">
+                  <ChevronRight className="w-4 h-4 text-white" />
+                  <a
+                    href="#"
+                    className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                  >
+                  
+                    Contact us
+                  </a>
+                </div>
+              </li>
+            </ol>
+          </nav>{" "}
+        </motion.header>
+      </div>
+    </section>
+ 
+
+      <div className="bg-gradient-to-br from-gray-50 to-gray-100">
 
       <motion.div
         className="container mx-auto px-4 py-16"
@@ -126,16 +160,16 @@ export default function DynamicContactPage() {
           <h2 className="text-2xl font-semibold mb-6 text-center">Our Global Presence</h2>
           <div className="bg-white p-8 rounded-lg shadow-md relative">
             <img
-              src="/placeholder.svg?height=300&width=800"
+              src="/map.svg?height=250&width=70"
               alt="World Map"
               className="w-full h-auto rounded-lg"
             />
             <div className="absolute top-1/4 left-1/4 w-4 h-4 bg-primary rounded-full pulse-animation" />
-            <div className="absolute top-1/3 left-2/3 w-4 h-4 bg-primary rounded-full pulse-animation" />
+            <div className="absolute top-1/4 left-2/3 w-4 h-4 bg-primary rounded-full pulse-animation" />
             <div className="absolute top-2/3 left-1/2 w-4 h-4 bg-primary rounded-full pulse-animation" />
           </div>
         </motion.div>
       </motion.div>
-    </div>
+    </div>  </div>
   )
 }
