@@ -1,10 +1,11 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
-import { Button } from "@/components/ui/button"
-import { ReactPhotoSphereViewer } from 'react-photo-sphere-viewer'
-import { ChevronLeft, ChevronRight, Info } from 'lucide-react'
-import { Viewer } from 'photo-sphere-viewer'
+import React, { useState, useEffect } from 'react';
+import { Button } from "@/components/ui/button";
+import { ReactPhotoSphereViewer } from 'react-photo-sphere-viewer';
+import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { Viewer } from '@photo-sphere-viewer/core';
+import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 
 interface Scene {
   id: string;
@@ -17,13 +18,13 @@ const scenes: Scene[] = [
   {
     id: 'design',
     title: 'Design and Pre-production',
-    image: '/tour/1.jpg?height=2000&width=4000',
+    image: '/tour/2.jpg?height=2000&width=4000',
     description: 'CAD software and prototyping area for PCB design.',
   },
   {
     id: 'printing',
     title: 'PCB Printing',
-    image: '/tour/1.jpg?height=2000&width=4000',
+    image: '/tour/2.jpg?height=2000&width=4000',
     description: 'Automated printing of circuit patterns on copper-clad boards.',
   },
   {
@@ -35,72 +36,62 @@ const scenes: Scene[] = [
   {
     id: 'assembly',
     title: 'Component Assembly',
-    image: '/tour/3.jpg?height=2000&width=4000',
+    image: '/tour/2.jpg?height=2000&width=4000',
     description: 'SMT and through-hole component placement and soldering.',
   },
   {
     id: 'testing',
     title: 'Quality Control and Testing',
-    image: '/tour/4.jpg?height=2000&width=4000',
+    image: '/tour/2.jpg?height=2000&width=4000',
     description: 'Automated optical inspection and functional testing of PCBs.',
   },
-]
+];
 
 export default function Component() {
-  const [currentScene, setCurrentScene] = useState<number>(0)
-  const [viewer, setViewer] = useState<Viewer | null>(null)
-  const [showInfo, setShowInfo] = useState(false)
+  const [currentScene, setCurrentScene] = useState<number>(0);
+  const [viewer, setViewer] = useState<Viewer | null>(null);
+  const [showInfo, setShowInfo] = useState(false);
 
   const handleSceneChange = (index: number) => {
-    setCurrentScene(index)
-    setShowInfo(false)
-  }
+    setCurrentScene(index);
+    setShowInfo(false);
 
-  useEffect(() => {
     if (viewer) {
-      viewer.setPanorama(scenes[currentScene].image)
+      viewer.setPanorama(scenes[index].image);
+      addHotspots(viewer, index);
     }
-  }, [currentScene, viewer])
+  };
 
   const handleReady = (instance: Viewer) => {
-    setViewer(instance)
-    addHotspots(instance)
-  }
+    setViewer(instance);
+    addHotspots(instance, currentScene);
+  };
 
-  const addHotspots = (instance: Viewer) => {
-    instance.removeAllHotspots()
-    
-    // Add scene-specific hotspots here
-    switch(scenes[currentScene].id) {
-      case 'design':
-        instance.addHotspot({
-          id: 'cad-software',
-          longitude: 0,
-          latitude: 0,
-          image: 'https://img.icons8.com/ios/50/000000/circuit.png',
-          tooltip: 'CAD Software Station'
-        })
-        break;
-      case 'printing':
-        instance.addHotspot({
-          id: 'printer',
-          longitude: 0.5,
-          latitude: -0.2,
-          image: 'https://img.icons8.com/ios/50/000000/print.png',
-          tooltip: 'PCB Printer'
-        })
-        break;
-      // Add more cases for other scenes
+  const addHotspots = (instance: Viewer, sceneIndex: number) => {
+      const markersPlugin = instance.getPlugin(MarkersPlugin) as MarkersPlugin | undefined;
+
+    if (markersPlugin) {
+      const existingHotspots = markersPlugin.getMarkers();
+      for (const hotspot of existingHotspots) {
+        markersPlugin.removeMarker(hotspot.id); // Pass the hotspot's ID
+      }
+
+      switch (scenes[sceneIndex].id) {
+      
+        // Add more cases for other scenes as needed
+      }
+    } else {
+      console.error('MarkersPlugin not found!');
     }
-  }
+  };
 
   return (
     <div className="w-full h-screen flex flex-col relative bg-primary-900 text-white mt-16">
       <h2 className="text-2xl font-semibold p-4 bg-primary/80 absolute top-0 left-0 right-0 z-10 text-center">
-        Virtual Tour : {scenes[currentScene].title}
+        Virtual Tour: {scenes[currentScene].title}
       </h2>
       <div className="flex-grow relative">
-        <ReactPhotoSphereViewer
+      <ReactPhotoSphereViewer
           src={scenes[currentScene].image}
           height={'100%'}
           width={'100%'}
@@ -111,6 +102,7 @@ export default function Component() {
             'zoom',
             'fullscreen'
           ]}
+          plugins={[MarkersPlugin]}
           onReady={handleReady}
         />
         <div className="absolute left-4 top-1/2 transform -translate-y-1/2 flex flex-col space-y-4">
@@ -165,5 +157,5 @@ export default function Component() {
         ))}
       </div>
     </div>
-  )
+  );
 }

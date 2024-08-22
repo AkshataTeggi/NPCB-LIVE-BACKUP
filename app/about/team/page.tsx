@@ -125,7 +125,7 @@ export default function Component() {
          
         </motion.div>
         <p className="max-w-[900px] text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-center mx-auto mb-16">
-          Meet the driving force behind our success. Our team of seasoned professionals brings a wealth of experience and an unwavering passion to every project. We&quot;'re committed to exceeding your expectations and delivering exceptional results that empower your business to thrive.
+          Meet the driving force behind our success. Our team of seasoned professionals brings a wealth of experience and an unwavering passion to every project. We&apos;re committed to exceeding your expectations and delivering exceptional results that empower your business to thrive.
         </p>
         <div 
           ref={containerRef}

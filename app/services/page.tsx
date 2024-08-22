@@ -1,52 +1,72 @@
-"use client";
+'use client'
 
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { TruckIcon, CircuitBoardIcon, CpuIcon, FactoryIcon, ZapIcon, ChevronRight, Home, ArrowRight } from "lucide-react"
+import { motion } from "framer-motion"
+import Image from "next/image"
+import { TruckIcon, CircuitBoardIcon, CpuIcon, FactoryIcon, ZapIcon, ChevronRight, Home, ArrowRight, Award, CheckCircle2, Clock, Zap, Layers } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const services = [
   {
-    icon: <TruckIcon className="h-12 w-12" />,
+    icon: <TruckIcon className="h-8 w-8" />,
     title: "Quick Turn PCBs",
     description: "Integrated one-stop solution for PCB manufacturing from 01 to 36 layers. Accelerated production times to speed up market entry.",
-    features: ["Fast turnaround times", "Prototype to production", "High-quality materials"],
-    image: "/services/quick-turn-pcb.jpg"
+    image: "/services/quick-turn-pcb.jpg",
+    featured: true
   },
   {
-    icon: <FactoryIcon className="h-12 w-12" />,
+    icon: <FactoryIcon className="h-6 w-6" />,
     title: "High Volume Production",
-    description: "Turnkey electronic PCB manufacturing and assembly services with complete Supply Chain Management. We ensure your IP stays safe with mutual NDAs.",
-    features: ["Scalable production", "Supply chain optimization", "IP protection"],
-  image: "/services/prototype-pcb.jpg"
+    description: "Turnkey electronic PCB manufacturing and assembly services with complete Supply Chain Management.",
+    image: "/services/high-volume-production.jpg"
   },
   {
-    icon: <CircuitBoardIcon className="h-12 w-12" />,
+    icon: <CircuitBoardIcon className="h-6 w-6" />,
     title: "Multilayer PCBs",
-    description: "Capacity to manufacture up to 36 layer PCBs from prototypes to mass production. High-quality Quick Turn PCBs at affordable prices.",
-    features: ["Up to 36 layers", "Advanced materials", "Complex designs"],
-    image: "/services/prototype-pcb.jpg"
+    description: "Capacity to manufacture up to 36 layer PCBs from prototypes to mass production.",
+    image: "/services/multilayer-pcb.jpg"
   },
   {
-    icon: <CpuIcon className="h-12 w-12" />,
+    icon: <CpuIcon className="h-6 w-6" />,
     title: "PCB Assembly",
-    description: "'One Stop Solution' for PCB fabrication and assembly services. Quick Turn prototype and Turnkey assembly with RoHS compliant lead-free assembly.",
-    features: ["SMT and THT assembly", "RoHS compliant", "Turnkey solutions"],
-     image: "/services/prototype-pcb.jpg"
+    description: "'One Stop Solution' for PCB fabrication and assembly services.",
+    image: "/services/pcb-assembly.jpg"
+  }
+]
+const whyChooseUs = [
+  {
+    icon: <CheckCircle2 className="h-8 w-8 text-primary" />,
+    title: "Quality Assurance",
+    description: "ISO 9001:2015 certified with rigorous quality control processes."
   },
   {
-    icon: <ZapIcon className="h-12 w-12" />,
-    title: "Prototype PCBs",
-    description: "Support for new product designs with shorter lead times. Full-spec, limited quantity prototype boards for testing before final production.",
-    features: ["Rapid prototyping", "Design verification", "Flexible quantities"],
-    image: "/services/prototype-pcb.jpg"
+    icon: <Clock className="h-8 w-8 text-primary" />,
+    title: "Fast Turnaround",
+    description: "Industry-leading production times without compromising quality."
   },
+  {
+    icon: <Award className="h-8 w-8 text-primary" />,
+    title: "Expert Team",
+    description: "Highly skilled engineers and technicians with years of experience."
+  },
+  {
+    icon: <Zap className="h-8 w-8 text-primary" />,
+    title: "Cutting-Edge Technology",
+    description: "State-of-the-art equipment for precise and efficient manufacturing."
+  }
 ]
-
+const keyFeatures = [
+  "Prototype to High-Volume Production",
+  "Flexible Manufacturing Capabilities",
+  "Advanced PCB Technologies",
+  "Comprehensive Testing and Quality Control",
+  "Global Logistics and Support",
+  "Comprehensive Testing and Quality Control",
+]
 export default function Component() {
-  return ( <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+  return (
+    <div className="min-h-screen  mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[30vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image
           src="/about/banner.jpg"
           alt="PCB Manufacturing"
@@ -54,30 +74,25 @@ export default function Component() {
           objectFit="cover"
           quality={100}
         />
-        <div className=" absolute inset-0 bg-primary opacity-70">
+        <div className="absolute inset-0 bg-primary/70">
           <motion.header
-            className="container bg-primary text-primary-foreground py-8 px-4"
+            className="container text-primary-foreground py-8 px-4"
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="container mx-auto text-center py-2">
-              <h1 className="text-4xl md:text-3xl font-bold py-2">
-              Our Services
-              </h1>
-              <p className="text-sm md:text-md max-w-md mx-auto">
-              We collaborate with industry leaders to deliver cutting-edge PCB
-              solutions and drive innovation in electronics manufacturing.
+            <div className="text-center">
+              <h1 className="text-4xl font-bold mb-2">Our Services</h1>
+              <p className="text-lg max-w-2xl mx-auto">
+                We collaborate with industry leaders to deliver cutting-edge PCB
+                solutions and drive innovation in electronics manufacturing.
               </p>
             </div>
             {/* Breadcrumb */}
-            <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+            <nav className="flex mt-4" aria-label="Breadcrumb">
               <ol className="inline-flex items-center space-x-1 md:space-x-3">
                 <li className="inline-flex items-center">
-                  <a
-                    href="/about"
-                    className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                  >
+                  <a href="/" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
                     <Home className="w-4 h-4 mr-2" />
                     Home
                   </a>
@@ -85,56 +100,59 @@ export default function Component() {
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <a
-                      href="#"
-                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                    >
-                      Services
-                    </a>
+                    <span className="ml-1 text-sm font-medium text-white md:ml-2">Services</span>
                   </div>
                 </li>
-               
               </ol>
-            </nav>{" "}
+            </nav>
           </motion.header>
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 gap-16">
+      {/* Service Offerings Introduction */}
+      <section className="container mx-auto px-4 pt-8">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-2xl font-bold mb-4">Comprehensive PCB Manufacturing Solutions</h2>
+          <p className="text-sm text-gray-600 max-w-3xl mx-auto">
+            Our state-of-the-art facilities and expert team deliver high-quality PCB manufacturing services tailored to your specific needs. From prototypes to high-volume production, we ensure precision, reliability, and timely delivery for all your PCB projects.
+          </p>
+        </motion.div>
+       
+      </section>
+      <section className="container mx-auto px-4 py-0">
+      
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <motion.div
               key={index}
-              className="flex flex-col lg:flex-row items-center gap-8 bg-white rounded-lg shadow-lg overflow-hidden"
+              className={`relative overflow-hidden rounded-lg shadow-lg ${
+                service.featured ? 'lg:col-span-3 h-[400px]' : 'h-[300px]'
+              }`}
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ scale: 1.02 }}
             >
-              <div className="lg:w-1/2 relative h-64 lg:h-auto">
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  layout="fill"
-                  objectFit="cover"
-                />
-              </div>
-              <div className="lg:w-1/2 p-8">
-                <div className="flex items-center mb-4">
-                  <div className="bg-primary/10 p-3 rounded-full mr-4">
+              <Image
+                src={service.image}
+                alt={service.title}
+                layout="fill"
+                objectFit="cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6 text-white transition-all duration-300 hover:from-black/90">
+                <div className="flex items-center mb-2">
+                  <div className={`bg-primary p-2 rounded-full mr-3 ${service.featured ? 'p-3' : ''}`}>
                     {service.icon}
                   </div>
-                  <h3 className="text-xl font-bold text-primary">{service.title}</h3>
+                  <h3 className={`font-semibold ${service.featured ? 'text-2xl' : 'text-xl'}`}>{service.title}</h3>
                 </div>
-                <p className=" text-sm text-gray-600 mb-6">{service.description}</p>
-                <ul className="space-y-2 mb-6">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center text-sm text-gray-700">
-                      <ArrowRight className="h-4 w-4 mr-2 text-primary" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Button className="bg-primary text-white hover:bg-primary/90">
+                <p className={`mb-4 opacity-80 ${service.featured ? 'text-base' : 'text-sm'}`}>{service.description}</p>
+                <Button variant="secondary" className="self-start font-semibold">
                   Learn More
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -143,6 +161,34 @@ export default function Component() {
           ))}
         </div>
       </section>
+      
+{/* Why Choose Us Section */}
+<section className="container mx-auto px-4 py-16">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+        
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {whyChooseUs.map((item, index) => (
+              <motion.div
+                key={index}
+                className="flex flex-col items-center text-center p-6 bg-white rounded-lg shadow-md"
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <div className="mb-4">{item.icon}</div>
+                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                <p className="text-gray-600">{item.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+      {/* Services Grid */}
     </div>
   )
 }
