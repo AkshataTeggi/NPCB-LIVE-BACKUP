@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown, Facebook, Twitter, Instagram, Phone, Camera, Edit, LogIn } from 'lucide-react';
+import { Menu, X, ChevronDown, Camera, Edit, LogIn } from 'lucide-react';
 import Link from 'next/link';
 
 export function LayoutHeader() {
@@ -39,10 +39,10 @@ export function LayoutHeader() {
 
   const MenuItem = ({ label, href, children }: { label: string; href?: string; children?: React.ReactNode }) => (
     <div className="relative group">
-      <button className="px-2 py-1 rounded-md text-sm font-medium text-white hover:bg-accent transition-colors duration-200 flex items-center">
+      <Link href={href || "#"} className="px-2 py-1 rounded-md text-sm font-medium text-white hover:bg-accent transition-colors duration-200 flex items-center">
         {label}
         {children && <ChevronDown className="ml-1 h-3 w-3" />}
-      </button>
+      </Link>
       {children && (
         <div
           ref={(el) => {
@@ -61,13 +61,9 @@ export function LayoutHeader() {
   );
 
   const SubMenuItem = ({ href, label }: { href: string; label: string }) => (
-    <a
-      href={href}
-      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200 whitespace-nowrap"
-      role="menuitem"
-    >
+    <Link href={href} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200 whitespace-nowrap" role="menuitem">
       {label}
-    </a>
+    </Link>
   );
 
   return (
@@ -77,7 +73,9 @@ export function LayoutHeader() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
           <div className={`flex-shrink-0 flex items-center transition-all duration-300 ${isScrolled ? 'scale-75' : 'scale-90'}`}>
-            <img className="h-16 w-auto" src="/logo.png" alt="Logo" />
+            <Link href="/">
+              <img className="h-16 w-auto cursor-pointer" src="/logo.png" alt="Logo" />
+            </Link>
           </div>
 
           <div className="hidden md:flex items-center space-x-3">
@@ -114,33 +112,33 @@ export function LayoutHeader() {
           </div>
 
           <div className="hidden md:flex items-center space-x-3">
-          <Link 
-        href="/tour" 
-        className="flex items-center text-white hover:text-accent transition-colors duration-200"
-      >
-        <Camera className="mr-2 h-5 w-5" aria-hidden="true" /> {/* Camera icon */}
-        <span className="text-sm font-medium">Virtual Tour</span>
-      </Link>
+            <Link 
+              href="/tour" 
+              className="flex items-center text-white hover:text-accent transition-colors duration-200"
+            >
+              <Camera className="mr-2 h-5 w-5" aria-hidden="true" /> {/* Camera icon */}
+              <span className="text-sm font-medium">Virtual Tour</span>
+            </Link>
 
-      <div className="border-l border-gray-400 h-6" aria-hidden="true" /> {/* Vertical line */}
+            <div className="border-l border-gray-400 h-6" aria-hidden="true" /> {/* Vertical line */}
 
-      <Link 
-        href="/request" 
-        className="flex items-center text-white hover:text-accent transition-colors duration-200"
-      >
-        <Edit className="mr-2 h-5 w-5" aria-hidden="true" /> {/* Icon representing a request */}
-        <span className="text-sm font-medium">Request Quote</span>
-      </Link>
+            <Link 
+              href="/request" 
+              className="flex items-center text-white hover:text-accent transition-colors duration-200"
+            >
+              <Edit className="mr-2 h-5 w-5" aria-hidden="true" /> {/* Icon representing a request */}
+              <span className="text-sm font-medium">Request Quote</span>
+            </Link>
 
-      <div className="border-l border-gray-400 h-6" aria-hidden="true" /> {/* Vertical line */}
+            <div className="border-l border-gray-400 h-6" aria-hidden="true" /> {/* Vertical line */}
 
-      <Link 
-        href="https://newpcbnetworkui-vinsmarttechs-projects-7577a339.vercel.app/" 
-        className="flex items-center text-white hover:text-accent transition-colors duration-200"
-      >
-        <LogIn className="mr-2 h-5 w-5" aria-hidden="true" /> {/* Login icon */}
-        <span className="text-sm font-medium">Login</span>
-      </Link>
+            <Link 
+              href="https://newpcbnetworkui-vinsmarttechs-projects-7577a339.vercel.app/" 
+              className="flex items-center text-white hover:text-accent transition-colors duration-200"
+            >
+              <LogIn className="mr-2 h-5 w-5" aria-hidden="true" /> {/* Login icon */}
+              <span className="text-sm font-medium">Login</span>
+            </Link>
           </div>
 
           <div className="md:hidden">
