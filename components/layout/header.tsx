@@ -105,7 +105,7 @@ export function LayoutHeader() {
               <SubMenuItem href="#" label="........." />
               <SubMenuItem href="#" label="........." />
               <SubMenuItem href="#" label="........." />
-              <SubMenuItem href="#" label="........." />
+         
             </MenuItem>
             <MenuItem label="Blogs" href="#" />
             <MenuItem label="Contact Us" href="/contact" />
