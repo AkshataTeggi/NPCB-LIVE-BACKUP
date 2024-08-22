@@ -217,8 +217,8 @@ export   function LayoutHeader() {
               <SubMenuItem href="#" label="........." />
               <SubMenuItem href="#" label="........." />
             </MenuItem>
-            <MenuItem label="Design">
-              <SubMenuItem href="/design" label="Manufacturing Walkthrough" />
+            <MenuItem label="Manufacturing">
+              <SubMenuItem href="/design" label=" Walkthrough" />
               <SubMenuItem href="/design/pcb-design-guideline" label="Design Guidelines" />
               <SubMenuItem href="#" label="........." />
             </MenuItem>
