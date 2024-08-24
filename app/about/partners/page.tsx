@@ -63,7 +63,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-4xl md:text-3xl font-bold py-2">
+            <h1 className="text-xl md:text-3xl font-bold py-2">
               Our Trusted Partners
               </h1>
               <p className="text-sm md:text-md max-w-md mx-auto">
@@ -98,7 +98,7 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
                     <span className="ml-1 text-sm font-medium text-gray-300 md:ml-2">
-                      Certificates
+                      Partners
                     </span>
                   </div>
                 </li>

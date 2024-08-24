@@ -62,11 +62,11 @@ export default function AboutPage() {
         transition={{ duration: 0.5 }}
       >
         <div className="container mx-auto text-center py-2">
-        <h1 className="text-2xl md:text-5xl px-1 md:mx-0 mb-4 tracking-tight text-white">
+        <h1 className="text-xl md:text-3xl font-bold py-2">
        
             About us 
           </h1>
-          <p className="text-sm  md:text-2xl text-white mb-8">
+          <p className="text-sm md:text-md max-w-md mx-auto">
             Explore our cutting-edge PCB products for various applications in electronics manufacturing
           </p>
         </div>

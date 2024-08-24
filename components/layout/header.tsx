@@ -221,21 +221,21 @@ export function LayoutHeader() {
       {isMenuOpen && (
         <div className="md:hidden bg-primary">
           <div className="px-2 pt-2 pb-3 space-y-1">
-            <MenuItem label="Home" href="/" />
+          <MenuItem label="Home" href="/" />
             <MenuItem label="About">
               <SubMenuItem href="/about" label="Our Journey" />
-              <SubMenuItem href="/about/team" label="Our Team" />
-              <SubMenuItem href="/about/certificates" label="Certificates" />
+              <SubMenuItem href="/about/certificates" label="Certificates" />  
               <SubMenuItem href="/about/partners" label="Partners" />
             </MenuItem>
             <MenuItem label="Services" href="/services" />
             <MenuItem label="Products">
-              <SubMenuItem href="/gallery" label="Gallery" />
-              <SubMenuItem href="/product/bib" label="BIB - Burn In Board" />
-              <SubMenuItem href="#" label="........." />
-              <SubMenuItem href="#" label="........." />
-              <SubMenuItem href="#" label="........." />
-              <SubMenuItem href="#" label="........." />
+              <SubMenuItem href="/products" label="All" />
+              <SubMenuItem href="/products/bib" label="BIB - Burn In Board" />
+              <SubMenuItem href="/products/probe-card" label="Probe Card" />
+              <SubMenuItem href="/products/back-plane-board" label="Back Panel Board" />
+              <SubMenuItem href="/products/hdi-boards" label="HDI Boards" />
+              <SubMenuItem href="/products/flex-boards" label="Flex Boards"/>
+              <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards"/>
             </MenuItem>
             <MenuItem label="Manufacturing">
               <SubMenuItem href="/design" label=" Walkthrough" />

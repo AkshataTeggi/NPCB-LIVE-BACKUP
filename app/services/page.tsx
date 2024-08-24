@@ -66,7 +66,7 @@ export default function Component() {
   return (
     <div className="min-h-screen  mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[30vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image
           src="/about/banner.jpg"
           alt="PCB Manufacturing"
@@ -82,8 +82,8 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="text-center">
-              <h1 className="text-4xl font-bold mb-2">Our Services</h1>
-              <p className="text-lg max-w-2xl mx-auto">
+            <h1 className="text-xl md:text-3xl font-bold py-2">Our Services</h1>
+            <p className="text-sm md:text-md max-w-md mx-auto">
                 We collaborate with industry leaders to deliver cutting-edge PCB
                 solutions and drive innovation in electronics manufacturing.
               </p>
