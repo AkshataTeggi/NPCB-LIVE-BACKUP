@@ -40,15 +40,7 @@ export default function Component() {
               <X className="h-4 w-4" />
             </Button>
             <div className="flex space-x-2 mr-2">
-              <a 
-                href="/download/broucher.pdf" 
-                download="brochure.pdf"
-                className="inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 w-10"
-                aria-label="Download Brochure"
-              >
-                <Download className="h-5 w-5" />
-                <span className="sr-only">Download Brochure</span>
-              </a>
+           
               <Link href="/request/" passHref>
                 <Button variant="default" size="icon" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90" aria-label="Request Quote">
                   <FileText className="h-5 w-5" />

@@ -303,13 +303,7 @@ export default function Component() {
                       Register for exclusive benefits and the ability to upload
                       larger files.
                     </p>
-                    <Link
-                      href="https://newpcbnetworkui-vinsmarttechs-projects-7577a339.vercel.app/"
-                      className="flex items-center text-primary hover:text-accent transition-colors duration-200 mb-2 md:mb-0"
-                    >
-                      <LogIn className="mr-2 h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
-                      <span className="text-xs md:text-sm font-medium">Register</span>
-                    </Link>
+                   
                     <div className="w-full md:w-auto flex justify-center md:justify-end">
                       <Button
                         className="rounded-full w-full md:w-auto"

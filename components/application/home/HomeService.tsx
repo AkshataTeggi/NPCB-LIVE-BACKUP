@@ -133,11 +133,11 @@ export default function ServicesPage() {
         >
           {/* Title and Description */}
           <motion.div variants={itemVariants} className="text-center max-w-3xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
-              Our Comprehensive PCB Services
+          <h2 className="text-2xl md:text-4xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
+          Our Comprehensive PCB Services
             </h2>
-            <p className="text-base text-gray-600 mb-6">
-              From design to delivery, we offer a full spectrum of PCB services tailored to meet your specific needs. Our expertise ensures high-quality, reliable circuit boards for every application.
+            <p className="text-muted-foreground mb-4 max-w-4xl mx-auto text-sm leading-relaxed">
+            From design to delivery, we offer a full spectrum of PCB services tailored to meet your specific needs. Our expertise ensures high-quality, reliable circuit boards for every application.
             </p>
             <Link href="/services" passHref>
               <Button className="inline-flex items-center">

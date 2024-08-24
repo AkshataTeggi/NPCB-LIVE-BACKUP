@@ -2,10 +2,10 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
-import { Menu, X, ChevronDown, Camera, Edit, LogIn } from 'lucide-react'
+import { Menu, X, ChevronDown, Camera, Edit, LogIn, Download, BookText, User } from 'lucide-react'
 import Link from 'next/link'
 
-export   function LayoutHeader() {
+export function LayoutHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [openSubMenus, setOpenSubMenus] = useState<string[]>([])
@@ -109,11 +109,25 @@ export   function LayoutHeader() {
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between md:justify-start">
+          <div className="md:hidden">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+            >
+              <span className="sr-only">Open main menu</span>
+              {isMenuOpen ? (
+                <X className="block h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Menu className="block h-6 w-6" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
           <div
             className={`flex-shrink-0 flex items-center transition-all duration-300 ${
               isScrolled ? 'scale-75' : 'scale-90'
-            }`}
+            } md:mr-auto`}
           >
             <Link href="/">
               <img className="h-16 w-auto cursor-pointer" src="/logo.png" alt="Logo" />
@@ -129,15 +143,16 @@ export   function LayoutHeader() {
             </MenuItem>
             <MenuItem label="Services" href="/services" />
             <MenuItem label="Products">
-              <SubMenuItem href="/gallery" label="Gallery" />
-              <SubMenuItem href="/product/bib" label="BIB - Burn In Board" />
-              <SubMenuItem href="#" label="........." />
-              <SubMenuItem href="#" label="........." />
-              <SubMenuItem href="#" label="........." />
-              <SubMenuItem href="#" label="........." />
+              <SubMenuItem href="/products" label="All" />
+              <SubMenuItem href="/products/bib" label="BIB - Burn In Board" />
+              <SubMenuItem href="/products/probe-card" label="Probe Card" />
+              <SubMenuItem href="/products/back-plane-board" label="Back Panel Board" />
+              <SubMenuItem href="/products/hdi-boards" label="HDI Boards" />
+              <SubMenuItem href="/products/flex-boards" label="Flex Boards"/>
+              <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards"/>
             </MenuItem>
-            <MenuItem label="Design">
-              <SubMenuItem href="/design" label="Manufacturing Walkthrough" />
+            <MenuItem label="Manufacturing">
+              <SubMenuItem href="/design" label=" Walkthrough" />
               <SubMenuItem href="/design/pcb-design-guideline" label="Design Guidelines" />
               <SubMenuItem href="#" label="........." />
             </MenuItem>
@@ -150,14 +165,22 @@ export   function LayoutHeader() {
             <MenuItem label="Blogs" href="#" />
             <MenuItem label="Contact Us" href="/contact" />
           </div>
-
+           
           <div className="hidden md:flex items-center space-x-3">
+            <a 
+              href="/download/broucher.pdf" 
+              download="brochure.pdf"
+              className="inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 w-10"
+              aria-label="Download Brochure"
+            >
+              <Download className="h-5 w-5" />
+              <span className="sr-only">Download Brochure</span>
+            </a>
             <Link
               href="/tour"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
             >
               <Camera className="mr-2 h-5 w-5" aria-hidden="true" />
-              <span className="text-sm font-medium">Virtual Tour</span>
             </Link>
 
             <div className="border-l border-gray-400 h-6" aria-hidden="true" />
@@ -166,8 +189,8 @@ export   function LayoutHeader() {
               href="/request"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
             >
-              <Edit className="mr-2 h-5 w-5" aria-hidden="true" />
-              <span className="text-sm font-medium">Request Quote</span>
+              <BookText className="mr-2 h-5 w-5" aria-hidden="true" />
+              <span className="text-sm font-medium">Get Quote</span>
             </Link>
 
             <div className="border-l border-gray-400 h-6" aria-hidden="true" />
@@ -175,24 +198,22 @@ export   function LayoutHeader() {
             <Link
               href="https://newpcbnetworkui-vinsmarttechs-projects-7577a339.vercel.app/"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
-            >
-              <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
+            > 
+              <User className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Login</span>
             </Link>
           </div>
 
           <div className="md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+            <a 
+              href="/download/broucher.pdf" 
+              download="brochure.pdf"
+              className="inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 w-10"
+              aria-label="Download Brochure"
             >
-              <span className="sr-only">Open main menu</span>
-              {isMenuOpen ? (
-                <X className="block h-6 w-6" aria-hidden="true" />
-              ) : (
-                <Menu className="block h-6 w-6" aria-hidden="true" />
-              )}
-            </button>
+              <Download className="h-5 w-5" />
+              <span className="sr-only">Download Brochure</span>
+            </a>
           </div>
         </div>
       </div>
