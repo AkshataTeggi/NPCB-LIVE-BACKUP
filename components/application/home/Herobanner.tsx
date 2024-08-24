@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import React, { useEffect, useState, useCallback } from 'react'
 
 export   function Herobanner() {
@@ -79,9 +80,10 @@ export   function Herobanner() {
   </h1>
          
           <p className="text-lg md:text-2xl text-white mb-8">Cutting-edge PCB solutions for your innovative designs</p>
+          <Link href="/services">
           <Button className="bg-primary text-white hover:bg-primary/90 text-sm px-8 py-3">
             Explore Our Services
-          </Button>
+          </Button></Link>
         </div>
       </div>
       {/* <Button
