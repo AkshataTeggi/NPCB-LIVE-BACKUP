@@ -117,7 +117,7 @@ export default function Component() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <h2 className="text-2xl font-bold mb-4">Comprehensive PCB Manufacturing Solutions</h2>
+          <h2 className="text-lg md:text-2xl font-bold mb-4">Comprehensive PCB Manufacturing Solutions</h2>
           <p className="text-sm text-gray-600 max-w-3xl mx-auto">
             Our state-of-the-art facilities and expert team deliver high-quality PCB manufacturing services tailored to your specific needs. From prototypes to high-volume production, we ensure precision, reliability, and timely delivery for all your PCB projects.
           </p>
@@ -149,7 +149,7 @@ export default function Component() {
                   <div className={`bg-primary p-2 rounded-full mr-3 ${service.featured ? 'p-3' : ''}`}>
                     {service.icon}
                   </div>
-                  <h3 className={`font-semibold ${service.featured ? 'text-2xl' : 'text-xl'}`}>{service.title}</h3>
+                  <h3 className={`font-semibold ${service.featured ? 'text-sm md:text-lg' : 'text-sm md:text-lg'}`}>{service.title}</h3>
                 </div>
                 <p className={`mb-4 opacity-80 ${service.featured ? 'text-base' : 'text-sm'}`}>{service.description}</p>
                 <Button variant="secondary" className="self-start font-semibold text-white">

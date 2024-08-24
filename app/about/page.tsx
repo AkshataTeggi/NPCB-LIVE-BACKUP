@@ -110,8 +110,8 @@ export default function AboutPage() {
           className="mb-12 grid md:grid-cols-2 gap-8 items-center"
         >
           <div>
-            <h2 className="text-2xl font-bold mb-4 text-primary">Our Journey to Excellence</h2>
-            <p className="text-sm text-gray-700 mb-4">
+            <h2 className="text-lg md:text-xl font-bold mb-4 text-primary">Our Journey to Excellence</h2>
+            <p className="text-xs text-gray-700 mb-4">
               Since our inception in 1994, Network PCB has been at the forefront of PCB manufacturing innovation. 
               From our roots in San Jose to our global presence today, we&apos;ve consistently pushed the boundaries of 
               what&apos;s possible in PCB technology.
