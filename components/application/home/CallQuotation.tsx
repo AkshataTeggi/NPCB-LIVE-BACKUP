@@ -66,7 +66,7 @@ export default function CallForQuotationSection() {
         >
           {/* Left column: Call to Action */}
           <div className="space-y-6">
-           <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
+           <h2 className="text-2xl md:text-4xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
            Get Your Custom PCB Quote Today</h2>
            <p className="text-muted-foreground mb-16 max-w-4xl mx-auto text-sm leading-relaxed">
              Ready to bring your PCB designs to life? Our expert team is here to provide you with a tailored quote 
@@ -75,7 +75,7 @@ export default function CallForQuotationSection() {
             <div className="space-y-6">
             <Link href="/request" passHref className='mt-4'>
             <Button 
-              className="  bg-primary text-primary-foreground hover:bg-primary/90 px-8 mt-2 py-4 rounded-full text-lg font-semibold transition-all duration-300"
+              className="  bg-primary text-primary-foreground hover:bg-primary/90 px-8 mt-2 py-4 rounded-full text-sm font-semibold transition-all duration-300"
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
             >
@@ -117,7 +117,7 @@ export default function CallForQuotationSection() {
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   <benefit.icon className="w-10 h-10 text-primary mb-3" />
-                  <h3 className="text-lg font-semibold text-primary-foreground mb-2">{benefit.title}</h3>
+                  <h3 className="text-sm font-semibold text-primary-foreground mb-2">{benefit.title}</h3>
                   <p className="text-sm text-gray-400">{benefit.description}</p>
                 </motion.div>
               ))}

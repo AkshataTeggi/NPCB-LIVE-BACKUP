@@ -56,23 +56,24 @@ export default function AboutPage() {
       />
       <div className=" absolute inset-0 bg-primary opacity-70">
       <motion.header 
-        className="container bg-primary text-primary-foreground py-8 px-4"
+        className="container bg-primary text-primary-foreground py-6 px-4"
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         <div className="container mx-auto text-center py-2">
-          <h1 className="text-4xl md:text-3xl font-bold py-2">
+        <h1 className="text-2xl md:text-5xl px-1 md:mx-0 mb-4 tracking-tight text-white">
+       
             About us 
           </h1>
-          <p className="text-sm md:text-md max-w-md mx-auto">
+          <p className="text-sm  md:text-2xl text-white mb-8">
             Explore our cutting-edge PCB products for various applications in electronics manufacturing
           </p>
         </div>
  
      
       {/* Breadcrumb */}
-      <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+      <nav className="relative z-10 flex  " aria-label="Breadcrumb">
         <ol className="inline-flex items-center space-x-1 md:space-x-3">
           <li className="inline-flex items-center">
             <a href="/about" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
@@ -97,13 +98,13 @@ export default function AboutPage() {
       </div>
     </section>
 
-    <div className="container mx-auto py-16 px-4 md:px-6">
+    <div className="container mx-auto py-8 px-4 md:px-6">
        
 
         {/* About Content */}
         <motion.section
           ref={ref}
-          initial="hidden"
+         
           animate={controls}
           variants={fadeIn}
           className="mb-12 grid md:grid-cols-2 gap-8 items-center"
@@ -124,44 +125,48 @@ export default function AboutPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </div>
-          <div className="relative h-72 rounded-lg overflow-hidden shadow-xl">
-            <Image
-                src="/about/banner.jpg"
-              alt="PCB Manufacturing Process"
-              layout="fill"
-              objectFit="cover"
-            />
-          </div>
+          <div className="hidden md:block relative h-72 rounded-lg overflow-hidden shadow-xl">
+  <Image
+    src="/about/banner.jpg"
+    alt="PCB Manufacturing Process"
+    layout="fill"
+    objectFit="cover"
+  />
+</div>
         </motion.section>
 
        
         {/* Vision and Mission */}
         <motion.section
-          ref={ref}
-          initial="hidden"
-          animate={controls}
-          variants={fadeIn}
-          className="mb-12 grid md:grid-cols-2 gap-6"
-        >
-          <Card className="  text-primary">
-            <CardContent className="p-4">
-              <Target className="w-12 h-12 mb-3" />
-              <h2 className="text-xl font-bold mb-2">Our Vision</h2>
-              <p className="text-sm">
-                To be the global leader in PCB manufacturing, driving innovation and setting industry standards for quality and reliability.
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="  text-primary">
-            <CardContent className="p-4">
-              <Lightbulb className="w-12 h-12 mb-3" />
-              <h2 className="text-xl font-bold mb-2">Our Mission</h2>
-              <p className="text-sm">
-                To deliver cutting-edge PCB solutions that empower our clients to create groundbreaking technologies, while maintaining the highest standards of quality and customer satisfaction.
-              </p>
-            </CardContent>
-          </Card>
-        </motion.section>
+      ref={ref}
+      initial="hidden"
+      animate={controls}
+      variants={fadeIn}
+      className="mb-12 grid md:grid-cols-2 gap-6 sm:px-4" // Responsiveness
+    >
+      <Card className="text-primary text-center">
+        <CardContent className="p-4 sm:p-3"> 
+          <Target className="w-12 h-12 mb-3 sm:w-10 sm:h-10  mx-auto" /> 
+          <h2 className="text-xl font-bold mb-2 sm:text-lg">Our Vision</h2>
+          <p className="text-sm sm:text-xs">
+            To be the global leader in PCB manufacturing, driving innovation and
+            setting industry standards for quality and reliability.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card className="text-primary text-center" >
+        <CardContent className="p-4 sm:p-3">
+          <Lightbulb className="w-12 h-12 mb-3 sm:w-10 sm:h-10 mx-auto" />
+          <h2 className="text-xl font-bold mb-2 sm:text-lg">Our Mission</h2>
+          <p className="text-sm sm:text-xs">
+            To deliver cutting-edge PCB solutions that empower our clients to
+            create groundbreaking technologies, while maintaining the highest
+            standards of quality and customer satisfaction.
+          </p>
+        </CardContent>
+      </Card>
+    </motion.section>
  {/* Stats Grid */}
  <motion.section
           ref={ref}
