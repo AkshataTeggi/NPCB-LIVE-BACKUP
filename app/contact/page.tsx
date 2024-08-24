@@ -5,15 +5,6 @@ import { Phone, Mail, MapPin, Clock, ChevronRight, Home } from 'lucide-react'
 import GetInTouchForm from '@/components/application/contact/GetInTouchForm';
 import Image from "next/image";
 export default function DynamicContactPage() {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [message, setMessage] = useState('')
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log('Form submitted:', { name, email, message })
-  }
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -153,23 +144,9 @@ export default function DynamicContactPage() {
           <motion.div variants={itemVariants} className="flex justify-center"> {/* Center the form */}
           <GetInTouchForm/>
           </motion.div>
-        </div>
-
-        {/* World Map Infographic */}
-        <motion.div variants={itemVariants} className="mt-16">
-          <h2 className="text-2xl font-semibold mb-6 text-center">Our Global Presence</h2>
-          <div className="bg-white p-8 rounded-lg shadow-md relative">
-            <img
-              src="/map.svg?height=250&width=70"
-              alt="World Map"
-              className="w-full h-auto rounded-lg"
-            />
-            <div className="absolute top-1/4 left-1/4 w-4 h-4 bg-primary rounded-full pulse-animation" />
-            <div className="absolute top-1/4 left-2/3 w-4 h-4 bg-primary rounded-full pulse-animation" />
-            <div className="absolute top-2/3 left-1/2 w-4 h-4 bg-primary rounded-full pulse-animation" />
-          </div>
-        </motion.div>
-      </motion.div>
-    </div>  </div>
+     
+          </div>  </motion.div> </div> </div>
+        
+   
   )
 }

@@ -47,7 +47,7 @@ export default function AboutUsPage() {
   ]
 
   return (
-    <section ref={ref} className="py-16 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+    <section ref={ref} className="py-6 md:py-16 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
       <div className="container mx-auto px-4">
         <motion.div
           initial="hidden"
@@ -70,7 +70,7 @@ export default function AboutUsPage() {
           <div className="relative z-10 flex flex-col items-center justify-center gap-12 max-w-5xl mx-auto">
             {/* Text content */}
             <motion.div variants={itemVariants} className="text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
+              <h2 className="text-2xl md:text-4xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
                 Pioneering PCB Excellence
               </h2>
               <p className="text-muted-foreground mb-4 max-w-4xl mx-auto text-sm leading-relaxed">

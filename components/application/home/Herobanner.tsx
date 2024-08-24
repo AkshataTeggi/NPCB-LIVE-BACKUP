@@ -54,7 +54,7 @@ export   function Herobanner() {
 
   return (
     <section id="hero-section" className="relative">
-      <div className=" relative h-[60vh] w-full overflow-hidden">
+      <div className=" relative  h-[50vh] md:h-[60vh] w-full overflow-hidden">
         {heroImages.map((image, index) => (
           <div
             key={index}
@@ -74,11 +74,11 @@ export   function Herobanner() {
       </div>
       <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
         <div className="text-center">
-        <h1 className="text-3xl md:text-6xl  mb-4 tracking-tight text-white">
+        <h1 className="text-2xl md:text-5xl px-1 md:mx-0 mb-4 tracking-tight text-white">
         Network PCB Manufacturing
   </h1>
          
-          <p className="text-xl md:text-2xl text-white mb-8">Cutting-edge PCB solutions for your innovative designs</p>
+          <p className="text-lg md:text-2xl text-white mb-8">Cutting-edge PCB solutions for your innovative designs</p>
           <Button className="bg-primary text-white hover:bg-primary/90 text-sm px-8 py-3">
             Explore Our Services
           </Button>
