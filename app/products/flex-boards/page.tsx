@@ -87,7 +87,7 @@ export default function Component() {
             <Card>
               <CardContent className="p-6">
                 <img
-                  src="/product/flex-pcb.jpg?height=400&width=600"
+                  src="/product/flex-board.png?height=400&width=600"
                   alt="Flex PCB Board"
                   className="w-full h-auto rounded-lg shadow-lg"
                 />

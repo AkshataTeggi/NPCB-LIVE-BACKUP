@@ -87,7 +87,7 @@ export default function Component() {
             <Card>
               <CardContent className="p-6">
                 <img
-                  src="/product/back-plane-board.jpg?height=400&width=600"
+                          src="/product/back-panel-board.jpg?height=400&width=600"
                   alt="Back Plane Board"
                   className="w-full h-auto rounded-lg shadow-lg"
                 />

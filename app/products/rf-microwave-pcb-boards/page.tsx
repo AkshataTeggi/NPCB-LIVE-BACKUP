@@ -87,7 +87,7 @@ export default function Component() {
             <Card>
               <CardContent className="p-6">
                 <img
-                  src="/product/rf-microwave-pcb.jpg?height=400&width=600"
+                  src="/product/rf-microwave.jpeg?height=400&width=600"
                   alt="RF & Microwave PCB Board"
                   className="w-full h-auto rounded-lg shadow-lg"
                 />
