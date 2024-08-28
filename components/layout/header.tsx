@@ -154,13 +154,12 @@ export function LayoutHeader() {
             <MenuItem label="Manufacturing">
               <SubMenuItem href="/manufacturing" label=" Walkthrough" />
               <SubMenuItem href="/manufacturing/pcb-design-guideline" label="Design Guidelines" />
-              <SubMenuItem href="/manufacturing/design-limits" label="Design Limits" />
+              <SubMenuItem href="/manufacturing/design-limit" label="Design Limits" />
             </MenuItem>
             <MenuItem label="Capabilities">
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
-              <SubMenuItem href="/" label="........." />
-              <SubMenuItem href="#" label="........." />
-              <SubMenuItem href="#" label="........." />
+              <SubMenuItem href="/capability/circuit-board-materials" label="Circuit BOard Materials" />
+              
             </MenuItem>
             <MenuItem label="Blogs" href="#" />
             <MenuItem label="Contact Us" href="/contact" />

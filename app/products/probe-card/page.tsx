@@ -13,13 +13,13 @@ export default function Component() {
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-        <Image
-          src="/product/probe-card-banner.jpg"
-          alt="PCB Probe Card"
-          layout="fill"
-          objectFit="cover"
-          quality={100}
-        />
+      <Image
+        src="/about/banner.jpg"
+        alt="PCB Manufacturing"
+        layout="fill"
+        objectFit="cover"
+        quality={100}
+      />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
             className="container bg-primary text-primary-foreground py-8 px-4"

@@ -1,0 +1,236 @@
+"use client";
+import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Button } from '@/components/ui/button';
+import { Mountain, Facebook, Twitter, Linkedin, ChevronRight, Home } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+export default function Component() {
+  const designLimits = [
+    {
+      image: '/limits/MinimumTraceWidth-min-1.jpg?height=100&width=100',
+      specification: 'Minimum Trace Width',
+      standard: '0.005"',
+      intermediate: '0.003"',
+      significant: '0.002"'
+    },
+    {
+        image: '/limits/MinimumOuterLayerViaPadSize-min-2.jpg?height=100&width=100',
+      specification: 'Outer Layer Via Pad Size',
+      standard: 'Class 3: 2 Mil, and capable up to landless via',
+      intermediate: '0.005"',
+      significant: '0.003"'
+    },
+    {
+        image: '/limits/MinimumTraceWidth-min-3.jpg?height=100&width=100',
+      specification: 'Line to Line Spacing',
+      standard: '0.005" / 0.005"',
+      intermediate: '0.003" / 0.003"',
+      significant: '0.002" / 0.002"'
+    },
+    {
+        image: '/limits/MinimumOuterLayerViaPadSize-min-2.jpg?height=100&width=100',
+      specification: 'Minimum Through Hole Drilled',
+      standard: '0.008"',
+      intermediate: '0.006"',
+      significant: '0.004"'
+    },
+    {
+        image: '/limits/MinimumBuriedViaSpec-min.jpg?height=100&width=100',
+      specification: 'Minimum Buried Via Drilled',
+      standard: '0.008"',
+      intermediate: '0.006"',
+      significant: '0.004"'
+    },
+    {
+        image: '/limits/MinimumBuriedViaSpec-min-1.jpg?height=100&width=100',
+      specification: 'Minimum Blind Via Drilled',
+      standard: '0.008"',
+      intermediate: '0.006"',
+      significant: '0.004"'
+    },
+    {
+        image: '/limits/MinimumThroughHoleViaSpec-min.jpg?height=100&width=100',
+      specification: 'Blind Via Aspect Ratio',
+      standard: '8:1 Aspect Ratio',
+      intermediate: '1:1',
+      significant: '1:1'
+    },
+    {
+        image: '/limits/MaximumPCBThickness-min.jpg?height=100&width=100',
+      specification: 'Maximum PCB Thickness',
+      standard: '300 mil',
+      intermediate: '0.008-0.125"',
+      significant: '0.002"-0.4"'
+    },
+    {
+        image: '/limits/MaximumNumberofLayers-min.jpg?height=100&width=100',
+      specification: 'Number of Layers',
+      standard: '12 Layers',
+      intermediate: '22 layers',
+      significant: '40 layers'
+    },
+    {
+        image: '/limits/ControlledImpedanceTolerance-min.jpg?height=100&width=100',
+      specification: 'Controlled Impedance Tolerance',
+      standard: '+- 5% or Under Tolerance',
+      intermediate: '-0.05',
+      significant: '-0.025'
+    },
+    {
+        image: '/limits/MaximumBoardSize-min.jpg?height=100&width=100',
+      specification: 'Maximum Board Size',
+      standard: '19.5" X 22.5"',
+      intermediate: '20.5 X 24.5"',
+      significant: '20.5 X 26"'
+    },
+    {
+        image: '/limits/CopperThickness-min.jpg?height=100&width=100',
+      specification: 'Copper Thickness/Density',
+      standard: 'Able to meet customer requirements',
+      intermediate: '.25-2 oz',
+      significant: '5 microns-20 oz'
+    },
+    {
+        image: '/limits/MinimumDrilltoConductor-min.jpg?height=100&width=100',
+      specification: 'Minimum Drill-to-Conductor',
+      standard: '6 Mil (edge of hole to track)',
+      intermediate: '0.005"',
+      significant: '0.003"'
+    },
+    {
+        image: '/limits/PCBEdgetoConductor-min.jpg?height=100&width=100',
+      specification: 'PCB Edge to Conductor',
+      standard: '0.010"',
+      intermediate: '0.005"',
+      significant: '0.002"'
+    },
+    {
+        image: '/limits/BowandTwist-min.jpg?height=100&width=100',
+      specification: 'Warp (Bow and Twist)',
+      standard: 'Exceeds IPC-TM-650',
+      intermediate: 'exceeds IPC Spec',
+      significant: 'exceeds IPC Spec'
+    },
+    {
+        image: '/limits/SolderMaskDAMClearance-min.jpg?height=100&width=100',
+      specification: 'Solder Mask DAM',
+      standard: '0.010"',
+      intermediate: '0.005"',
+      significant: '0.002"'
+    }
+  ];
+  const targetRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.documentElement.scrollHeight - windowHeight;
+      const newProgress = scrollPosition / fullHeight;
+      setProgress(newProgress);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  return (
+    
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    {/* Hero Section with Breadcrumb */}
+    <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+        <Image
+          src="/about/banner.jpg"
+          alt="PCB Manufacturing"
+          layout="fill"
+          objectFit="cover"
+          quality={100}
+        />
+        <div className=" absolute inset-0 bg-primary opacity-70">
+          <motion.header
+            className="container bg-primary text-primary-foreground py-8 px-4"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="container mx-auto text-center py-2">
+              <h1 className="text-4xl md:text-3xl font-bold py-2">
+               Design Limits              </h1>
+              
+           
+            </div>
+            {/* Breadcrumb */}
+            <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+                <li className="inline-flex items-center">
+                  <a
+                    href="/about"
+                    className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                  >
+                    <Home className="w-4 h-4 mr-2" />
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-4 h-4 text-white" />
+                    <a
+                      href="#"
+                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                    >
+                       Design Limits   
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </nav>{" "}
+          </motion.header>
+        </div>
+      </section>
+
+        <section className="py-12" id="designLimits">
+          <div className="container mx-auto px-4">
+            <div className='my-4'>
+                <p>The production of Printed Circuit Boards is carried out according to the relevant IPC guidelines and standards and also according to customer defined specifications & requirements. Additionally we have the capability to produce boards of various types with tighter tolerances & also any other speciality requirements. Discuss with us for your requirements.</p>
+            </div>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-1/5">Descriptional Images</TableHead>
+                    <TableHead className="w-1/5">Specification</TableHead>
+                    <TableHead className="w-1/5">Standard Design</TableHead>
+                    <TableHead className="w-1/5">Intermediate Design</TableHead>
+                    <TableHead className="w-1/5">Significant Design</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {designLimits.map((item, index) => (
+                    <TableRow key={index}>
+                      <TableCell>
+                        <Image
+                          src={item.image}
+                          alt={`Design limit ${index + 1}`}
+                          width={100}
+                          height={100}
+                          className="object-cover"
+                        />
+                      </TableCell>
+                      <TableCell>{item.specification}</TableCell>
+                      <TableCell>{item.standard}</TableCell>
+                      <TableCell>{item.intermediate}</TableCell>
+                      <TableCell>{item.significant}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </div>
+        </section>
+        </div>
+  
+  );
+}
