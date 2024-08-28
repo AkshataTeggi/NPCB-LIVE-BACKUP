@@ -1,7 +1,8 @@
+'use client';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Table } from '@/components/ui/table';
+import { Table,  TableHeader,TableRow, TableCell, TableBody, TableHead } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Mountain, Facebook, Twitter, Linkedin } from 'lucide-react';
 
@@ -82,19 +83,19 @@ export default function Component() {
             </p>
             <div className="overflow-x-auto">
               <Table>
-                <Table.Header>
-                  <Table.Row>
-                    <Table.Head className="w-1/5">Descriptional Images</Table.Head>
-                    <Table.Head className="w-1/5">Specification</Table.Head>
-                    <Table.Head className="w-1/5">Standard Design</Table.Head>
-                    <Table.Head className="w-1/5">Intermediate Design</Table.Head>
-                    <Table.Head className="w-1/5">Significant Design</Table.Head>
-                  </Table.Row>
-                </Table.Header>
-                <Table.Body>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-1/5">Descriptional Images</TableHead>
+                    <TableHead className="w-1/5">Specification</TableHead>
+                    <TableHead className="w-1/5">Standard Design</TableHead>
+                    <TableHead className="w-1/5">Intermediate Design</TableHead>
+                    <TableHead className="w-1/5">Significant Design</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {designLimits.map((item, index) => (
-                    <Table.Row key={index}>
-                      <Table.Cell>
+                    <TableRow key={index}>
+                      <TableCell>
                         <Image
                           src={item.image}
                           alt={`Design limit ${index + 1}`}
@@ -102,14 +103,14 @@ export default function Component() {
                           height={100}
                           className="object-cover"
                         />
-                      </Table.Cell>
-                      <Table.Cell>{item.specification}</Table.Cell>
-                      <Table.Cell>{item.standard}</Table.Cell>
-                      <Table.Cell>{item.intermediate}</Table.Cell>
-                      <Table.Cell>{item.significant}</Table.Cell>
-                    </Table.Row>
+                      </TableCell>
+                      <TableCell>{item.specification}</TableCell>
+                      <TableCell>{item.standard}</TableCell>
+                      <TableCell>{item.intermediate}</TableCell>
+                      <TableCell>{item.significant}</TableCell>
+                    </TableRow>
                   ))}
-                </Table.Body>
+                </TableBody>
               </Table>
             </div>
           </div>

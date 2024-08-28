@@ -154,7 +154,7 @@ export function LayoutHeader() {
             <MenuItem label="Manufacturing">
               <SubMenuItem href="/manufacturing" label=" Walkthrough" />
               <SubMenuItem href="/manufacturing/pcb-design-guideline" label="Design Guidelines" />
-              <SubMenuItem href="/manufacturing/design-limits" label="........." />
+              <SubMenuItem href="/manufacturing/design-limits" label="Design Limits" />
             </MenuItem>
             <MenuItem label="Capabilities">
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
