@@ -152,13 +152,13 @@ export function LayoutHeader() {
               <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards"/>
             </MenuItem>
             <MenuItem label="Manufacturing">
-              <SubMenuItem href="/design" label=" Walkthrough" />
-              <SubMenuItem href="/design/pcb-design-guideline" label="Design Guidelines" />
-              <SubMenuItem href="#" label="........." />
+              <SubMenuItem href="/manufacturing" label=" Walkthrough" />
+              <SubMenuItem href="/manufacturing/pcb-design-guideline" label="Design Guidelines" />
+              <SubMenuItem href="/manufacturing/design-limits" label="........." />
             </MenuItem>
             <MenuItem label="Capabilities">
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
-              <SubMenuItem href="#" label="........." />
+              <SubMenuItem href="/" label="........." />
               <SubMenuItem href="#" label="........." />
               <SubMenuItem href="#" label="........." />
             </MenuItem>
