@@ -159,7 +159,7 @@ export function LayoutHeader() {
             <MenuItem label="Capabilities">
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
               <SubMenuItem href="/capability/circuit-board-materials" label="Circuit BOard Materials" />
-              
+              <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishe" />
             </MenuItem>
             <MenuItem label="Blogs" href="#" />
             <MenuItem label="Contact Us" href="/contact" />
