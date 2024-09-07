@@ -159,7 +159,7 @@ export function LayoutHeader() {
             <MenuItem label="Capabilities">
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
               <SubMenuItem href="/capability/circuit-board-materials" label="Circuit Board Materials" />
-              <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishe" />
+              <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishes" />
               <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />  
               <SubMenuItem href="/capability/manufacturing-turnarround-time" label="Manufacturing Turnaround Time" />  
               <SubMenuItem href="/capability/quality-practices" label="Quality Practices" />  
@@ -249,7 +249,7 @@ export function LayoutHeader() {
             <MenuItem label="Capabilities">
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
               <SubMenuItem href="/capability/circuit-board-materials" label="Circuit Board Materials" />
-              <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishe" />
+              <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishes" />
               <SubMenuItem href="/capability/industry-standards" label="Industry Standards" /> 
               <SubMenuItem href="/capability/quality-practices" label="Quality Practices" />   
               <SubMenuItem href="/capability/pcb-fabrication" label="PCB Fabrication" />  
