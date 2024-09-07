@@ -161,7 +161,7 @@ export function LayoutHeader() {
               <SubMenuItem href="/capability/circuit-board-materials" label="Circuit Board Materials" />
               <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishe" />
             </MenuItem>
-            <MenuItem label="Blogs" href="#" />
+          {/*   <MenuItem label="Blogs" href="#" /> */}
             <MenuItem label="Contact Us" href="/contact" />
           </div>
            
@@ -246,7 +246,7 @@ export function LayoutHeader() {
               <SubMenuItem href="/capability/circuit-board-materials" label="Circuit Board Materials" />
               <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishe" />
             </MenuItem>
-            <MenuItem label="Blogs" href="#" />
+          {/*   <MenuItem label="Blogs" href="#" /> */}
             <MenuItem label="Contact Us" href="/contact" />
           </div>
           <div className="px-4 py-3 border-t border-gray-700">
