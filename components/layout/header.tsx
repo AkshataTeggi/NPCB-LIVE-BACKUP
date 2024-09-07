@@ -200,7 +200,7 @@ export function LayoutHeader() {
             <div className="border-l border-gray-400 h-6" aria-hidden="true" />
 
             <Link
-              href="https://newpcbnetworkui-vinsmarttechs-projects-7577a339.vercel.app/"
+              href="#"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
             > 
               <User className="mr-2 h-5 w-5" aria-hidden="true" />
@@ -275,7 +275,7 @@ export function LayoutHeader() {
               <span className="text-sm font-medium">Request Quote</span>
             </Link>
             <Link
-              href="https://newpcbnetworkui-vinsmarttechs-projects-7577a339.vercel.app/"
+              href="#"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
               onClick={() => setIsMenuOpen(false)}
             >
