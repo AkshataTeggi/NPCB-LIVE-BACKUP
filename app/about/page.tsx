@@ -5,7 +5,7 @@ import { motion, useAnimation } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Award, Cpu, Shield, Target, Lightbulb, Mail, Phone, ChevronRight, Home, Calendar, Users, Globe, ArrowRight } from 'lucide-react'
+import { Shield, Target, Lightbulb, ChevronRight, Home, Calendar, Users, Globe, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 
 export default function AboutPage() {

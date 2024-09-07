@@ -138,7 +138,7 @@ export function LayoutHeader() {
             <MenuItem label="Home" href="/" />
             <MenuItem label="About">
               <SubMenuItem href="/about" label="Our Journey" />
-              <SubMenuItem href="/about/certificates" label="Certificates" />  
+             
               <SubMenuItem href="/about/partners" label="Partners" />
             </MenuItem>
             <MenuItem label="Services" href="/services" />
@@ -160,9 +160,14 @@ export function LayoutHeader() {
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
               <SubMenuItem href="/capability/circuit-board-materials" label="Circuit Board Materials" />
               <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishe" />
+              <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />  
+              <SubMenuItem href="/capability/manufacturing-turnarround-time" label="Manufacturing Turnaround Time" />  
+              <SubMenuItem href="/capability/quality-practices" label="Quality Practices" />  
+              <SubMenuItem href="/capability/pcb-fabrication" label="PCB Fabrication" />  
+             
             </MenuItem>
           {/*   <MenuItem label="Blogs" href="#" /> */}
-            <MenuItem label="Contact Us" href="/contact" />
+            <MenuItem label="Contact" href="/contact" />
           </div>
            
           <div className="hidden md:flex items-center space-x-3">
@@ -223,7 +228,7 @@ export function LayoutHeader() {
           <MenuItem label="Home" href="/" />
             <MenuItem label="About">
               <SubMenuItem href="/about" label="Our Journey" />
-              <SubMenuItem href="/about/certificates" label="Certificates" />  
+        
               <SubMenuItem href="/about/partners" label="Partners" />
             </MenuItem>
             <MenuItem label="Services" href="/services" />
@@ -245,9 +250,12 @@ export function LayoutHeader() {
               <SubMenuItem href="/capability" label="Specifications & Tolerances" />
               <SubMenuItem href="/capability/circuit-board-materials" label="Circuit Board Materials" />
               <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishe" />
+              <SubMenuItem href="/capability/industry-standards" label="Industry Standards" /> 
+              <SubMenuItem href="/capability/quality-practices" label="Quality Practices" />   
+              <SubMenuItem href="/capability/pcb-fabrication" label="PCB Fabrication" />  
             </MenuItem>
           {/*   <MenuItem label="Blogs" href="#" /> */}
-            <MenuItem label="Contact Us" href="/contact" />
+            <MenuItem label="Contact" href="/contact" />
           </div>
           <div className="px-4 py-3 border-t border-gray-700">
             <Link
