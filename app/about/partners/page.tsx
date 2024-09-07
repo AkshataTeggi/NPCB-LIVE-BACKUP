@@ -13,38 +13,7 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 
-const partners: any[] = [
-  {
-    name: "Mouser Corporation",
-    description: "Authorised Distributor of All the World Leaders in Electronic Components. Semiconductor & Components for Design Engineers.",
-    logoUrl: "/partner/mouser.png?height=100&width=200",
-    testimonial: {
-      text: "Our partnership with this PCB manufacturer has been instrumental in delivering high-quality products to our clients. Their attention to detail and commitment to innovation align perfectly with our values.",
-      author: "Jane Doe",
-      position: "CTO, Mouser Corporation",
-    },
-  },
-  {
-    name: "Mouser Corporation",
-    description: "Authorised Distributor of All the World Leaders in Electronic Components. Semiconductor & Components for Design Engineers.",
-    logoUrl: "/partner/mouser.png?height=100&width=200",
-    testimonial: {
-      text: "Our partnership with this PCB manufacturer has been instrumental in delivering high-quality products to our clients. Their attention to detail and commitment to innovation align perfectly with our values.",
-      author: "Jane Doe",
-      position: "CTO, Mouser Corporation",
-    },
-  },
-  {
-    name: "Mouser Corporation",
-    description: "Authorised Distributor of All the World Leaders in Electronic Components. Semiconductor & Components for Design Engineers.",
-    logoUrl: "/partner/mouser.png?height=100&width=200",
-    testimonial: {
-      text: "Our partnership with this PCB manufacturer has been instrumental in delivering high-quality products to our clients. Their attention to detail and commitment to innovation align perfectly with our values.",
-      author: "Jane Doe",
-      position: "CTO, Mouser Corporation",
-    },
-  },
-]
+ 
 
 export default function Component() {
   return (
@@ -121,12 +90,21 @@ export default function Component() {
         >
           <Card className="overflow-hidden">
             <CardContent className="p-6">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-6">
-                <div>
-                  <h2 className="text-2xl font-bold mb-2">FlashlineEMS</h2>
-                  <p className="text-lg font-semibold text-primary mb-2">
-                    Premier PCB Fabrication and Prototype Services
-                  </p>
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-6">
+                <div className="flex items-center gap-4">
+                  <Image
+                    src="/partner/logo-flashline.png?height=100&width=300"
+                    alt="FlashlineEMS"
+                    width={200}
+                    height={80}
+                    className="rounded-full"
+                  />
+                  <div>
+                    
+                    <p className="text-sm font-semibold text-primary mb-2">
+                      Premier PCB Fabrication and Prototype Services
+                    </p>
+                  </div>
                 </div>
                 <Button variant="outline" className="mt-4 md:mt-0">
                   <Globe className="mr-2 h-4 w-4" /> Global Customer Base
@@ -142,7 +120,7 @@ export default function Component() {
                     Expert PCB Design
                   </h3>
                   <p className="text-sm text-gray-600 mb-4">
-                    Our expert CAM engineers deliver PCB and electromechanical designs that meet the toughest industry standards.
+                  Flashline EMS is an one stop solution for all electronic product development and manufacturing needs .Our engineers deliver PCB and electromechanical designs that meet the toughest industry standards.
                   </p>
                  
                 </div>
@@ -182,45 +160,7 @@ export default function Component() {
           </Card>
         </motion.div>
 
-        {/* Existing Partner Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {partners.map((partner, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-lg">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <img
-                      src={partner.logoUrl}
-                      alt={`${partner.name} logo`}
-                      className="w-24 h-auto"
-                    />
-                    <ChevronRight className="text-primary" />
-                  </div>
-                  <h2 className="text-xl font-semibold mb-2">{partner.name}</h2>
-                  <p className="text-sm text-gray-600 mb-4">
-                    {partner.description}
-                  </p>
-                  <blockquote className="text-sm italic text-gray-700 border-l-4 border-primary pl-4 py-2 mb-4">
-                    &quot;{partner.testimonial.text}&quot;
-                  </blockquote>
-                  <div className="text-right">
-                    <p className="font-semibold text-sm">
-                      {partner.testimonial.author}
-                    </p>
-                    <p className="text-xs text-gray-600">
-                      {partner.testimonial.position}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
+       
       </div>
     </div>
   )
