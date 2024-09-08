@@ -5,6 +5,7 @@ import { LayoutFooter } from "@/components/layout/footer";
 import { LayoutHeader } from "@/components/layout/header";
 import { ContactBlock } from "@/components/layout/contact-block";
 import FloatingButtons from "@/components/shared/FloatingButton";
+import Chatbot from "@/components/chat/Chatbot";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -24,8 +25,10 @@ export default function RootLayout({
         <LayoutHeader />
         <main>{children}</main>
         <ContactBlock />
+        
         <LayoutFooter />
         <FloatingButtons />
+        <Chatbot />
       </body>
     </html>
   );
