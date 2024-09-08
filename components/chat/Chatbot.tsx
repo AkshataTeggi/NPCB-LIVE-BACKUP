@@ -31,7 +31,7 @@ const menuOptions = [
   { id: '1', label: 'Contact Details' },
   { id: '2', label: 'Services' },
   { id: '3', label: 'Capability' },
-  { id: '4', label: 'Lead Time' },
+  { id: '4', label: 'Turn Time' },
   { id: '5', label: 'Request a Quotation' },
   { id: '6', label: 'Our Products' },
 ]
@@ -45,7 +45,7 @@ const productDetails = {
   bib: `BIB (BURN IN BOARD)
 Advanced Printed Circuit Board for reliability testing of ASICs
 
-Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered to withstand high temperatures during rigorous testing procedures.`,
+Our Burn-in Boards (BIB) are market-Turning solutions for ASIC reliability testing. Designed to function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered to withstand high temperatures during rigorous testing procedures.`,
   probe: `PCB PROBE CARD
 High-performance interface for semiconductor wafer testing
 
@@ -222,7 +222,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
             botResponse = "We can manufacture PCBs with up to 16 layers and offer various surface finishes and special materials."
             break
           case '4':
-            botResponse = "Our standard lead times are: Up to 6 layers: 1 day, Up to 10 layers: 2 days, Up to 16 layers: 3 days."
+            botResponse = "Our standard Turn times are: Up to 6 layers: 1 day, Up to 10 layers: 2 days, Up to 16 layers: 3 days."
             break
           case '5':
             showQuoteMenu()
@@ -268,10 +268,10 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
         setStage('quote-quantity')
         break
       case 'quote-quantity':
-        botResponse = "Got it. What's your required lead time?"
-        setStage('quote-leadtime')
+        botResponse = "Got it. What's your required Turn time?"
+        setStage('quote-Turntime')
         break
-      case 'quote-leadtime':
+      case 'quote-Turntime':
         botResponse = "Alright. Now, you can upload any relevant files (up to 10 MB) for your quote. If you don't have any files to upload, just type 'skip'."
         setStage('quote-upload')
         break
