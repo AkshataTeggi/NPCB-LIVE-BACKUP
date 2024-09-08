@@ -59,7 +59,10 @@ const quoteOptions = [
 ]
 
 export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
-  const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string; isMenu?: boolean; isProductMenu?: boolean; isQuoteMenu?: boolean }[]>([])
+  const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string; isMenu?: boolean; isProductMenu?: boolean; isQuoteMenu?: boolean }[]>([
+    { role: 'bot', content: "Welcome to Network PCB! I'm your virtual assistant, here to help you with all your PCB needs." },
+    { role: 'bot', content: "To get started, may I know your full name, please?" }
+  ])
   const [input, setInput] = useState('')
   const [stage, setStage] = useState('greeting')
   const [userInfo, setUserInfo] = useState({
@@ -74,28 +77,25 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    const savedMessages = localStorage.getItem('chatHistory')
-    const savedStage = localStorage.getItem('chatStage')
-    const savedUserInfo = localStorage.getItem('userInfo')
-    const cookieMessages = Cookies.get('chatHistory')
+    if (isOpen) {
+      const savedMessages = localStorage.getItem('chatHistory')
+      const savedStage = localStorage.getItem('chatStage')
+      const savedUserInfo = localStorage.getItem('userInfo')
+      const cookieMessages = Cookies.get('chatHistory')
 
-    if (savedMessages) {
-      setMessages(JSON.parse(savedMessages))
-    } else if (cookieMessages) {
-      setMessages(JSON.parse(cookieMessages))
-    } else if (isOpen) {
-      setMessages([
-        { role: 'bot', content: "Welcome to Network PCB! I'm your virtual assistant, here to help you with all your PCB needs. How can I assist you today?" },
-        { role: 'bot', content: "To get started, may I know your full name, please?" }
-      ])
-    }
+      if (savedMessages) {
+        setMessages(JSON.parse(savedMessages))
+      } else if (cookieMessages) {
+        setMessages(JSON.parse(cookieMessages))
+      }
 
-    if (savedStage) {
-      setStage(savedStage)
-    }
+      if (savedStage) {
+        setStage(savedStage)
+      }
 
-    if (savedUserInfo) {
-      setUserInfo(JSON.parse(savedUserInfo))
+      if (savedUserInfo) {
+        setUserInfo(JSON.parse(savedUserInfo))
+      }
     }
   }, [isOpen])
 
