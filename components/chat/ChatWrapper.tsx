@@ -1,0 +1,32 @@
+'use client'
+
+import { useState, useCallback } from 'react'
+import Chatbot from './Chatbot'
+import ChatButton from './Chatbutton'
+ 
+
+export default function ChatWrapper({ children }: { children: React.ReactNode }) {
+  const [isChatOpen, setIsChatOpen] = useState(false)
+
+  const handleChatToggle = useCallback(() => {
+    setIsChatOpen(prev => !prev)
+    document.body.style.overflow = isChatOpen ? 'auto' : 'hidden'
+  }, [isChatOpen])
+
+  return (
+    <>
+      <div className={`transition-all duration-300 ${isChatOpen ? 'blur-sm' : ''}`}>
+        {children}
+      </div>
+      {!isChatOpen && <ChatButton onClick={handleChatToggle} />}
+      <Chatbot isOpen={isChatOpen} onClose={handleChatToggle} />
+      {isChatOpen && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 z-[9998]" 
+          onClick={handleChatToggle}
+          aria-hidden="true"
+        />
+      )}
+    </>
+  )
+}
