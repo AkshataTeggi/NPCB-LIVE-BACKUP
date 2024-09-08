@@ -15,7 +15,7 @@ For a more precise duration estimate of the PCB turn-around time, call at (408) 
 function getAnswer(question: string): string {
   question = question.toLowerCase()
   
-  if (question.includes('turnaround time') || question.includes('how long')) {
+  if (question.includes('turnaround time') || question.includes('how long') || question.includes('lead time')) {
     if (question.includes('6 layer') || question.includes('6 layers')) {
       return "For PCBs up to 6 layers, the turnaround time is 1 day."
     } else if (question.includes('10 layer') || question.includes('10 layers')) {
