@@ -4,10 +4,10 @@ import { useState, useEffect, useRef } from 'react'
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { X, Send, Loader2, ExternalLink, Mail, MessageSquare, Upload } from "lucide-react"
+import { X, Send, Loader2, ExternalLink, Mail, MessageSquare, Upload, Download } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import Cookies from 'js-cookie'
-import { useRouter } from 'next/navigation'
+
 interface ChatbotProps {
   isOpen: boolean
   onClose: () => void
@@ -34,6 +34,7 @@ const menuOptions = [
   { id: '4', label: 'Lead Time' },
   { id: '5', label: 'Request a Quotation' },
   { id: '6', label: 'Our Products' },
+  { id: '7', label: 'Download Company Information' },
 ]
 
 const productOptions = [
@@ -59,7 +60,6 @@ const quoteOptions = [
 ]
 
 export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
-  const router = useRouter()
   const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string; isMenu?: boolean; isProductMenu?: boolean; isQuoteMenu?: boolean }[]>([
     { role: 'bot', content: "Welcome to Network PCB! I'm your virtual assistant, here to help you with all your PCB needs. How can I assist you today?" },
     { role: 'bot', content: "To get started, may I know your full name, please?" }
@@ -165,11 +165,11 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
   const handleQuoteOption = (optionId: string) => {
     switch (optionId) {
       case 'form':
-        router.push('/request')
+        window.open('/request', '_blank')
         setMessages(prev => [...prev, { role: 'bot', content: "I've opened our online quotation form in a new tab for you. Please fill it out at your convenience." }])
         break
       case 'email':
-        window.location.href = 'mailto:quotes@example.com?subject=Quote Request'
+        window.location.href = 'mailto:info@networkpcb.com?subject=Quote Request'
         setMessages(prev => [...prev, { role: 'bot', content: "I've initiated an email to our quotes team. Please complete the email with your requirements and send it when you're ready." }])
         break
       case 'chat':
@@ -299,6 +299,9 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
             showProductMenu()
             setIsTyping(false)
             return
+          case '7':
+            botResponse = "You can download our company information PDF by clicking this link: <a href='/download/broucher.pdf' target='_blank' class='text-primary hover:underline'>Download Company Information</a>"
+            break
           case 'bib':
           case 'probe':
             botResponse = productDetails[submittedInput as keyof typeof productDetails]
@@ -343,7 +346,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
         break
       case 'quote-upload':
         if (submittedInput.toLowerCase() === 'skip') {
-          botResponse = "No problem.  Lastly, please provide any additional description or requirements for your quote."
+          botResponse = "No problem. Lastly, please provide any additional description or requirements for your quote."
           setStage('quote-description')
         } else {
           botResponse = "I'm sorry, I didn't understand that. Please either upload a file using the upload button or type 'skip' to continue."
@@ -367,7 +370,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed top-0 right-0 h-full w-full sm:w-[500px] bg-white shadow-lg z-[9999]"
+          className="fixed top-0 right-0 h-full w-full sm:w-[500px] bg-background shadow-lg z-[9999]"
           style={{ height: `${viewportHeight}px` }}
         >
           <Card className="h-full flex flex-col">
@@ -382,7 +385,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                 onClick={onClose}
                 className="text-primary-foreground"
               >
-                <X size={24} />
+                <X className="h-4 w-4" />
               </Button>
             </CardHeader>
             <CardContent 
@@ -443,11 +446,12 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                       ))}
                     </div>
                   ) : (
-                    <span className={`inline-block p-2 rounded-lg text-sm ${
-                      message.role === 'user' ? 'bg-gray-100 text-primary' : 'bg-gray-100 text-primary'
-                    }`}>
-                      {message.content}
-                    </span>
+                    <span 
+                      className={`inline-block p-2 rounded-lg text-sm ${
+                        message.role === 'user' ? 'bg-green-200  ' : 'bg-green-50'
+                      }`}
+                      dangerouslySetInnerHTML={{ __html: message.content }}
+                    />
                   )}
                 </motion.div>
               ))}
@@ -478,7 +482,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                     size="icon"
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    <Upload size={18} />
+                    <Upload className="h-4 w-4" />
                   </Button>
                 )}
                 <input
@@ -489,7 +493,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                   accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv"
                 />
                 <Button type="submit" size="icon">
-                  <Send size={18} />
+                  <Send className="h-4 w-4" />
                 </Button>
               </form>
             </CardFooter>
