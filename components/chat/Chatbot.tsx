@@ -23,7 +23,7 @@ const validateEmail = (email: string) => {
 }
 
 const validateMobile = (mobile: string) => {
-  const re = /^\+?[1-9]\d{9,14}$/
+  const re = /^\+[1-9]\d{1,14}$/
   return re.test(mobile)
 }
 
@@ -31,7 +31,7 @@ const menuOptions = [
   { id: '1', label: 'Contact Details' },
   { id: '2', label: 'Services' },
   { id: '3', label: 'Capability' },
-  { id: '4', label: 'Turn Time' },
+  { id: '4', label: 'Lead Time' },
   { id: '5', label: 'Request a Quotation' },
   { id: '6', label: 'Our Products' },
 ]
@@ -45,7 +45,7 @@ const productDetails = {
   bib: `BIB (BURN IN BOARD)
 Advanced Printed Circuit Board for reliability testing of ASICs
 
-Our Burn-in Boards (BIB) are market-Turning solutions for ASIC reliability testing. Designed to function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered to withstand high temperatures during rigorous testing procedures.`,
+Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered to withstand high temperatures during rigorous testing procedures.`,
   probe: `PCB PROBE CARD
 High-performance interface for semiconductor wafer testing
 
@@ -60,7 +60,7 @@ const quoteOptions = [
 
 export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
   const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string; isMenu?: boolean; isProductMenu?: boolean; isQuoteMenu?: boolean }[]>([
-    { role: 'bot', content: "Welcome to Network PCB! I'm your virtual assistant, here to help you with all your PCB needs." },
+    { role: 'bot', content: "Welcome to Network PCB! I'm your virtual assistant, here to help you with all your PCB needs. How can I assist you today?" },
     { role: 'bot', content: "To get started, may I know your full name, please?" }
   ])
   const [input, setInput] = useState('')
@@ -75,6 +75,31 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
   const [file, setFile] = useState<File | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const chatContentRef = useRef<HTMLDivElement>(null)
+  const [viewportHeight, setViewportHeight] = useState(0)
+  const [keyboardHeight, setKeyboardHeight] = useState(0)
+
+  useEffect(() => {
+    const updateViewportHeight = () => {
+      setViewportHeight(window.innerHeight)
+    }
+
+    updateViewportHeight()
+    window.addEventListener('resize', updateViewportHeight)
+
+    // Detect keyboard open/close
+    const detectKeyboard = () => {
+      const newKeyboardHeight = Math.max(0, window.innerHeight - window.visualViewport!.height)
+      setKeyboardHeight(newKeyboardHeight)
+    }
+
+    window.visualViewport?.addEventListener('resize', detectKeyboard)
+
+    return () => {
+      window.removeEventListener('resize', updateViewportHeight)
+      window.visualViewport?.removeEventListener('resize', detectKeyboard)
+    }
+  }, [])
 
   useEffect(() => {
     if (isOpen) {
@@ -104,11 +129,20 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
     localStorage.setItem('chatStage', stage)
     localStorage.setItem('userInfo', JSON.stringify(userInfo))
     Cookies.set('chatHistory', JSON.stringify(messages), { expires: 1 }) // Expires in 1 day
+    scrollToBottom()
   }, [messages, stage, userInfo])
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages])
+    if (isTyping) {
+      scrollToBottom()
+    }
+  }, [isTyping])
+
+  const scrollToBottom = () => {
+    if (chatContentRef.current) {
+      chatContentRef.current.scrollTop = chatContentRef.current.scrollHeight
+    }
+  }
 
   const handleMenuOptionClick = (optionId: string) => {
     setInput(optionId)
@@ -190,7 +224,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
       case 'email':
         if (validateEmail(submittedInput)) {
           setUserInfo(prev => ({ ...prev, email: submittedInput }))
-          botResponse = "Great! Now, may I have your mobile number, please?"
+          botResponse = "Great! Now, may I have your mobile number, please? Please include the country code (e.g., +1 for USA)."
           setStage('mobile')
         } else {
           botResponse = "I'm sorry, that doesn't seem to be a valid email address. Could you please try again?"
@@ -202,7 +236,11 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
           botResponse = "Thank you! Lastly, what's the name of your company?"
           setStage('company')
         } else {
-          botResponse = "I'm sorry, that doesn't seem to be a valid mobile number. Could you please try again?"
+          if (submittedInput.startsWith('+')) {
+            botResponse = "I'm sorry, that doesn't seem to be a valid mobile number. Please make sure you've entered the digits correctly and try again."
+          } else {
+            botResponse = "It looks like you might have forgotten to include the country code. Please add it at the beginning of your number (e.g., +1 for USA) and try again."
+          }
         }
         break
       case 'company':
@@ -222,7 +260,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
             botResponse = "We can manufacture PCBs with up to 16 layers and offer various surface finishes and special materials."
             break
           case '4':
-            botResponse = "Our standard Turn times are: Up to 6 layers: 1 day, Up to 10 layers: 2 days, Up to 16 layers: 3 days."
+            botResponse = "Our standard lead times are: Up to 6 layers: 1 day, Up to 10 layers: 2 days, Up to 16 layers: 3 days."
             break
           case '5':
             showQuoteMenu()
@@ -268,10 +306,10 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
         setStage('quote-quantity')
         break
       case 'quote-quantity':
-        botResponse = "Got it. What's your required Turn time?"
-        setStage('quote-Turntime')
+        botResponse = "Got it. What's your required lead time?"
+        setStage('quote-leadtime')
         break
-      case 'quote-Turntime':
+      case 'quote-leadtime':
         botResponse = "Alright. Now, you can upload any relevant files (up to 10 MB) for your quote. If you don't have any files to upload, just type 'skip'."
         setStage('quote-upload')
         break
@@ -301,10 +339,11 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed top-0 right-0 h-full w-[500px] bg-white shadow-lg z-[9999]"
+          className="fixed top-0 right-0 h-full w-full sm:w-[500px] bg-white shadow-lg z-[9999]"
+          style={{ height: `${viewportHeight}px` }}
         >
           <Card className="h-full flex flex-col">
-            <CardHeader className="flex flex-row items-center justify-between bg-primary text-primary-foreground h-10">
+            <CardHeader className="flex flex-row items-center justify-between bg-primary text-primary-foreground h-14 flex-shrink-0">
               <div className="flex items-center space-x-1">
                 <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
                 <CardTitle className="text-md">Network PCB Chatbot</CardTitle>
@@ -318,7 +357,15 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                 <X size={24} />
               </Button>
             </CardHeader>
-            <CardContent className="flex-grow overflow-y-auto p-4">
+            <CardContent 
+              ref={chatContentRef} 
+              className="flex-grow overflow-y-auto p-4"
+              style={{ 
+                height: `calc(100% - ${keyboardHeight + 110}px)`,
+                overflowY: 'auto',
+                WebkitOverflowScrolling: 'touch'
+              }}
+            >
               {messages.map((message, index) => (
                 <motion.div
                   key={index}
@@ -388,7 +435,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
               )}
               <div ref={messagesEndRef} />
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex-shrink-0 p-4">
               <form onSubmit={(e) => handleSubmit(e)} className="flex w-full gap-2">
                 <Input
                   type="text"
