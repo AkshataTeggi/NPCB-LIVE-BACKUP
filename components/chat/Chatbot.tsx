@@ -7,7 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { X, Send, Loader2, ExternalLink, Mail, MessageSquare, Upload } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import Cookies from 'js-cookie'
-
+import { useRouter } from 'next/navigation'
 interface ChatbotProps {
   isOpen: boolean
   onClose: () => void
@@ -59,6 +59,7 @@ const quoteOptions = [
 ]
 
 export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
+  const router = useRouter()
   const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string; isMenu?: boolean; isProductMenu?: boolean; isQuoteMenu?: boolean }[]>([
     { role: 'bot', content: "Welcome to Network PCB! I'm your virtual assistant, here to help you with all your PCB needs. How can I assist you today?" },
     { role: 'bot', content: "To get started, may I know your full name, please?" }
@@ -164,7 +165,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
   const handleQuoteOption = (optionId: string) => {
     switch (optionId) {
       case 'form':
-        window.open('https://example.com/quote-form', '_blank')
+        router.push('/request')
         setMessages(prev => [...prev, { role: 'bot', content: "I've opened our online quotation form in a new tab for you. Please fill it out at your convenience." }])
         break
       case 'email':
