@@ -191,6 +191,33 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
     }
   }
 
+  const getInputPlaceholder = () => {
+    switch (stage) {
+      case 'greeting':
+        return "Enter your full name..."
+      case 'email':
+        return "Enter your email address..."
+      case 'mobile':
+        return "Enter your mobile number (with country code)..."
+      case 'company':
+        return "Enter your company name..."
+      case 'chat':
+        return "Type your message or 'menu' for options..."
+      case 'quote-product':
+        return "Enter the product or service name..."
+      case 'quote-quantity':
+        return "Enter the quantity..."
+      case 'quote-leadtime':
+        return "Enter your required lead time..."
+      case 'quote-upload':
+        return "Type 'skip' or upload a file..."
+      case 'quote-description':
+        return "Enter additional details for your quote..."
+      default:
+        return "Type your message..."
+    }
+  }
+
   const handleSubmit = async (e: React.FormEvent | null, autoSubmitInput?: string) => {
     e?.preventDefault()
     const submittedInput = autoSubmitInput || input
@@ -315,7 +342,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
         break
       case 'quote-upload':
         if (submittedInput.toLowerCase() === 'skip') {
-          botResponse = "No problem. Lastly, please provide any additional description or requirements for your quote."
+          botResponse = "No problem.  Lastly, please provide any additional description or requirements for your quote."
           setStage('quote-description')
         } else {
           botResponse = "I'm sorry, I didn't understand that. Please either upload a file using the upload button or type 'skip' to continue."
@@ -439,7 +466,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
               <form onSubmit={(e) => handleSubmit(e)} className="flex w-full gap-2">
                 <Input
                   type="text"
-                  placeholder="Type your message or 'menu' for options..."
+                  placeholder={getInputPlaceholder()}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   className="flex-grow"
