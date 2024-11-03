@@ -16,34 +16,29 @@ interface Scene {
 
 const scenes: Scene[] = [
   {
-    id: 'design',
-    title: 'Design and Pre-production',
-    image: '/tour/2.jpg?height=2000&width=4000',
-    description: 'CAD software and prototyping area for PCB design.',
+    id: 'entrance',
+    title: 'NPCB Entrance',
+    image: '/tour/NPCB_Entrance.jpg?height=2000&width=4000',
+    description: 'ENTRY TO NPCB',
+  },
+ 
+  {
+    id: 'floor1',
+    title: 'Floor 1: S & R',
+    image: '/tour/NPCB_Floor1_S&R.jpg?height=2000&width=4000',
+    description: 'Floor 1: S & R.',
   },
   {
-    id: 'printing',
-    title: 'PCB Printing',
-    image: '/tour/2.jpg?height=2000&width=4000',
-    description: 'Automated printing of circuit patterns on copper-clad boards.',
+    id: 'floor2',
+    title: 'Floor 2 : AOI',
+    image: '/tour/NPCB_Floor2_AOI.jpg?height=2000&width=4000',
+    description: 'Floor 1: AOI',
   },
   {
-    id: 'etching',
-    title: 'Etching and Drilling',
-    image: '/tour/2.jpg?height=2000&width=4000',
-    description: 'Chemical etching process and precision drilling of holes.',
-  },
-  {
-    id: 'assembly',
-    title: 'Component Assembly',
-    image: '/tour/2.jpg?height=2000&width=4000',
-    description: 'SMT and through-hole component placement and soldering.',
-  },
-  {
-    id: 'testing',
-    title: 'Quality Control and Testing',
-    image: '/tour/2.jpg?height=2000&width=4000',
-    description: 'Automated optical inspection and functional testing of PCBs.',
+    id: 'fitnessroom',
+    title: 'Fitness Room',
+    image: '/tour/NPCB_Fitnessroom.jpg?height=2000&width=4000',
+    description: 'Fitness Room.',
   },
 ];
 
