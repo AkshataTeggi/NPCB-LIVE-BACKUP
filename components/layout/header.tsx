@@ -176,7 +176,7 @@ export function LayoutHeader() {
           </div>
           <div className="hidden md:flex items-center space-x-3">
           <button onClick={handleOpenPDF}> 
-                <Download className="h-5 w-5" />
+                <Download className="h-5 w-5 text-white hover:text-accent " />
               <span className="sr-only">Download Brochure</span>
               </button>
             <Link
