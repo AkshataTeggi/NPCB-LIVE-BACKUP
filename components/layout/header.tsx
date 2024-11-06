@@ -98,6 +98,12 @@ export function LayoutHeader() {
     </Link>
   )
 
+  
+    const handleOpenPDF = () => {
+      const pdfUrl = "/download/broucher.pdf"; // Replace with your actual PDF path or URL
+      window.open(pdfUrl, '_blank');
+    }
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out shadow-2xl ${
@@ -163,32 +169,22 @@ export function LayoutHeader() {
               <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />  
               <SubMenuItem href="/capability/manufacturing-turnarround-time" label="Manufacturing Turnaround Time" />  
               <SubMenuItem href="/capability/quality-practices" label="Quality Practices" />  
-              <SubMenuItem href="/capability/pcb-fabrication" label="PCB Fabrication" />  
-             
+              <SubMenuItem href="/capability/pcb-fabrication" label="PCB Fabrication" />              
             </MenuItem>
           {/*   <MenuItem label="Blogs" href="#" /> */}
             <MenuItem label="Contact" href="/contact" />
           </div>
-           
           <div className="hidden md:flex items-center space-x-3">
-            <a 
-              href="/download/broucher.pdf" 
-              download="brochure.pdf"
-              className="inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 w-10"
-              aria-label="Download Brochure"
-            >
-              <Download className="h-5 w-5" />
+          <button onClick={handleOpenPDF}> 
+                <Download className="h-5 w-5" />
               <span className="sr-only">Download Brochure</span>
-            </a>
+              </button>
             <Link
               href="/tour"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
-            >
-              <Camera className="mr-2 h-5 w-5" aria-hidden="true" />
+            ><Camera className="mr-2 h-5 w-5" aria-hidden="true" />
             </Link>
-
             <div className="border-l border-gray-400 h-6" aria-hidden="true" />
-
             <Link
               href="/request"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
@@ -209,15 +205,10 @@ export function LayoutHeader() {
           </div>
 
           <div className="md:hidden">
-            <a 
-              href="/download/broucher.pdf" 
-              download="brochure.pdf"
-              className="inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 w-10"
-              aria-label="Download Brochure"
-            >
+            
               <Download className="h-5 w-5" />
               <span className="sr-only">Download Brochure</span>
-            </a>
+            
           </div>
         </div>
       </div>

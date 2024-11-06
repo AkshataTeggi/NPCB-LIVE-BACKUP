@@ -87,22 +87,19 @@ export   function LayoutFooter() {
           <div>
             <h3 className="text-base font-semibold text-custom-black mb-3">Connect With Us</h3>
             <div className="flex space-x-3 mb-3">
-              <Link href="#" className="text-custom-black/70 hover:text-custom-green transition-colors duration-200" prefetch={false}>
+              <Link href="https://www.facebook.com/networkpcb" className="text-custom-black/70 hover:text-custom-green transition-colors duration-200" prefetch={false}>
                 <Facebook size={20} />
                 <span className="sr-only">Facebook</span>
               </Link>
-              <Link href="#" className="text-custom-black/70 hover:text-custom-green transition-colors duration-200" prefetch={false}>
+              <Link href="https://x.com/Networkpcb_" className="text-custom-black/70 hover:text-custom-green transition-colors duration-200" prefetch={false}>
                 <Twitter size={20} />
                 <span className="sr-only">Twitter</span>
               </Link>
-              <Link href="#" className="text-custom-black/70 hover:text-custom-green transition-colors duration-200" prefetch={false}>
+              <Link href="https://linkedin.com/company/network-pcb-inc" className="text-custom-black/70 hover:text-custom-green transition-colors duration-200" prefetch={false}>
                 <Linkedin size={20} />
                 <span className="sr-only">LinkedIn</span>
               </Link>
-              <Link href="#" className="text-custom-black/70 hover:text-custom-green transition-colors duration-200" prefetch={false}>
-                <Instagram size={20} />
-                <span className="sr-only">Instagram</span>
-              </Link>
+              
             </div>
             <h4 className="text-xs font-semibold text-custom-black mb-2">Certifications</h4>
             <ul className="flex flex-wrap gap-1">
