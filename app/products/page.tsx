@@ -7,14 +7,13 @@ import Link from "next/link"
 
 // Product data
 const products = [
-  { id: 1, name: "Burn In Board 1", category: "Burn In Boards", image: "/image/gallery/1.jpg?height=200&width=300", link: '/product/bib' },
-  { id: 2, name: "Probe Card 1", category: "Probe Card", image: "/image/gallery/2.jpg?height=200&width=300", link: '#' },
-  { id: 3, name: "Back Plane Board 1", category: "Back Plane Board", image: "/image/gallery/1.jpg?height=200&width=300", link: '/products/hdi-borads' },
-  { id: 4, name: "HDI Board ", category: "HDI Boards", image: "/image/gallery/2.jpg?height=200&width=300", link: '#' },
-  { id: 5, name: "Flex PCB 1", category: "Flex PCB Boards", image: "/image/gallery/1.jpg?height=200&width=300", link: '#' },
-  { id: 6, name: "RF & Microwave PCB 1", category: "RF & Microwave PCB Boards", image: "/image/gallery/2.jpg?height=200&width=300", link: '#' },
-  { id: 7, name: "Burn In Board 2", category: "Burn In Boards", image: "/image/gallery/1.jpg?height=200&width=300", link: '#' },
-  { id: 8, name: "Probe Card 2", category: "Probe Card", image: "/image/gallery/2.jpg?height=200&width=300", link: '#' },
+  { id: 1, name: "BIB (BURN IN BOARD)", category: "Burn In Boards", image: "/product/bib.jpg?height=200&width=300", link: '/products/bib' },
+  { id: 2, name: "Probe Card", category: "Probe Card", image: "/product/probe-card.jpg?height=200&width=300", link: '/products/probe-card' },
+  { id: 3, name: "Back Plane Board", category: "Back Plane Board", image: "/product/back-plane-board.jpg?height=200&width=300", link: '/products/back-plane-board' },
+  { id: 4, name: "HDI Board ", category: "HDI Boards", image: "/product/hdi-board.jpg?height=200&width=300", link: '/products/hdi-boards' },
+  { id: 5, name: "Flex PCB", category: "Flex PCB Boards", image: "/product/flex-board.png?height=200&width=300", link: '/product/flex-boards' },
+  { id: 6, name: "RF & Microwave PCB", category: "RF & Microwave PCB Boards", image: "/product/rf-microwave.jpeg?height=200&width=300", link: '/product/rf-microwave-pcb-boards' },
+
 ]
 
 export default function Component() {
@@ -38,7 +37,7 @@ export default function Component() {
           >
             <div className="container mx-auto text-center py-2">
               <h1 className="text-4xl md:text-3xl font-bold py-2">
-                Our Products 
+                Our Products
               </h1>
               <p className="text-sm md:text-md max-w-md mx-auto">
                 Explore our cutting-edge PCB products for various applications in electronics manufacturing
@@ -74,13 +73,13 @@ export default function Component() {
       </section>
 
       <section className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 mt-8">
           {products.map((product) => (
             <Link href={product.link} key={product.id}>
               <div className="bg-card text-card-foreground rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
-                <img 
-                  src={product.image} 
-                  alt={product.name} 
+                <img
+                  src={product.image}
+                  alt={product.name}
                   className="w-full h-48 object-cover"
                 />
                 <div className="p-4">

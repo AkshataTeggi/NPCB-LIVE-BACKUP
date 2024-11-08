@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { TruckIcon, CircuitBoardIcon, CpuIcon, FactoryIcon, ZapIcon, ChevronRight, Home, ArrowRight, Award, CheckCircle2, Clock, Zap, Layers } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 const services = [
   {
@@ -11,25 +12,29 @@ const services = [
     title: "Quick Turn PCBs",
     description: "Integrated one-stop solution for PCB manufacturing from 01 to 36 layers. Accelerated production times to speed up market entry.",
     image: "/services/quick-turn-pcb.jpg",
+    href:"/services/quick-turn-pcbs",
     featured: true
   },
   {
     icon: <FactoryIcon className="h-6 w-6" />,
     title: "High Volume Production",
     description: "Turnkey electronic PCB manufacturing and assembly services with complete Supply Chain Management.",
-    image: "/services/high-volume-production.jpg"
+    image: "/services/high-volume-production.jpg",
+    href:"#",
   },
   {
     icon: <CircuitBoardIcon className="h-6 w-6" />,
     title: "Multilayer PCBs",
     description: "Capacity to manufacture up to 36 layer PCBs from prototypes to mass production.",
-    image: "/services/multilayer-pcb.jpg"
+    image: "/services/multilayer-pcb.jpg",
+    href:"#",
   },
   {
     icon: <CpuIcon className="h-6 w-6" />,
     title: "PCB Assembly",
     description: "'One Stop Solution' for PCB fabrication and assembly services.",
-    image: "/services/pcb-assembly.jpg"
+    image: "/services/pcb-assembly.jpg",
+    href:"/quick-turn-pcbs"
   }
 ]
 const whyChooseUs = [
@@ -37,6 +42,7 @@ const whyChooseUs = [
     icon: <CheckCircle2 className="h-8 w-8 text-primary" />,
     title: "Quality Assurance",
     description: "ISO 9001:2015 certified with rigorous quality control processes."
+    
   },
   {
     icon: <Clock className="h-8 w-8 text-primary" />,
@@ -137,7 +143,9 @@ export default function Component() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ scale: 1.02 }}
+            
             >
+              <Link   href={service.href} >
               <Image
                 src={service.image}
                 alt={service.title}
@@ -156,7 +164,7 @@ export default function Component() {
                   Learn More
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-              </div>
+              </div></Link>
             </motion.div>
           ))}
         </div>
@@ -168,8 +176,7 @@ export default function Component() {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-        >
-        
+        >       
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {whyChooseUs.map((item, index) => (

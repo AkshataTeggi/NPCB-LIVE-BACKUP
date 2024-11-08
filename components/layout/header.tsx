@@ -152,7 +152,7 @@ export function LayoutHeader() {
               <SubMenuItem href="/products" label="All" />
               <SubMenuItem href="/products/bib" label="BIB - Burn In Board" />
               <SubMenuItem href="/products/probe-card" label="Probe Card" />
-              <SubMenuItem href="/products/back-plane-board" label="Back Panel Board" />
+              <SubMenuItem href="/products/back-plane-board" label="Back Plane Board" />
               <SubMenuItem href="/products/hdi-boards" label="HDI Boards" />
               <SubMenuItem href="/products/flex-boards" label="Flex Boards"/>
               <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards"/>
@@ -175,15 +175,7 @@ export function LayoutHeader() {
             <MenuItem label="Contact" href="/contact" />
           </div>
           <div className="hidden md:flex items-center space-x-3">
-          <button onClick={handleOpenPDF}> 
-                <Download className="h-5 w-5 text-white hover:text-accent " />
-              <span className="sr-only">Download Brochure</span>
-              </button>
-            <Link
-              href="/tour"
-              className="flex items-center text-white hover:text-accent transition-colors duration-200"
-            ><Camera className="mr-2 h-5 w-5" aria-hidden="true" />
-            </Link>
+        
             <div className="border-l border-gray-400 h-6" aria-hidden="true" />
             <Link
               href="/request"
@@ -192,7 +184,15 @@ export function LayoutHeader() {
               <BookText className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Get Quote</span>
             </Link>
-
+            <button onClick={handleOpenPDF}> 
+                <Download className="h-5 w-5 text-white hover:text-accent " />
+              <span className="sr-only">Download Brochure</span>
+              </button>
+            <Link
+              href="/tour"
+              className="flex items-center text-white hover:text-accent transition-colors duration-200"
+            ><Camera className="mr-2 h-5 w-5" aria-hidden="true" />
+            </Link>
             <div className="border-l border-gray-400 h-6" aria-hidden="true" />
 
             <Link
@@ -227,7 +227,7 @@ export function LayoutHeader() {
               <SubMenuItem href="/products" label="All" />
               <SubMenuItem href="/products/bib" label="BIB - Burn In Board" />
               <SubMenuItem href="/products/probe-card" label="Probe Card" />
-              <SubMenuItem href="/products/back-plane-board" label="Back Panel Board" />
+              <SubMenuItem href="/products/back-plane-board" label="Back Plane Board" />
               <SubMenuItem href="/products/hdi-boards" label="HDI Boards" />
               <SubMenuItem href="/products/flex-boards" label="Flex Boards"/>
               <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards"/>

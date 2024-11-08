@@ -79,8 +79,8 @@ export   function LayoutFooter() {
               </li>
               <li className="flex items-start text-custom-black/70">
                 <MapPin size={14} className="mr-2 flex-shrink-0 mt-1" />
-                <span>371 Old Oakland Rd. San Jose,
-               <br /> CA, 95112</span>
+                <span>1371 Oakland Rd
+               <br />San Jose, CA, 95112</span>
               </li>
             </ul>
           </div>
