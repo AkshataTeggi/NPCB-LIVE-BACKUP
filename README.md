@@ -2,7 +2,7 @@
  
 # or
 pnpm dev
-# or
+# orsss
 bun dev
 ```eee
 
