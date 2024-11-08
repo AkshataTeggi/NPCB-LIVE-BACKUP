@@ -32,7 +32,7 @@ export default function Component() {
                   Rapid PCB Prototyping & Manufacturing
                 </h1>
                 <p className="mx-auto max-w-[700px] text-gray-500 md:text-xl dark:text-gray-400">
-                  Get your PCB designs manufactured quickly and efficiently. From prototype to production, we've got you covered.
+                  Get your PCB designs manufactured quickly and efficiently. From prototype to production, we have got you covered.
                 </p>
               </div>
               <div className="space-x-4">
