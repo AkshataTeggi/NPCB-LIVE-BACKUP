@@ -43,7 +43,7 @@ export default function Component() {
  
 
   return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white ">
     {/* Hero Section with Breadcrumb */}
     <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
       <Image

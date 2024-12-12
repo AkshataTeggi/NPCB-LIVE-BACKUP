@@ -138,7 +138,7 @@ export default function Component() {
         <TabsContent value="overview" className="mt-6">
           <Card>
             <CardContent className="p-6">
-              <p className="text-lg leading-relaxed">
+              <p className="leading-relaxed text-lg">
                 Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered to withstand high temperatures during rigorous testing procedures. Our expert team ensures all components meet stringent high-temperature and oven ageing requirements, providing you with a reliable and efficient testing solution.
               </p>
             </CardContent>

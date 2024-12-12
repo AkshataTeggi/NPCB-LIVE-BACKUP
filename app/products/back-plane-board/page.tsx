@@ -10,7 +10,7 @@ import Link from "next/link"
 
 export default function Component() {
   return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white text-sm">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
       <Image
@@ -136,7 +136,7 @@ export default function Component() {
           <TabsContent value="overview" className="mt-6">
             <Card>
               <CardContent className="p-6">
-                <p className="text-sm leading-relaxed">
+                <p className="text-lg leading-relaxed">
                   Our Back Plane Boards are designed to provide robust and reliable interconnections in complex electronic systems. These boards serve as the backbone of many high-performance computing and telecommunications equipment, offering superior signal integrity and power distribution. With our advanced manufacturing techniques and high-quality materials, we ensure that our Back Plane Boards meet the demanding requirements of modern electronic systems.
                 </p>
               </CardContent>
