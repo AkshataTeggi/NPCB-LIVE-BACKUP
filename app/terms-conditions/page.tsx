@@ -1,0 +1,86 @@
+import React from "react";
+
+const TermsAndConditions: React.FC = () => {
+  return (
+    <div className="container mx-auto py-10 mt-14 text-sm">
+      <div className=" bg-white rounded-lg p-8">
+        <h1 className="text-3xl font-bold text-gray-800 mb-6">
+          Terms and Conditions
+        </h1>
+
+        {/* Entire Agreement */}
+        <section className="mb-8">
+          <h2 className="text-xl font-semibold text-gray-700 mb-4">
+            Entire Agreement
+          </h2>
+          <p className="text-gray-600">
+            These Conditions represent the complete and final agreement on the
+            subject matter between WGI and the Buyer. They override any prior
+            agreements, terms, or conditions (whether written or oral) that
+            existed between the parties or their affiliates.
+          </p>
+        </section>
+
+        {/* Acknowledgment */}
+        <section className="mb-8">
+          <h2 className="text-xl font-semibold text-gray-700 mb-4">
+            Acknowledgment
+          </h2>
+          <p className="text-gray-600">
+            The Buyer agrees that they are not relying on any representations
+            or promises outside of what is explicitly included in these
+            Conditions.
+          </p>
+        </section>
+
+        {/* Applicability */}
+        <section className="mb-8">
+          <h2 className="text-xl font-semibold text-gray-700 mb-4">
+            Applicability
+          </h2>
+          <p className="text-gray-600">
+            Every contract between WGI and the Buyer (or the Buyer's
+            subsidiaries) will adhere to these Conditions.
+          </p>
+        </section>
+
+        {/* Acceptance of Terms */}
+        <section className="mb-8">
+          <h2 className="text-xl font-semibold text-gray-700 mb-4">
+            Acceptance of Terms
+          </h2>
+          <p className="text-gray-600">
+            The Buyer is deemed to have accepted these Conditions through one
+            of the following actions:
+          </p>
+          <ul className="list-disc list-inside text-gray-600 mt-4">
+            <li>
+              <span className="font-semibold">i)</span> Confirming acceptance
+              via the WGI eCommerce platform.
+            </li>
+            <li>
+              <span className="font-semibold">ii)</span> Submitting a Purchase
+              Order to WGI.
+            </li>
+            <li>
+              <span className="font-semibold">iii)</span> Receiving and
+              accepting Products from WGI.
+            </li>
+          </ul>
+        </section>
+
+        {/* Footer Section */}
+        <footer className="border-t mt-8 pt-4 text-gray-500 text-sm">
+          <p>
+            These Terms and Conditions are governed by the laws of the
+            jurisdiction where WGI is headquartered. Any disputes arising under
+            these Conditions shall be resolved in the courts of the same
+            jurisdiction.
+          </p>
+        </footer>
+      </div>
+    </div>
+  );
+};
+
+export default TermsAndConditions;

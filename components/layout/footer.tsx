@@ -12,9 +12,8 @@ export   function LayoutFooter() {
 
   const legalLinks = [
     { name: 'Privacy Policy', href: '/privacy-policy' },
-    { name: 'Terms of Service', href: '/terms-of-service' },
-    { name: 'Cookie Policy', href: '/cookie-policy' },
-    { name: 'Sitemap', href: '/sitemap' },
+    { name: 'Terms of Service', href: '/terms-conditions' },
+    { name: 'Return Policy', href: '/return-policy' },
   ]
 
   const certifications = [

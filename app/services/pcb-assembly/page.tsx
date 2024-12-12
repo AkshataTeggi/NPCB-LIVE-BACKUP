@@ -7,7 +7,7 @@ export default function Component() {
     return (
         <div className="flex flex-col min-h-screen">
             {/* Hero Banner */}
-            <section className="relative w-full h-[80vh] bg-cover bg-center" style={{ backgroundImage: "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlSj37Gce_caXknDTAlJKBv0dq5-9eThkPCg&s')," }}>
+            <section className="relative w-full h-[80vh] bg-cover bg-center" style={{ backgroundImage: "url('/services/pcb-assembly.jpg')" }}>
                 <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white">
                     <h1 className="text-4xl sm:text-5xl font-bold mb-4">PCB Assembly Solutions</h1>
                     <p className="text-lg sm:text-xl mb-8 max-w-lg mx-auto">
@@ -21,6 +21,7 @@ export default function Component() {
                 </div>
             </section>
 
+            {/* Why Choose Us Section */}
             <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
                 <div className="container px-4 md:px-6">
                     <h2 className="text-2xl font-bold tracking-tighter sm:text-3xl md:text-4xl text-center mb-12">
@@ -67,6 +68,7 @@ export default function Component() {
                 </div>
             </section>
 
+            {/* Call to Action Section */}
             <section className="w-full py-12 md:py-24 lg:py-32">
                 <div className="container px-4 md:px-6">
                     <div className="flex flex-col items-center justify-center space-y-4 text-center">

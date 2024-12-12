@@ -11,8 +11,8 @@ const products = [
   { id: 2, name: "Probe Card", category: "Probe Card", image: "/product/probe-card.jpg?height=200&width=300", link: '/products/probe-card' },
   { id: 3, name: "Back Plane Board", category: "Back Plane Board", image: "/product/back-plane-board.jpg?height=200&width=300", link: '/products/back-plane-board' },
   { id: 4, name: "HDI Board ", category: "HDI Boards", image: "/product/hdi-board.jpg?height=200&width=300", link: '/products/hdi-boards' },
-  { id: 5, name: "Flex PCB", category: "Flex PCB Boards", image: "/product/flex-board.png?height=200&width=300", link: '/product/flex-boards' },
-  { id: 6, name: "RF & Microwave PCB", category: "RF & Microwave PCB Boards", image: "/product/rf-microwave.jpeg?height=200&width=300", link: '/product/rf-microwave-pcb-boards' },
+  { id: 5, name: "Flex PCB", category: "Flex PCB Boards", image: "/product/flex-board.png?height=200&width=300", link: '/products/flex-boards' },
+  { id: 6, name: "RF & Microwave PCB", category: "RF & Microwave PCB Boards", image: "/product/rf-microwave.jpeg?height=200&width=300", link: '/products/rf-microwave-pcb-boards' },
 
 ]
 
