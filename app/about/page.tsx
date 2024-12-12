@@ -1,12 +1,12 @@
-'use client'
-
+"use client"
 import { useEffect } from 'react'
 import { motion, useAnimation } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Shield, Target, Lightbulb, ChevronRight, Home, Calendar, Users, Globe, ArrowRight } from 'lucide-react'
+import { Shield,ChevronRight, Home, Calendar, Users, Globe, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link' // Import Link from next/link
 
 export default function AboutPage() {
   const controls = useAnimation()
@@ -45,66 +45,56 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
-    {/* Hero Section with Breadcrumb */}
-    <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-      <Image
-        src="/about/banner.jpg"
-        alt="PCB Manufacturing"
-        layout="fill"
-        objectFit="cover"
-        quality={100}
-      />
-      <div className=" absolute inset-0 bg-primary opacity-70">
-      <motion.header 
-        className="container bg-primary text-primary-foreground py-6 px-4"
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="container mx-auto text-center py-2">
-        <h1 className="text-xl md:text-3xl font-bold py-2">
-       
-            About us 
-          </h1>
-          <p className="text-sm md:text-md max-w-md mx-auto">
-            Explore our cutting-edge PCB products for various applications in electronics manufacturing
-          </p>
+      {/* Hero Section with Breadcrumb */}
+      <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+        <Image
+          src="/about/banner.jpg"
+          alt="PCB Manufacturing"
+          layout="fill"
+          objectFit="cover"
+          quality={100}
+        />
+        <div className=" absolute inset-0 bg-primary opacity-70">
+          <motion.header 
+            className="container bg-primary text-primary-foreground py-6 px-4"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="container mx-auto text-center py-2">
+              <h1 className="text-xl md:text-3xl font-bold py-2">
+                About us
+              </h1>
+              <p className="text-sm md:text-md max-w-md mx-auto">
+                Explore our cutting-edge PCB products for various applications in electronics manufacturing
+              </p>
+            </div>
+
+            {/* Breadcrumb */}
+            <nav className="relative z-10 flex" aria-label="Breadcrumb">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+                <li className="inline-flex items-center">
+                  <a href="/about" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
+                    <Home className="w-4 h-4 mr-2" />
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-4 h-4 text-white" />
+                    <a href="#" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">About</a>
+                  </div>
+                </li>
+              </ol>
+            </nav>
+          </motion.header>
         </div>
- 
-     
-      {/* Breadcrumb */}
-      <nav className="relative z-10 flex  " aria-label="Breadcrumb">
-        <ol className="inline-flex items-center space-x-1 md:space-x-3">
-          <li className="inline-flex items-center">
-            <a href="/about" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
-              <Home className="w-4 h-4 mr-2" />
-              Home
-            </a>
-          </li>
-          <li>
-            <div className="flex items-center">
-              <ChevronRight className="w-4 h-4 text-white" />
-              <a href="#" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">About</a>
-            </div>
-          </li>
-          {/* <li aria-current="page">
-            <div className="flex items-center">
-              <ChevronRight className="w-4 h-4 text-white" />
-              <span className="ml-1 text-sm font-medium text-gray-300 md:ml-2">Team</span>
-            </div>
-          </li> */}
-        </ol>
-      </nav>     </motion.header>
-      </div>
-    </section>
+      </section>
 
-    <div className="container mx-auto py-8 px-4 md:px-6">
-       
-
+      <div className="container mx-auto py-8 px-4 md:px-6">
         {/* About Content */}
         <motion.section
           ref={ref}
-         
           animate={controls}
           variants={fadeIn}
           className="mb-12 grid md:grid-cols-2 gap-8 items-center"
@@ -120,55 +110,25 @@ export default function AboutPage() {
               Our commitment to quality, cutting-edge solutions, and customer satisfaction has made us a trusted 
               partner for businesses worldwide, from startups to Fortune 500 companies.
             </p>
-            <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-             Our Certifications
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+            <Link href="/about/certifications"> {/* Add Link here */}
+              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                Our Certifications
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
           <div className="hidden md:block relative h-72 rounded-lg overflow-hidden shadow-xl">
-  <Image
-    src="/about/banner.jpg"
-    alt="PCB Manufacturing Process"
-    layout="fill"
-    objectFit="cover"
-  />
-</div>
+            <Image
+              src="/about/banner.jpg"
+              alt="PCB Manufacturing Process"
+              layout="fill"
+              objectFit="cover"
+            />
+          </div>
         </motion.section>
 
-       
-        {/* Vision and Mission */}
+        {/* Stats Grid */}
         <motion.section
-      ref={ref}
-      initial="hidden"
-      animate={controls}
-      variants={fadeIn}
-      className="mb-12 grid md:grid-cols-2 gap-6 sm:px-4" // Responsiveness
-    >
-      <Card className="text-primary text-center">
-        <CardContent className="p-4 sm:p-3"> 
-          <Target className="w-12 h-12 mb-3 sm:w-10 sm:h-10  mx-auto" /> 
-          <h2 className="text-xl font-bold mb-2 sm:text-lg">Our Vision</h2>
-          <p className="text-sm sm:text-xs">
-            To be the global leader in PCB manufacturing, driving innovation and
-            setting industry standards for quality and reliability.
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card className="text-primary text-center" >
-        <CardContent className="p-4 sm:p-3">
-          <Lightbulb className="w-12 h-12 mb-3 sm:w-10 sm:h-10 mx-auto" />
-          <h2 className="text-xl font-bold mb-2 sm:text-lg">Our Mission</h2>
-          <p className="text-sm sm:text-xs">
-            To deliver cutting-edge PCB solutions that empower our clients to
-            create groundbreaking technologies, while maintaining the highest
-            standards of quality and customer satisfaction.
-          </p>
-        </CardContent>
-      </Card>
-    </motion.section>
- {/* Stats Grid */}
- <motion.section
           ref={ref}
           initial="hidden"
           animate={controls}
@@ -185,8 +145,6 @@ export default function AboutPage() {
             </Card>
           ))}
         </motion.section>
-        {/* Contact and Quote */}
-    
       </div>
     </div>
   )
