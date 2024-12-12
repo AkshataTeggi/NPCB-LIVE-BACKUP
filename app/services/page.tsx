@@ -20,21 +20,21 @@ const services = [
     title: "High Volume Production",
     description: "Turnkey electronic PCB manufacturing and assembly services with complete Supply Chain Management.",
     image: "/services/high-volume-production.jpg",
-    href:"#",
+    href:"../services/high-volume-production",
   },
   {
     icon: <CircuitBoardIcon className="h-6 w-6" />,
     title: "Multilayer PCBs",
     description: "Capacity to manufacture up to 36 layer PCBs from prototypes to mass production.",
     image: "/services/multilayer-pcb.jpg",
-    href:"#",
+    href:"../services/multilayer-pcbs",
   },
   {
     icon: <CpuIcon className="h-6 w-6" />,
     title: "PCB Assembly",
     description: "'One Stop Solution' for PCB fabrication and assembly services.",
     image: "/services/pcb-assembly.jpg",
-    href:"/quick-turn-pcbs"
+    href:"../services/pcb-assembly"
   }
 ]
 const whyChooseUs = [
