@@ -7,7 +7,7 @@ export default function Component() {
     return (
         <div className="flex flex-col min-h-screen">
             {/* Hero Banner */}
-            <section className="relative w-full h-[80vh] bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHBjYiUyMGFzc2VtYmx5JTIwdGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D')" }}>
+            <section className="relative w-full h-[80vh] bg-cover bg-center" style={{ backgroundImage: "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlSj37Gce_caXknDTAlJKBv0dq5-9eThkPCg&s')," }}>
                 <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white">
                     <h1 className="text-4xl sm:text-5xl font-bold mb-4">PCB Assembly Solutions</h1>
                     <p className="text-lg sm:text-xl mb-8 max-w-lg mx-auto">
