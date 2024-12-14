@@ -27,8 +27,8 @@ interface RFQ {
   layers?: number;
   leadTime?: string;
   status?: 'Pending' | 'Approved' | 'Rejected';
-  specifications?: Specification[];
-  uploadedFiles?: UploadedFile[];
+ 
+  
   [key: string]: any;
 }
 
@@ -49,15 +49,22 @@ export default function Component() {
   const [error, setError] = useState<string | null>(null)
   const [rfq, setRfq] = useState<RFQ>({
     status: 'Pending',
-    specifications: [],
-    uploadedFiles: [],
+    layers: 2,
+    quantity: 1,
+    name:"",
+   
+ 
   })
   const [gerberFile, setGerberFile] = useState<File | null>(null);
   const [additionalFile, setAdditionalFile] = useState<File | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setRfq(prev => ({ ...prev, [name]: value }));
+    if (name === 'layers' || name === 'quantity') {
+      setRfq(prev => ({ ...prev, [name]: Number(value) }));
+    } else {
+      setRfq(prev => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = async () => {
@@ -104,7 +111,7 @@ export default function Component() {
       
       setRfq(prev => ({
         ...prev,
-        uploadedFiles: [...(prev.uploadedFiles || []), uploadedFile],
+      
       }));
     }
   };
