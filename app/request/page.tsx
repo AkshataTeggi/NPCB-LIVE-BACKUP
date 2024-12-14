@@ -374,7 +374,7 @@ export default function Component() {
                   transition={{ duration: 0.5, delay: 0.6 }}
                   className="text-gray-600 mt-2 text-center"
                 >
-                  Thank you for your request. We'll get back to you shortly.
+                  Thank you for your request. We&apos;ll get back to you shortly.
                 </motion.p>
               </motion.div>
             )}
