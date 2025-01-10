@@ -51,7 +51,7 @@ export default function Component() {
                 <div className="flex items-center">
                   <ChevronRight className="w-4 h-4 text-white" />
                   <a
-                    href="#"
+                    href="/products"
                     className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                   >
                   
