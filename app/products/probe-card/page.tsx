@@ -13,13 +13,13 @@ export default function Component() {
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-      <Image
-        src="/about/banner.jpg"
-        alt="PCB Manufacturing"
-        layout="fill"
-        objectFit="cover"
-        quality={100}
-      />
+        <Image
+          src="/about/banner.jpg"
+          alt="PCB Manufacturing"
+          layout="fill"
+          objectFit="cover"
+          quality={100}
+        />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
             className="container bg-primary text-primary-foreground py-8 px-4"
@@ -36,37 +36,28 @@ export default function Component() {
               </p>
             </div>
             {/* Breadcrumb */}
-            <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+            <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb ">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-4">
                 <li className="inline-flex items-center">
-                  <a
-                    href="/"
-                    className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                  >
+                  <Link href="/" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
                     <Home className="w-4 h-4 mr-2" />
                     Home
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <a
-                      href="/products"
-                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                    >
+                    <Link href="/products" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">
                       Products
-                    </a>
+                    </Link>
                   </div>
                 </li>
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <a
-                      href="#"
-                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                    >
+                    <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">
                       PCB Probe Card
-                    </a>
+                    </span>
                   </div>
                 </li>
               </ol>

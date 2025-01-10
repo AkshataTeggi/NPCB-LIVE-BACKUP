@@ -1,15 +1,15 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Laptop, Zap, Clock, Shield } from "lucide-react"
+import { Laptop, Zap, Clock, Shield, ChevronRight, Home } from "lucide-react"
 import Link from "next/link"
 
 export default function Component() {
     return (
         <div className="flex flex-col min-h-screen">
             {/* Hero Banner */}
-            <section className="relative w-full h-[80vh] bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1505424297051-c3ad50b055ae?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGNifGVufDB8fDB8fHww')" }}>
+            <section className="relative w-full h-[50vh] bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1505424297051-c3ad50b055ae?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGNifGVufDB8fDB8fHww')" }}>
                 <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white">
-                    <h1 className="text-4xl sm:text-5xl font-bold mb-4">Multilayer PCB Manufacturing Solutions</h1>
+                    <h1 className="text-4xl sm:text-5xl font-bold mb-4 mt-5">Multilayer PCB Manufacturing Solutions</h1>
                     <p className="text-lg sm:text-xl mb-8 max-w-lg mx-auto">
                         Specializing in high-precision multilayer PCB production to meet the needs of complex electronic designs. Reliable, cost-effective, and scalable manufacturing for your projects.
                     </p>
@@ -18,6 +18,33 @@ export default function Component() {
                             <Button>Request a Quote</Button>
                         </Link>
                     </div>
+                    {/* Breadcrumb */}
+                    <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb ">
+                        <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-4">
+                            <li className="inline-flex items-center">
+                                <Link href="/" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
+                                    <Home className="w-4 h-4 mr-2" />
+                                    Home
+                                </Link>
+                            </li>
+                            <li>
+                                <div className="flex items-center">
+                                    <ChevronRight className="w-4 h-4 text-white" />
+                                    <Link href="/services" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">
+                                        Services
+                                    </Link>
+                                </div>
+                            </li>
+                            <li>
+                                <div className="flex items-center">
+                                    <ChevronRight className="w-4 h-4 text-white" />
+                                    <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">
+                                        Quick-Turn PCB
+                                    </span>
+                                </div>
+                            </li>
+                        </ol>
+                    </nav>
                 </div>
             </section>
 

@@ -35,38 +35,29 @@ export default function Component() {
                 Advanced PCB technology for compact, high-performance electronics
               </p>
             </div>
-            {/* Breadcrumb */}
-            <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+             {/* Breadcrumb */}
+             <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb ">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-4">
                 <li className="inline-flex items-center">
-                  <a
-                    href="/"
-                    className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                  >
+                  <Link href="/" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
                     <Home className="w-4 h-4 mr-2" />
                     Home
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <a
-                      href="/products"
-                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                    >
+                    <Link href="/products" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">
                       Products
-                    </a>
+                    </Link>
                   </div>
                 </li>
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <a
-                      href="#"
-                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                    >
-                      HDI Boards
-                    </a>
+                    <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">
+                      High Density Interconnect Boards
+                    </span>
                   </div>
                 </li>
               </ol>
