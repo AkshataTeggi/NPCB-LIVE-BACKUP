@@ -66,6 +66,7 @@ export default function RFQWizard() {
   const [additionalFile, setAdditionalFile] = useState<File | null>(null);
   const [uploadProgress, setUploadProgress] = useState<{ [key: string]: number }>({});
   const [submissionProgress, setSubmissionProgress] = useState(0);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -168,7 +169,7 @@ export default function RFQWizard() {
     }
 
     setIsSubmitting(true);
-    setError(null);
+    setErrorMessage(null);
 
     try {
       // Upload files
@@ -214,7 +215,7 @@ export default function RFQWizard() {
       setIsSubmitted(true);
     } catch (error) {
       console.error('Error submitting RFQ:', error);
-      setError('An unexpected error occurred. Please try again.');
+      setErrorMessage('An error occurred while submitting your request. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -568,6 +569,21 @@ export default function RFQWizard() {
                         <ArrowLeft className="mr-2 h-4 w-4" /> Previous
                       </Button>
                     )}
+                    {errorMessage && (
+                      <div className="text-red-500 mb-4">
+                        {errorMessage}
+                        <Button
+                          onClick={() => {
+                            setErrorMessage(null);
+                            setIsSubmitting(false);
+                          }}
+                          className="ml-4"
+                          variant="outline"
+                        >
+                          Try Again
+                        </Button>
+                      </div>
+                    )}
                     {step < 4 ? (
                       <Button onClick={handleNext} className="ml-auto">
                         Next <ArrowRight className="ml-2 h-4 w-4" />
@@ -576,7 +592,7 @@ export default function RFQWizard() {
                       <Button
                         onClick={handleSubmit}
                         className="ml-auto"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || !!errorMessage}
                       >
                         {isSubmitting ? (
                           <>

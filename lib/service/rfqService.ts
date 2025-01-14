@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://35.166.254.199:3000';
+const API_BASE_URL = 'https://server.networkpcb.com';
 
 export interface FileUploadResponse {
     url: string;
