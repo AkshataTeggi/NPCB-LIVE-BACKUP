@@ -111,7 +111,7 @@ export default function Component() {
                 </Button>
               </div>
               <p className="text-gray-600 mb-6">
-                Flashline EMS is a premier producer and supplier of bespoke PCB fabrication and prototype services. With our diverse team of professionals and extensive experience, we provide comprehensive PCB assembly and layout services to a global customer base. Our full-service PCB fabrication guarantees everything from product layout to production, warehousing, and shipping, resulting in a high customer retention rate.
+              Flashline EMS is a premier producer and supplier of bespoke PCB fabrication and prototype services. With a diverse team of professionals and extensive experience, we provide comprehensive PCB assembly and layout services to a global customer base. Our full-service PCB fabrication encompasses everything from product layout to production, warehousing, and shipping, resulting in a high customer retention rate.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
@@ -120,7 +120,7 @@ export default function Component() {
                     Expert PCB Design
                   </h3>
                   <p className="text-sm text-gray-600 mb-4">
-                  Flashline EMS is an one stop solution for all electronic product development and manufacturing needs .Our engineers deliver PCB and electromechanical designs that meet the toughest industry standards.
+                  Flashline EMS is a one-stop solution for all electronic product development and manufacturing needs. Our engineers deliver PCB and electromechanical designs that meet the most stringent industry standards.
                   </p>
                  
                 </div>
@@ -130,7 +130,7 @@ export default function Component() {
                     Advanced Fabrication
                   </h3>
                   <p className="text-sm text-gray-600 mb-4">
-                    Up to 60 layer HDI board and expert in Rigid-flex PCBs. We handle both production and prototype orders offshore or within the USA.
+                  We specialize in up to 60-layer HDI boards and Rigid-flex PCBs. Whether for production or prototype orders, we manage projects efficiently both offshore and within the USA.
                   </p>
                  
                 </div>
@@ -140,7 +140,7 @@ export default function Component() {
                     Full-Service Solutions
                   </h3>
                   <p className="text-sm text-gray-600 mb-4">
-                    From PCB assembly to warehousing and shipping, we offer end-to-end solutions with rigorous quality checks and quick turnaround times.
+                    From PCB assembly to warehousing and shipping, we offer end-to-end solutions backed by rigorous quality checks and quick turnaround times.
                   </p>
                
                 </div>

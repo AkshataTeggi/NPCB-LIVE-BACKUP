@@ -128,7 +128,10 @@ export default function Component() {
             <Card>
               <CardContent className="p-6">
                 <p className="text-lg leading-relaxed">
-                  Flex PCB Boards, also known as flexible printed circuits, are innovative solutions that offer unique advantages over traditional rigid PCBs. These boards are designed to bend, fold, and conform to various shapes, making them ideal for applications where space is limited or where the circuit needs to flex during use. Our Flex PCB Boards combine high performance with flexibility, allowing for creative design solutions in a wide range of electronic devices and industries.
+                  Flex PCB Boards, also known as flexible printed circuits, are innovative solutions that offer unique advantages over traditional 
+                  rigid PCBs. These boards are designed to bend, fold, and conform to various shapes, making them ideal for applications where 
+                  space is limited or where the circuit needs to flex during use. Our Flex PCB Boards combine high performance with flexibility, 
+                  allowing for creative design solutions in a wide range of electronic devices and industries.
                 </p>
               </CardContent>
             </Card>

@@ -128,7 +128,10 @@ export default function Component() {
             <Card>
               <CardContent className="p-6">
                 <p className="text-lg leading-relaxed">
-                  RF & Microwave PCB Boards are specialized printed circuit boards designed to handle high-frequency signals with minimal loss and interference. These boards are crucial components in advanced communication systems, radar equipment, and other high-frequency applications. Our RF & Microwave PCBs are engineered using premium materials and advanced manufacturing techniques to ensure optimal performance in demanding high-frequency environments.
+                  RF & Microwave PCB Boards are specialized printed circuit boards designed to handle high-frequency 
+                  signals with minimal loss and interference. These boards are crucial components in advanced communication 
+                  systems, radar equipment, and other high-frequency applications. Our RF & Microwave PCBs are engineered using 
+                  premium materials and advanced manufacturing techniques to ensure optimal performance in demanding high-frequency environments.
                 </p>
               </CardContent>
             </Card>

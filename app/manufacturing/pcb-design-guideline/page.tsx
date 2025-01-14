@@ -21,7 +21,7 @@ export default function Component() {
       title: "Board Constraint PCB Design Guidelines",
       icon: <Cpu className="w-6 h-6" />,
       content:
-        "These guidelines are associated with the constraints of the overall board - size, shape, and some of the factors that affect the overall design or concept of the PCB.",
+        "These guidelines are associated with the constraints of the overall board , such as size, shape, and some of the factors that affect the overall design or concept of the PCB.",
       items: [
         "Choose reference points that suit the manufacturing process",
         "Allow adequate board area for the circuit",
