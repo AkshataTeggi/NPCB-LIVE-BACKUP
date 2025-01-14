@@ -124,51 +124,57 @@
 //     }
 
 //     // Validate files
-//     if (!gerberFile) {
-//       newFormErrors.gerberFile = "Gerber file is required.";
-//       valid = false;
-//     } else {
-//       const validFileTypes = ['application/zip', 'application/x-tar', 'application/gzip'];
-//       if (!validFileTypes.includes(gerberFile.type)) {
-//         newFormErrors.gerberFile = "Invalid file type for Gerber files. Allowed types: .zip, .tar, .gz";
-//         valid = false;
-//       }
-//       const maxSize = 10 * 1024 * 1024; // 10 MB
-//       if (gerberFile.size > maxSize) {
-//         newFormErrors.gerberFile = "Gerber file size exceeds 10MB limit.";
-//         valid = false;
-//       }
-//     }
+//     // Validate files
+// const maxGerberFileSize = 50 * 1024 * 1024; // 50 MB
+// const maxAdditionalFileSize = 50 * 1024 * 1024; // 50 MB
 
-//     if (!additionalFile) {
-//       newFormErrors.additionalFile = "Additional file is required.";
-//       valid = false;
-//     } else {
-//       const validFileTypes = ['application/pdf', 'image/png', 'image/jpeg', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-//       if (!validFileTypes.includes(additionalFile.type)) {
-//         newFormErrors.additionalFile = "Invalid file type for Additional files. Allowed types: PDF, PNG, JPEG, DOC, DOCX";
-//         valid = false;
-//       }
-//       const maxSize = 5 * 1024 * 1024; // 5 MB
-//       if (additionalFile.size > maxSize) {
-//         newFormErrors.additionalFile = "Additional file size exceeds 5MB limit.";
-//         valid = false;
-//       }
-//     }
+// // Gerber file validation
+// if (!gerberFile) {
+//   newFormErrors.gerberFile = "Gerber file is required.";
+//   valid = false;
+// } else if (gerberFile.size > maxGerberFileSize) {
+//   newFormErrors.gerberFile = "Gerber file size exceeds 50MB limit.";
+//   valid = false;
+// }
+
+// // Additional file validation
+// if (!additionalFile) {
+//   newFormErrors.additionalFile = "Additional file is required.";
+//   valid = false;
+// } else if (additionalFile.size > maxAdditionalFileSize) {
+//   newFormErrors.additionalFile = "Additional file size exceeds 50MB limit.";
+//   valid = false;
+// }
 
 //     setFormErrors(newFormErrors);
 //     return valid;
 //   };
 
 
+//   const fetchStoredData = async () => {
+//     try {
+//       const response = await fetch('http://35.166.254.199:3000/rfq/public'); // Use the same base URL for GET request
+  
+//       if (!response.ok) {
+//         const errorText = await response.text();
+//         console.error('Error response from API:', errorText);
+//         return;
+//       }
+  
+//       const data = await response.json(); // Parse the response JSON
+//       console.log('Stored data:', data); // Display the data in the console
+//     } catch (error) {
+//       console.error('Error fetching stored data:', error);
+//     }
+//   };
+  
 
 //   const handleSubmit = async () => {
 //     if (!validateForm()) return;
 //     setIsSubmitting(true);
 //     setError(null);
-//     console.log("Collected Form Data:", rfq); // Log the form data
-
-//     // Collect files information if available
+//     console.log("Collected Form Data:", rfq);
+  
 //     const filesData = {
 //       gerber: gerberFile ? {
 //         name: gerberFile.name,
@@ -181,28 +187,31 @@
 //         type: additionalFile.type,
 //       } : null
 //     };
-//     console.log("Collected Form Data:", rfq);
 //     console.log("Uploaded Files:", filesData);
-
+  
 //     try {
-//       const response = await fetch('/api/submit-rfq', {
+//       const response = await fetch('http://35.166.254.199:3000/rfq/public', {
 //         method: 'POST',
 //         headers: {
 //           'Content-Type': 'application/json',
 //         },
-//         body: JSON.stringify({ ...rfq, files: filesData }), // Sending form data along with files
+//         body: JSON.stringify({ ...rfq, files: filesData }),
 //       });
-
+  
+//       // Check if the response is okay (status 200–299)
 //       if (!response.ok) {
 //         const errorText = await response.text();
 //         console.error('Error response from API:', errorText);
 //         setError('Failed to submit RFQ');
 //         return;
 //       }
-
+  
+//       // Parse the response body if it's in JSON format
 //       const data = await response.json();
+//       console.log('Form submitted successfully:', data);  // Log the response data
+  
+//       // Optionally, update the UI based on the response (e.g., mark form as submitted)
 //       setIsSubmitted(true);
-//       console.log('Form submitted successfully:', data);
 //     } catch (error) {
 //       console.error('Error submitting RFQ:', error);
 //       setError('An unexpected error occurred. Please try again.');
@@ -210,6 +219,13 @@
 //       setIsSubmitting(false);
 //     }
 //   };
+  
+  
+  
+  
+  
+  
+
 
 //   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>, fileType: 'gerber' | 'additional') => {
 //     const file = event.target.files?.[0];
@@ -468,6 +484,17 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 'use client'
 
 import { Phone, Mail, CheckCircle, Info } from 'lucide-react'
@@ -638,28 +665,63 @@ if (!additionalFile) {
   };
   
 
+  
+
   const handleSubmit = async () => {
+    // Validate the form before submitting
     if (!validateForm()) return;
+  
+    // Indicate that submission is in progress
     setIsSubmitting(true);
     setError(null);
     console.log("Collected Form Data:", rfq);
   
-    const filesData = {
-      gerber: gerberFile ? {
-        name: gerberFile.name,
-        size: gerberFile.size,
-        type: gerberFile.type,
-      } : null,
-      additional: additionalFile ? {
-        name: additionalFile.name,
-        size: additionalFile.size,
-        type: additionalFile.type,
-      } : null
-    };
-    console.log("Uploaded Files:", filesData);
+    // Prepare form data for the upload API
+    const formData = new FormData();
+    if (gerberFile) {
+      formData.append('file', gerberFile);  // Append Gerber file to form data
+    }
+    if (additionalFile) {
+      formData.append('file', additionalFile);  // Append Additional file to form data
+    }
   
     try {
-      const response = await fetch('http://35.166.254.199:3000/rfq/public', {
+      // First, upload files to the upload API
+      const uploadResponse = await fetch('http://35.166.254.199:3000/upload', {
+        method: 'POST',
+        body: formData,  // Send the form data (multipart/form-data)
+      });
+  
+      // Check if the file upload was successful
+      if (!uploadResponse.ok) {
+        const uploadErrorText = await uploadResponse.text();
+        console.error('Error uploading files:', uploadErrorText);
+        setError('Failed to upload files');
+        return;
+      }
+  
+      // Parse the response from the upload API (you can log it if needed)
+      const uploadData = await uploadResponse.json();
+      console.log('Files uploaded successfully:', uploadData);
+  
+      // Now proceed to submit the RFQ data
+      const filesData = {
+        gerber: gerberFile ? {
+          name: gerberFile.name,
+          size: gerberFile.size,
+          type: gerberFile.type,
+        } : null,
+        additional: additionalFile ? {
+          name: additionalFile.name,
+          size: additionalFile.size,
+          type: additionalFile.type,
+        } : null
+      };
+  
+      console.log("Uploaded Files:", filesData);
+  
+      // Submit RFQ data to the rfq/public API
+      const rfqResponse = await fetch('http://35.166.254.199:3000/rfq/public', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -667,24 +729,26 @@ if (!additionalFile) {
         body: JSON.stringify({ ...rfq, files: filesData }),
       });
   
-      // Check if the response is okay (status 200–299)
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error('Error response from API:', errorText);
+      // Check if the RFQ submission is successful
+      if (!rfqResponse.ok) {
+        const rfqErrorText = await rfqResponse.text();
+        console.error('Error response from RFQ API:', rfqErrorText);
         setError('Failed to submit RFQ');
         return;
       }
   
-      // Parse the response body if it's in JSON format
-      const data = await response.json();
-      console.log('Form submitted successfully:', data);  // Log the response data
+      // Parse the response from the RFQ API
+      const rfqData = await rfqResponse.json();
+      console.log('RFQ submitted successfully:', rfqData);
   
-      // Optionally, update the UI based on the response (e.g., mark form as submitted)
+      // Optionally, update UI to indicate that the RFQ was successfully submitted
       setIsSubmitted(true);
     } catch (error) {
+      // Catch any errors during the entire submission process
       console.error('Error submitting RFQ:', error);
       setError('An unexpected error occurred. Please try again.');
     } finally {
+      // Reset the submitting state
       setIsSubmitting(false);
     }
   };
