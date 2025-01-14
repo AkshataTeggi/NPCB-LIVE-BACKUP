@@ -1,6 +1,7 @@
+
 'use client'
 
-import { Phone, Mail, Cpu, Clock, Shield, CircuitBoard, Info, CheckCircle } from 'lucide-react'
+import { Phone, Mail, CheckCircle, Info } from 'lucide-react'
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
@@ -11,14 +12,13 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Separator } from "@/components/ui/separator"
 import { Label } from "@/components/ui/label"
-import { Checkbox } from "@/components/ui/checkbox"
 
 interface RFQ {
   id?: string;
   title?: string;
   name?: string;
   company?: string;
-  mobile?: number;
+  mobile?: string;
   email?: string;
   address?: string;
   description?: string;
@@ -27,14 +27,7 @@ interface RFQ {
   layers?: number;
   leadTime?: string;
   status?: 'Pending' | 'Approved' | 'Rejected';
- 
-  
   [key: string]: any;
-}
-
-interface Specification {
-  name: string;
-  value: string;
 }
 
 interface UploadedFile {
@@ -47,45 +40,169 @@ export default function Component() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [formErrors, setFormErrors] = useState<{
+    [key: string]: string;
+  }>({});
   const [rfq, setRfq] = useState<RFQ>({
     status: 'Pending',
     layers: 2,
     quantity: 1,
-    name:"",
-   
- 
+    name: "",
+    email: "",
+    company: "",
+    mobile: "",
+    address: "",
+    description: "",
+    specification: "",
+    leadTime: ""
   })
   const [gerberFile, setGerberFile] = useState<File | null>(null);
   const [additionalFile, setAdditionalFile] = useState<File | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    if (name === 'layers' || name === 'quantity') {
-      setRfq(prev => ({ ...prev, [name]: Number(value) }));
-    } else {
-      setRfq(prev => ({ ...prev, [name]: value }));
-    }
+    setRfq(prev => ({ ...prev, [name]: value }));
   };
 
+
+  const validateForm = (): boolean => {
+    let valid = true;
+    const newFormErrors: { [key: string]: string } = {};
+
+    // Check required fields
+    if (!rfq.title) {
+      newFormErrors.title = "Title is required.";
+      valid = false;
+    }
+    if (!rfq.name) {
+      newFormErrors.name = "Name is required.";
+      valid = false;
+    }
+    if (!rfq.email) {
+      newFormErrors.email = "Email is required.";
+      valid = false;
+    } else {
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(rfq.email)) {
+        newFormErrors.email = "Please enter a valid email address.";
+        valid = false;
+      }
+    }
+    if (!rfq.company) {
+      newFormErrors.company = "Company is required.";
+      valid = false;
+    }
+    if (!rfq.mobile) {
+      newFormErrors.mobile = "Mobile number is required.";
+      valid = false;
+    } else {
+      const mobileRegex = /^[0-9]{10}$/;
+      if (!mobileRegex.test(rfq.mobile)) {
+        newFormErrors.mobile = "Please enter a valid mobile number.";
+        valid = false;
+      }
+    }
+    if (!rfq.address) {
+      newFormErrors.address = "Address is required.";
+      valid = false;
+    }
+    if (!rfq.description) {
+      newFormErrors.description = "Description is required.";
+      valid = false;
+    }
+    if (!rfq.specification) {
+      newFormErrors.specification = "Specification is required.";
+      valid = false;
+    }
+    if (!rfq.quantity) {
+      newFormErrors.quantity = "Quantity is required.";
+      valid = false;
+    }
+    if (!rfq.leadTime) {
+      newFormErrors.leadTime = "Lead time is required.";
+      valid = false;
+    }
+
+    // Validate files
+    if (!gerberFile) {
+      newFormErrors.gerberFile = "Gerber file is required.";
+      valid = false;
+    } else {
+      const validFileTypes = ['application/zip', 'application/x-tar', 'application/gzip'];
+      if (!validFileTypes.includes(gerberFile.type)) {
+        newFormErrors.gerberFile = "Invalid file type for Gerber files. Allowed types: .zip, .tar, .gz";
+        valid = false;
+      }
+      const maxSize = 10 * 1024 * 1024; // 10 MB
+      if (gerberFile.size > maxSize) {
+        newFormErrors.gerberFile = "Gerber file size exceeds 10MB limit.";
+        valid = false;
+      }
+    }
+
+    if (!additionalFile) {
+      newFormErrors.additionalFile = "Additional file is required.";
+      valid = false;
+    } else {
+      const validFileTypes = ['application/pdf', 'image/png', 'image/jpeg', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      if (!validFileTypes.includes(additionalFile.type)) {
+        newFormErrors.additionalFile = "Invalid file type for Additional files. Allowed types: PDF, PNG, JPEG, DOC, DOCX";
+        valid = false;
+      }
+      const maxSize = 5 * 1024 * 1024; // 5 MB
+      if (additionalFile.size > maxSize) {
+        newFormErrors.additionalFile = "Additional file size exceeds 5MB limit.";
+        valid = false;
+      }
+    }
+
+    setFormErrors(newFormErrors);
+    return valid;
+  };
+
+
+
   const handleSubmit = async () => {
+    if (!validateForm()) return;
     setIsSubmitting(true);
     setError(null);
+    console.log("Collected Form Data:", rfq); // Log the form data
+
+    // Collect files information if available
+    const filesData = {
+      gerber: gerberFile ? {
+        name: gerberFile.name,
+        size: gerberFile.size,
+        type: gerberFile.type,
+      } : null,
+      additional: additionalFile ? {
+        name: additionalFile.name,
+        size: additionalFile.size,
+        type: additionalFile.type,
+      } : null
+    };
+    console.log("Collected Form Data:", rfq);
+    console.log("Uploaded Files:", filesData);
+
     try {
       const response = await fetch('/api/submit-rfq', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(rfq),
+        body: JSON.stringify({ ...rfq, files: filesData }), // Sending form data along with files
       });
 
-      const data = await response.json();
-
-      if (response.ok) {
-        setIsSubmitted(true);
-      } else {
-        setError(data.message || 'Failed to submit RFQ');
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Error response from API:', errorText);
+        setError('Failed to submit RFQ');
+        return;
       }
+
+      const data = await response.json();
+      setIsSubmitted(true);
+      console.log('Form submitted successfully:', data);
     } catch (error) {
       console.error('Error submitting RFQ:', error);
       setError('An unexpected error occurred. Please try again.');
@@ -102,17 +219,6 @@ export default function Component() {
       } else {
         setAdditionalFile(file);
       }
-      
-      const uploadedFile: UploadedFile = {
-        name: file.name,
-        size: file.size,
-        type: file.type,
-      };
-      
-      setRfq(prev => ({
-        ...prev,
-      
-      }));
     }
   };
 
@@ -161,26 +267,32 @@ export default function Component() {
                             <div className="grid gap-2">
                               <Label htmlFor="title">Title</Label>
                               <Input id="title" name="title" placeholder="Enter RFQ title" onChange={handleInputChange} />
+                              {formErrors.title && <p className="text-red-500 text-xs">{formErrors.title}</p>}
                             </div>
                             <div className="grid gap-2">
                               <Label htmlFor="name">Name</Label>
                               <Input id="name" name="name" placeholder="Enter your name" onChange={handleInputChange} />
+                              {formErrors.name && <p className="text-red-500 text-xs">{formErrors.name}</p>}
                             </div>
                             <div className="grid gap-2">
                               <Label htmlFor="email">Email</Label>
                               <Input id="email" name="email" type="email" placeholder="Enter your email" onChange={handleInputChange} />
+                              {formErrors.email && <p className="text-red-500 text-xs">{formErrors.email}</p>}
                             </div>
                             <div className="grid gap-2">
                               <Label htmlFor="company">Company</Label>
                               <Input id="company" name="company" placeholder="Enter your company name" onChange={handleInputChange} />
+                              {formErrors.company && <p className="text-red-500 text-xs">{formErrors.company}</p>}
                             </div>
                             <div className="grid gap-2">
                               <Label htmlFor="mobile">Mobile</Label>
                               <Input id="mobile" name="mobile" type="tel" placeholder="Enter your mobile number" onChange={handleInputChange} />
+                              {formErrors.mobile && <p className="text-red-500 text-xs">{formErrors.mobile}</p>}
                             </div>
                             <div className="grid gap-2">
                               <Label htmlFor="address">Address</Label>
                               <Input id="address" name="address" placeholder="Enter your address" onChange={handleInputChange} />
+                              {formErrors.address && <p className="text-red-500 text-xs">{formErrors.address}</p>}
                             </div>
                           </div>
                         </div>
@@ -224,10 +336,6 @@ export default function Component() {
                               <Input id="quantity" name="quantity" type="number" placeholder="Enter quantity" onChange={handleInputChange} />
                             </div>
                             <div className="grid gap-2">
-                              <Label htmlFor="layers">Layers</Label>
-                              <Input id="layers" name="layers" type="number" placeholder="Enter number of layers" onChange={handleInputChange} />
-                            </div>
-                            <div className="grid gap-2">
                               <Label htmlFor="leadTime">Lead Time</Label>
                               <Input id="leadTime" name="leadTime" placeholder="Enter lead time" onChange={handleInputChange} />
                             </div>
@@ -237,7 +345,9 @@ export default function Component() {
                     </Card>
                   </motion.div>
 
-                  <motion.div
+
+
+                      <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: 0.8 }}
@@ -269,6 +379,7 @@ export default function Component() {
                                 <span className="text-sm text-muted-foreground border border-gray-200 py-1 w-64">
                                   {gerberFile ? gerberFile.name : "No file chosen"}
                                 </span>
+                                {formErrors.gerberFile && <p className="text-red-500 text-xs">{formErrors.gerberFile}</p>}
                               </div>
                               {gerberFile && (
                                 <p className="text-xs md:text-sm text-muted-foreground mt-2">
@@ -296,6 +407,7 @@ export default function Component() {
                                 <span className="text-sm text-muted-foreground border border-gray-200 py-1 w-64">
                                   {additionalFile ? additionalFile.name : "No file chosen"}
                                 </span>
+                                {formErrors.additionalFile && <p className="text-red-500 text-xs">{formErrors.additionalFile}</p>}
                               </div>
                               {additionalFile && (
                                 <p className="text-xs md:text-sm text-muted-foreground mt-2">
@@ -313,75 +425,34 @@ export default function Component() {
                     </Card>
                   </motion.div>
 
-                  {error && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4"
-                      role="alert"
-                    >
-                      <strong className="font-bold">Error: </strong>
-                      <span className="block sm:inline">{error}</span>
-                    </motion.div>
-                  )}
-
-                  {/* Submit Button */}
-                  <div className="flex items-center justify-center bg-black w-36 py-2 ml-auto mr-4 rounded-lg mb-[30px]">
+                  <div className="grid gap-4 md:flex md:justify-between md:flex-row mt-6 mb-4 ">
                     <button
                       type="button"
                       onClick={handleSubmit}
+                      className="bg-gray-500 hover:bg-black text-white py-2 px-4 rounded-md ml-[1200px]"
                       disabled={isSubmitting}
-                      className="bg-black text-white rounded-md px-4 py-2 flex items-center justify-center"
                     >
-                      {isSubmitting ? (
-                        <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                          className="w-5 h-5 border-t-2 border-white rounded-full"
-                        />
-                      ) : (
-                        "Submit"
-                      )}
+                      {isSubmitting ? 'Submitting...' : 'Submit RFQ'}
                     </button>
                   </div>
                 </div>
               </motion.div>
             ) : (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="flex flex-col items-center justify-center py-16"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
               >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  <CheckCircle className="w-16 h-16 text-green-500" />
-                </motion.div>
-                <motion.h2
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  className="text-2xl font-bold mt-4"
-                >
-                  Request Submitted Successfully!
-                </motion.h2>
-                <motion.p
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 0.6 }}
-                  className="text-gray-600 mt-2 text-center"
-                >
-                  Thank you for your request. We&apos;ll get back to you shortly.
-                </motion.p>
+                <div className="p-6 text-center">
+                  <CheckCircle className="h-12 w-12 text-green-500 mx-auto" />
+                  <h3 className="mt-4 text-lg font-semibold">RFQ Submitted Successfully!</h3>
+                  <p>Your request has been submitted. We will get back to you shortly.</p>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
         </section>
       </div>
     </div>
-  )
+  );
 }
-
