@@ -188,14 +188,14 @@ export function LayoutHeader() {
             >
               <Camera className="mr-2 h-5 w-5" aria-hidden="true" />
             </Link>
-            <div className="border-l border-gray-400 h-6" aria-hidden="true" />
+            {/* <div className="border-l border-gray-400 h-6" aria-hidden="true" />
             <Link
               href="#"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
             >
               <User className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Login</span>
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>
