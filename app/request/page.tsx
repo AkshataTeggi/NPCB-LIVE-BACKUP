@@ -1,7 +1,6 @@
 
 
 
-
 // 'use client'
 
 // import { Phone, Mail, CheckCircle, Info } from 'lucide-react'
@@ -1206,4 +1205,5 @@ export default function Component() {
       </div>
     </div>
   );
+
 }

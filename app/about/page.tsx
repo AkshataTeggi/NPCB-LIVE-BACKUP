@@ -1,4 +1,3 @@
-// app/about/page.tsx
 'use client'
 
 import React from 'react'
@@ -21,7 +20,7 @@ const AboutOverview = () => {
         >
           <h2 className="text-2xl font-semibold text-black mb-4">Our Journey</h2>
           <p className="text-gray-600 mb-4">
-            Explore the history of our company, the challenges we've overcome, and the milestones we've reached.
+            Explore the history of our company, the challenges we&apos;ve overcome, and the milestones we&apos;ve reached.
           </p>
           <Link
             href="/about/our-journey"

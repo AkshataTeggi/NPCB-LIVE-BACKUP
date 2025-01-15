@@ -1,4 +1,2 @@
 
-EE
-eee
-ee
+Added new Quote ew fiel
