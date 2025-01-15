@@ -679,10 +679,10 @@ if (!additionalFile) {
     // Prepare form data for the upload API
     const formData = new FormData();
     if (gerberFile) {
-      formData.append('file', gerberFile);  // Append Gerber file to form data
+      formData.append('file', gerberFile);  // Use a unique key for Gerber file
     }
     if (additionalFile) {
-      formData.append('file', additionalFile);  // Append Additional file to form data
+      formData.append('file', additionalFile);  // Use a unique key for Additional file
     }
   
     try {
@@ -701,10 +701,16 @@ if (!additionalFile) {
       }
   
       // Parse the response from the upload API (you can log it if needed)
-      const uploadData = await uploadResponse.json();
-      console.log('Files uploaded successfully:', uploadData);
+      const uploadData = await uploadResponse.json().catch(() => null);
+      if (uploadData) {
+        console.log('Files uploaded successfully:', uploadData);
+      } else {
+        console.error('Failed to parse upload response as JSON');
+        setError('Failed to upload files');
+        return;
+      }
   
-      // Now proceed to submit the RFQ data
+      // Prepare file metadata for RFQ submission
       const filesData = {
         gerber: gerberFile ? {
           name: gerberFile.name,
@@ -715,7 +721,7 @@ if (!additionalFile) {
           name: additionalFile.name,
           size: additionalFile.size,
           type: additionalFile.type,
-        } : null
+        } : null,
       };
   
       console.log("Uploaded Files:", filesData);
@@ -752,8 +758,6 @@ if (!additionalFile) {
       setIsSubmitting(false);
     }
   };
-  
-  
   
   
   
