@@ -103,7 +103,6 @@ export default function DynamicContactPage() {
               </div>
               <div>
                 <h2 className="text-xl font-semibold mb-2">Phone</h2>
-                <p>Sales: (408) 943-8760</p>
                 <p>Support: (408) 943-8760</p>
               </div>
             </div>

@@ -225,7 +225,7 @@ export default function Component() {
                       href="#"
                       className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                     >
-                      Services
+                      Board Production
                     </a>
                   </div>
                 </li>
@@ -276,3 +276,165 @@ export default function Component() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// "use client";
+// import { useEffect, useRef, useState } from "react";
+// import { motion } from "framer-motion";
+
+// import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+// import Image from "next/image";
+// import {
+//   ChevronRight,
+//   Home,
+// } from "lucide-react";
+
+// const steps = [
+//   // Your existing steps data
+// ];
+
+// export default function Component() {
+//   const targetRef = useRef(null);
+//   const [progress, setProgress] = useState(0);
+
+//   useEffect(() => {
+//     const handleScroll = () => {
+//       const scrollPosition = window.scrollY;
+//       const windowHeight = window.innerHeight;
+//       const fullHeight = document.documentElement.scrollHeight - windowHeight;
+//       const newProgress = scrollPosition / fullHeight;
+//       setProgress(newProgress);
+//     };
+
+//     window.addEventListener("scroll", handleScroll);
+//     return () => window.removeEventListener("scroll", handleScroll);
+//   }, []);
+
+//   return (
+//     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+//       {/* Hero Section with Breadcrumb */}
+//       <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+//         <Image
+//           src="/about/banner.jpg"
+//           alt="PCB Manufacturing"
+//           layout="fill"
+//           objectFit="cover"
+//           quality={100}
+//         />
+//         <div className=" absolute inset-0 bg-primary opacity-70">
+//           <motion.header
+//             className="container bg-primary text-primary-foreground py-8 px-4"
+//             initial={{ opacity: 0, y: -50 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ duration: 0.5 }}
+//           >
+//             <div className="container mx-auto text-center py-2">
+//               <h1 className="text-4xl md:text-3xl font-bold py-2">
+//               Production Walkthrough
+//               </h1>
+//               {/* <p className="text-sm md:text-md max-w-md mx-auto">
+//                Production Walkthrough
+//               </p> */}
+//             </div>
+//             {/* Breadcrumb */}
+//             <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
+//               <ol className="inline-flex items-center space-x-1 md:space-x-3">
+//                 <li className="inline-flex items-center">
+//                   <a
+//                     href="/about"
+//                     className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+//                   >
+//                     <Home className="w-4 h-4 mr-2" />
+//                     Home
+//                   </a>
+//                 </li>
+//                 <li>
+//                   <div className="flex items-center">
+//                     <ChevronRight className="w-4 h-4 text-white" />
+//                     <a
+//                       href="#"
+//                       className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+//                     >
+//                       walkthrough
+//                     </a>
+//                   </div>
+//                 </li>
+//               </ol>
+//             </nav>{" "}
+//           </motion.header>
+//         </div>
+//       </section>
+
+//       {/* Under Construction Banner */}
+//       <section className="bg-yellow-100 text-yellow-800 py-4 text-center font-semibold">
+//         Manufacturing Walkthrough is still under construction. Please check back later.
+//       </section>
+
+//       {/* Manufacturing Walkthrough Steps */}
+//       <section className="container mx-auto px-4 py-16">
+//         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+//           {steps.map((step, index) => (
+//             <motion.div
+//               key={index}
+//               initial={{ opacity: 0, y: 20 }}
+//               whileInView={{ opacity: 1, y: 0 }}
+//               transition={{ duration: 0.5 }}
+//               viewport={{ once: true, margin: "-50px" }}
+//             >
+//               <Card className="h-full">
+//                 <CardHeader>
+//                   <CardTitle className="flex items-center gap-2">
+//                     <span className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
+//                       {step.stepNo}
+//                     </span>
+//                     {step.title}
+//                   </CardTitle>
+//                 </CardHeader>
+//                 <CardContent className="space-y-4">
+//                   <img
+//                     src={step.image}
+//                     alt={`Step ${step.stepNo}: ${step.title}`}
+//                     className="rounded-lg shadow-md w-full h-40 object-cover"
+//                   />
+//                   <ul className="list-disc pl-5 space-y-1 text-sm">
+//                     {step.points.map((point, pointIndex) => (
+//                       <li key={pointIndex} className="text-muted-foreground">
+//                         {point}
+//                       </li>
+//                     ))}
+//                   </ul>
+//                 </CardContent>
+//               </Card>
+//             </motion.div>
+//           ))}
+//         </div>
+//       </section>
+//     </div>
+//   );
+// }
+

@@ -6,12 +6,14 @@ import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
 import  Link from 'next/link'
+import { useRouter } from 'next/navigation'
 
 export default function Component() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [acceptTerms, setAcceptTerms] = useState(false)
+  const router = useRouter()
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -24,7 +26,7 @@ export default function Component() {
   }
 
   const handleAddRequest = () => {
-    // Handle add request logic here
+    router.push('/request') 
      
   }
 

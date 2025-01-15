@@ -12,7 +12,7 @@ export   function LayoutFooter() {
 
   const legalLinks = [
     { name: 'Privacy Policy', href: '/privacy-policy' },
-    { name: 'Terms of Service', href: '/terms-conditions' },
+    { name: 'Terms and conditions', href: '/terms-conditions' },
     { name: 'Return Policy', href: '/return-policy' },
   ]
 
