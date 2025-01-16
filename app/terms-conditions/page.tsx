@@ -2,6 +2,7 @@ import React from "react";
 
 const TermsAndConditions: React.FC = () => {
   return (
+    
     <div className="container mx-auto py-10 mt-14 text-sm">
       <div className="bg-white rounded-lg p-8">
         <h1 className="text-3xl font-bold text-gray-800 mb-6">
