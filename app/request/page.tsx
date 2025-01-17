@@ -1,10 +1,14 @@
 
 
+
+
 // 'use client'
 
 // import { Phone, Mail, CheckCircle } from 'lucide-react'
 // import { useState } from "react"
 // import { motion, AnimatePresence } from "framer-motion"
+// import { useRouter } from 'next/navigation';
+
 // import {
 //   Card,
 //   CardContent,
@@ -13,6 +17,7 @@
 // import { Textarea } from "@/components/ui/textarea"
 // import { Separator } from "@/components/ui/separator"
 // import { Label } from "@/components/ui/label"
+// import { API_URL } from '../constants/api'
 
 // interface RFQ {
 //   id?: string;
@@ -28,7 +33,7 @@
 //   layers?: number;
 //   leadTime?: string;
 //   status?: 'Pending' | 'Approved' | 'Rejected';
-//   partnumber?: string;
+//   partNumber?: string;
 //   servicetype?: string;
 //   [key: string]: any;
 // }
@@ -50,7 +55,7 @@
 //     address: "",
 //     description: "",
 //     specification: "",
-//     partnumber: "",
+//     partNumber: "",
 //     servicetype: "",
 //     quantity: ""
 //   });
@@ -105,7 +110,7 @@
 //       newFormErrors.quantity = "Quantity is required.";
 //       valid = false;
 //     }
-//     if (!rfq.partnumber) {
+//     if (!rfq.partNumber) {
 //       newFormErrors.partnumber = "Part number is required.";
 //       valid = false;
 //     }
@@ -120,7 +125,7 @@
 
 //   const fetchStoredData = async () => {
 //     try {
-//       const response = await fetch('http://192.168.0.101:3000/rfq/public');
+//       const response = await fetch('http://server.networkpcb.com/rfq/public');
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
@@ -135,32 +140,92 @@
 //     }
 //   };
 
+
+
+
+
+
+//   const router = useRouter();
+
+
+
 //   const handleSubmit = async () => {
 //     if (!validateForm()) return;
-
+  
 //     setIsSubmitting(true);
 //     setError(null);
 //     console.log("Collected Form Data:", rfq);
-
+  
 //     try {
-//       const rfqResponse = await fetch('http://192.168.0.101:3000/rfq/public', {
+//       // Prepare the form data for file upload
+//       const formDataToUpload = new FormData();
+//       console.log('Files to upload:', selectedFiles);
+  
+//       selectedFiles.forEach((file) => {
+//         formDataToUpload.append("file", file); // Use 'file' as the expected field name
+//       });
+  
+//       for (let pair of formDataToUpload.entries()) {
+//         console.log(pair[0], pair[1]); // Log the FormData content
+//       }
+  
+//       console.log('Uploading files to API URL:', 'https://server.networkpcb.com/upload');
+      
+//       // Send the files to the upload API
+//       const fileResponse = await fetch('https://server.networkpcb.com/upload', {
+//         method: 'POST',
+//         body: formDataToUpload, // Send the FormData containing the files
+//       });
+  
+//       if (!fileResponse.ok) {
+//         const fileErrorText = await fileResponse.text();
+//         console.error('Error response from file upload API:', fileErrorText);
+//         setError(`Failed to upload files: ${fileErrorText || 'Unknown error'}`);
+//         return;
+//       }
+  
+//       const fileUploadData = await fileResponse.json();
+//       console.log('Files uploaded successfully:', fileUploadData);
+  
+//       // Extract the filename from the upload response
+//       const uploadedFileName = fileUploadData.filename;
+//       console.log('Uploaded file filename:', uploadedFileName);
+  
+//       // Prepare the form data to submit along with the uploaded file's filename
+//       const requestData = {
+//         ...rfq,
+//         files: [
+//           {
+//             filename: uploadedFileName, // Attach the uploaded filename here
+//           },
+//         ],
+//       };
+  
+//       // Log the request data before sending it
+//       console.log('Submitting form data to API URL:', 'https://server.networkpcb.com/rfq/public');
+//       console.log('Request Data:', JSON.stringify(requestData));
+  
+//       const formResponse = await fetch('https://server.networkpcb.com/rfq/public', {
 //         method: 'POST',
 //         headers: {
 //           'Content-Type': 'application/json',
 //         },
-//         body: JSON.stringify(rfq),
+//         body: JSON.stringify(requestData),
 //       });
-
-//       if (!rfqResponse.ok) {
-//         const rfqErrorText = await rfqResponse.text();
-//         console.error('Error response from RFQ API:', rfqErrorText);
-//         setError('Failed to submit RFQ');
+  
+//       if (!formResponse.ok) {
+//         const formErrorText = await formResponse.text();
+//         console.error('Error response from RFQ API:', formErrorText);
+//         setError(`Failed to submit RFQ form: ${formErrorText || 'Unknown error'}`);
 //         return;
 //       }
+  
+//       const formData = await formResponse.json();
+//       console.log('Form submitted successfully:', formData);
+//       setIsSubmitted(true);  // Set success state to true
 
-//       const rfqData = await rfqResponse.json();
-//       console.log('RFQ submitted successfully:', rfqData);
-//       setIsSubmitted(true);
+//       router.push('/form-data'); 
+  
 //     } catch (error) {
 //       console.error('Error submitting RFQ:', error);
 //       setError('An unexpected error occurred. Please try again.');
@@ -168,22 +233,23 @@
 //       setIsSubmitting(false);
 //     }
 //   };
+  
+
+
 
 //   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
-//   // Handle file selection
 //   // Handle file selection
 //   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 //     const files = e.target.files ? Array.from(e.target.files) : [];
 //     setSelectedFiles((prevFiles) => [...prevFiles, ...files]);
 //   };
 
-
-
 //   // Remove a file
 //   const removeFile = (index: number) => {
 //     setSelectedFiles((prevFiles) => prevFiles.filter((_, i) => i !== index));
 //   };
+
 
 //   return (
 //     <div className="min-h-screen mt-16">
@@ -254,9 +320,9 @@
 //                             </div>
 
 //                             <div className="grid gap-2">
-//                               <Label htmlFor="partnumber">Part Number</Label>
-//                               <Input id="partnumber" name="partnumber" placeholder="Enter the part number" onChange={handleInputChange} />
-//                               {formErrors.partnumber && <p className="text-red-500 text-xs">{formErrors.partnumber}</p>}
+//                               <Label htmlFor="partNumber">Part Number</Label>
+//                               <Input id="partNumber" name="partNumber" placeholder="Enter the part number" onChange={handleInputChange} />
+//                               {formErrors.partNumber && <p className="text-red-500 text-xs">{formErrors.partNumber}</p>}
 //                             </div>
 
 //                             <div className="grid gap-2">
@@ -334,13 +400,13 @@
 //                                 </div>
 //                               )}
 //                             </div>
-                            
+
 //                           </div>
 //                         </div>
 //                       </CardContent>
 //                     </Card>
 //                     <button
-//                       className="py-2 px-4 bg-gray-600 text-white rounded-md disabled:bg-blue-300 ml-[1200px] -mt-10 mb-4"
+//                       className="py-2 px-4 bg-gray-600 text-white rounded-md  ml-[1200px] -mt-10 mb-4"
 //                       onClick={handleSubmit}
 //                       disabled={isSubmitting}
 //                     >
@@ -375,11 +441,18 @@
 
 
 
+
+
+
+
+
 'use client'
 
 import { Phone, Mail, CheckCircle } from 'lucide-react'
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { useRouter } from 'next/navigation';
+
 import {
   Card,
   CardContent,
@@ -388,6 +461,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Separator } from "@/components/ui/separator"
 import { Label } from "@/components/ui/label"
+import { API_URL } from '../constants/api'
 
 interface RFQ {
   id?: string;
@@ -403,9 +477,10 @@ interface RFQ {
   layers?: number;
   leadTime?: string;
   status?: 'Pending' | 'Approved' | 'Rejected';
-  partnumber?: string;
+  partNumber?: string;
   servicetype?: string;
   [key: string]: any;
+  projectName?:string
 }
 
 export default function Component() {
@@ -417,17 +492,16 @@ export default function Component() {
   }>({});
   const [rfq, setRfq] = useState<RFQ>({
     status: 'Pending',
-    layers: 2,
     name: "",
     email: "",
     company: "",
     mobile: "",
     address: "",
     description: "",
-    specification: "",
-    partnumber: "",
+    partNumber: "",
     servicetype: "",
-    quantity: ""
+    quantity: "",
+    projectName:""
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -480,7 +554,7 @@ export default function Component() {
       newFormErrors.quantity = "Quantity is required.";
       valid = false;
     }
-    if (!rfq.partnumber) {
+    if (!rfq.partNumber) {
       newFormErrors.partnumber = "Part number is required.";
       valid = false;
     }
@@ -488,31 +562,46 @@ export default function Component() {
       newFormErrors.servicetype = "Service type is required.";
       valid = false;
     }
+    if (!rfq.projectName) {
+      newFormErrors.projectName = "Service type is required.";
+      valid = false;
+    }
 
     setFormErrors(newFormErrors);
     return valid;
   };
 
+  const [storedData, setStoredData] = useState<any>(null);
+
+
   const fetchStoredData = async () => {
     try {
-      const response = await fetch('http://192.168.0.101:3000/rfq/public');
-
+      const response = await fetch('http://server.networkpcb.com/rfq/public');
+      
       if (!response.ok) {
         const errorText = await response.text();
         console.error('Error response from API:', errorText);
         return;
       }
-
+      
       const data = await response.json();
-      console.log('Stored data:', data);
+      console.log('Fetched Data:', data);
+      setStoredData(data); // Store the fetched data into state
     } catch (error) {
       console.error('Error fetching stored data:', error);
     }
   };
-
+  
+  
+  useEffect(() => {
+    fetchStoredData();
+  }, []); // Empty dependency array ensures it runs only once on mount
   
 
 
+
+
+  const router = useRouter();
 
 
 
@@ -523,34 +612,76 @@ export default function Component() {
     setError(null);
     console.log("Collected Form Data:", rfq);
   
-    const formData = new FormData();
-    
-    // Append RFQ data to FormData
-    for (const [key, value] of Object.entries(rfq)) {
-      formData.append(key, value);
-    }
-  
-    // Append files to FormData
-    selectedFiles.forEach((file) => {
-      formData.append("files", file);
-    });
-  
     try {
-      const rfqResponse = await fetch('http://192.168.0.101:3000/rfq/public', {
-        method: 'POST',
-        body: formData, // Send form data including files
+      // Prepare the form data for file upload
+      const formDataToUpload = new FormData();
+      console.log('Files to upload:', selectedFiles);
+  
+      selectedFiles.forEach((file) => {
+        formDataToUpload.append("file", file); // Use 'file' as the expected field name
       });
   
-      if (!rfqResponse.ok) {
-        const rfqErrorText = await rfqResponse.text();
-        console.error('Error response from RFQ API:', rfqErrorText);
-        setError(`Failed to submit RFQ: ${rfqErrorText || 'Unknown error'}`);
+      for (let [key, value] of Array.from(formDataToUpload.entries())) {
+        console.log(key, value);// Log the FormData content
+      }
+  
+      console.log('Uploading files to API URL:', 'https://server.networkpcb.com/upload');
+      
+      // Send the files to the upload API
+      const fileResponse = await fetch('https://server.networkpcb.com/upload', {
+        method: 'POST',
+        body: formDataToUpload, // Send the FormData containing the files
+      });
+  
+      if (!fileResponse.ok) {
+        const fileErrorText = await fileResponse.text();
+        console.error('Error response from file upload API:', fileErrorText);
+        setError(`Failed to upload files: ${fileErrorText || 'Unknown error'}`);
         return;
       }
   
-      const rfqData = await rfqResponse.json();
-      console.log('RFQ submitted successfully:', rfqData);
-      setIsSubmitted(true);
+      const fileUploadData = await fileResponse.json();
+      console.log('Files uploaded successfully:', fileUploadData);
+  
+      // Extract the filename from the upload response
+      const uploadedFileName = fileUploadData.filename;
+      console.log('Uploaded file filename:', uploadedFileName);
+  
+      // Prepare the form data to submit along with the uploaded file's filename
+      const requestData = {
+        ...rfq,
+        files: [
+          {
+            filename: uploadedFileName, // Attach the uploaded filename here
+          },
+        ],
+      };
+  
+      // Log the request data before sending it
+      console.log('Submitting form data to API URL:', 'https://server.networkpcb.com/rfq/public');
+      console.log('Request Data:', JSON.stringify(requestData));
+  
+      const formResponse = await fetch('https://server.networkpcb.com/rfq/public', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData),
+      });
+  
+      if (!formResponse.ok) {
+        const formErrorText = await formResponse.text();
+        console.error('Error response from RFQ API:', formErrorText);
+        setError(`Failed to submit RFQ form: ${formErrorText || 'Unknown error'}`);
+        return;
+      }
+  
+      const formData = await formResponse.json();
+      console.log('Form submitted successfully:', formData);
+      setIsSubmitted(true);  // Set success state to true
+
+      router.push('/form-data'); 
+  
     } catch (error) {
       console.error('Error submitting RFQ:', error);
       setError('An unexpected error occurred. Please try again.');
@@ -558,8 +689,6 @@ export default function Component() {
       setIsSubmitting(false);
     }
   };
-
-
   
 
 
@@ -572,12 +701,11 @@ export default function Component() {
     setSelectedFiles((prevFiles) => [...prevFiles, ...files]);
   };
 
-
-
   // Remove a file
   const removeFile = (index: number) => {
     setSelectedFiles((prevFiles) => prevFiles.filter((_, i) => i !== index));
   };
+
 
   return (
     <div className="min-h-screen mt-16">
@@ -648,9 +776,15 @@ export default function Component() {
                             </div>
 
                             <div className="grid gap-2">
-                              <Label htmlFor="partnumber">Part Number</Label>
-                              <Input id="partnumber" name="partnumber" placeholder="Enter the part number" onChange={handleInputChange} />
-                              {formErrors.partnumber && <p className="text-red-500 text-xs">{formErrors.partnumber}</p>}
+                              <Label htmlFor="partNumber">Part Number</Label>
+                              <Input id="partNumber" name="partNumber" placeholder="Enter the part number" onChange={handleInputChange} />
+                              {formErrors.partNumber && <p className="text-red-500 text-xs">{formErrors.partNumber}</p>}
+                            </div>
+
+                            <div className="grid gap-2">
+                              <Label htmlFor="projectName">Project Name</Label>
+                              <Input id="projectName" name="projectName" placeholder="Enter the project Name" onChange={handleInputChange} />
+                              {formErrors.projectName && <p className="text-red-500 text-xs">{formErrors.projectName}</p>}
                             </div>
 
                             <div className="grid gap-2">
@@ -728,13 +862,13 @@ export default function Component() {
                                 </div>
                               )}
                             </div>
-                            
+
                           </div>
                         </div>
                       </CardContent>
                     </Card>
                     <button
-                      className="py-2 px-4 bg-gray-600 text-white rounded-md disabled:bg-blue-300 ml-[1200px] -mt-10 mb-4"
+                      className="py-2 px-4 bg-gray-600 text-white rounded-md  ml-[1200px] -mt-10 mb-4"
                       onClick={handleSubmit}
                       disabled={isSubmitting}
                     >
@@ -761,5 +895,12 @@ export default function Component() {
   );
 
 }
+
+
+
+
+
+
+
 
 

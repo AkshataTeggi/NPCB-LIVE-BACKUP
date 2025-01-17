@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   const rfq = await request.json();
 
   try {
-    const response = await fetch('https://server.networkpcb.com/rfq', {
+    const response = await fetch('https://server.networkpcb.com/rfq/public', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

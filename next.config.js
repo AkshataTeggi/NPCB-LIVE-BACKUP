@@ -10,11 +10,11 @@ module.exports = {
     return [
       {
         source: '/api/rfq/public',  // Path in your frontend
-        destination: 'http://35.166.254.199:3000/rfq/public',  // External API URL
+        destination: 'https://server.networkpcb.com/rfq/public',  // External API URL
       },
     ];
   },
   images: {
-    domains: ['networkpcb.com'],
+    domains: ['networkpcb.com'],  // Allow images from networkpcb.com domain
   },
 };
