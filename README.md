@@ -1,1 +1,1 @@
-Added new chagnes
+Added New changes
