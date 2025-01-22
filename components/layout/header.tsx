@@ -417,18 +417,19 @@ export function LayoutHeader() {
         <div className="hidden md:flex items-center space-x-2">
           <MenuItem label="Home" href="/" />
           <MenuItem label="About" href="/about" >
-            {/* <SubMenuItem href="/about" label="Our Journey" />
-            <SubMenuItem href="/about/partners" label="Partners" /> */}
+          <SubMenuItem href="/about" label="Overview" />
+            <SubMenuItem href="/about" label="Our Journey" />
+            <SubMenuItem href="/about/partners" label="Partners" /> 
           </MenuItem>
           <MenuItem label="Services" href="/services" />
           <MenuItem label="Products" href="/products">
-            {/* <SubMenuItem href="/products" label="All" />
+            <SubMenuItem href="/products" label="Overview" />
             <SubMenuItem href="/products/bib" label="BIB - Burn In Board" />
             <SubMenuItem href="/products/probe-card" label="Probe Card" />
             <SubMenuItem href="/products/back-plane-board" label="Back Plane Board" />
             <SubMenuItem href="/products/hdi-boards" label="HDI Boards" />
             <SubMenuItem href="/products/flex-boards" label="Flex Boards" />
-            <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards" /> */}
+            <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards" /> 
           </MenuItem>
           <MenuItem label="Manufacturing">
             <SubMenuItem href="/manufacturing" label="Walkthrough" />
@@ -442,6 +443,7 @@ export function LayoutHeader() {
             <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />
           </MenuItem>
           <MenuItem label="Contact Us" href="/contact" />
+          <MenuItem label="Our Certifications" href="/about/certifications" />
         </div>
         <div className="hidden md:flex items-center space-x-8">
           <div className="border-l border-gray-400 h-6" aria-hidden="true" />

@@ -28,40 +28,38 @@ export default function CertificationsPage() {
 
   const certifications = [
     { 
-      name: 'ITAR', 
-      description: 'International Traffic in Arms Regulations compliance ensures secure handling of defense-related items and services.',
-      image: '/certificates/itar_logo.png'
-    },
-    { 
-      name: 'IPC', 
-      description: 'IPC Certification demonstrates adherence to standards for printed circuit board (PCB) manufacturing.',
-      image: '/certificates/ipc_logo.png' // Image for IPC certification
-    },
-    { 
-      name: 'ISO 9001', 
+      name: 'ISO 9001:2015', 
       description: 'Global standard for quality management systems, focusing on consistent product quality.',
       image: '/certificates/iso9001-logo.png' // Image for ISO 9001 certification
     },
+
     { 
-      name: 'ISO 13485', 
-      description: 'Certification for quality management systems specific to medical device manufacturing.',
-      image: '/image/certi/iso13.png' // Image for ISO 13485 certification
+      name: 'ISO 14001:2015', 
+      description: 'The internationally recognized standard for environmental management systems (EMS).',
+      image: '/certificates/iso 140012015.jpeg' // Image for ISO 13485 certification
     },
     { 
-      name: 'AS9100', 
-      description: 'Standard for quality management systems in the aerospace industry.',
-      image: '/image/certi/as9.jpg' // Image for AS9100 certification
+      name: 'IATF 16949:2016', 
+      description: 'International Standard for Automotive Quality Management Systems',
+      image: '/certificates/iatf.png'
     },
     { 
-      name: 'UL', 
+      name: 'UL Certified', 
       description: 'Certification from Underwriters Laboratories for product safety and reliability.',
       image: '/certificates/ul_logo.png' // Image for UL certification
     },
     { 
-      name: 'RoHS', 
+      name: 'IPC-A-600', 
+      description: 'IPC Certification demonstrates adherence to standards for printed circuit board (PCB) manufacturing.',
+      image: '/certificates/ipc_logo.png' // Image for IPC certification
+    },
+    { 
+      name: 'RoHS Compliant', 
       description: 'Restriction of Hazardous Substances, ensuring products are free of hazardous materials.',
       image: '/certificates/rohs_logo.png' // Image for RoHS certification
     }
+    
+    
   ]
 
   return (
