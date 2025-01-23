@@ -1,66 +1,51 @@
+
+
 "use client"
 
 import { motion } from "framer-motion"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import {
-  ChevronRight,
-  Home,
-  Globe,
-  Layout,
-  Package,
-  Truck,
-} from "lucide-react"
+import { ChevronRight, Home, Globe, Layout, Package, Truck } from "lucide-react"
 import Image from "next/image"
-
- 
 
 export default function Component() {
   return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-12 sm:mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-        <Image
-          src="/about/banner.jpg"
-          alt="PCB Manufacturing"
-          layout="fill"
-          objectFit="cover"
-          quality={100}
-        />
+      <section className="relative h-[20vh] sm:h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+        <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
-            className="container bg-primary text-primary-foreground py-8 px-4"
+            className="container bg-primary text-primary-foreground py-4 sm:py-8 px-4"
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-xl md:text-3xl font-bold py-2">
-                Our Trusted Partners
-              </h1>
-              <p className="text-sm md:text-md max-w-md mx-auto">
-                We collaborate with industry leaders to deliver cutting-edge PCB
-                solutions and drive innovation in electronics manufacturing.
+              <h1 className="text-lg sm:text-xl md:text-3xl font-bold py-2">Our Trusted Partners</h1>
+              <p className="text-xs sm:text-sm md:text-md max-w-md mx-auto">
+                We collaborate with industry leaders to deliver cutting-edge PCB solutions and drive innovation in
+                electronics manufacturing.
               </p>
             </div>
             {/* Breadcrumb */}
-            <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+            <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mb-4">
                 <li className="inline-flex items-center">
                   <a
                     href="/about"
-                    className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                    className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                   >
-                    <Home className="w-4 h-4 mr-2" />
+                    <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                     Home
                   </a>
                 </li>
                 <li>
                   <div className="flex items-center">
-                    <ChevronRight className="w-4 h-4 text-white" />
+                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a
                       href="/about"
-                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                     >
                       About
                     </a>
@@ -68,10 +53,8 @@ export default function Component() {
                 </li>
                 <li aria-current="page">
                   <div className="flex items-center">
-                    <ChevronRight className="w-4 h-4 text-white" />
-                    <span className="ml-1 text-sm font-medium text-gray-300 md:ml-2">
-                      Partners
-                    </span>
+                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                    <span className="ml-1 text-xs sm:text-sm font-medium text-gray-300 md:ml-2">Partners</span>
                   </div>
                 </li>
               </ol>
@@ -80,74 +63,80 @@ export default function Component() {
         </div>
       </section>
 
-      <div className="container gap-4 sm:gap-6 py-16 md:gap-8">
+      <div className="container gap-4 sm:gap-6 py-8 sm:py-16 md:gap-8 px-4 sm:px-6">
         {/* FlashlineEMS Section */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-16"
+          className="mb-8 sm:mb-16"
         >
           <Card className="overflow-hidden">
-            <CardContent className="p-6">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-6">
-                <div className="flex items-center gap-4">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   <Image
                     src="/partner/logo-flashline.png?height=100&width=300"
                     alt="FlashlineEMS"
-                    width={200}
-                    height={80}
+                    width={150}
+                    height={60}
                     className="rounded-full"
                   />
                   <div>
-                    
-                    <p className="text-sm font-semibold text-primary mb-2">
+                    <p className="text-xs sm:text-sm font-semibold text-primary mb-2">
                       Premier PCB Fabrication and Prototype Services
                     </p>
                   </div>
                 </div>
-                <Button variant="outline" className="mt-4 md:mt-0">
-                  <Globe className="mr-2 h-4 w-4" /> Global Customer Base
+                <Button
+                  variant="outline"
+                  className="mt-4 sm:mt-0 text-xs sm:text-sm bg-gray-200 cursor-default hover:bg-gray-200 hover:border-gray-200"
+                >
+                  <Globe className="mr-2 h-3 w-3 sm:h-4 sm:w-4" /> Global Customer Base
                 </Button>
               </div>
-              <p className="text-gray-600 mb-6">
-              Flashline EMS is a premier producer and supplier of bespoke PCB fabrication and prototype services. With a diverse team of professionals and extensive experience, we provide comprehensive PCB assembly and layout services to a global customer base. Our full-service PCB fabrication encompasses everything from product layout to production, warehousing, and shipping, resulting in a high customer retention rate.
+              <p className="text-xs sm:text-sm text-gray-600 mb-4 sm:mb-6">
+                Flashline EMS is a premier producer and supplier of bespoke PCB fabrication and prototype services. With
+                a diverse team of professionals and extensive experience, we provide comprehensive PCB assembly and
+                layout services to a global customer base. Our full-service PCB fabrication encompasses everything from
+                product layout to production, warehousing, and shipping, resulting in a high customer retention rate.
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
                 <div>
-                  <h3 className="text-lg font-semibold mb-2 flex items-center">
-                    <Layout className="mr-2 h-5 w-5 text-primary" />
+                  <h3 className="text-base sm:text-lg font-semibold mb-2 flex items-center">
+                    <Layout className="mr-2 h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                     Expert PCB Design
                   </h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                  Flashline EMS is a one-stop solution for all electronic product development and manufacturing needs. Our engineers deliver PCB and electromechanical designs that meet the most stringent industry standards.
+                  <p className="text-xs sm:text-sm text-gray-600 mb-4">
+                    Flashline EMS is a one-stop solution for all electronic product development and manufacturing needs.
+                    Our engineers deliver PCB and electromechanical designs that meet the most stringent industry
+                    standards.
                   </p>
-                 
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold mb-2 flex items-center">
-                    <Package className="mr-2 h-5 w-5 text-primary" />
+                  <h3 className="text-base sm:text-lg font-semibold mb-2 flex items-center">
+                    <Package className="mr-2 h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                     Advanced Fabrication
                   </h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                  We specialize in up to 60-layer HDI boards and Rigid-flex PCBs. Whether for production or prototype orders, we manage projects efficiently both offshore and within the USA.
+                  <p className="text-xs sm:text-sm text-gray-600 mb-4">
+                    We specialize in up to 60-layer HDI boards and Rigid-flex PCBs. Whether for production or prototype
+                    orders, we manage projects efficiently both offshore and within the USA.
                   </p>
-                 
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold mb-2 flex items-center">
-                    <Truck className="mr-2 h-5 w-5 text-primary" />
+                  <h3 className="text-base sm:text-lg font-semibold mb-2 flex items-center">
+                    <Truck className="mr-2 h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                     Full-Service Solutions
                   </h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                    From PCB assembly to warehousing and shipping, we offer end-to-end solutions backed by rigorous quality checks and quick turnaround times.
+                  <p className="text-xs sm:text-sm text-gray-600 mb-4">
+                    From PCB assembly to warehousing and shipping, we offer end-to-end solutions backed by rigorous
+                    quality checks and quick turnaround times.
                   </p>
-               
                 </div>
               </div>
-              <div className="bg-gray-100 p-4 rounded-lg">
-                <h4 className="text-lg font-semibold mb-2">Why Choose FlashlineEMS?</h4>
-                <ul className="list-disc list-inside text-sm text-gray-600">
+              <div className="bg-gray-100 p-3 sm:p-4 rounded-lg">
+                <h4 className="text-base sm:text-lg font-semibold mb-2">Why Choose FlashlineEMS?</h4>
+                <ul className="list-disc list-inside text-xs sm:text-sm text-gray-600">
                   <li>Diverse team of professionals with extensive experience</li>
                   <li>Comprehensive PCB assembly and layout services</li>
                   <li>Guaranteed full-service PCB fabrication</li>
@@ -159,9 +148,8 @@ export default function Component() {
             </CardContent>
           </Card>
         </motion.div>
-
-       
       </div>
     </div>
   )
 }
+

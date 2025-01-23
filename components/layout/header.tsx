@@ -381,13 +381,12 @@ export function LayoutHeader() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out shadow-2xl ${
-        isScrolled && isHomePage
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out shadow-2xl ${isScrolled && isHomePage
           ? 'bg-primary py-1 shadow-2xl'
           : isHomePage
-          ? 'bg-primary shadow-2xl border-secondary border-b-1'
-          : 'bg-primary shadow-2xl'
-      }`}
+            ? 'bg-primary shadow-2xl border-secondary border-b-1'
+            : 'bg-primary shadow-2xl'
+        }`}
     >
       <div className="flex items-center justify-between md:justify-start px-4 py-2">
         <div className="md:hidden">
@@ -404,22 +403,24 @@ export function LayoutHeader() {
           </button>
         </div>
 
-        <div
+        {/* <div
           className={`flex-shrink-0 flex items-center transition-all duration-300 ${
             isScrolled ? 'scale-75' : 'scale-90'
           } md:mr-auto`}
-        >
+        > */}
+
+        <div className="flex-shrink-0 flex items-center transition-all duration-300">
           <Link href="/">
             <img className="h-16 w-auto cursor-pointer" src="/logo.png" alt="Logo" />
           </Link>
         </div>
 
-        <div className="hidden md:flex items-center space-x-2">
+        <div className="hidden md:flex items-center space-x-2 ml-8 ">
           <MenuItem label="Home" href="/" />
           <MenuItem label="About" href="/about" >
-          <SubMenuItem href="/about" label="Overview" />
-            <SubMenuItem href="/about" label="Our Journey" />
-            <SubMenuItem href="/about/partners" label="Partners" /> 
+            <SubMenuItem href="/about" label="Overview" />
+            <SubMenuItem href="/about/our-journey" label="Our Journey" />
+            <SubMenuItem href="/about/partners" label="Partners" />
           </MenuItem>
           <MenuItem label="Services" href="/services" />
           <MenuItem label="Products" href="/products">
@@ -429,7 +430,7 @@ export function LayoutHeader() {
             <SubMenuItem href="/products/back-plane-board" label="Back Plane Board" />
             <SubMenuItem href="/products/hdi-boards" label="HDI Boards" />
             <SubMenuItem href="/products/flex-boards" label="Flex Boards" />
-            <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards" /> 
+            <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards" />
           </MenuItem>
           <MenuItem label="Manufacturing">
             <SubMenuItem href="/manufacturing" label="Walkthrough" />
@@ -443,9 +444,9 @@ export function LayoutHeader() {
             <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />
           </MenuItem>
           <MenuItem label="Contact Us" href="/contact" />
-          <MenuItem label="Our Certifications" href="/about/certifications" />
+          <MenuItem label="Certifications" href="/about/certifications" />
         </div>
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center space-x-3">
           <div className="border-l border-gray-400 h-6" aria-hidden="true" />
           <Link
             href="/request"
@@ -465,22 +466,31 @@ export function LayoutHeader() {
             <Camera className="mr-2 h-5 w-5" aria-hidden="true" />
             <span className="text-sm font-medium">Virtual Tour</span>
           </Link>
+          <Link
+              href="#"
+              className="flex items-center text-white hover:text-accent transition-colors duration-200"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
+              <span className="text-sm font-medium">Login</span>
+            </Link>
           <div />
-          
+
         </div>
       </div>
 
       {isMenuOpen && (
-        <div className="md:hidden bg-primary">
+        <div className="md:hidden bg-primary mobile-menu">
           <div className="px-2 pt-2 pb-3 space-y-1">
             <MenuItem label="Home" href="/" />
-            <MenuItem label="About">
-              <SubMenuItem href="/about" label="Our Journey" />
-              <SubMenuItem href="/about/partners" label="Partners" />
-            </MenuItem>
+            <MenuItem label="About" href="/about" >
+            <SubMenuItem href="/about" label="Overview" />
+            <SubMenuItem href="/about/our-journey" label="Our Journey" />
+            <SubMenuItem href="/about/partners" label="Partners" />
+          </MenuItem>
             <MenuItem label="Services" href="/services" />
             <MenuItem label="Products">
-              <SubMenuItem href="/products" label="All" />
+              <SubMenuItem href="/products" label="Overview" />
               <SubMenuItem href="/products/bib" label="BIB - Burn In Board" />
               <SubMenuItem href="/products/probe-card" label="Probe Card" />
               <SubMenuItem href="/products/back-plane-board" label="Back Plane Board" />
