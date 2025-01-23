@@ -3,10 +3,19 @@
 import React, { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 
+interface Rfq {
+  projectName: string;
+  name: string;
+  email: string;
+  serviceType: string;
+  // Add other fields based on your API structure
+}
+
 const EditRfqPage = () => {
-  const [rfq, setRfq] = useState<any>(null);
+  const [rfq, setRfq] = useState<Rfq | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
   const router = useRouter();
   const params = useParams();
@@ -14,26 +23,27 @@ const EditRfqPage = () => {
 
   useEffect(() => {
     if (!id) {
-      console.log("No ID found in URL parameters.");
+      setError("No ID found in URL parameters.");
+      setLoading(false);
       return;
     }
 
     const fetchRfqDetails = async () => {
-      console.log(`Fetching RFQ details for ID: ${id}`);
       try {
-        const response = await fetch(`https://server.networkpcb.com/rfq/public/${id}`);
+        const response = await fetch("https://server.networkpcb.com/rfq/public/${id})");
         const data = await response.json();
 
         if (!response.ok) {
-          console.log("Failed to fetch RFQ details:", data.message);
-          setLoading(false);
-          return;
+          throw new Error(data.message || "Failed to fetch RFQ details.");
         }
 
-        console.log("Fetched RFQ:", data); // Log the fetched data
         setRfq(data);
       } catch (error) {
-        console.log("Error fetching RFQ details:", error.message);
+        if (error instanceof Error) {
+          setError(error.message);
+        } else {
+          setError("An unknown error occurred.");
+        }
       } finally {
         setLoading(false);
       }
@@ -42,40 +52,44 @@ const EditRfqPage = () => {
     fetchRfqDetails();
   }, [id]);
 
-
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
-  
-    console.log("Payload being sent to the server:", rfq); // Debug payload
-  
+    setError(null);
+
     try {
-      const response = await fetch(`https://server.networkpcb.com/rfq/public/${id}`, {
+      const response = await fetch("https://server.networkpcb.com/rfq/public/${id}", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(rfq),
       });
-  
+
       const responseData = await response.json();
-      console.log("Response from the server:", responseData);
-  
+
       if (!response.ok) {
-        throw new Error(`Failed to save changes: ${responseData.message || response.statusText}`);
+        throw new Error(responseData.message || "Failed to save changes.");
       }
-  
+
       router.push("/rfqs");
     } catch (error) {
-      console.log("Error saving RFQ:", error.message);
+      if (error instanceof Error) {
+        setError(error.message);
+      } else {
+        setError("An unknown error occurred.");
+      }
     } finally {
       setSaving(false);
     }
   };
-  
 
   if (loading) {
     return <p>Loading RFQ...</p>;
+  }
+
+  if (error) {
+    return <p style={{ color: "red" }}>Error: {error}</p>;
   }
 
   if (!rfq) {
@@ -115,19 +129,16 @@ const EditRfqPage = () => {
           <input
             type="text"
             value={rfq.serviceType || ""}
-            onChange={(e) => {
-              console.log("Service Type updated:", e.target.value);
-              setRfq({ ...rfq, serviceType: e.target.value });
-            }}
+            onChange={(e) => setRfq({ ...rfq, serviceType: e.target.value })}
           />
         </div>
-
         {/* Add more fields as needed */}
         <div>
           <button type="submit" disabled={saving}>
             {saving ? "Saving..." : "Save Changes"}
           </button>
         </div>
+        {error && <p style={{ color: "red" }}>{error}</p>}
       </form>
     </div>
   );
