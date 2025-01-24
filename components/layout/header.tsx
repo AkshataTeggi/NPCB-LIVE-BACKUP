@@ -510,8 +510,9 @@ export function LayoutHeader() {
               <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />
             </MenuItem>
             <MenuItem label="Contact Us" href="/contact" />
+            <MenuItem label="Certifications" href="/about/certifications" />
           </div>
-          <div className="px-4 py-3 border-t border-gray-700">
+          <div className="px-4 py-3 border-t border-gray-700 space-y-1">
             <Link
               href="/tour"
               className="flex items-center text-white hover:text-accent transition-colors duration-200 mb-2"
@@ -528,6 +529,7 @@ export function LayoutHeader() {
               <Edit className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Request Quote</span>
             </Link>
+            
             <Link
               href="#"
               className="flex items-center text-white hover:text-accent transition-colors duration-200"
@@ -536,6 +538,10 @@ export function LayoutHeader() {
               <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Login</span>
             </Link>
+            <button onClick={handleOpenPDF} className="flex items-center text-white hover:text-accent">
+            <Download className="h-5 w-5 mr-2" />
+            <span className="text-sm font-medium">Brochure</span>
+          </button>
           </div>
         </div>
       )}
