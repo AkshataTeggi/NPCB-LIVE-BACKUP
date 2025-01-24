@@ -1,31 +1,25 @@
-'use client'
-import React, { useState } from 'react'
+
+
+"use client"
+import React, { useState } from "react"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
- 
+
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { motion } from 'framer-motion'
-import { Card } from '@/components/ui/card'
+import { motion } from "framer-motion"
+import { Card } from "@/components/ui/card"
 
- 
-
- 
- 
-
-import Image from "next/image";
-import {
-  ChevronRight,
-  Home,
-} from "lucide-react";
+import Image from "next/image"
+import { ChevronRight, Home } from "lucide-react"
 type Specification = {
-  name: string;
-  standard: string;
-  advanced: string;
+  name: string
+  standard: string
+  advanced: string
 }
 
 type Category = {
-  name: string;
-  description: string;
-  specifications: Specification[];
+  name: string
+  description: string
+  specifications: Specification[]
 }
 
 const categories: Category[] = [
@@ -57,7 +51,7 @@ const categories: Category[] = [
       { name: "Web Soldermask (DAM)", standard: "0.004″", advanced: "0.004″" },
       { name: "Soldermask Clearance", standard: "0.003″", advanced: "0.001″" },
       { name: "Silkscreen Width", standard: "0.005″", advanced: "0.003″" },
-    ]
+    ],
   },
   {
     name: "Trace / Space Characteristics",
@@ -70,17 +64,33 @@ const categories: Category[] = [
       { name: "Inner Layers (0.5 oz Cu)", standard: "5/5", advanced: "3/3" },
       { name: "Inner Layers (1 oz. Cu)", standard: "6/6", advanced: "5/5" },
       { name: "Inner Layers (2 oz. Cu)", standard: "10/10", advanced: "8/8" },
-    ]
+    ],
   },
   {
     name: "Drilling Characteristics",
     description: "Specifications for drilling characteristics",
     specifications: [
       { name: "Min drilled diameter, final board thickness 0.031″ or lesser", standard: "0.006″", advanced: "0.004″" },
-      { name: "Min drilled diameter, final board thickness between 0.031″ and 0.062″", standard: "0.008″", advanced: "0.005″" },
-      { name: "Min drilled diameter, final board thickness between 0.062″ and 0.093″", standard: "0.010″", advanced: "0.006″" },
-      { name: "Min drilled diameter, final board thickness between 0.093″ and 0.125″", standard: "0.015″", advanced: "0.008″" },
-      { name: "Min laser diameter, dielectric thickness less than or equal to 0.004″", standard: "0.004″", advanced: "0.003″" },
+      {
+        name: "Min drilled diameter, final board thickness between 0.031″ and 0.062″",
+        standard: "0.008″",
+        advanced: "0.005″",
+      },
+      {
+        name: "Min drilled diameter, final board thickness between 0.062″ and 0.093″",
+        standard: "0.010″",
+        advanced: "0.006″",
+      },
+      {
+        name: "Min drilled diameter, final board thickness between 0.093″ and 0.125″",
+        standard: "0.015″",
+        advanced: "0.008″",
+      },
+      {
+        name: "Min laser diameter, dielectric thickness less than or equal to 0.004″",
+        standard: "0.004″",
+        advanced: "0.003″",
+      },
       { name: "Controlled depth blind vias", standard: "No", advanced: "Yes, max 0.75:1 aspect ratio" },
       { name: "Pre-drilled core blind vias", standard: "No", advanced: "Yes" },
       { name: "Sublamination blind vias", standard: "No", advanced: "Yes" },
@@ -92,7 +102,7 @@ const categories: Category[] = [
       { name: "Slots", standard: "Plated or non-plated, routed", advanced: "Plated or non-plated, routed or nibbled" },
       { name: "Plating in holes", standard: "0.0008″", advanced: "0.0015″" },
       { name: "Plated hole to copper", standard: "0.008″", advanced: "0.005″" },
-    ]
+    ],
   },
   {
     name: "Soldermask Characteristics",
@@ -102,13 +112,13 @@ const categories: Category[] = [
       { name: "Finish/Texture", standard: "Semi-gloss, Matte", advanced: "Semi-gloss, Matte" },
       { name: "Tented Vias", standard: "Yes", advanced: "Yes" },
       { name: "Soldermask Plugged Vias", standard: "Yes", advanced: "Yes" },
-      { name: "Soldermask Thickness over Copper", standard: "0.0007\"", advanced: "1.0 to 1.2 mil (double coat)" },
-      { name: "Soldermask Web", standard: "0.005\" (5 mil)", advanced: "0.003\" (3 mil)" },
-      { name: "Soldermask Gap to Pad", standard: "0.004\" (4 mil)", advanced: "0.002\" (2 mil)" },
-      { name: "Copper Ring Under Mask-Defined Pad", standard: "0.003\" (3 mil)", advanced: "0.001 (1 mil)" },
+      { name: "Soldermask Thickness over Copper", standard: '0.0007"', advanced: "1.0 to 1.2 mil (double coat)" },
+      { name: "Soldermask Web", standard: '0.005" (5 mil)', advanced: '0.003" (3 mil)' },
+      { name: "Soldermask Gap to Pad", standard: '0.004" (4 mil)', advanced: '0.002" (2 mil)' },
+      { name: "Copper Ring Under Mask-Defined Pad", standard: '0.003" (3 mil)', advanced: "0.001 (1 mil)" },
       { name: "LPI Soldermask", standard: "Yes", advanced: "Yes" },
       { name: "Dry Film Soldermask", standard: "No", advanced: "Yes" },
-    ]
+    ],
   },
   {
     name: "Controlled Impedance",
@@ -118,7 +128,7 @@ const categories: Category[] = [
       { name: "Impedance Tolerance (Single-ended)", standard: "+/- 10%", advanced: "+/- 5%" },
       { name: "Impedance Tolerance (Differential Pairs)", standard: "+/- 10%", advanced: "+/- 5%" },
       { name: "Time-Domain Reflectometer (TDR) Testing", standard: "Yes", advanced: "Yes" },
-    ]
+    ],
   },
   {
     name: "Board Thickness",
@@ -132,16 +142,16 @@ const categories: Category[] = [
       { name: "10-Layer", standard: "Min 0.062″ | Max 0.200″", advanced: "Min 0.040″ | Max 0.250″" },
       { name: "12-Layer", standard: "Min 0.062″ | Max 0.200″", advanced: "Min 0.050″ | Max 0.250″" },
       { name: "14-Layer", standard: "Min 0.075″ | Max 0.200″", advanced: "Min 0.062″ | Max 0.250″" },
-    ]
+    ],
   },
   {
     name: "Silkscreen",
     description: "Specifications for silkscreen",
     specifications: [
       { name: "Colors", standard: "Green, Black, Blue, Red, White, Clear, Yellow", advanced: "Custom Colors" },
-      { name: "Minimum Legend Width", standard: "0.004\" (4 mil)", advanced: "0.004\" (4 mil)" },
-      { name: "Spacing between Silkscreen and Pad", standard: "0.005\" (5 mil)", advanced: "0.004\" (4 mil)" },
-    ]
+      { name: "Minimum Legend Width", standard: '0.004" (4 mil)', advanced: '0.004" (4 mil)' },
+      { name: "Spacing between Silkscreen and Pad", standard: '0.005" (5 mil)', advanced: '0.004" (4 mil)' },
+    ],
   },
 ]
 
@@ -150,106 +160,117 @@ export default function Component() {
 
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
-    {/* Hero Section with Breadcrumb */}
-    <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-      <Image
-        src="/about/banner.jpg"
-        alt="PCB Manufacturing"
-        layout="fill"
-        objectFit="cover"
-        quality={100}
-      />
-      <div className=" absolute inset-0 bg-primary opacity-70">
-        <motion.header
-          className="container bg-primary text-primary-foreground py-8 px-4"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="container mx-auto text-center py-2">
-            <h1 className="text-4xl md:text-3xl font-bold py-2">
-            Our Capabilites
-            </h1>
-            
-            <p className="text-sm md:text-md max-w-md mx-auto">
-            Complete Range Of PCB Manufacturing & Assembly Services To Suit Your Requirements
-            </p>
-          </div>
-          {/* Breadcrumb */}
-          <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
-            <ol className="inline-flex items-center space-x-1 md:space-x-3">
-              <li className="inline-flex items-center">
-                <a
-                  href="/about"
-                  className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                >
-                  <Home className="w-4 h-4 mr-2" />
-                  Home
-                </a>
-              </li>
-              <li>
-                <div className="flex items-center">
-                  <ChevronRight className="w-4 h-4 text-white" />
-                  <a
-                    href="#"
-                    className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                  >
-                  
-                     Our Capabilites
-                  </a>
-                </div>
-              </li>
-            </ol>
-          </nav>{" "}
-        </motion.header>
-      </div>
-    </section>
- 
+      {/* Hero Section with Breadcrumb */}
+      <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+        <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
+        <div className=" absolute inset-0 bg-primary opacity-70">
+          <motion.header
+            className="container bg-primary text-primary-foreground py-8 px-4"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="container mx-auto text-center py-2">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2">Our Capabilites</h1>
 
-      <div className="bg-gradient-to-br from-gray-50 to-gray-100">
-    
-    <div className="container mx-auto py-4">
-    <Tabs orientation="vertical" value={activeTab} onValueChange={setActiveTab} className="flex">
-        <div className="flex w-full">
-        <TabsList className="w-1/4 flex-col flex-start justify-start py-4 h-[calc(100vh-120px)] overflow-y-auto sticky top-4 space-y-2 flex-shrink-0  mr-4">
-            {categories.map((category) => (
-              <TabsTrigger 
-                key={category.name} 
-                value={category.name}
-                className="w-full text-left justify-start px-4 py-2"
-              >
-                {category.name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <Card className="w-3/4 pl-6 ">
-            {categories.map((category) => (
-              <TabsContent key={category.name} value={category.name} className="mt-0 pt-4">
-                <h2 className="text-2xl font-semibold mb-4">{category.name}</h2>
-                <p className="mb-4">{category.description}</p>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="w-1/2">Specification</TableHead>
-                      <TableHead className="w-1/4">Standard</TableHead>
-                      <TableHead className="w-1/4">Advanced</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {category.specifications.map((spec, index) => (
-                      <TableRow key={index}>
-                        <TableCell>{spec.name}</TableCell>
-                        <TableCell>{spec.standard}</TableCell>
-                        <TableCell>{spec.advanced}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </TabsContent>
-            ))}
-          </Card>
+              <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
+                Complete Range Of PCB Manufacturing & Assembly Services To Suit Your Requirements
+              </p>
+            </div>
+            {/* Breadcrumb */}
+            <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+                <li className="inline-flex items-center">
+                  <a
+                    href="/about"
+                    className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                  >
+                    <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
+                      Our Capabilites
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </nav>{" "}
+          </motion.header>
         </div>
-      </Tabs></div>
-    </div> </div>
+      </section>
+      <div className="bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="container mx-auto py-4">
+          <Tabs
+            orientation="vertical"
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="flex flex-col sm:flex-row"
+          >
+            <div className="flex flex-col sm:flex-row w-full">
+              
+
+
+
+              <TabsList className="w-full sm:w-1/4 flex-row sm:flex-col flex-wrap sm:flex-nowrap overflow-x-auto sm:overflow-y-auto h-auto sm:h-[calc(100vh-120px)] py-2 sm:py-4 space-y-0 sm:space-y-2 space-x-2 sm:space-x-0 mb-4 sm:mb-0 sm:sticky sm:top-4 flex-shrink-0 sm:mr-4">
+                {categories.map((category) => (
+                  <TabsTrigger
+                    key={category.name}
+                    value={category.name}
+                    className={`w-full text-left md:mt-[-250px] justify-start px-4 py-2 ${
+                      [
+                        "Board Characteristics",
+                        "Trace / Space Characteristics",
+                        "Drilling Characteristics",
+                        "Soldermask Characteristics",
+                        "Controlled Impedance",
+                        "Board Thickness",
+                        "Silkscreen",
+                      ].includes(category.name)
+                        ? "mt-1"
+                        : "mt-2"
+                    }`}
+                  >
+                    {category.name}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              <Card className="w-full sm:w-3/4 pl-0 sm:pl-6">
+                {categories.map((category) => (
+                  <TabsContent key={category.name} value={category.name} className="mt-0 pt-4">
+                    <h2 className="text-2xl font-semibold mb-4">{category.name}</h2>
+                    <p className="mb-4">{category.description}</p>
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead className="w-auto">Specification</TableHead>
+                            <TableHead className="w-auto">Standard</TableHead>
+                            <TableHead className="w-auto">Advanced</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {category.specifications.map((spec, index) => (
+                            <TableRow key={index}>
+                              <TableCell>{spec.name}</TableCell>
+                              <TableCell>{spec.standard}</TableCell>
+                              <TableCell>{spec.advanced}</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </TabsContent>
+                ))}
+              </Card>
+            </div>
+          </Tabs>
+        </div>
+      </div>{" "}
+    </div>
   )
 }
+

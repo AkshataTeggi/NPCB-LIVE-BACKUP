@@ -1,6 +1,7 @@
-'use client'
+
+"use client"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { motion } from "framer-motion"
@@ -12,34 +13,31 @@ export default function Component() {
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-      <Image
-        src="/about/banner.jpg"
-        alt="PCB Manufacturing"
-        layout="fill"
-        objectFit="cover"
-        quality={100}
-      />
+      <section className="relative h-[35vh] sm:h-[50vh] md:h-[35vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+        <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
-            className="container bg-primary text-primary-foreground py-8 px-4"
+            className="container bg-primary text-primary-foreground py-4 sm:py-6 md:py-8 px-4"
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-4xl md:text-3xl font-bold py-2">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2">
                 HIGH DENSITY INTERCONNECT (HDI) BOARDS
               </h1>
-              <p className="text-sm md:text-md max-w-md mx-auto">
+              <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
                 Advanced PCB technology for compact, high-performance electronics
               </p>
             </div>
-             {/* Breadcrumb */}
-             <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb ">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-4">
-                <li className="inline-flex items-center">
-                  <Link href="/" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
+            {/* Breadcrumb */}
+            <nav className="relative z-10 flex mt-2 sm:mt-3 md:mt-4" aria-label="Breadcrumb">
+              <ol className="inline-flex items-center text-xs md:space-x-3 ml-10">
+                <li className="inline-flex items-center sm:ml-10">
+                  <Link
+                    href="/"
+                    className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                  >
                     <Home className="w-4 h-4 mr-2" />
                     Home
                   </Link>
@@ -56,7 +54,7 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
                     <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">
-                      High Density Interconnect Boards
+                      HDI BOARDS
                     </span>
                   </div>
                 </li>
@@ -66,20 +64,22 @@ export default function Component() {
         </div>
       </section>
 
-      <div className="container py-16 bg-gradient-to-br from-gray-50 to-gray-100">
-        <div>
-          <h1 className="text-4xl font-bold mb-4">HIGH DENSITY INTERCONNECT (HDI) BOARDS</h1>
-          <p className="text-lg mb-6">
+      <div className="container py-8 sm:py-12 md:py-16 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="items-center">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-3 md:mb-4">
+            HIGH DENSITY INTERCONNECT (HDI) BOARDS
+          </h1>
+          <p className="text-sm sm:text-base md:text-lg mb-4 sm:mb-5 md:mb-6">
             Advanced PCB technology for compact, high-performance electronics
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 items-start">
           <div>
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-4 sm:p-5 md:p-6">
                 <img
-                  src="/product/hdi-board.jpg?height=400&width=600"
-                  alt="High Density Interconnect (HDI) Board"
+                  src="/product/probe-card.jpg?height=400&width=600"
+                  alt="HIGH DENSITY INTERCONNECT (HDI) BOARDS"
                   className="w-full h-auto rounded-lg shadow-lg"
                 />
               </CardContent>
@@ -89,10 +89,10 @@ export default function Component() {
             <Card>
               <CardHeader>
                 <CardTitle>Product Highlights</CardTitle>
-                <CardDescription>Key features of our HDI Boards</CardDescription>
+                <CardDescription>Key features of our HIGH DENSITY INTERCONNECT (HDI) BOARDS</CardDescription>
               </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
+              <CardContent className="p-4 sm:p-5 md:p-6">
+                <ul className="space-y-1 sm:space-y-2">
                   {[
                     "Higher circuitry density per unit area",
                     "Finer lines and spaces (≤ 3 mil)",
@@ -103,8 +103,8 @@ export default function Component() {
                     "Enhanced thermal management",
                   ].map((feature, index) => (
                     <li key={index} className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-green-500 mr-2" />
-                      <span>{feature}</span>
+                      <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5 text-green-500 mr-2" />
+                      <span className="text-xs sm:text-sm md:text-base">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -118,59 +118,65 @@ export default function Component() {
           </div>
         </div>
 
-        <Tabs defaultValue="overview" className="mt-12">
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="specifications">Specifications</TabsTrigger>
-            <TabsTrigger value="applications">Applications</TabsTrigger>
+        <Tabs defaultValue="overview" className="mt-8 sm:mt-10 md:mt-12">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base">
+              Overview
+            </TabsTrigger>
+            <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base">
+              Specifications
+            </TabsTrigger>
+            <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base">
+              Applications
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="overview" className="mt-6">
             <Card>
-              <CardContent className="p-6">
-                <p className="text-lg leading-relaxed">
-                  High Density Interconnect (HDI) boards represent the cutting edge of PCB technology. These boards utilize advanced manufacturing techniques to create denser, more compact circuits with improved performance. HDI technology allows for smaller vias, finer lines and spaces, and more layers in a thinner overall board profile. This results in superior electrical performance, reduced signal loss, and improved thermal management, making HDI boards ideal for modern, high-performance electronic devices where space is at a premium.
+              <CardContent className="p-4 sm:p-5 md:p-6">
+                <p className="text-sm md:text-lg leading-relaxed">
+                  Our HIGH DENSITY INTERCONNECT (HDI) BOARDS are designed to provide high-performance interconnect
+                  solutions for complex systems. They are customizable to meet specific system requirements and offer
+                  features such as high-speed signal integrity, optimized power distribution, and EMI/EMC compliance.
                 </p>
               </CardContent>
             </Card>
           </TabsContent>
           <TabsContent value="specifications" className="mt-6">
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-4 sm:p-5 md:p-6">
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Parameter</TableHead>
-                      <TableHead>Specification</TableHead>
+                      <TableHead className="text-xs sm:text-sm md:text-base">Parameter</TableHead>
+                      <TableHead className="text-xs sm:text-sm md:text-base">Specification</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     <TableRow>
-                      <TableCell>Layer Count</TableCell>
-                      <TableCell>Up to 42+ layers</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">Layer Count</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">Up to 42+ layers</TableCell>
                     </TableRow>
                     <TableRow>
-                      <TableCell>Line Width/Spacing</TableCell>
-                      <TableCell>Down to 2/2 mil (50/50 μm)</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">Base Materials</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">
+                        Various, including high Tg materials
+                      </TableCell>
                     </TableRow>
                     <TableRow>
-                      <TableCell>Minimum Via Diameter</TableCell>
-                      <TableCell>3 mil (75 μm)</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">Thickness Range</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">
+                        Variable, depending on layer count and materials
+                      </TableCell>
                     </TableRow>
                     <TableRow>
-                      <TableCell>Aspect Ratio</TableCell>
-                      <TableCell>Up to 16:1</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">Conductor Width/Spacing</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">
+                        Customizable to meet design requirements
+                      </TableCell>
                     </TableRow>
                     <TableRow>
-                      <TableCell>Board Thickness</TableCell>
-                      <TableCell>0.4mm to 3.2mm</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell>Surface Finish</TableCell>
-                      <TableCell>ENIG, Immersion Tin, OSP, Hard Gold</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell>Copper Weight</TableCell>
-                      <TableCell>0.5oz to 2oz (18μm to 70μm)</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">Surface Finish</TableCell>
+                      <TableCell className="text-xs sm:text-sm md:text-base">Various options available</TableCell>
                     </TableRow>
                   </TableBody>
                 </Table>
@@ -179,9 +185,9 @@ export default function Component() {
           </TabsContent>
           <TabsContent value="applications" className="mt-6">
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-4 sm:p-5 md:p-6">
                 <h3 className="text-2xl font-semibold mb-4">Applications</h3>
-                <ul className="space-y-2">
+                <ul className="space-y-1 sm:space-y-2">
                   {[
                     "Smartphones and tablets",
                     "Wearable technology",
@@ -192,8 +198,8 @@ export default function Component() {
                     "Internet of Things (IoT) devices",
                   ].map((application, index) => (
                     <li key={index} className="flex items-center">
-                      <ChevronRight className="h-5 w-5 text-blue-500 mr-2" />
-                      <span>{application}</span>
+                      <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-blue-500 mr-2" />
+                      <span className="text-xs sm:text-sm md:text-base">{application}</span>
                     </li>
                   ))}
                 </ul>
@@ -205,3 +211,4 @@ export default function Component() {
     </div>
   )
 }
+
