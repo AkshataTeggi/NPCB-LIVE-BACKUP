@@ -103,7 +103,7 @@ export default function CallForQuotationSection() {
             </motion.div>
 
             {/* Benefits grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-gray-800/50 backdrop-blur-sm p-8 rounded-lg shadow-xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-gray-800/50 backdrop-blur-sm p-8 rounded-lg shadow-xl ">
               {[
                 { icon: Clock, title: "Fast Turnaround", description: "Get your PCBs quickly with our efficient production process" },
                 { icon: Shield, title: "Quality Assured", description: "We guarantee high-quality PCBs that meet industry standards" },
@@ -112,11 +112,11 @@ export default function CallForQuotationSection() {
               ].map((benefit, index) => (
                 <motion.div 
                   key={index} 
-                  className="flex flex-col items-center text-center"
+                  className="flex flex-col items-center text-center "
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
-                  <benefit.icon className="w-10 h-10 text-primary mb-3" />
+                  <benefit.icon className="w-10 h-10 text-green-800 mb-3" />
                   <h3 className="text-sm font-semibold text-primary-foreground mb-2">{benefit.title}</h3>
                   <p className="text-sm text-gray-400">{benefit.description}</p>
                 </motion.div>
