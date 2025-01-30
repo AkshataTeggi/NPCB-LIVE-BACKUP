@@ -15,7 +15,7 @@ export default function  ChatButton({ onClick }: AnimatedChatButtonProps) {
   const [currentState, setCurrentState] = useState(0)
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 2000)
+    const timer = setTimeout(() => setIsVisible(true), 500)
     return () => clearTimeout(timer)
   }, [])
 

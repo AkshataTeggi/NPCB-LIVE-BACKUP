@@ -60,7 +60,7 @@ export   function Herobanner() {
           <div
             key={index}
             className={`absolute top-0 left-0 w-full h-full transition-opacity duration-1000 ${
-              index === currentSlide ? 'opacity-100' : 'opacity-0'
+              index === currentSlide ? 'opacity-100' : 'opacity-50'
             }`}
           >
             <Image
@@ -73,7 +73,7 @@ export   function Herobanner() {
           </div>
         ))}
       </div>
-      <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+      <div className="absolute inset-0 bg-black bg-opacity-10 flex items-center justify-center">
         <div className="text-center">
         <h1 className="text-2xl md:text-5xl px-1 md:mx-0 mb-4 tracking-tight text-white">
         Network PCB Manufacturing

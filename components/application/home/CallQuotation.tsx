@@ -75,12 +75,12 @@ export default function CallForQuotationSection() {
             <div className="space-y-6">
             <Link href="/request" passHref className='mt-4'>
             <Button 
-              className="  bg-primary text-primary-foreground hover:bg-primary/90 px-8 mt-2 py-4 rounded-full text-sm font-semibold transition-all duration-300"
+              className="  bg-primary text-primary-foreground hover:bg-green-800 px-8 mt-2 py-4 rounded-full text-sm font-semibold transition-all duration-300"
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
             >
-              <span className="relative z-10">Request a Quote</span>
-              <ArrowRight className={`ml-2 h-5 w-5 transition-transform duration-300 ${isHovered ? 'translate-x-1' : ''}`} />
+              <span className="relative z-10  ">Request a Quote</span>
+              <ArrowRight className={`ml-2 h-5 w-5  transition-transform duration-300 ${isHovered ? 'translate-x-1' : ''}`} />
             </Button> </Link>
           </div></div>
          
