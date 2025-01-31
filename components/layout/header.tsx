@@ -411,7 +411,7 @@ export function LayoutHeader() {
 
         <div className="flex-shrink-0 flex items-center transition-all duration-300">
           <Link href="/">
-            <img className="h-16 w-auto cursor-pointer" src="/logo.png" alt="Logo" />
+            <img className="h-20 w-44 cursor-pointer" src="/npcb logo.png" alt="Logo" />
           </Link>
         </div>
 
