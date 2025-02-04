@@ -274,52 +274,52 @@
 
 
 
-'use client'
+"use client"
 
-import { useState, useEffect, useRef } from 'react'
-import { usePathname } from 'next/navigation'
-import { Menu, X, ChevronDown, Camera, Edit, LogIn, Download, BookText, User } from 'lucide-react'
-import Link from 'next/link'
+import { useState, useEffect, useRef, useCallback } from "react"
+import { usePathname } from "next/navigation"
+import { Menu, X, ChevronDown, Camera, Edit, LogIn, Download, BookText } from "lucide-react"
+import Link from "next/link"
+import Image from "next/image"
+import type React from "react" // Added import for React
 
 export function LayoutHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [openSubMenus, setOpenSubMenus] = useState<string[]>([])
   const pathname = usePathname()
-  const dropdownRefs = useRef<HTMLDivElement[]>([])
+  const dropdownRefs = useRef<(HTMLDivElement | null)[]>([])
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+  const handleScroll = useCallback(() => {
+    setIsScrolled(window.scrollY > 50)
   }, [])
 
   useEffect(() => {
-    const resizeDropdowns = () => {
-      dropdownRefs.current.forEach((dropdown) => {
-        if (dropdown) {
-          const items = dropdown.querySelectorAll('a')
-          const maxWidth = Math.max(...Array.from(items).map((item) => item.offsetWidth))
-          dropdown.style.width = `${maxWidth + 32}px` // Add some padding
-        }
-      })
-    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [handleScroll])
 
+  const resizeDropdowns = useCallback(() => {
+    dropdownRefs.current.forEach((dropdown) => {
+      if (dropdown) {
+        const items = dropdown.querySelectorAll("a")
+        const maxWidth = Math.max(...Array.from(items).map((item) => item.offsetWidth))
+        dropdown.style.width = `${maxWidth + 32}px` // Add some padding
+      }
+    })
+  }, [])
+
+  useEffect(() => {
     resizeDropdowns()
-    window.addEventListener('resize', resizeDropdowns)
-    return () => window.removeEventListener('resize', resizeDropdowns)
+    window.addEventListener("resize", resizeDropdowns)
+    return () => window.removeEventListener("resize", resizeDropdowns)
+  }, [resizeDropdowns])
+
+  const isHomePage = pathname === "/"
+
+  const toggleSubMenu = useCallback((label: string) => {
+    setOpenSubMenus((prev) => (prev.includes(label) ? prev.filter((item) => item !== label) : [...prev, label]))
   }, [])
-
-  const isHomePage = pathname === '/'
-
-  const toggleSubMenu = (label: string) => {
-    setOpenSubMenus((prev) =>
-      prev.includes(label) ? prev.filter((item) => item !== label) : [...prev, label]
-    )
-  }
 
   const MenuItem = ({ label, href, children }: { label: string; href?: string; children?: React.ReactNode }) => {
     const hasChildren = Boolean(children)
@@ -330,15 +330,20 @@ export function LayoutHeader() {
         {hasChildren ? (
           <button
             onClick={() => toggleSubMenu(label)}
-            className="px-2 py-1 rounded-md text-sm font-medium text-white hover:bg-accent transition-colors duration-200 flex items-center justify-between w-full"
+            className="px-2 py-1 rounded-md  font-medium text-black text-sm hover:bg-accent transition-colors duration-200 flex items-center justify-between w-full"
+            aria-expanded={isOpen}
+            aria-haspopup="true"
           >
             {label}
-            <ChevronDown className={`ml-1 h-3 w-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown
+              className={`ml-1 h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`}
+              aria-hidden="true"
+            />
           </button>
         ) : (
           <Link
             href={href || "#"}
-            className="px-2 py-1 rounded-md text-sm font-medium text-white hover:bg-accent transition-colors duration-200 flex items-center"
+            className="px-2 py-1 rounded-md text-sm font-medium text-black hover:bg-accent transition-colors duration-200 flex items-center"
             onClick={() => setIsMenuOpen(false)}
           >
             {label}
@@ -352,7 +357,7 @@ export function LayoutHeader() {
               }
             }}
             className={`md:absolute md:left-0 mt-1 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 transition-all duration-300 ease-in-out z-10
-              ${isOpen ? 'block' : 'hidden'} md:opacity-0 md:invisible md:group-hover:opacity-100 md:group-hover:visible`}
+              ${isOpen ? "block" : "hidden"} md:opacity-0 md:invisible md:group-hover:opacity-100 md:group-hover:visible`}
           >
             <div className="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
               {children}
@@ -375,24 +380,27 @@ export function LayoutHeader() {
   )
 
   const handleOpenPDF = () => {
-    const pdfUrl = "/download/broucher.pdf"; // Replace with your actual PDF path or URL
-    window.open(pdfUrl, '_blank');
+    const pdfUrl = "/download/broucher.pdf"
+    window.open(pdfUrl, "_blank", "noopener,noreferrer")
   }
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out shadow-2xl ${isScrolled && isHomePage
-          ? 'bg-primary py-1 shadow-2xl'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out shadow-2xl ${
+        isScrolled && isHomePage
+          ? "bg-gray-100 py-1 shadow-2xl"
           : isHomePage
-            ? 'bg-primary shadow-2xl border-secondary border-b-1'
-            : 'bg-primary shadow-2xl'
-        }`}
+            ? "bg-gray-100 shadow-2xl border-secondary border-b-1"
+            : "bg-gray-100 shadow-2xl"
+      }`}
     >
-      <div className="flex items-center justify-between md:justify-start px-4 py-2">
+      <div className="flex items-center justify-between md:justify-start px-4 py-1">
         <div className="md:hidden">
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+            className="inline-flex items-center justify-center p-2 rounded-md text-black  hover:bg-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-black"
+            aria-expanded={isMenuOpen}
+            aria-label="Toggle menu"
           >
             <span className="sr-only">Open main menu</span>
             {isMenuOpen ? (
@@ -403,22 +411,18 @@ export function LayoutHeader() {
           </button>
         </div>
 
-        {/* <div
-          className={`flex-shrink-0 flex items-center transition-all duration-300 ${
-            isScrolled ? 'scale-75' : 'scale-90'
-          } md:mr-auto`}
-        > */}
-
-        <div className="flex-shrink-0 flex items-center transition-all duration-300">
+        <div className="flex-shrink-0 flex-grow flex items-center transition-all duration-300">
           <Link href="/">
-            <img className="h-20 w-44 cursor-pointer" src="/npcb logo.png" alt="Logo" />
+            <Image src="/npcb logo.png" alt="Logo" width={176} height={80} />
           </Link>
         </div>
 
-        <div className="hidden md:flex items-center space-x-2 ml-8 ">
+        
+
+        <nav className="hidden md:flex items-center space-x-2 text-black mr-5">
           <MenuItem label="Home" href="/" />
-          <MenuItem label="About" href="/about" >
-            <SubMenuItem href="/about" label="Overview" />
+          <MenuItem label="About" href="/about">
+            <SubMenuItem href="/about" label="Overview" /> 
             <SubMenuItem href="/about/our-journey" label="Our Journey" />
             <SubMenuItem href="/about/partners" label="Partners" />
           </MenuItem>
@@ -445,49 +449,48 @@ export function LayoutHeader() {
           </MenuItem>
           <MenuItem label="Contact Us" href="/contact" />
           <MenuItem label="Certifications" href="/about/certifications" />
-        </div>
-        <div className="hidden md:flex items-center space-x-3">
-          <div className="border-l border-gray-400 h-6" aria-hidden="true" />
+        </nav>
+
+
+
+
+        <div className="hidden md:flex items-center space-x-3  border-l border-gray-400 h-6 mr-20">
+      
           <Link
             href="/request"
-            className="flex items-center text-white hover:text-accent transition-colors duration-200"
+            className="flex items-center text-black hover:text-accent transition-colors duration-200"
           >
-            <BookText className="mr-2 h-5 w-5" aria-hidden="true" />
-            <span className="text-sm font-medium">Request for Quote</span>
+            <BookText className="mr-2 h-5 w-5 ml-2" aria-hidden="true" />
+            <span className="text-sm font-medium ">Request for Quote</span>
           </Link>
-          <button onClick={handleOpenPDF} className="flex items-center text-white hover:text-accent">
-            <Download className="h-5 w-5 mr-2" />
+          <button onClick={handleOpenPDF} className="flex items-center text-black hover:text-accent">
+            <Download className="h-5 w-5 mr-2" aria-hidden="true" />
             <span className="text-sm font-medium">Brochure</span>
           </button>
-          <Link
-            href="/tour"
-            className="flex items-center text-white hover:text-accent transition-colors duration-200"
-          >
+          <Link href="/tour" className="flex items-center text-black hover:text-accent transition-colors duration-200">
             <Camera className="mr-2 h-5 w-5" aria-hidden="true" />
             <span className="text-sm font-medium">Virtual Tour</span>
           </Link>
           <Link
-              href="#"
-              className="flex items-center text-white hover:text-accent transition-colors duration-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
-              <span className="text-sm font-medium">Login</span>
-            </Link>
-          <div />
-
+            href="#"
+            className="flex items-center text-black hover:text-accent transition-colors duration-200"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
+            <span className="text-sm font-medium">Login</span>
+          </Link>
         </div>
       </div>
 
       {isMenuOpen && (
-        <div className="md:hidden bg-primary mobile-menu">
-          <div className="px-2 pt-2 pb-3 space-y-1">
+        <div className="md:hidden bg-gray-100 mobile-menu">
+          <nav className="px-2 pt-2 pb-3 space-y-1">
             <MenuItem label="Home" href="/" />
-            <MenuItem label="About" href="/about" >
-            <SubMenuItem href="/about" label="Overview" />
-            <SubMenuItem href="/about/our-journey" label="Our Journey" />
-            <SubMenuItem href="/about/partners" label="Partners" />
-          </MenuItem>
+            <MenuItem label="About" href="/about">
+              <SubMenuItem href="/about" label="Overview" />
+              <SubMenuItem href="/about/our-journey" label="Our Journey" />
+              <SubMenuItem href="/about/partners" label="Partners" />
+            </MenuItem>
             <MenuItem label="Services" href="/services" />
             <MenuItem label="Products">
               <SubMenuItem href="/products" label="Overview" />
@@ -511,11 +514,11 @@ export function LayoutHeader() {
             </MenuItem>
             <MenuItem label="Contact Us" href="/contact" />
             <MenuItem label="Certifications" href="/about/certifications" />
-          </div>
+          </nav>
           <div className="px-4 py-3 border-t border-gray-700 space-y-1">
             <Link
               href="/tour"
-              className="flex items-center text-white hover:text-accent transition-colors duration-200 mb-2"
+              className="flex items-center text-black hover:text-accent transition-colors duration-200 mb-2"
               onClick={() => setIsMenuOpen(false)}
             >
               <Camera className="mr-2 h-5 w-5" aria-hidden="true" />
@@ -523,46 +526,27 @@ export function LayoutHeader() {
             </Link>
             <Link
               href="/request"
-              className="flex items-center text-white hover:text-accent transition-colors duration-200 mb-2"
+              className="flex items-center text-black hover:text-accent transition-colors duration-200 mb-2"
               onClick={() => setIsMenuOpen(false)}
             >
               <Edit className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Request Quote</span>
             </Link>
-            
             <Link
               href="#"
-              className="flex items-center text-white hover:text-accent transition-colors duration-200"
+              className="flex items-center text-black hover:text-accent transition-colors duration-200"
               onClick={() => setIsMenuOpen(false)}
             >
               <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Login</span>
             </Link>
-            <button onClick={handleOpenPDF} className="flex items-center text-white hover:text-accent">
-            <Download className="h-5 w-5 mr-2" />
-            <span className="text-sm font-medium">Brochure</span>
-          </button>
+            <button onClick={handleOpenPDF} className="flex items-center text-black hover:text-accent">
+              <Download className="h-5 w-5 mr-2" aria-hidden="true" />
+              <span className="text-sm font-medium">Brochure</span>
+            </button>
           </div>
         </div>
       )}
     </header>
   )
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

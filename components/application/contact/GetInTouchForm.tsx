@@ -76,7 +76,7 @@ export default function Component() {
               onCheckedChange={(checked:boolean) => setAcceptTerms(checked as boolean)}
             />
             <Label htmlFor="terms" className="text-sm">
-              I accept the <Link href="#" className="underline">Terms & Conditions</Link>
+              I accept the <Link href="/terms-conditions" className="underline">Terms & Conditions</Link>
             </Label>
           </div>
           <Button type="submit" className="w-full">Send Message</Button>

@@ -34,14 +34,14 @@ export default function CertificationsPage() {
     },
 
     { 
-      name: 'ISO 14001:2015', 
-      description: 'The internationally recognized standard for environmental management systems (EMS).',
-      image: '/certificates/iso 140012015.jpeg' // Image for ISO 13485 certification
+      name: 'ISO 13485', 
+      description: 'It is a standard that specifies quality management systems (QMS) for medical devices.',
+      image: '/certificates/iso 13485.png' // Image for ISO 13485 certification
     },
     { 
-      name: 'IATF 16949:2016', 
-      description: 'International Standard for Automotive Quality Management Systems',
-      image: '/certificates/iatf.png'
+      name: 'AS 9100', 
+      description: 'AS 9100 - RVSGlobe Quality Certification Pvt. LtdAS9100 is a quality management system (QMS) standard for the aerospace industry.',
+      image: '/certificates/as 9100.jpg'
     },
     { 
       name: 'UL Certified', 
@@ -81,7 +81,7 @@ export default function CertificationsPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-xl md:text-3xl font-bold py-2">
+              <h1 className="text-xl md:text-3xl font-bold py-2 mt-10">
                 Our Certifications
               </h1>
               <p className="text-sm md:text-md max-w-md mx-auto">

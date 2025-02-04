@@ -31,7 +31,7 @@ export default function DynamicContactPage() {
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
     {/* Hero Section with Breadcrumb */}
-    <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+    <section className=" relative h-[250px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
       <Image
         src="/about/banner.jpg"
         alt="PCB Manufacturing"
@@ -47,7 +47,7 @@ export default function DynamicContactPage() {
           transition={{ duration: 0.5 }}
         >
           <div className="container mx-auto text-center py-2">
-            <h1 className="text-4xl md:text-3xl font-bold py-2">
+            <h1 className="text-4xl md:text-3xl font-bold py-2 mt-7">
            Get in touch with us
             </h1>
             
