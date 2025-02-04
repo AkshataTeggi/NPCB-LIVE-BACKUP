@@ -89,7 +89,7 @@ const keyFeatures = [
 
 export default function Component() {
   return (
-    <div className="min-h-screen sm:mt-16 bg-gradient-to-b from-gray-50 to-white mt-20">
+    <div className="min-h-screen sm:mt-16 bg-gradient-to-r from-green-100 to-yellow-100 mt-20">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[25vh] sm:h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
@@ -201,7 +201,7 @@ export default function Component() {
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={index}
-                className="flex flex-col items-center text-center p-4 sm:p-6 bg-white rounded-lg shadow-md"
+                className="flex flex-col items-center text-center p-4 sm:p-6 bg-gradient-to-r from-green-200 to-yellow-200 rounded-lg shadow-md"
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}

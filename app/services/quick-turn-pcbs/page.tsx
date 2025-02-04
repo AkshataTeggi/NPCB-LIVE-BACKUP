@@ -187,35 +187,35 @@ export default function Component() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
+      <section className="w-full h-[500px] py-8 sm:py-12 md:py-24 lg:py-32 bg-gradient-to-r from-green-100 to-yellow-100">
         <div className="container px-4 md:px-6">
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tighter text-center mb-8 sm:mb-12 md:mt-[-60px]">
             Why Choose Us for Quick-Turn PCB Manufacturing
           </h2>
-          <div className="grid gap-6 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="flex flex-col items-center text-center md:mt-4">
-              <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />
+          <div className="grid gap-6 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4 ">
+            <div className="flex flex-col items-center text-center md:mt-4 ">
+              <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
               <h3 className="text-sm sm:text-md font-bold mb-2">Rapid Production</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Advanced processes for rapid turnaround without compromising quality.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-4">
-              <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />
+              <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
               <h3 className="text-sm sm:text-md font-bold mb-2">High-Quality Standards</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Our rigorous quality control ensures flawless PCBs in every order.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-4">
-              <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />
+              <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
               <h3 className="text-sm sm:text-md font-bold mb-2">Customizable Options</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Tailored solutions to fit your specific project needs and requirements.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-4">
-              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />
+              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
               <h3 className="text-sm sm:text-md font-bold mb-2">Fast Lead Times</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Get your PCBs delivered on time, even with tight deadlines.

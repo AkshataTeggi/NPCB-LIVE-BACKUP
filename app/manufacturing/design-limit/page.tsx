@@ -157,8 +157,9 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-4xl md:text-3xl font-bold py-2">
-               Design Limits              </h1>
+              <h1 className="text-4xl md:text-3xl font-bold py-2 mt-10">
+               Design Limits             
+                </h1>
               
            
             </div>

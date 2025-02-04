@@ -10,7 +10,7 @@ import Image from "next/image"
 
 export default function Component() {
   return (
-    <div className="min-h-screen mt-12 sm:mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-12 sm:mt-16 bg-gradient-to-r from-green-100 to-yellow-100">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[20vh] sm:h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
@@ -22,7 +22,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-lg sm:text-xl md:text-3xl font-bold py-2">Our Trusted Partners</h1>
+              <h1 className="text-lg sm:text-xl md:text-3xl font-bold py-2 mt-10">Our Trusted Partners</h1>
               <p className="text-xs sm:text-sm md:text-md max-w-md mx-auto">
                 We collaborate with industry leaders to deliver cutting-edge PCB solutions and drive innovation in
                 electronics manufacturing.
@@ -63,7 +63,7 @@ export default function Component() {
         </div>
       </section>
 
-      <div className="container gap-4 sm:gap-6 py-8 sm:py-16 md:gap-8 px-4 sm:px-6">
+      <div className="container gap-4 sm:gap-6 py-8 sm:py-16 md:gap-8 px-4 sm:px-6 ">
         {/* FlashlineEMS Section */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -71,7 +71,7 @@ export default function Component() {
           transition={{ duration: 0.5 }}
           className="mb-8 sm:mb-16"
         >
-          <Card className="overflow-hidden">
+          <Card className="overflow-hidden bg-gradient-to-r from-green-200 to-yellow-200">
             <CardContent className="p-4 sm:p-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -90,7 +90,7 @@ export default function Component() {
                 </div>
                 <Button
                   variant="outline"
-                  className="mt-4 sm:mt-0 text-xs sm:text-sm bg-gray-200 cursor-default hover:bg-gray-200 hover:border-gray-200"
+                  className="mt-4 sm:mt-0 text-xs sm:text-sm bg-gradient-to-r from-green-300 to-yellow-300 cursor-default hover:bg-gray-200 hover:border-gray-200"
                 >
                   <Globe className="mr-2 h-3 w-3 sm:h-4 sm:w-4" /> Global Customer Base
                 </Button>
@@ -134,7 +134,7 @@ export default function Component() {
                   </p>
                 </div>
               </div>
-              <div className="bg-gray-100 p-3 sm:p-4 rounded-lg">
+              <div className="bg-gradient-to-r from-green-200 to-yellow-200 p-3 sm:p-4 rounded-lg">
                 <h4 className="text-base sm:text-lg font-semibold mb-2">Why Choose FlashlineEMS?</h4>
                 <ul className="list-disc list-inside text-xs sm:text-sm text-gray-600">
                   <li>Diverse team of professionals with extensive experience</li>

@@ -7,7 +7,7 @@ import { ChevronRight, Home } from "lucide-react"
 
 export default function Component() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-gradient-to-r from-green-100 to-yellow-100">
       {/* Hero Banner */}
       <section
         className="relative w-full h-[60vh] sm:h-[50vh] bg-cover bg-center"
@@ -63,35 +63,35 @@ export default function Component() {
         </div>
       </section>
 
-      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800 md:mb-10">
+      <section className="w-full h-[400px] py-8 sm:py-12 md:py-24 lg:py-32 bg-gradient-to-r from-green-100 to-yellow-100 dark:bg-gray-800 md:mb-10 shadow-xl">
         <div className="container px-4 md:px-6 md:mb-10 md:-mt-12">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tighter  md:text-4xl text-center mb-8 sm:mb-12 ">
             Why Choose Us for High-Volume Production
           </h2>
           <div className="grid gap-6 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex flex-col items-center text-center md:mt-10">
-              <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />
+              <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 bg-gradient-to-r from-green-200 to-yellow-200" />
               <h3 className="text-sm sm:text-md font-bold mb-2">Efficient Production</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Advanced manufacturing processes to deliver high volumes on time.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-10">
-              <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />
+              <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
               <h3 className="text-sm sm:text-md font-bold mb-2">Unmatched Quality</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Industry-leading quality control ensures consistent excellence.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-10">
-              <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />
+              <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
               <h3 className="text-sm sm:text-md font-bold mb-2">Custom Solutions</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Tailored manufacturing services to match your specific requirements.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-10">
-              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />
+              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
               <h3 className="text-sm sm:text-md font-bold mb-2">Timely Delivery</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 On-time delivery, even for large orders, to keep your operations running smoothly.
@@ -101,7 +101,7 @@ export default function Component() {
         </div>
       </section>
 
-      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32">
+      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32 bg-gradient-to-r from-green-100 to-yellow-100 ">
         <div className="container px-4 md:px-6 md:-mt-20">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
@@ -115,8 +115,8 @@ export default function Component() {
             </div>
             <div className="w-full max-w-sm space-y-2">
               <form className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
-                <Input className="max-w-lg flex-1" placeholder="Enter your email" type="email" />
-                <Button type="submit" className="w-full sm:w-auto">
+                <Input className="max-w-lg flex-1 bg-gradient-to-r from-green-200 to-yellow-200" placeholder="Enter your email" type="email" />
+                <Button type="submit" className="w-full sm:w-auto bg-gradient-to-r from-green-300 to-yellow-200 text-black">
                   Contact Us
                 </Button>
               </form>

@@ -43,7 +43,7 @@ export default function CallForQuotationSection() {
   }
 
   return (
-    <section id="quotation-section" className="py-16 lg:py-24 bg-gradient-to-br from-gray-900 to-gray-800 text-white relative overflow-hidden">
+    <section id="quotation-section" className="py-16 lg:py-24 bg-gradient-to-r from-green-100 to-yellow-100 text-white relative overflow-hidden">
       {/* Animated circuit background */}
       <div className="absolute inset-0 opacity-10">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -68,7 +68,7 @@ export default function CallForQuotationSection() {
           <div className="space-y-6">
            <h2 className="text-2xl md:text-4xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
            Get Your Custom PCB Quote Today</h2>
-           <p className="text-muted-foreground mb-16 max-w-4xl mx-auto text-sm leading-relaxed">
+           <p className="text-black mb-16 max-w-4xl mx-auto text-sm leading-relaxed">
              Ready to bring your PCB designs to life? Our expert team is here to provide you with a tailored quote 
               that meets your specific requirements. Experience the Network PCB difference - where quality meets innovation.
             </p>
@@ -103,7 +103,7 @@ export default function CallForQuotationSection() {
             </motion.div>
 
             {/* Benefits grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-gray-800/50 backdrop-blur-sm p-8 rounded-lg shadow-xl ">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-gradient-to-r from-green-200 to-yellow-200 backdrop-blur-sm p-8 rounded-lg shadow-xl ">
               {[
                 { icon: Clock, title: "Fast Turnaround", description: "Get your PCBs quickly with our efficient production process" },
                 { icon: Shield, title: "Quality Assured", description: "We guarantee high-quality PCBs that meet industry standards" },
@@ -117,8 +117,8 @@ export default function CallForQuotationSection() {
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   <benefit.icon className="w-10 h-10 text-green-800 mb-3" />
-                  <h3 className="text-sm font-semibold text-primary-foreground mb-2">{benefit.title}</h3>
-                  <p className="text-sm text-gray-400">{benefit.description}</p>
+                  <h6 className="text-lg font-bold text-primary mb-2">{benefit.title}</h6>
+                  <p className="text-sm text-black">{benefit.description}</p>
                 </motion.div>
               ))}
             </div>
