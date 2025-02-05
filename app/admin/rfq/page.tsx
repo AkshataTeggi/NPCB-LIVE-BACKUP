@@ -7,11 +7,11 @@ const data = [
   { id: 3, name: "Bob Johnson", email: "bob@example.com", role: "Editor" },
 ]
 
-export default function UsersPage() {
+export default function RFQPage() {
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-6">Users</h1>
-      {/* <DataTable columns={columns} data={data} /> */}
+      <h1 className="text-3xl font-bold mb-6">RFQ</h1>
+
     </div>
   )
 }

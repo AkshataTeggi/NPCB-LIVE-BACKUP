@@ -23,10 +23,10 @@ export function Header() {
                   <Link href="/admin">Dashboard</Link>
                 </Button>
                 <Button variant="ghost" asChild>
-                  <Link href="/admin/users">RFQ</Link>
+                  <Link href="/admin/rfq">RFQ</Link>
                 </Button>
                 <Button variant="ghost" asChild>
-                  <Link href="/admin/analytics">Messages</Link>
+                  <Link href="/admin/message">Messages</Link>
                 </Button>
                 <Button variant="ghost" asChild>
                   <Link href="/admin/settings">Settings</Link>
