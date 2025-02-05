@@ -2,15 +2,15 @@
 
 
 "use client"
-
 import React from "react"
 import { Home, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import PCBProcess from "@/components/manufacturing-process/PCBProcess"
+import PublicLayout from "@/components/layout/PublicLayout"
 
 export default function Component() {
-  return (
+  return (<PublicLayout>
     <div>
       <div className="min-h-screen mt-20 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
@@ -67,7 +67,7 @@ export default function Component() {
         </section>
         <PCBProcess />
       </div>
-    </div>
+    </div></PublicLayout>
   )
 }
 

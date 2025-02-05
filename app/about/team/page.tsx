@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Award, Cpu, Shield, Target, Lightbulb, Mail, Phone, ChevronRight, Home, Calendar, Users, Globe, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import PublicLayout from '@/components/layout/PublicLayout'
 
 export default function Component() {
   const controls = useAnimation()
@@ -61,7 +62,7 @@ export default function Component() {
     return () => clearInterval(intervalId)
   }, [])
 
-  return (
+  return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
     {/* Hero Section with Breadcrumb */}
     <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
@@ -188,6 +189,6 @@ export default function Component() {
           scrollbar-width: none;
         }
       `}</style>
-    </div>
+    </div></PublicLayout>
   )
 }

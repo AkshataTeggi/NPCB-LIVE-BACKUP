@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card"
 
 import Image from "next/image"
 import { ChevronRight, Home } from "lucide-react"
+import PublicLayout from "@/components/layout/PublicLayout"
 type Specification = {
   name: string
   standard: string
@@ -160,6 +161,8 @@ export default function Component() {
 
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-r from-green-100 to-yellow-50">
+  return (<PublicLayout>
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
       <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
@@ -267,6 +270,7 @@ export default function Component() {
           </Tabs>
         </div>
       </div>{" "}
+    </div></PublicLayout>
     </div>
   )
 }

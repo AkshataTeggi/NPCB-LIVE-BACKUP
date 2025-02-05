@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Phone, Mail, MapPin, Clock, ChevronRight, Home } from 'lucide-react'
 import GetInTouchForm from '@/components/application/contact/GetInTouchForm';
 import Image from "next/image";
+import PublicLayout from '@/components/layout/PublicLayout';
 export default function DynamicContactPage() {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -30,6 +31,8 @@ export default function DynamicContactPage() {
 
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-r from-green-100 to-yellow-100">
+  return (<PublicLayout>
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
     {/* Hero Section with Breadcrumb */}
     <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
       <Image
@@ -144,7 +147,8 @@ export default function DynamicContactPage() {
           <GetInTouchForm/>
           </motion.div>
      
-          </div>  </motion.div> </div> </div>
+          </div>  </motion.div> </div> </div></PublicLayout>
+          </div>
         
    
   )

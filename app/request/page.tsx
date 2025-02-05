@@ -1,4 +1,5 @@
 
+
 // "use client"
 
 // import { Phone, Mail, CheckCircle } from "lucide-react"
@@ -538,7 +539,6 @@
 
 
 
-
 "use client"
 
 import { Phone, Mail, CheckCircle } from "lucide-react"
@@ -552,6 +552,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import PublicLayout from "@/components/layout/PublicLayout"
 
 interface ServiceType {
   id: string
@@ -788,6 +789,8 @@ export default function Component() {
 
   return (
     <div className="min-h-screen w-full mx-auto px-4 sm:px-2 lg:px-8 py-8 sm:py-16 bg-gradient-to-r from-green-100 to-yellow-100">
+  return (<PublicLayout>
+    <div className="min-h-screen w-full mx-auto px-4 sm:px-2 lg:px-8 py-8 sm:py-16">
       <div className="mt-16 ">
         <section className="bg-gradient-to-r from-green-50 to-yellow-50 w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden">
           <div className="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-6 border-b border-gray-200">
@@ -1075,6 +1078,7 @@ export default function Component() {
           </AnimatePresence>
         </section>
       </div>
+    </div></PublicLayout>
     </div>
   )
 }

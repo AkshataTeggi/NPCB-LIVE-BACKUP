@@ -4,6 +4,7 @@
 
 
 "use client"
+import PublicLayout from "@/components/layout/PublicLayout"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -16,6 +17,8 @@ import Link from "next/link"
 export default function Component() {
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-green-50 to-yellow-50">
+  return (<PublicLayout>
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[25vh] sm:h-[30vh] md:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
@@ -206,6 +209,7 @@ export default function Component() {
           </TabsContent>
         </Tabs>
       </div>
+    </div></PublicLayout>
     </div>
   )
 }

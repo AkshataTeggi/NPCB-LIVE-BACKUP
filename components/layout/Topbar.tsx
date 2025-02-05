@@ -89,7 +89,7 @@ export function TopBar() {
                         <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
                         <span className="text-[12px]">Virtual Tour</span>
                     </Link>
-                    <Link href="#" className="flex items-center hover:text-accent transition-colors duration-200">
+                    <Link href="/auth//signin" className="flex items-center hover:text-accent transition-colors duration-200">
                         <LogIn className="mr-2 h-4 w-4" aria-hidden="true" />
                         <span className="text-[12px]">Login</span>
                     </Link>
