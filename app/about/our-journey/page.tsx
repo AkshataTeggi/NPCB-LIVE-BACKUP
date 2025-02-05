@@ -48,7 +48,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen mt-12 sm:mt-16 bg-gradient-to-r from-green-100 to-yellow-100">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[20vh] sm:h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[20vh] sm:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
@@ -58,7 +58,7 @@ export default function AboutPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-lg sm:text-xl md:text-3xl font-bold py-2 mt-10">About us</h1>
+              <h1 className="text-lg sm:text-xl md:text-3xl font-bold py-2 mt-20">About us</h1>
               <p className="text-xs sm:text-sm md:text-md max-w-md mx-auto">
                 Explore our cutting-edge PCB products for various applications in electronics manufacturing
               </p>
@@ -66,7 +66,7 @@ export default function AboutPage() {
 
             {/* Breadcrumb */}
             <nav className="relative z-10 flex" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-10">
                 <li className="inline-flex items-center">
                   <a
                     href="/about"
@@ -81,6 +81,14 @@ export default function AboutPage() {
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
                       About
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
+                      Our Journey
                     </a>
                   </div>
                 </li>
@@ -134,7 +142,7 @@ export default function AboutPage() {
           {stats.map((stat, index) => (
             <Card
               key={index}
-              className="bg-gradient-to-r from-green-200 to-yellow-200 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+              className="bg-gradient-to-r from-green-50 to-yellow-50 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
             >
               <CardContent className="p-3 sm:p-4 flex flex-col items-center">
                 <stat.icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary mb-2 sm:mb-3" />

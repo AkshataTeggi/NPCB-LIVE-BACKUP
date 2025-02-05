@@ -29,9 +29,9 @@ export default function DynamicContactPage() {
   }
 
   return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-100 to-yellow-100">
     {/* Hero Section with Breadcrumb */}
-    <section className=" relative h-[250px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+    <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
       <Image
         src="/about/banner.jpg"
         alt="PCB Manufacturing"
@@ -47,7 +47,7 @@ export default function DynamicContactPage() {
           transition={{ duration: 0.5 }}
         >
           <div className="container mx-auto text-center py-2">
-            <h1 className="text-4xl md:text-3xl font-bold py-2 mt-7">
+            <h1 className="text-4xl md:text-3xl font-bold py-2 mt-20">
            Get in touch with us
             </h1>
             
@@ -86,7 +86,7 @@ export default function DynamicContactPage() {
     </section>
  
 
-      <div className="bg-gradient-to-br from-gray-50 to-gray-100">
+      <div className="bg-gradient-to-r from-green-50 to-yellow-50">
 
       <motion.div
         className="container mx-auto px-4 py-16"
@@ -94,10 +94,10 @@ export default function DynamicContactPage() {
         animate="visible"
         variants={containerVariants}
       >
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-12 ">
           {/* Contact Information */}
           <motion.div variants={itemVariants} className="space-y-8">
-            <div className="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
+            <div className="bg-gradient-to-r from-green-50 to-yellow-100 p-6 rounded-lg shadow-md flex items-start space-x-4">
               <div className="bg-primary p-3 rounded-full">
                 <Phone className="h-6 w-6 text-white" />
               </div>
@@ -106,7 +106,7 @@ export default function DynamicContactPage() {
                 <p>Support: (408) 943-8760</p>
               </div>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
+            <div className="bg-gradient-to-r from-green-50 to-yellow-100 p-6 rounded-lg shadow-md flex items-start space-x-4">
               <div className="bg-primary p-3 rounded-full">
                 <Mail className="h-6 w-6 text-white" />
               </div>
@@ -116,7 +116,7 @@ export default function DynamicContactPage() {
                 <p>sales@networkpcb.com</p>
               </div>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
+            <div className="bg-gradient-to-r from-green-50 to-yellow-100 p-6 rounded-lg shadow-md flex items-start space-x-4">
               <div className="bg-primary p-3 rounded-full">
                 <MapPin className="h-6 w-6 text-white" />
               </div>
@@ -127,7 +127,7 @@ export default function DynamicContactPage() {
                 <p>United States</p>
               </div>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
+            <div className="bg-gradient-to-r from-green-50 to-yellow-100 p-6 rounded-lg shadow-md flex items-start space-x-4">
               <div className="bg-primary p-3 rounded-full">
                 <Clock className="h-6 w-6 text-white" />
               </div>

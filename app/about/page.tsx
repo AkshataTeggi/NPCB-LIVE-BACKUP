@@ -16,7 +16,7 @@ const AboutOverview = () => {
         </p>
         <div className="grid grid-cols-1 gap-6 sm:gap-8 mt-10 ">
           <motion.div
-            className="text-center bg-gradient-to-r from-green-200 to-yellow-200 p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 max-w-xl mx-auto"
+            className="text-center bg-gradient-to-r from-green-50 to-yellow-100 p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 max-w-xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -34,7 +34,7 @@ const AboutOverview = () => {
             </Link>
           </motion.div>
           <motion.div
-            className="text-center bg-gradient-to-r from-green-200 to-yellow-200 p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 max-w-xl mx-auto"
+            className="text-center bg-gradient-to-r from-green-50 to-yellow-100 p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 max-w-xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}

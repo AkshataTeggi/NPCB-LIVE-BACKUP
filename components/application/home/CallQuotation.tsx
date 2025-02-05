@@ -45,17 +45,15 @@ export default function CallForQuotationSection() {
   return (
     <section id="quotation-section" className="py-16 lg:py-24 bg-gradient-to-r from-green-100 to-yellow-100 text-white relative overflow-hidden">
       {/* Animated circuit background */}
-      <div className="absolute inset-0 opacity-10">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="circuit-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-              <path d="M 0 50 L 100 50 M 50 0 L 50 100" stroke="currentColor" strokeWidth="0.5" fill="none" />
-              <circle cx="50" cy="50" r="3" fill="currentColor" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#circuit-pattern)" />
-        </svg>
-      </div>
+      <div className="absolute inset-0 opacity-5">
+            <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <pattern id="circuit-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                <path d="M 0 50 L 100 50 M 50 0 L 50 100" stroke="currentColor" strokeWidth="2" fill="none" />
+                <circle cx="50" cy="50" r="8" fill="currentColor" />
+              </pattern>
+              <rect width="100%" height="100%" fill="url(#circuit-pattern)" />
+            </svg>
+          </div>
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
@@ -123,15 +121,6 @@ export default function CallForQuotationSection() {
               ))}
             </div>
 
-            {/* Decorative circuit lines */}
-            <svg className="absolute -bottom-8 -right-8 w-64 h-64 text-primary opacity-20" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-              <path fill="none" stroke="currentColor" strokeWidth="1"
-                d="M10,10 L190,10 L190,190 L10,190 Z" />
-              <circle cx="10" cy="10" r="5" fill="currentColor" />
-              <circle cx="190" cy="10" r="5" fill="currentColor" />
-              <circle cx="190" cy="190" r="5" fill="currentColor" />
-              <circle cx="10" cy="190" r="5" fill="currentColor" />
-            </svg>
           </div>
         </motion.div>
       </div>

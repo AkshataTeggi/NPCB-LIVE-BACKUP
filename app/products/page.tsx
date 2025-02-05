@@ -56,7 +56,7 @@ const products = [
 
 export default function Component() {
   return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-50 to-yellow-50">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[30vh] sm:h-[35vh] md:h-[40vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
@@ -68,17 +68,17 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2 mt-8">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2">Our Products</h1>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 md:mt-14">Our Products</h1>
               <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
                 Explore our cutting-edge PCB products for various applications in electronics manufacturing
               </p>
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-3 md:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-10">
                 <li className="inline-flex items-center">
                   <a
-                    href="/about"
+                    href="#"
                     className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
@@ -89,7 +89,15 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
-                      Services
+                      Products
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
+                      our products
                     </a>
                   </div>
                 </li>
@@ -99,7 +107,7 @@ export default function Component() {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-8 sm:py-12 md:py-16">
+      <section className="container mx-auto px-4 py-8 sm:py-12 md:py-16 ">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mt-4 sm:mt-6 md:mt-8">
           {products.map((product) => (
             <Link href={product.link} key={product.id}>

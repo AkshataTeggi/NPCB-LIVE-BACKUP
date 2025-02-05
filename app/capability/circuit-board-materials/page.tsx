@@ -43,7 +43,7 @@ export default function Component() {
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
@@ -53,7 +53,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
               <div className="container mx-auto text-center py-2">
-            <h1 className="text-xl md:text-3xl font-bold py-2 mt-4">
+            <h1 className="text-xl md:text-3xl font-bold py-2 mt-24">
             Circuit Board Materials
             </h1>
             
@@ -63,15 +63,23 @@ export default function Component() {
           </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-14">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-14 mt-10">
                 <li className="inline-flex items-center">
                   <a
-                    href="/about"
+                    href="#"
                     className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                     Home
                   </a>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
+                      Capabilities
+                    </a>
+                  </div>
                 </li>
                 <li>
                   <div className="flex items-center">
@@ -87,7 +95,7 @@ export default function Component() {
         </div>
       </section>
 
-      <div className="bg-gradient-to-br from-gray-50 to-gray-100">
+      <div className="bg-gradient-to-br from-green-50 to-yellow-50">
         <div className="container mx-auto py-4">
           <section className="py-6 sm:py-12" id="circuitBoardMaterials">
             <div className="container mx-auto px-4">

@@ -139,9 +139,9 @@ export default function Component() {
   }, []);
   return (
     
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-16 bg-gradient-to-b from-green-50 to-yellow-50">
     {/* Hero Section with Breadcrumb */}
-    <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+    <section className=" relative h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image
           src="/about/banner.jpg"
           alt="PCB Manufacturing"
@@ -157,7 +157,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-4xl md:text-3xl font-bold py-2 mt-10">
+              <h1 className="text-4xl md:text-3xl font-bold py-2 mt-20">
                Design Limits             
                 </h1>
               
@@ -165,15 +165,26 @@ export default function Component() {
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-10">
                 <li className="inline-flex items-center">
                   <a
-                    href="/about"
+                    href="#"
                     className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-4 h-4 mr-2" />
                     Home
                   </a>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-4 h-4 text-white" />
+                    <a
+                      href="#"
+                      className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                    >
+                       Manufacturing  
+                    </a>
+                  </div>
                 </li>
                 <li>
                   <div className="flex items-center">

@@ -358,10 +358,10 @@ export function MainNavigation() {
     <nav
       className={`w-full z-50 transition-all duration-300 ease-in-out shadow-2xl ${
         isScrolled && isHomePage
-          ? "bg-gradient-to-r from-green-200 to-yellow-200 py-1"
+          ? "bg-gradient-to-r from-green-100 to-yellow-100 py-1"
           : isHomePage
-            ? "bg-gradient-to-r from-green-200 to-yellow-200 border-secondary border-b-1"
-            : "bg-gradient-to-r from-green-200 to-yellow-200"
+            ? "bg-gradient-to-r from-green-100 to-yellow-100 border-secondary border-b-1"
+            : "bg-gradient-to-r from-green-100 to-yellow-100"
       }`}
     >
       <div className="flex items-center justify-between md:justify-start px-4 container">

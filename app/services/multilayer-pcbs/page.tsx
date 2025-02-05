@@ -35,7 +35,7 @@ export default function Component() {
               <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-2 md:mt-4">
                 <li className="inline-flex items-center">
                   <Link
-                    href="/"
+                    href="#"
                     className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
@@ -46,7 +46,7 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 md:w-4 md:h-4 text-white" />
                     <Link
-                      href="/services"
+                      href="#"
                       className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                     >
                       Services
@@ -56,7 +56,7 @@ export default function Component() {
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 md:w-4 md:h-4 text-white" />
-                    <span className="ml-1 text-xs sm:text-sm font-medium text-gray-200 md:ml-2">Quick-Turn PCB</span>
+                    <span className="ml-1 text-xs sm:text-sm font-medium text-gray-200 md:ml-2">Multilayer PCB</span>
                   </div>
                 </li>
               </ol>
@@ -74,28 +74,28 @@ export default function Component() {
   </h2>
   <div className="grid gap-6 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4">
     <div className="flex flex-col items-center text-center md:mt-10">
-      <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 bg-gradient-to-r from-green-200 to-yellow-200" />
+      <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 " />
       <h3 className="text-sm sm:text-md font-bold mb-2">High Layer Count Support</h3>
       <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
       Expertise in fabricating multilayer PCBs with high layer counts for complex electronic systems.
       </p>
     </div>
     <div className="flex flex-col items-center text-center md:mt-10">
-      <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+      <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
       <h3 className="text-sm sm:text-md font-bold mb-2">Robust Performance</h3>
       <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
       Ensuring durability and reliable performance with advanced manufacturing techniques.
       </p>
     </div>
     <div className="flex flex-col items-center text-center md:mt-10">
-      <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+      <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
       <h3 className="text-sm sm:text-md font-bold mb-2">Tailored Designs</h3>
       <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
       Custom-designed multilayer PCBs tailored to meet the unique requirements of your projects.
       </p>
     </div>
     <div className="flex flex-col items-center text-center md:mt-10">
-      <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+      <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
       <h3 className="text-sm sm:text-md font-bold mb-2">Timely Delivery</h3>
       <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
       Fast turnaround times and on-time delivery, even for intricate multilayer PCB designs.
@@ -118,8 +118,8 @@ export default function Component() {
     </div>
     <div className="w-full max-w-sm space-y-2">
       <form className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
-        <Input className="max-w-lg flex-1 bg-gradient-to-r from-green-200 to-yellow-200" placeholder="Enter your email" type="email" />
-        <Button type="submit" className="w-full sm:w-auto bg-gradient-to-r from-green-300 to-yellow-200 text-black">
+        <Input className="max-w-lg flex-1 " placeholder="Enter your email" type="email" />
+        <Button type="submit" className="w-full sm:w-auto text-white">
           Contact Us
         </Button>
       </form>

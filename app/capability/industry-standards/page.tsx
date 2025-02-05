@@ -276,7 +276,7 @@ export default function Component() {
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[30vh] sm:h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[3ovh] sm:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
@@ -286,7 +286,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-xl sm:text-3xl font-bold py-2  md:-mt-7">Industry Standards & Certifications</h1>
+              <h1 className="text-xl sm:text-3xl font-bold py-2 mt-20 ">Industry Standards & Certifications</h1>
               <p className="text-xs sm:text-sm md:text-md max-w-md mx-auto">
                 We collaborate with industry leaders to deliver cutting-edge PCB solutions and drive innovation in
                 electronics manufacturing.
@@ -294,10 +294,10 @@ export default function Component() {
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-8 mb-5">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-8 mt-10 mb-5">
                 <li className="inline-flex items-center">
                   <a
-                    href="/about"
+                    href="#"
                     className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
@@ -308,17 +308,17 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a
-                      href="/about"
+                      href="#"
                       className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2"
                     >
-                      About
+                      Capabilities
                     </a>
                   </div>
                 </li>
                 <li aria-current="page">
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                    <span className="ml-1 text-xs sm:text-sm font-medium text-gray-300 sm:ml-2">
+                    <span className="ml-1 text-xs sm:text-sm font-medium text-white sm:ml-2">
                       Standards & Certifications
                     </span>
                   </div>

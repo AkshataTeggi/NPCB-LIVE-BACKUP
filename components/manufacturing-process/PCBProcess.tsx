@@ -67,7 +67,8 @@ const pcbProcess: ProcessStep[] = [
 
 export default function PCBProcess() {
   return (
-    <div className='container'>
+    <div className=' bg-gradient-to-b from-green-50 to-yellow-50 h-[1000px]'>
+    <div className='container bg-gradient-to-b from-green-50 to-yellow-50 mt-10'>
     <Card className="w-full mx-auto my-4 mt-10">
       <CardHeader className="pb-2">
         <CardTitle className="text-2xl font-bold text-center">PCB Manufacturing Process</CardTitle>
@@ -104,6 +105,7 @@ export default function PCBProcess() {
         </div>
       </CardContent>
     </Card>
+    </div>
     </div>
   )
 }

@@ -159,9 +159,9 @@ export default function Component() {
   const [activeTab, setActiveTab] = useState(categories[0].name)
 
   return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-100 to-yellow-50">
       {/* Hero Section with Breadcrumb */}
-      <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className=" absolute inset-0 bg-primary opacity-70">
           <motion.header
@@ -171,7 +171,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2">Our Capabilites</h1>
+              <h1 className="text-2xl sm:text-3xl mt-16 md:text-4xl font-bold py-2">Our Capabilites</h1>
 
               <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
                 Complete Range Of PCB Manufacturing & Assembly Services To Suit Your Requirements
@@ -182,7 +182,7 @@ export default function Component() {
               <ol className="inline-flex items-center space-x-1 md:space-x-3">
                 <li className="inline-flex items-center">
                   <a
-                    href="/about"
+                    href="#"
                     className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
@@ -202,7 +202,7 @@ export default function Component() {
           </motion.header>
         </div>
       </section>
-      <div className="bg-gradient-to-br from-gray-50 to-gray-100">
+      <div className="bg-gradient-to-r from-green-50 to-yellow-50">
         <div className="container mx-auto py-4">
           <Tabs
             orientation="vertical"
@@ -210,17 +210,14 @@ export default function Component() {
             onValueChange={setActiveTab}
             className="flex flex-col sm:flex-row"
           >
-            <div className="flex flex-col sm:flex-row w-full">
-              
+            <div className="flex flex-col sm:flex-row w-full ">
 
-
-
-              <TabsList className="w-full sm:w-1/4 flex-row sm:flex-col flex-wrap sm:flex-nowrap overflow-x-auto sm:overflow-y-auto h-auto sm:h-[calc(100vh-120px)] py-2 sm:py-4 space-y-0 sm:space-y-2 space-x-2 sm:space-x-0 mb-4 sm:mb-0 sm:sticky sm:top-4 flex-shrink-0 sm:mr-4">
+              <TabsList className="w-full sm:w-1/4 flex-row sm:flex-col flex-wrap sm:flex-nowrap overflow-x-auto sm:overflow-y-auto h-auto sm:h-[calc(100vh-120px)] py-2 sm:py-4 space-y-0 sm:space-y-2 space-x-2 sm:space-x-0 mb-4 sm:mb-0 sm:sticky sm:top-4 flex-shrink-0 sm:mr-4 ">
                 {categories.map((category) => (
                   <TabsTrigger
                     key={category.name}
                     value={category.name}
-                    className={`w-full text-left md:mt-[-250px] justify-start px-4 py-2 ${
+                    className={`w-full text-left md:mt-[-250px]  justify-start px-4 py-2 ${
                       [
                         "Board Characteristics",
                         "Trace / Space Characteristics",

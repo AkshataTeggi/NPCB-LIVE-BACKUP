@@ -279,7 +279,7 @@ export default function Component() {
   return (
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[40vh] sm:h-[45vh] md:h-[40vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[40vh] sm:h-[45vh] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white p-4">
           <div className="container mx-auto px-4 md:mt-20">
@@ -297,12 +297,23 @@ export default function Component() {
               <ol className="inline-flex items-center space-x-1 md:space-x-3 md:ml-20 ml-16 md:mb-8">
                 <li className="inline-flex items-center">
                   <a
-                    href="/about"
+                    href="#"
                     className="inline-flex items-center text-xs sm:text-sm md:text-base font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                     Home
                   </a>
+                </li>
+                <li>
+                  <div className="flex items-center">
+                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                    <a
+                      href="#"
+                      className="ml-1 text-xs sm:text-sm md:text-base font-medium text-white hover:text-gray-200 md:ml-2"
+                    >
+                      Manufacturing
+                    </a>
+                  </div>
                 </li>
                 <li>
                   <div className="flex items-center">
@@ -321,7 +332,7 @@ export default function Component() {
         </div>
       </section>
 
-      <div className="bg-gradient-to-br from-gray-50 to-gray-100">
+      <div className=" bg-gradient-to-b from-green-50 to-yellow-50">
         <div className="container mx-auto px-4 py-8 sm:py-10 md:py-12">
           <Accordion type="single" collapsible className="space-y-4 sm:space-y-5 md:space-y-6">
             {guidelines.map((guideline, index) => (
@@ -330,7 +341,7 @@ export default function Component() {
                 key={index}
                 className="border border-gray-200 rounded-lg overflow-hidden"
               >
-                <AccordionTrigger className="bg-white p-4 sm:p-5 md:p-6 hover:bg-gray-50 transition-all duration-300">
+                <AccordionTrigger className="bg-gradient-to-bl from-green-100 to-yellow-50 p-4 sm:p-5 md:p-6 hover:bg-gray-50 transition-all duration-300">
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}

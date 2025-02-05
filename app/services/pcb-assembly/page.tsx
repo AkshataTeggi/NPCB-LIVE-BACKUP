@@ -144,11 +144,11 @@ import Link from "next/link"
 
 export default function Component() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-gradient-to-r from-green-100 to-yellow-100">
 
 
-       {/* Hero Banner */}
-       <section
+      {/* Hero Banner */}
+      <section
         className="relative w-full h-[60vh]  bg-cover bg-center md:h-[60vh]"
         style={{
           backgroundImage:
@@ -158,10 +158,10 @@ export default function Component() {
         <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white p-4">
           <div className="container mx-auto px-4 md:mt-20">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 md:mb-6 mt-10 md:-mt-8">
-            PCB Assembly Solutions
+              PCB Assembly Solutions
             </h1>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl mb-4 md:mb-8 max-w-2xl mx-auto">
-            Specializing in efficient and high-quality PCB assembly services to bring your designs to life. Fast, reliable, and scalable assembly solutions tailored to your needs.
+              Specializing in efficient and high-quality PCB assembly services to bring your designs to life. Fast, reliable, and scalable assembly solutions tailored to your needs.
             </p>
             <div className="space-x-4">
               <Link href="/request">
@@ -204,48 +204,51 @@ export default function Component() {
       </section>
 
       {/* Why Choose Us Section */}
-      
-      <section className="w-full py-12 md:py-24 bg-gray-100">
-        <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tighter text-center mb-8 md:mb-12">
-          Why Choose Us for PCB Assembly?
+      <section className="w-full h-[400px] py-8 sm:py-12 md:py-24 lg:py-32 bg-gradient-to-r from-green-100 to-yellow-100 dark:bg-gray-800 md:mb-10 shadow-xl">
+        <div className="container px-4 md:px-6 md:mb-10 md:-mt-12">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tighter  md:text-4xl text-center mb-8 sm:mb-12 ">
+            Why Choose Us for PCB Assembly?
+
           </h2>
-          <div className="grid gap-6 sm:gap-8 md:gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="flex flex-col items-center text-center">
+          <div className="grid gap-6 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex flex-col items-center text-center md:mt-10">
               <Zap className="h-10 w-10 md:h-12 md:w-12 mb-3 md:mb-4 text-primary" />
-              <h3 className="text-sm md:text-md font-bold mb-2">Efficient Assembly</h3>
+              <h3 className="text-sm sm:text-md font-bold mb-2">Efficient Assembly</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-              Streamlined processes for quick and efficient PCB assembly with minimal lead times.
+                Streamlined processes for quick and efficient PCB assembly with minimal lead times.
               </p>
             </div>
-            <div className="flex flex-col items-center text-center">
+            <div className="flex flex-col items-center text-center md:mt-10">
               <Laptop className="h-10 w-10 md:h-12 md:w-12 mb-3 md:mb-4 text-primary" />
-              <h3 className="text-sm md:text-md font-bold mb-2">High-Quality Standards</h3>
+
+              <h3 className="text-sm sm:text-md font-bold mb-2">High-Quality Standards</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-              Rigorous quality control measures to ensure the highest quality assembly and reliability.
+                Rigorous quality control measures to ensure the highest quality assembly and reliability.
               </p>
             </div>
-            <div className="flex flex-col items-center text-center">
+            <div className="flex flex-col items-center text-center md:mt-10">
               <Shield className="h-10 w-10 md:h-12 md:w-12 mb-3 md:mb-4 text-primary" />
-              <h3 className="text-sm md:text-md font-bold mb-2">Custom Solutions</h3>
+              <h3 className="text-sm sm:text-md font-bold mb-2">Custom Solutions</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-              Tailored PCB assembly solutions that meet your specific project requirements.
+                Tailored PCB assembly solutions that meet your specific project requirements.
               </p>
             </div>
-           
-            <div className="flex flex-col items-center text-center">
-              <Clock className="h-10 w-10 md:h-12 md:w-12 mb-3 md:mb-4 text-primary" />
-              <h3 className="text-sm md:text-md font-bold mb-2">On-Time Delivery</h3>
+            <div className="flex flex-col items-center text-center md:mt-10">
+              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
+              <h3 className="text-sm sm:text-md font-bold mb-2">On-Timely Delivery</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-              Fast and reliable delivery, ensuring your PCBs are assembled and shipped on schedule.
+                Fast and reliable delivery, ensuring your PCBs are assembled and shipped on schedule.
               </p>
             </div>
           </div>
         </div>
       </section>
 
+
+
+
       {/* Call to Action Section */}
-      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32">
+      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32 bg-gradient-to-r from-green-100 to-yellow-100">
         <div className="container px-4 md:px-6 mx-auto">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">

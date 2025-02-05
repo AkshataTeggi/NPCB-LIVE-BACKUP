@@ -63,9 +63,9 @@ export default function CertificationsPage() {
   ]
 
   return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-100 to-yellow-50">
       {/* Hero Section with Breadcrumb */}
-      <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className=" relative h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image
           src="/about/banner.jpg"
           alt="Certifications"
@@ -81,7 +81,7 @@ export default function CertificationsPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-xl md:text-3xl font-bold py-2 mt-10">
+              <h1 className="text-xl md:text-3xl font-bold py-2 mt-28">
                 Our Certifications
               </h1>
               <p className="text-sm md:text-md max-w-md mx-auto">
@@ -102,7 +102,7 @@ export default function CertificationsPage() {
           className="mb-12 grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-center"
         >
           {certifications.map((cert, index) => (
-            <Card key={index} className="bg-white shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+            <Card key={index} className="bg-gradient-to-r from-green-50 to-yellow-50 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
               <CardContent className="p-4 flex flex-col items-center">
                 {/* Certification Image */}
                 <div className="w-full h-24 mb-4 flex justify-center items-center">

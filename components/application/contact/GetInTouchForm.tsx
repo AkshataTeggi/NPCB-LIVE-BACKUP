@@ -31,7 +31,7 @@ export default function Component() {
   }
 
   return (
-    <Card className="w-full max-w-md mx-auto">
+    <Card className="w-full max-w-md mx-auto bg-gradient-to-r from-green-100 to-yellow-50">
       <CardHeader>
         <CardTitle>Get in Touch</CardTitle>
         <CardDescription>We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as possible.</CardDescription>
@@ -87,7 +87,7 @@ export default function Component() {
         <p className="text-sm text-muted-foreground text-center">
           If you are looking for a quotation, please fill the request form by clicking the button below.
         </p>
-        <Button variant="outline" className="w-full" onClick={handleAddRequest}>
+        <Button variant="outline" className="w-full bg-gradient-to-r from-green-50 to-yellow-50" onClick={handleAddRequest}>
           Request Quotation
         </Button>
       </CardFooter>

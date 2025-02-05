@@ -48,7 +48,7 @@ export default function AboutUsPage() {
 
   return (
     <section ref={ref} className="py-6 md:py-16 bg-gradient-to-r from-green-100 to-yellow-100 overflow-hidden">
-      <div className="container mx-auto px-4">
+      <div className=" mx-auto px-4">
         <motion.div
           initial="hidden"
           animate={controls}
@@ -102,7 +102,7 @@ export default function AboutUsPage() {
                 </motion.div>
 
                 {/* Stats grid */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 bg-gradient-to-r from-green-200 to-yellow-200 backdrop-blur-sm p-8 rounded-lg shadow-lg">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 bg-gradient-to-r from-green-100 to-yellow-50 backdrop-blur-sm p-8 rounded-lg shadow-lg">
                   {stats.map((stat, index) => (
                     <div key={index} className="text-center">
                       <div className="text-3xl font-bold text-primary mb-2">{stat.value}</div>

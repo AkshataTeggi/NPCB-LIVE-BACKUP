@@ -9,9 +9,9 @@ import Image from "next/image";
 import Link from "next/link"
 export default function Component() {
   return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-50 to-yellow-50">
       {/* Hero Section with Breadcrumb */}
-      <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className=" relative h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image
           src="/about/banner.jpg"
           alt="PCB Manufacturing"
@@ -27,7 +27,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-4xl md:text-3xl font-bold py-2">
+              <h1 className="text-4xl md:text-3xl font-bold py-2 mt-20">
                 BIB (BURN IN BOARD)
               </h1>
 
@@ -37,7 +37,7 @@ export default function Component() {
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb ">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-4">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-10">
                 <li className="inline-flex items-center">
                   <Link href="/" className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200">
                     <Home className="w-4 h-4 mr-2" />
@@ -55,7 +55,7 @@ export default function Component() {
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">
+                    <span className="ml-1 text-sm font-medium text-white md:ml-2">
                       BIB
                     </span>
                   </div>
@@ -67,7 +67,7 @@ export default function Component() {
       </section>
 
 
-      <div className=" container  py-16 bg-gradient-to-br from-gray-50 to-gray-100">
+      <div className=" container  py-16 bg-gradient-to-br from-green-50 to-yellow-50">
         <div><h1 className="text-4xl font-bold mb-4">BIB (BURN IN BOARD)</h1>
           <p className="text-lg mb-6">
             Advanced Printed Circuit Board for reliability testing of ASICs
@@ -77,7 +77,7 @@ export default function Component() {
           <div>
 
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-6 bg-gradient-to-br from-green-50 to-yellow-50">
                 <img
                   src="/product/bib.jpg?height=400&width=600"
                   alt="BIB (BURN IN BOARD)"
@@ -86,8 +86,8 @@ export default function Component() {
               </CardContent>
             </Card>
           </div>
-          <div>
-            <Card>
+          <div >
+            <Card className="bg-gradient-to-br from-green-50 to-yellow-50">
               <CardHeader>
                 <CardTitle>Product Highlights</CardTitle>
                 <CardDescription>Key features of our BIB</CardDescription>
@@ -118,7 +118,7 @@ export default function Component() {
           </div>
         </div>
 
-        <Tabs defaultValue="overview" className="mt-12">
+        <Tabs defaultValue="overview" className="mt-12 bg-gradient-to-br from-green-50 to-yellow-50">
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="specifications">Specifications</TabsTrigger>
@@ -126,7 +126,7 @@ export default function Component() {
           </TabsList>
           <TabsContent value="overview" className="mt-6">
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-6 bg-gradient-to-br from-green-50 to-yellow-50">
                 <p className="leading-relaxed text-lg">
                   Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered to withstand high temperatures during rigorous testing procedures. Our expert team ensures all components meet stringent high-temperature and oven ageing requirements, providing you with a reliable and efficient testing solution.
                 </p>
@@ -135,7 +135,7 @@ export default function Component() {
           </TabsContent>
           <TabsContent value="specifications" className="mt-6">
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-6 bg-gradient-to-b from-green-50 to-yellow-50">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -194,7 +194,7 @@ export default function Component() {
           </TabsContent>
           <TabsContent value="services" className="mt-6">
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-6 bg-gradient-to-b from-green-50 to-yellow-50">
                 <h3 className="text-2xl font-semibold mb-4">Our Services</h3>
                 <ul className="space-y-2">
                   {[

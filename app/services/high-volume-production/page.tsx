@@ -17,7 +17,7 @@ export default function Component() {
         }}
       >
         <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white p-4 md:mt-12">
-          <h1 className="text-2xl sm:text-4xl font-bold mb-2 sm:mb-4 mt-2 sm:mt-5 ">
+          <h1 className="text-2xl sm:text-4xl font-bold mb-2 sm:mb-4 mt-2 sm:mt-10 ">
             High-Volume PCB Manufacturing Solutions
           </h1>
           <p className="text-sm sm:text-lg mb-4 sm:mb-8 max-w-lg mx-auto">
@@ -55,7 +55,7 @@ export default function Component() {
               <li>
                 <div className="flex items-center">
                   <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                  <span className="ml-1 text-xs sm:text-sm font-medium text-gray-200 md:ml-2">Quick-Turn PCB</span>
+                  <span className="ml-1 text-xs sm:text-sm font-medium text-gray-200 md:ml-2">High-volume PCB</span>
                 </div>
               </li>
             </ol>
@@ -70,28 +70,28 @@ export default function Component() {
           </h2>
           <div className="grid gap-6 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex flex-col items-center text-center md:mt-10">
-              <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 bg-gradient-to-r from-green-200 to-yellow-200" />
+              <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 " />
               <h3 className="text-sm sm:text-md font-bold mb-2">Efficient Production</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Advanced manufacturing processes to deliver high volumes on time.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-10">
-              <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+              <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
               <h3 className="text-sm sm:text-md font-bold mb-2">Unmatched Quality</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Industry-leading quality control ensures consistent excellence.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-10">
-              <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+              <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
               <h3 className="text-sm sm:text-md font-bold mb-2">Custom Solutions</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Tailored manufacturing services to match your specific requirements.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-10">
-              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
               <h3 className="text-sm sm:text-md font-bold mb-2">Timely Delivery</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 On-time delivery, even for large orders, to keep your operations running smoothly.
@@ -115,8 +115,8 @@ export default function Component() {
             </div>
             <div className="w-full max-w-sm space-y-2">
               <form className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
-                <Input className="max-w-lg flex-1 bg-gradient-to-r from-green-200 to-yellow-200" placeholder="Enter your email" type="email" />
-                <Button type="submit" className="w-full sm:w-auto bg-gradient-to-r from-green-300 to-yellow-200 text-black">
+                <Input className="max-w-lg flex-1 " placeholder="Enter your email" type="email" />
+                <Button type="submit" className="w-full sm:w-auto  text-white">
                   Contact Us
                 </Button>
               </form>

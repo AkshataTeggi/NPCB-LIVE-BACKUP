@@ -539,8 +539,6 @@
 
 
 
-
-
 "use client"
 
 import { Phone, Mail, CheckCircle } from "lucide-react"
@@ -789,9 +787,9 @@ export default function Component() {
   }
 
   return (
-    <div className="min-h-screen w-full mx-auto px-4 sm:px-2 lg:px-8 py-8 sm:py-16">
+    <div className="min-h-screen w-full mx-auto px-4 sm:px-2 lg:px-8 py-8 sm:py-16 bg-gradient-to-r from-green-100 to-yellow-100">
       <div className="mt-16 ">
-        <section className="bg-gradient-to-br from-gray-50 to-gray-100 w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden">
+        <section className="bg-gradient-to-r from-green-50 to-yellow-50 w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden">
           <div className="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-6 border-b border-gray-200">
             <h1 className="font-bold text-xl sm:text-2xl mb-4 sm:mb-0">Request for Quote</h1>
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
@@ -814,10 +812,10 @@ export default function Component() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="p-4 sm:p-6"
+                className="p-4 sm:p-6 "
               >
-                <Card className="w-full">
-                  <CardContent className="p-4 sm:p-6">
+                <Card className="w-full bg-gradient-to-r from-green-50 to-yellow-50">
+                  <CardContent className="p-4 sm:p-6 ">
                     <form
                       onSubmit={(e) => {
                         e.preventDefault()
@@ -825,7 +823,7 @@ export default function Component() {
                       }}
                       className="space-y-6"
                     >
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
                         <div className="space-y-2">
                           <Label htmlFor="name">Name</Label>
                           <Input
@@ -834,6 +832,8 @@ export default function Component() {
                             placeholder="Enter your name"
                             onChange={handleInputChange}
                             required
+                            pattern="[A-Za-z ]+"
+                            title="Please enter only alphabetic characters"
                           />
                           {formErrors.name && <p className="text-red-500 text-xs">{formErrors.name}</p>}
                         </div>
@@ -866,6 +866,9 @@ export default function Component() {
                             type="tel"
                             placeholder="Enter your mobile number"
                             onChange={handleInputChange}
+                            pattern="[0-9]{10}"
+                            maxLength={10}
+                            title="Please enter a 10-digit phone number"
                           />
                         </div>
                         <div className="space-y-2">

@@ -157,7 +157,7 @@ export default function Component() {
             <ol className="inline-flex items-center space-x-1 md:space-x-3 md:mb-20">
               <li className="inline-flex items-center">
                 <Link
-                  href="/"
+                  href="#"
                   className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                 >
                   <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
@@ -168,7 +168,7 @@ export default function Component() {
                 <div className="flex items-center">
                   <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                   <Link
-                    href="/services"
+                    href="#"
                     className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                   >
                     Services
@@ -194,28 +194,28 @@ export default function Component() {
           </h2>
           <div className="grid gap-6 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4 ">
             <div className="flex flex-col items-center text-center md:mt-4 ">
-              <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+              <Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
               <h3 className="text-sm sm:text-md font-bold mb-2">Rapid Production</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Advanced processes for rapid turnaround without compromising quality.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-4">
-              <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+              <Shield className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
               <h3 className="text-sm sm:text-md font-bold mb-2">High-Quality Standards</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Our rigorous quality control ensures flawless PCBs in every order.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-4">
-              <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+              <Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
               <h3 className="text-sm sm:text-md font-bold mb-2">Customizable Options</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Tailored solutions to fit your specific project needs and requirements.
               </p>
             </div>
             <div className="flex flex-col items-center text-center md:mt-4">
-              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary bg-gradient-to-r from-green-200 to-yellow-200" />
+              <Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary " />
               <h3 className="text-sm sm:text-md font-bold mb-2">Fast Lead Times</h3>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                 Get your PCBs delivered on time, even with tight deadlines.
