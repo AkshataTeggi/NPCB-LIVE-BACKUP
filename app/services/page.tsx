@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import PublicLayout from "@/components/layout/PublicLayout"
 
 const services = [
   {
@@ -88,8 +89,13 @@ const keyFeatures = [
 ]
 
 export default function Component() {
+<<<<<<< Updated upstream
   return (
     <div className="min-h-screen sm:mt-16 bg-gradient-to-r from-green-100 to-yellow-100 mt-20">
+=======
+  return (<PublicLayout>
+    <div className="min-h-screen sm:mt-16 bg-gradient-to-b from-gray-50 to-white mt-20">
+>>>>>>> Stashed changes
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[25vh] sm:h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
@@ -214,7 +220,7 @@ export default function Component() {
           </div>
         </motion.div>
       </section>
-    </div>
+    </div></PublicLayout>
   )
 }
 

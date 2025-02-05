@@ -13,6 +13,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Image from "next/image";
+import PublicLayout from "@/components/layout/PublicLayout";
 
 const pcbFabricationData = [
   {
@@ -243,7 +244,7 @@ const pcbFabricationData = [
 ];
 
 export default function Component() {
-  return (
+  return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
@@ -384,6 +385,6 @@ export default function Component() {
           </motion.div>
         ))}
       </div>
-    </div>
+    </div></PublicLayout>
   );
 }

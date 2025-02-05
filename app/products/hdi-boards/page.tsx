@@ -1,5 +1,6 @@
 
 "use client"
+import PublicLayout from "@/components/layout/PublicLayout"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -10,7 +11,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 export default function Component() {
-  return (
+  return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[35vh] sm:h-[50vh] md:h-[35vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
@@ -208,7 +209,7 @@ export default function Component() {
           </TabsContent>
         </Tabs>
       </div>
-    </div>
+    </div></PublicLayout>
   )
 }
 

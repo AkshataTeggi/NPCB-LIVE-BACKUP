@@ -145,7 +145,6 @@ export default function AboutPage() {
           ))}
         </motion.section>
       </div>
-    </div>
   )
 }
 

@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Button } from '@/components/ui/button';
 import { Mountain, Facebook, Twitter, Linkedin, ChevronRight, Home } from 'lucide-react';
 import { motion } from 'framer-motion';
+import PublicLayout from '@/components/layout/PublicLayout';
 
 export default function Component() {
   const designLimits = [
@@ -137,7 +138,7 @@ export default function Component() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  return (
+  return (<PublicLayout>
     
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
     {/* Hero Section with Breadcrumb */}
@@ -231,7 +232,7 @@ export default function Component() {
             </div>
           </div>
         </section>
-        </div>
+        </div></PublicLayout>
   
   );
 }

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import Image from "next/image"
+import PublicLayout from "@/components/layout/PublicLayout"
 
 const turnaroundTimes = [
   { layers: "Upto 6 Layers", time: "1 day" },
@@ -14,7 +15,7 @@ const turnaroundTimes = [
 ]
 
 export default function Component() {
-  return (
+  return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
@@ -141,6 +142,6 @@ export default function Component() {
           </div>
         </motion.div>
       </div>
-    </div>
+    </div></PublicLayout>
   )
 }

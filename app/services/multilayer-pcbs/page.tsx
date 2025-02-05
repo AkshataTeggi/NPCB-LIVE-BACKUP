@@ -1,13 +1,19 @@
 
 
+import PublicLayout from "@/components/layout/PublicLayout"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Laptop, Zap, Clock, Shield, ChevronRight, Home} from "lucide-react"
 import Link from "next/link"
 
 export default function Component() {
+<<<<<<< Updated upstream
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-r from-green-100 to-yellow-100">
+=======
+  return (<PublicLayout>
+    <div className="flex flex-col min-h-screen">
+>>>>>>> Stashed changes
       {/* Hero Banner */}
       <section
         className="relative w-full h-[60vh]  bg-cover bg-center md:h-[60vh]"
@@ -138,7 +144,39 @@ export default function Component() {
 
 
 
+<<<<<<< Updated upstream
     </div>
+=======
+      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6 md:-mt-20">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center">
+            <div className="space-y-2">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tighter md:mt-10">
+              Ready to Take Your Project to the Next Level with Multilayer PCBs?
+              </h2>
+              <p className="max-w-[600px] text-sm sm:text-base text-gray-500 md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed dark:text-gray-400">
+              Partner with us for high-quality multilayer PCB manufacturing. Let us bring your complex designs to life with precision and efficiency.
+              </p>
+            </div>
+            <div className="w-full max-w-sm space-y-2">
+              <form className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
+                <Input className="max-w-lg flex-1" placeholder="Enter your email" type="email" />
+                <Button type="submit" className="w-full sm:w-auto">
+                  Contact Us
+                </Button>
+              </form>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Sign up to get updates on our large-scale manufacturing capabilities.
+                <Link className="underline underline-offset-2 ml-1" href="#">
+                  Terms & Conditions
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div></PublicLayout>
+>>>>>>> Stashed changes
   )
 }
 

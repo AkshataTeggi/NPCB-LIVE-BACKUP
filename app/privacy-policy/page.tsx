@@ -1,9 +1,10 @@
 // pages/privacy-policy.tsx
 
+import PublicLayout from "@/components/layout/PublicLayout";
 import React from "react";
 
 const PrivacyPolicy = () => {
-  return (
+  return (<PublicLayout>
     <div className="container mx-auto text-sm py-10 mt-8">
       <h1 className="text-3xl font-bold text-gray-800 mb-6 mt-6">Privacy Policy</h1>
       <p className="mb-4">
@@ -129,7 +130,7 @@ const PrivacyPolicy = () => {
         You may contact us at any time using the details below to exercise your data
         subject rights.
       </p>
-    </div>
+    </div></PublicLayout>
   );
 };
 

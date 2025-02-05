@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card"
 
 import Image from "next/image"
 import { ChevronRight, Home } from "lucide-react"
+import PublicLayout from "@/components/layout/PublicLayout"
 type Specification = {
   name: string
   standard: string
@@ -158,7 +159,7 @@ const categories: Category[] = [
 export default function Component() {
   const [activeTab, setActiveTab] = useState(categories[0].name)
 
-  return (
+  return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
       <section className=" relative h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
@@ -270,7 +271,7 @@ export default function Component() {
           </Tabs>
         </div>
       </div>{" "}
-    </div>
+    </div></PublicLayout>
   )
 }
 

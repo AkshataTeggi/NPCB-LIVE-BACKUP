@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 
 // "use client"
 
@@ -541,6 +542,8 @@
 
 
 
+=======
+>>>>>>> Stashed changes
 "use client"
 
 import { Phone, Mail, CheckCircle } from "lucide-react"
@@ -554,6 +557,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import PublicLayout from "@/components/layout/PublicLayout"
 
 interface ServiceType {
   id: string
@@ -788,7 +792,7 @@ export default function Component() {
     URL.revokeObjectURL(url)
   }
 
-  return (
+  return (<PublicLayout>
     <div className="min-h-screen w-full mx-auto px-4 sm:px-2 lg:px-8 py-8 sm:py-16">
       <div className="mt-16 ">
         <section className="bg-gradient-to-br from-gray-50 to-gray-100 w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden">
@@ -1072,7 +1076,7 @@ export default function Component() {
           </AnimatePresence>
         </section>
       </div>
-    </div>
+    </div></PublicLayout>
   )
 }
 
