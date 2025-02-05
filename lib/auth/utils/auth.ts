@@ -46,7 +46,7 @@ export const authConfig: NextAuthConfig = {
         error: "/auth/error",
     },
 
-    trustHost:true,
+    trustHost: true,
     secret: process.env.NEXTAUTH_SECRET,
 }
 
