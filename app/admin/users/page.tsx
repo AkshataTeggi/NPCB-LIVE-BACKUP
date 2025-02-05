@@ -1,4 +1,4 @@
-import { DataTable } from "@/components/admin/data-table"
+// import { DataTable } from "@/components/admin/data-table"
 import { columns } from "./columns"
 
 const data = [
@@ -11,7 +11,7 @@ export default function UsersPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold mb-6">Users</h1>
-      <DataTable columns={columns} data={data} />
+      {/* <DataTable columns={columns} data={data} /> */}
     </div>
   )
 }
