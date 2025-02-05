@@ -7,13 +7,8 @@ import { Laptop, Zap, Clock, Shield, ChevronRight, Home} from "lucide-react"
 import Link from "next/link"
 
 export default function Component() {
-<<<<<<< Updated upstream
-  return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-r from-green-100 to-yellow-100">
-=======
   return (<PublicLayout>
     <div className="flex flex-col min-h-screen">
->>>>>>> Stashed changes
       {/* Hero Banner */}
       <section
         className="relative w-full h-[60vh]  bg-cover bg-center md:h-[60vh]"
@@ -144,9 +139,6 @@ export default function Component() {
 
 
 
-<<<<<<< Updated upstream
-    </div>
-=======
       <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32">
         <div className="container px-4 md:px-6 md:-mt-20">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -176,7 +168,6 @@ export default function Component() {
         </div>
       </section>
     </div></PublicLayout>
->>>>>>> Stashed changes
   )
 }
 

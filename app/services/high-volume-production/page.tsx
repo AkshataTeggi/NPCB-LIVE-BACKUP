@@ -7,13 +7,8 @@ import { ChevronRight, Home } from "lucide-react"
 import PublicLayout from "@/components/layout/PublicLayout"
 
 export default function Component() {
-<<<<<<< Updated upstream
-  return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-r from-green-100 to-yellow-100">
-=======
   return (<PublicLayout>
     <div className="flex flex-col min-h-screen">
->>>>>>> Stashed changes
       {/* Hero Banner */}
       <section
         className="relative w-full h-[60vh] sm:h-[50vh] bg-cover bg-center"
