@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Shield, ChevronRight, Home, Calendar, Users, Globe, ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import PublicLayout from "@/components/layout/PublicLayout"
 
 export default function AboutPage() {
   const controls = useAnimation()
@@ -45,8 +46,13 @@ export default function AboutPage() {
     { year: "2023", event: "Expanded global presence with new facilities in Asia and Europe" },
   ]
 
+<<<<<<< Updated upstream
   return (
     <div className="min-h-screen mt-12 sm:mt-16 bg-gradient-to-r from-green-100 to-yellow-100">
+=======
+  return (<PublicLayout>
+    <div className="min-h-screen mt-12 sm:mt-16 bg-gradient-to-b from-gray-50 to-white">
+>>>>>>> Stashed changes
       {/* Hero Section with Breadcrumb */}
       <section className="relative h-[20vh] sm:h-[25vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
@@ -145,6 +151,7 @@ export default function AboutPage() {
           ))}
         </motion.section>
       </div>
+    </div></PublicLayout>
   )
 }
 
