@@ -1,26 +1,26 @@
 "use client"
-
-import { Zap } from "lucide-react"
 import { UserAuthForm } from "@/components/auth/user-auth-form"
+import Link from "next/link"
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
       <div className="w-full max-w-md space-y-8 p-8">
         {/* Logo and Title */}
-         
+        <div className="flex justify-center items-center transition-all duration-300 py-2">
+          <Link href="/admin">
+            <img className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" />
+          </Link>
+        </div>
 
         {/* Auth Form */}
         <UserAuthForm />
 
-        {/* Footer */}
-        <p className="mt-8 text-center text-sm text-gray-500">
-          By signing in, you agree to our{" "}
-          <a href="#" className="font-medium text-primary hover:text-primary/80">
-            Terms of Service
-          </a>
-        </p>
+        
       </div>
+
+      {/* Copyright Notice */}
+      <div className="mt-8 text-center text-sm text-gray-500">&copy; 2025 Network PCB. All rights reserved.</div>
     </div>
   )
 }

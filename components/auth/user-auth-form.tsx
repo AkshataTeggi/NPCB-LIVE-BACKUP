@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card } from "@/components/ui/card"
 import { AlertCircle } from "lucide-react"
+import { LoadingDots } from "@/components/auth/loading-dots"
+import { cn } from "@/lib/utils"
 
 export function UserAuthForm() {
   const [isLoading, setIsLoading] = React.useState<boolean>(false)
@@ -56,6 +58,7 @@ export function UserAuthForm() {
             placeholder="Enter your username"
             required
             className="border-green-300 focus:border-green-500 focus:ring-green-500"
+            disabled={isLoading}
           />
         </div>
         <div className="space-y-2">
@@ -69,6 +72,7 @@ export function UserAuthForm() {
             placeholder="Enter your password"
             required
             className="border-green-300 focus:border-green-500 focus:ring-green-500"
+            disabled={isLoading}
           />
         </div>
         {error && (
@@ -79,12 +83,30 @@ export function UserAuthForm() {
         )}
         <Button
           type="submit"
-          className="w-full bg-green-600 hover:bg-green-700 focus:ring-green-500"
+          className={cn(
+            "w-full bg-green-600 hover:bg-green-700 focus:ring-green-500",
+            "transition-all duration-300 ease-in-out",
+            isLoading && "animate-pulse",
+          )}
           disabled={isLoading}
         >
-          {isLoading ? "Signing in..." : "Sign in"}
+          {isLoading ? (
+            <div className="flex items-center justify-center space-x-2">
+              <LoadingDots />
+              <span>Signing in...</span>
+            </div>
+          ) : (
+            "Sign in"
+          )}
         </Button>
       </form>
+      {isLoading && (
+        <div className="mt-4 text-sm text-green-600 animate-fade-in">
+          <p>Logging in progress...</p>
+          <p>Verifying credentials...</p>
+          <p>Preparing your dashboard...</p>
+        </div>
+      )}
     </Card>
   )
 }

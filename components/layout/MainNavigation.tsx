@@ -355,14 +355,22 @@ export function MainNavigation() {
   )
 
   return (
+    /*  <nav
+       className={`w-full z-50 transition-all duration-300 ease-in-out shadow-2xl ${
+         isScrolled && isHomePage
+           ? "bg-gradient-to-tr from-gray-800 to-gray-100 py-1"
+           : isHomePage
+             ? "bg-gradient-to-tr from-gray-800 to-gray-100 border-secondary border-b-1"
+             : "bg-gradient-to-tr from-gray-800 to-gray-100"
+       }`}
+     > */
     <nav
-      className={`w-full z-50 transition-all duration-300 ease-in-out shadow-2xl ${
-        isScrolled && isHomePage
-          ? "bg-gradient-to-r from-green-100 to-yellow-100 py-1"
-          : isHomePage
-            ? "bg-gradient-to-r from-green-100 to-yellow-100 border-secondary border-b-1"
-            : "bg-gradient-to-r from-green-100 to-yellow-100"
-      }`}
+      className={`w-full z-50 transition-all duration-300 ease-in-out shadow-2xl ${isScrolled && isHomePage
+        ? "bg-white py-1"
+        : isHomePage
+          ? "bg-white border-secondary border-b-1"
+          : "bg-white"
+        }`}
     >
       <div className="flex items-center justify-between md:justify-start px-4 container">
         <div className="flex-grow flex items-center transition-all duration-300 py-2">
