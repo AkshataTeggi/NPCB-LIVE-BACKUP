@@ -143,7 +143,7 @@ export default function AboutPage() {
           {stats.map((stat, index) => (
             <Card
               key={index}
-              className="bg-gradient-to-r from-green-50 to-yellow-50 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+              className=" shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
             >
               <CardContent className="p-3 sm:p-4 flex flex-col items-center">
                 <stat.icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary mb-2 sm:mb-3" />

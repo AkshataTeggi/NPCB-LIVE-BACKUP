@@ -56,8 +56,7 @@ const products = [
 ]
 
 export default function Component() {
-  return (
-    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-50 to-yellow-50">
+  
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
@@ -127,8 +126,9 @@ export default function Component() {
           ))}
         </div>
       </section>
-    </div></PublicLayout>
     </div>
+    </PublicLayout>
+    
   )
 }
 

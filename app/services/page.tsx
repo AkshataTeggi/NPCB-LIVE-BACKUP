@@ -208,7 +208,7 @@ export default function Component() {
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={index}
-                className="flex flex-col items-center text-center p-4 sm:p-6 bg-gradient-to-r from-green-50 to-yellow-50 rounded-lg shadow-md"
+                className="flex flex-col items-center text-center p-4 sm:p-6  rounded-lg shadow-md"
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}

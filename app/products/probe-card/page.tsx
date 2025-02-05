@@ -13,8 +13,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 export default function Component() {
-  return (
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-green-50 to-yellow-50">
+ 
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
@@ -65,7 +64,7 @@ export default function Component() {
         </div>
       </section>
 
-      <div className="container py-8 sm:py-12 md:py-16 bg-gradient-to-br from-green-50 to-yellow-50">
+      <div className="container py-8 sm:py-12 md:py-16 ">
         <div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-3 md:mb-4">PCB PROBE CARD</h1>
           <p className="text-sm sm:text-base md:text-lg mb-4 sm:mb-5 md:mb-6">
@@ -75,7 +74,7 @@ export default function Component() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 items-start">
           <div>
             <Card>
-              <CardContent className="p-4 sm:p-5 md:p-6 bg-gradient-to-br from-green-50 to-yellow-50">
+              <CardContent className="p-4 sm:p-5 md:p-6 ">
                 <img
                   src="/product/probe-card.jpg?height=400&width=600"
                   alt="PCB Probe Card"
@@ -85,7 +84,7 @@ export default function Component() {
             </Card>
           </div>
           <div>
-            <Card className="bg-gradient-to-br from-green-50 to-yellow-50">
+            <Card >
               <CardHeader>
                 <CardTitle>Product Highlights</CardTitle>
                 <CardDescription>Key features of our PCB Probe Card</CardDescription>
@@ -125,7 +124,7 @@ export default function Component() {
           </TabsList>
           <TabsContent value="overview" className="mt-6">
             <Card>
-              <CardContent className="p-4 sm:p-5 md:p-6 bg-gradient-to-br from-green-50 to-yellow-50">
+              <CardContent className="p-4 sm:p-5 md:p-6 ">
                 <p className="text-lg leading-relaxed">
                   Our PCB Probe Cards are designed to provide an electrical path between the test system and the
                   circuits on the wafer, enabling testing and validation at the wafer level before dicing and packaging.
@@ -135,9 +134,9 @@ export default function Component() {
               </CardContent>
             </Card>
           </TabsContent>
-          <TabsContent value="specifications" className="mt-6 bg-gradient-to-br from-green-50 to-yellow-50">
+          <TabsContent value="specifications" className="mt-6 ">
             <Card>
-              <CardContent className="p-4 sm:p-5 md:p-6 bg-gradient-to-b from-green-50 to-yellow-50">
+              <CardContent className="p-4 sm:p-5 md:p-6 ">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -190,7 +189,7 @@ export default function Component() {
           </TabsContent>
           <TabsContent value="applications" className="mt-6">
             <Card>
-              <CardContent className="p-4 sm:p-5 md:p-6 bg-gradient-to-b from-green-50 to-yellow-50">
+              <CardContent className="p-4 sm:p-5 md:p-6 ">
                 <h3 className="text-2xl font-semibold mb-4">Applications</h3>
                 <ul className="space-y-1 sm:space-y-2">
                   {[
@@ -212,8 +211,8 @@ export default function Component() {
           </TabsContent>
         </Tabs>
       </div>
-    </div></PublicLayout>
     </div>
+    </PublicLayout>
   )
 }
 

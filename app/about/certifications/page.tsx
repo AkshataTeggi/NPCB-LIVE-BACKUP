@@ -64,9 +64,6 @@ export default function CertificationsPage() {
   ]
 
 
-  return (
-    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-100 to-yellow-50">
-
       return (<PublicLayout>
         <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
 
@@ -108,7 +105,7 @@ export default function CertificationsPage() {
               className="mb-12 grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-center"
             >
               {certifications.map((cert, index) => (
-                <Card key={index} className="bg-gradient-to-r from-green-50 to-yellow-50 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                <Card key={index} className="shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
                   <CardContent className="p-4 flex flex-col items-center">
                     {/* Certification Image */}
                     <div className="w-full h-24 mb-4 flex justify-center items-center">
@@ -130,6 +127,5 @@ export default function CertificationsPage() {
 
           </div>
         </div></PublicLayout>
-    </div>
   )
 }

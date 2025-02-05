@@ -6,7 +6,7 @@ import PublicLayout from "@/components/layout/PublicLayout"
 const AboutOverview = () => {
   return (
     <PublicLayout>
-      <div className="h-[600px] bg-gradient-to-r from-green-100 to-yellow-100">
+      <div className="h-[600px] ">
         <div className="container mx-auto py-8 px-4 sm:py-10 md:py-16 md:px-8 md:mt-8 mt-20">
           <h1 className="text-3xl sm:text-4xl font-semibold text-center mb-6 sm:mb-8 md:mt-14 sm:mt-20">About Us</h1>
           <p className="text-base sm:text-lg text-gray-700 text-center mb-8 sm:mb-12 max-w-2xl mx-auto">
@@ -15,7 +15,7 @@ const AboutOverview = () => {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mt-10">
             <motion.div
-              className="text-center bg-gradient-to-r from-green-50 to-yellow-100 p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 max-w-xl mx-auto"
+              className="text-center  p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 max-w-xl mx-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -33,7 +33,7 @@ const AboutOverview = () => {
               </Link>
             </motion.div>
             <motion.div
-              className="text-center bg-gradient-to-r from-green-50 to-yellow-100 p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 max-w-xl mx-auto"
+              className="text-center  p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 max-w-xl mx-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}

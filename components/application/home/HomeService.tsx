@@ -90,7 +90,7 @@ export default function ServicesPage() {
   ]
 
   return (
-    <section id="services-section" className="py-16 lg:py-24 bg-gradient-to-r from-green-100 to-yellow-100 text-gray-800 relative overflow-hidden">
+    <section id="services-section" className="py-16 lg:py-24  text-gray-800 relative overflow-hidden">
       {/* Animated PCB Background */}
       <div className="absolute inset-0 opacity-10">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -150,7 +150,7 @@ export default function ServicesPage() {
           {/* Service Categories */}
           <motion.div variants={itemVariants} className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 w-full">
             {serviceCategories.map((category, index) => (
-              <div key={index} className="bg-gradient-to-r from-green-100 to-yellow-50 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+              <div key={index} className=" rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
                 <div className="p-6">
                   <div className="flex items-center mb-4">
                     <category.icon className="h-8 w-8 text-green-600 mr-3" />

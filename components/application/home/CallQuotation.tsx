@@ -43,7 +43,7 @@ export default function CallForQuotationSection() {
   }
 
   return (
-    <section id="quotation-section" className="py-16 lg:py-24 bg-gradient-to-r from-green-100 to-yellow-100 text-white relative overflow-hidden">
+    <section id="quotation-section" className="py-16 lg:py-24  text-white relative overflow-hidden">
       {/* Animated circuit background */}
       <div className="absolute inset-0 opacity-5">
             <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -101,7 +101,7 @@ export default function CallForQuotationSection() {
             </motion.div>
 
             {/* Benefits grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-gradient-to-r from-green-200 to-yellow-200 backdrop-blur-sm p-8 rounded-lg shadow-xl ">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6  backdrop-blur-sm p-8 rounded-lg shadow-xl ">
               {[
                 { icon: Clock, title: "Fast Turnaround", description: "Get your PCBs quickly with our efficient production process" },
                 { icon: Shield, title: "Quality Assured", description: "We guarantee high-quality PCBs that meet industry standards" },

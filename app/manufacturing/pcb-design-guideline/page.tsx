@@ -120,7 +120,7 @@ export default function Component() {
         </div>
       </section>
 
-      <div className=" bg-gradient-to-b from-green-50 to-yellow-50">
+      <div >
         <div className="container mx-auto px-4 py-8 sm:py-10 md:py-12">
           <Accordion type="single" collapsible className="space-y-4 sm:space-y-5 md:space-y-6">
             {guidelines.map((guideline, index) => (
@@ -129,7 +129,7 @@ export default function Component() {
                 key={index}
                 className="border border-gray-200 rounded-lg overflow-hidden"
               >
-                <AccordionTrigger className="bg-gradient-to-bl from-green-100 to-yellow-50 p-4 sm:p-5 md:p-6 hover:bg-gray-50 transition-all duration-300">
+                <AccordionTrigger className=" p-4 sm:p-5 md:p-6 hover:bg-gray-50 transition-all duration-300">
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}

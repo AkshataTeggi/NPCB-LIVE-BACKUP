@@ -72,7 +72,7 @@ export default function Component() {
           transition={{ duration: 0.5 }}
           className="mb-8 sm:mb-16"
         >
-          <Card className="overflow-hidden bg-gradient-to-r from-green-100 to-yellow-50">
+          <Card className="overflow-hidden ">
             <CardContent className="p-4 sm:p-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -91,7 +91,7 @@ export default function Component() {
                 </div>
                 <Button
                   variant="outline"
-                  className="mt-4 sm:mt-0 text-xs sm:text-sm bg-gradient-to-r from-green-100 to-yellow-100 cursor-default hover:bg-gray-200 hover:border-gray-200"
+                  className="mt-4 sm:mt-0 text-xs sm:text-sm  cursor-default hover:bg-gray-200 hover:border-gray-200"
                 >
                   <Globe className="mr-2 h-3 w-3 sm:h-4 sm:w-4" /> Global Customer Base
                 </Button>
@@ -135,7 +135,7 @@ export default function Component() {
                   </p>
                 </div>
               </div>
-              <div className="bg-gradient-to-r from-green-100 to-yellow-50 p-3 sm:p-4 rounded-lg">
+              <div className=" p-3 sm:p-4 rounded-lg">
                 <h4 className="text-base sm:text-lg font-semibold mb-2">Why Choose FlashlineEMS?</h4>
                 <ul className="list-disc list-inside text-xs sm:text-sm text-gray-600">
                   <li>Diverse team of professionals with extensive experience</li>

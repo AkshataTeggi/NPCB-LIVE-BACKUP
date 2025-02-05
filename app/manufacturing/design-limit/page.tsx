@@ -140,7 +140,7 @@ export default function Component() {
   }, []);
   return (<PublicLayout>
     
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-green-50 to-yellow-50">
+    <div className="min-h-screen mt-16 ">
     {/* Hero Section with Breadcrumb */}
     <section className=" relative h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image

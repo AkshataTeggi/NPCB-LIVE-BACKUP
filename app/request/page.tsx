@@ -787,12 +787,10 @@ export default function Component() {
     URL.revokeObjectURL(url)
   }
 
-  return (
-    <div className="min-h-screen w-full mx-auto px-4 sm:px-2 lg:px-8 py-8 sm:py-16 bg-gradient-to-r from-green-100 to-yellow-100">
   return (<PublicLayout>
     <div className="min-h-screen w-full mx-auto px-4 sm:px-2 lg:px-8 py-8 sm:py-16">
       <div className="mt-16 ">
-        <section className="bg-gradient-to-r from-green-50 to-yellow-50 w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden">
+        <section className=" w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden">
           <div className="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-6 border-b border-gray-200">
             <h1 className="font-bold text-xl sm:text-2xl mb-4 sm:mb-0">Request for Quote</h1>
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
@@ -817,7 +815,7 @@ export default function Component() {
                 exit={{ opacity: 0 }}
                 className="p-4 sm:p-6 "
               >
-                <Card className="w-full bg-gradient-to-r from-green-50 to-yellow-50">
+                <Card className="w-full ">
                   <CardContent className="p-4 sm:p-6 ">
                     <form
                       onSubmit={(e) => {
@@ -972,7 +970,7 @@ export default function Component() {
                       </div>
 
                       {/* New file upload information section with green-yellow color mix */}
-                      <div className="bg-gradient-to-r from-green-50 to-yellow-50 border border-green-200 rounded-md p-4 mt-4">
+                      <div className=" border border-green-200 rounded-md p-4 mt-4">
                         <p className="text-sm text-green-800 font-medium mb-2">Accepted files:</p>
                         <p className="text-sm text-green-700 mb-2">
                           zip or rar format with BOM/P&P files; XLSX, DOC, CSV, PDF, TXT, CAD/CAM files [SCH, SCHDOC,
@@ -1079,7 +1077,6 @@ export default function Component() {
         </section>
       </div>
     </div></PublicLayout>
-    </div>
   )
 }
 

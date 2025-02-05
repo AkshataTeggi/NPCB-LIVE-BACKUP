@@ -9,8 +9,7 @@ import { ChevronRight, CheckCircle, Home } from "lucide-react"
 import Image from "next/image";
 import Link from "next/link"
 export default function Component() {
-  return (
-    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-50 to-yellow-50">
+  
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
@@ -70,7 +69,7 @@ export default function Component() {
       </section>
 
 
-      <div className=" container  py-16 bg-gradient-to-br from-green-50 to-yellow-50">
+      <div className=" container  py-16 ">
         <div><h1 className="text-4xl font-bold mb-4">BIB (BURN IN BOARD)</h1>
           <p className="text-lg mb-6">
             Advanced Printed Circuit Board for reliability testing of ASICs
@@ -80,7 +79,7 @@ export default function Component() {
           <div>
 
             <Card>
-              <CardContent className="p-6 bg-gradient-to-br from-green-50 to-yellow-50">
+              <CardContent className="p-6">
                 <img
                   src="/product/bib.jpg?height=400&width=600"
                   alt="BIB (BURN IN BOARD)"
@@ -90,7 +89,7 @@ export default function Component() {
             </Card>
           </div>
           <div >
-            <Card className="bg-gradient-to-br from-green-50 to-yellow-50">
+            <Card >
               <CardHeader>
                 <CardTitle>Product Highlights</CardTitle>
                 <CardDescription>Key features of our BIB</CardDescription>
@@ -121,7 +120,7 @@ export default function Component() {
           </div>
         </div>
 
-        <Tabs defaultValue="overview" className="mt-12 bg-gradient-to-br from-green-50 to-yellow-50">
+        <Tabs defaultValue="overview" className="mt-12 ">
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="specifications">Specifications</TabsTrigger>
@@ -129,7 +128,7 @@ export default function Component() {
           </TabsList>
           <TabsContent value="overview" className="mt-6">
             <Card>
-              <CardContent className="p-6 bg-gradient-to-br from-green-50 to-yellow-50">
+              <CardContent className="p-6">
                 <p className="leading-relaxed text-lg">
                   Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered to withstand high temperatures during rigorous testing procedures. Our expert team ensures all components meet stringent high-temperature and oven ageing requirements, providing you with a reliable and efficient testing solution.
                 </p>
@@ -138,7 +137,7 @@ export default function Component() {
           </TabsContent>
           <TabsContent value="specifications" className="mt-6">
             <Card>
-              <CardContent className="p-6 bg-gradient-to-b from-green-50 to-yellow-50">
+              <CardContent className="p-6 ">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -197,7 +196,7 @@ export default function Component() {
           </TabsContent>
           <TabsContent value="services" className="mt-6">
             <Card>
-              <CardContent className="p-6 bg-gradient-to-b from-green-50 to-yellow-50">
+              <CardContent className="p-6 ">
                 <h3 className="text-2xl font-semibold mb-4">Our Services</h3>
                 <ul className="space-y-2">
                   {[
@@ -217,7 +216,8 @@ export default function Component() {
             </Card>
           </TabsContent>
         </Tabs>
-      </div></div></PublicLayout>
       </div>
+      </div>
+      </PublicLayout>
   )
 }

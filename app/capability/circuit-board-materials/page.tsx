@@ -96,7 +96,7 @@ export default function Component() {
         </div>
       </section>
 
-      <div className="bg-gradient-to-br from-green-50 to-yellow-50">
+      <div>
         <div className="container mx-auto py-4">
           <section className="py-6 sm:py-12" id="circuitBoardMaterials">
             <div className="container mx-auto px-4">

@@ -64,7 +64,7 @@ export default function Component() {
         </div>
       </section>
 
-      <section className="w-full h-[400px] py-8 sm:py-12 md:py-24 lg:py-32 bg-gradient-to-r from-green-100 to-yellow-100 dark:bg-gray-800 md:mb-10 shadow-xl">
+      <section className="w-full h-[400px] py-8 sm:py-12 md:py-24 lg:py-32  dark:bg-gray-800 md:mb-10 shadow-xl">
         <div className="container px-4 md:px-6 md:mb-10 md:-mt-12">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tighter  md:text-4xl text-center mb-8 sm:mb-12 ">
             Why Choose Us for High-Volume Production
@@ -102,7 +102,7 @@ export default function Component() {
         </div>
       </section>
 
-      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32 bg-gradient-to-r from-green-100 to-yellow-100 ">
+      <section className="w-full py-8 sm:py-12 md:py-24 lg:py-32  ">
         <div className="container px-4 md:px-6 md:-mt-20">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">

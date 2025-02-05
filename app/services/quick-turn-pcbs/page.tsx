@@ -8,7 +8,7 @@ export default function Component() {
   return (<PublicLayout>
     <div className="flex flex-col min-h-screen ">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative w-full h-[50vh] sm:h-[50vh] bg-cover bg-center md:h-[450px]">
+      <section className="relative w-full h-[50vh] sm:h-[50vh] bg-cover bg-center md:h-[550px]">
         <Image
           src="/image/certi/quick-turn.jpg"
           alt="Quick-Turn PCB Manufacturing"
@@ -66,7 +66,7 @@ export default function Component() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="w-full h-[500px] py-8 sm:py-12 md:py-24 lg:py-32 bg-gradient-to-r from-green-100 to-yellow-100">
+      <section className="w-full h-[500px] py-8 sm:py-12 md:py-24 lg:py-32 ">
         <div className="container px-4 md:px-6">
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tighter text-center mb-8 sm:mb-12 md:mt-[-60px]">
             Why Choose Us for Quick-Turn PCB Manufacturing

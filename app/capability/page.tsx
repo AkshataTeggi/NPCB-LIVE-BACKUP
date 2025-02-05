@@ -159,8 +159,7 @@ const categories: Category[] = [
 export default function Component() {
   const [activeTab, setActiveTab] = useState(categories[0].name)
 
-  return (
-    <div className="min-h-screen mt-16 bg-gradient-to-r from-green-100 to-yellow-50">
+  
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
@@ -205,7 +204,7 @@ export default function Component() {
           </motion.header>
         </div>
       </section>
-      <div className="bg-gradient-to-r from-green-50 to-yellow-50">
+      <div>
         <div className="container mx-auto py-4">
           <Tabs
             orientation="vertical"
@@ -271,7 +270,6 @@ export default function Component() {
         </div>
       </div>{" "}
     </div></PublicLayout>
-    </div>
   )
 }
 
