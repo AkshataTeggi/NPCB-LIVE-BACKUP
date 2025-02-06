@@ -14,23 +14,17 @@ export function Header() {
                 <img className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" />
               </Link>
             </div>
-            <div className="flex flex-1 items-center">
-              <Search />
-            </div>
+            
             <nav className="hidden md:block ml-10">
               <div className="flex items-baseline space-x-4">
-                <Button variant="ghost" asChild>
-                  <Link href="/admin">Dashboard</Link>
-                </Button>
+               
                 <Button variant="ghost" asChild>
                   <Link href="/admin/rfq">RFQ</Link>
                 </Button>
                 <Button variant="ghost" asChild>
                   <Link href="/admin/message">Messages</Link>
                 </Button>
-                <Button variant="ghost" asChild>
-                  <Link href="/admin/settings">Settings</Link>
-                </Button>
+                
               </div>
             </nav>
           </div>
