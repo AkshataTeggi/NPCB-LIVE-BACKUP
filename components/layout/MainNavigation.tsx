@@ -355,15 +355,7 @@ export function MainNavigation() {
   )
 
   return (
-    /*  <nav
-       className={`w-full z-50 transition-all duration-300 ease-in-out shadow-2xl ${
-         isScrolled && isHomePage
-           ? "bg-gradient-to-tr from-gray-800 to-gray-100 py-1"
-           : isHomePage
-             ? "bg-gradient-to-tr from-gray-800 to-gray-100 border-secondary border-b-1"
-             : "bg-gradient-to-tr from-gray-800 to-gray-100"
-       }`}
-     > */
+    
     <nav
       className={`w-full z-50 transition-all duration-300 ease-in-out shadow-2xl ${isScrolled && isHomePage
         ? "bg-white py-1"
@@ -468,16 +460,10 @@ export function MainNavigation() {
             </MenuItem>
             <MenuItem label="Contact Us" href="/contact" />
             <MenuItem label="Certifications" href="/about/certifications" />
+
           </div>
           <div className="px-4 py-3 border-t border-gray-700 space-y-1">
-            <Link
-              href="/tour"
-              className="flex items-center text-black hover:text-yellow-500 transition-colors duration-200 mb-2"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <Camera className="mr-2 h-5 w-5" aria-hidden="true" />
-              <span className="text-sm font-medium">Virtual Tour</span>
-            </Link>
+            
             <Link
               href="/request"
               className="flex items-center text-black hover:text-yellow-500 transition-colors duration-200 mb-2"
@@ -486,18 +472,8 @@ export function MainNavigation() {
               <Edit className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Request Quote</span>
             </Link>
-            <Link
-              href="#"
-              className="flex items-center text-black hover:text-yellow-500 transition-colors duration-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
-              <span className="text-sm font-medium">Login</span>
-            </Link>
-            <button onClick={handleOpenPDF} className="flex items-center text-black hover:text-yellow-500">
-              <Download className="h-5 w-5 mr-2" />
-              <span className="text-sm font-medium">Brochure</span>
-            </button>
+            
+            
           </div>
         </div>
       )}

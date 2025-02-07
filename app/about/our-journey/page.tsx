@@ -46,115 +46,123 @@ export default function AboutPage() {
     { year: "2023", event: "Expanded global presence with new facilities in Asia and Europe" },
   ]
 
-  return (<PublicLayout>
-    <div className="min-h-screen mt-12 sm:mt-16 bg-gradient-to-b from-gray-50 to-white">
-      {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[20vh] sm:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-        <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
-        <div className="absolute inset-0 bg-primary opacity-70">
-          <motion.header
-            className="container bg-primary text-primary-foreground py-4 sm:py-6 px-4"
-            initial={{ opacity: 0, y: -50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="container mx-auto text-center py-2">
-              <h1 className="text-lg sm:text-xl md:text-3xl font-bold py-2 mt-20">About us</h1>
-              <p className="text-xs sm:text-sm md:text-md max-w-md mx-auto">
-                Explore our cutting-edge PCB products for various applications in electronics manufacturing
-              </p>
-            </div>
-
-            {/* Breadcrumb */}
-            <nav className="relative z-10 flex" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-10">
-                <li className="inline-flex items-center">
-                  <a
-                    href="/about"
-                    className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
-                  >
-                    <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <div className="flex items-center">
-                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
-                      About
-                    </a>
-                  </div>
-                </li>
-                <li>
-                  <div className="flex items-center">
-                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
-                      Our Journey
-                    </a>
-                  </div>
-                </li>
-              </ol>
-            </nav>
-          </motion.header>
-        </div>
-      </section>
-
-      <div className="container mx-auto py-6 sm:py-8 px-4 md:px-6">
-        {/* About Content */}
-        <motion.section
-          ref={ref}
-          animate={controls}
-          variants={fadeIn}
-          className="mb-8 sm:mb-12 grid md:grid-cols-2 gap-6 sm:gap-8 items-center"
-        >
-          <div>
-            <h2 className="text-base sm:text-lg md:text-xl font-bold mb-3 sm:mb-4 text-primary">
-              Our Journey to Excellence
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-700 mb-3 sm:mb-4">
-              Since our inception in 1994, Network PCB has been at the forefront of PCB manufacturing innovation. From
-              our roots in San Jose to our global presence today, we&apos;ve consistently pushed the boundaries of
-              what&apos;s possible in PCB technology.
-            </p>
-            <p className="text-xs sm:text-sm text-gray-700 mb-4">
-              Our commitment to quality, cutting-edge solutions, and customer satisfaction has made us a trusted partner
-              for businesses worldwide, from startups to Fortune 500 companies.
-            </p>
-            <Link href="/about/certifications">
-              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs sm:text-sm">
-                Our Certifications
-                <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4" />
-              </Button>
-            </Link>
-          </div>
-          <div className="hidden md:block relative h-72 rounded-lg overflow-hidden shadow-xl">
-            <Image src="/about/banner.jpg" alt="PCB Manufacturing Process" layout="fill" objectFit="cover" />
-          </div>
-        </motion.section>
-
-        {/* Stats Grid */}
-        <motion.section
-          ref={ref}
-          initial="hidden"
-          animate={controls}
-          variants={fadeIn}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12 "
-        >
-          {stats.map((stat, index) => (
-            <Card
-              key={index}
-              className=" shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+  return (
+    <PublicLayout>
+      <div className="min-h-screen mt-12 sm:mt-16 bg-gradient-to-b from-gray-50 to-white">
+        {/* Hero Section with Breadcrumb */}
+        <section className="relative h-[40vh] sm:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
+          <div className="absolute inset-0 bg-primary opacity-70">
+            <motion.header
+              className="container bg-primary text-primary-foreground py-4 sm:py-6 px-4"
+              initial={{ opacity: 0, y: -50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
             >
-              <CardContent className="p-3 sm:p-4 flex flex-col items-center">
-                <stat.icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary mb-2 sm:mb-3" />
-                <span className="text-lg sm:text-2xl font-bold text-primary mb-1">{stat.value}</span>
-                <span className="text-[10px] sm:text-xs text-gray-600 text-center">{stat.label}</span>
-              </CardContent>
-            </Card>
-          ))}
-        </motion.section>
+              <div className="container mx-auto text-center py-2">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-20 sm:mt-20">About us</h1>
+                <p className="text-sm sm:text-base md:text-lg max-w-md mx-auto">
+                  Explore our cutting-edge PCB products for various applications in electronics manufacturing
+                </p>
+              </div>
+
+              {/* Breadcrumb */}
+              <nav className="relative z-10 flex mt-4 sm:mt-10" aria-label="Breadcrumb">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-16">
+                  <li className="inline-flex items-center">
+                    <a
+                      href="/about"
+                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                    >
+                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <div className="flex items-center">
+                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      <a
+                        href="#"
+                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        About
+                      </a>
+                    </div>
+                  </li>
+                  <li>
+                    <div className="flex items-center">
+                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      <a
+                        href="#"
+                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        Our Journey
+                      </a>
+                    </div>
+                  </li>
+                </ol>
+              </nav>
+            </motion.header>
+          </div>
+        </section>
+
+        <div className="container mx-auto py-6 sm:py-8 px-4 md:px-6">
+          {/* About Content */}
+          <motion.section
+            ref={ref}
+            animate={controls}
+            variants={fadeIn}
+            className="mb-8 sm:mb-12 grid md:grid-cols-2 gap-6 sm:gap-8 items-center"
+          >
+            <div>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 text-primary">
+                Our Journey to Excellence
+              </h2>
+              <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
+                Since our inception in 1994, Network PCB has been at the forefront of PCB manufacturing innovation. From
+                our roots in San Jose to our global presence today, we&apos;ve consistently pushed the boundaries of
+                what&apos;s possible in PCB technology.
+              </p>
+              <p className="text-sm sm:text-base text-gray-700 mb-4">
+                Our commitment to quality, cutting-edge solutions, and customer satisfaction has made us a trusted
+                partner for businesses worldwide, from startups to Fortune 500 companies.
+              </p>
+              <Link href="/about/certifications">
+                <Button className="bg-primary text-primary-foreground hover:bg-primary/90 text-sm sm:text-base">
+                  Our Certifications
+                  <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+                </Button>
+              </Link>
+            </div>
+            <div className="hidden md:block relative h-72 rounded-lg overflow-hidden shadow-xl">
+              <Image src="/about/banner.jpg" alt="PCB Manufacturing Process" layout="fill" objectFit="cover" />
+            </div>
+          </motion.section>
+
+          {/* Stats Grid */}
+          <motion.section
+            ref={ref}
+            initial="hidden"
+            animate={controls}
+            variants={fadeIn}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12"
+          >
+            {stats.map((stat, index) => (
+              <Card
+                key={index}
+                className="shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+              >
+                <CardContent className="p-4 sm:p-6 flex flex-col items-center">
+                  <stat.icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary mb-2 sm:mb-3" />
+                  <span className="text-lg sm:text-2xl font-bold text-primary mb-1">{stat.value}</span>
+                  <span className="text-xs sm:text-sm text-gray-600 text-center">{stat.label}</span>
+                </CardContent>
+              </Card>
+            ))}
+          </motion.section>
+        </div>
       </div>
-    </div></PublicLayout>
+    </PublicLayout>
   )
 }
 

@@ -206,7 +206,7 @@ export default function Component() {
 
         <section className="py-12" id="designLimits">
           <div className="container mx-auto px-4">
-            <div className='my-4'>
+            <div className='my-4 text-sm md:text-lg'>
                 <p>The production of Printed Circuit Boards is carried out according to the relevant IPC guidelines and standards and also according to customer defined specifications & requirements. Additionally we have the capability to produce boards of various types with tighter tolerances & also any other speciality requirements. Discuss with us for your requirements.</p>
             </div>
             <div className="overflow-x-auto">

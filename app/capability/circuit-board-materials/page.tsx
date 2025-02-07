@@ -54,7 +54,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
               <div className="container mx-auto text-center py-2">
-            <h1 className="text-xl md:text-3xl font-bold py-2 mt-24">
+            <h1 className="text-xl md:text-3xl font-bold py-2 sm:mt-32">
             Circuit Board Materials
             </h1>
             

@@ -67,11 +67,11 @@ export default function Component() {
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[40vh] sm:h-[45vh] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[50vh] sm:h-[45vh] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white p-4">
           <div className="container mx-auto px-4 md:mt-20">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold mb-2 md:mb-6 mt-10 md:-mt-8">
+            <h1 className="text-lg sm:text-3xl md:text-4xl lg:text-4xl font-bold mb-2 md:mb-6 mt-10 md:-mt-8">
               PCB Design Guidelines
             </h1>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl mb-4 md:mb-8 max-w-2xl mx-auto">
@@ -82,7 +82,7 @@ export default function Component() {
 
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-3 md:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3 md:ml-20 ml-16 md:mb-8">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 md:ml-20  ml-10 md:mb-8">
                 <li className="inline-flex items-center">
                   <a
                     href="#"
@@ -108,12 +108,13 @@ export default function Component() {
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a
                       href="#"
-                      className="ml-1 text-xs sm:text-sm md:text-base font-medium text-white hover:text-gray-200 md:ml-2"
+                      className="mr-5 text-xs sm:text-sm md:text-base font-medium text-white hover:text-gray-200 md:ml-2"
                     >
-                      Design Guideline
+                      Guidelines
                     </a>
                   </div>
                 </li>
+               
               </ol>
             </nav>
           </div>

@@ -1,10 +1,10 @@
-'use client'
 
-import { useEffect, useRef } from 'react'
-import { motion, useAnimation, useInView } from 'framer-motion'
-import { Button } from "@/components/ui/button"
-import { ArrowRight, CircuitBoard } from 'lucide-react'
-import Link from 'next/link'
+
+"use client"
+
+import { useEffect, useRef } from "react"
+import { motion, useAnimation, useInView } from "framer-motion"
+import { CircuitBoard } from "lucide-react"
 
 export default function AboutUsPage() {
   const controls = useAnimation()
@@ -47,14 +47,9 @@ export default function AboutUsPage() {
   ]
 
   return (
-    <section ref={ref} className="py-6 md:py-16  overflow-hidden">
-      <div className=" mx-auto px-4">
-        <motion.div
-          initial="hidden"
-          animate={controls}
-          variants={containerVariants}
-          className="relative"
-        >
+    <section ref={ref} className="py-4 sm:py-6 md:py-16 overflow-hidden">
+      <div className="mx-auto px-4">
+        <motion.div initial="hidden" animate={controls} variants={containerVariants} className="relative">
           {/* PCB-inspired background */}
           <div className="absolute inset-0 opacity-5">
             <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -67,19 +62,22 @@ export default function AboutUsPage() {
           </div>
 
           {/* Content */}
-          <div className="relative z-10 flex flex-col items-center justify-center gap-12 max-w-5xl mx-auto">
+          <div className="relative z-10 flex flex-col items-center justify-center gap-6 sm:gap-12 max-w-5xl mx-auto">
             {/* Text content */}
             <motion.div variants={itemVariants} className="text-center">
-              <h2 className="text-2xl md:text-4xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
+              <h2 className="text-xl sm:text-2xl md:text-4xl font-bold mb-4 sm:mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
                 Pioneering PCB Excellence
               </h2>
-              <p className="text-black mb-4 max-w-4xl mx-auto text-sm leading-relaxed">
-                At Network PCB, we&apos;re not just manufacturers; we&apos;re innovators in the world of printed circuit boards. With over two decades of experience, we&apos;ve been pushing the boundaries of what&apos;s possible in PCB technology, delivering cutting-edge solutions to industries worldwide.
+              <p className="text-black mb-3 sm:mb-4 max-w-4xl mx-auto text-xs sm:text-sm leading-relaxed">
+                At Network PCB, we&apos;re not just manufacturers; we&apos;re innovators in the world of printed circuit
+                boards. With over two decades of experience, we&apos;ve been pushing the boundaries of what&apos;s
+                possible in PCB technology, delivering cutting-edge solutions to industries worldwide.
               </p>
-              <p className="text-black mb-8 max-w-4xl mx-auto text-sm leading-relaxed">
-                Our state-of-the-art facilities and expert team of engineers ensure that we deliver high-quality, reliable PCBs for a wide range of applications, from consumer electronics to aerospace technology. We pride ourselves on our commitment to quality, innovation, and customer satisfaction.
+              <p className="text-black mb-6 sm:mb-8 max-w-4xl mx-auto text-xs sm:text-sm leading-relaxed">
+                Our state-of-the-art facilities and expert team of engineers ensure that we deliver high-quality,
+                reliable PCBs for a wide range of applications, from consumer electronics to aerospace technology. We
+                pride ourselves on our commitment to quality, innovation, and customer satisfaction.
               </p>
-            
             </motion.div>
 
             {/* Stats and visual element */}
@@ -87,7 +85,7 @@ export default function AboutUsPage() {
               <div className="relative">
                 {/* Animated circuit board icon */}
                 <motion.div
-                  className="absolute -top-12 -left-12 text-primary opacity-20"
+                  className="absolute -top-8 -left-8 sm:-top-12 sm:-left-12 text-primary opacity-20"
                   animate={{
                     rotate: [0, 360],
                     scale: [1, 1.1, 1],
@@ -95,18 +93,20 @@ export default function AboutUsPage() {
                   transition={{
                     duration: 20,
                     ease: "linear",
-                    repeat: Infinity,
+                    repeat: Number.POSITIVE_INFINITY,
                   }}
                 >
-                  <CircuitBoard size={120} />
+                  <CircuitBoard size={80} className="sm:w-[120px] sm:h-[120px]" />
                 </motion.div>
 
                 {/* Stats grid */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6  backdrop-blur-sm p-8 rounded-lg shadow-lg">
+                <div className="grid grid-cols-2 gap-4 sm:gap-6 backdrop-blur-sm p-4 sm:p-8 rounded-lg shadow-lg">
                   {stats.map((stat, index) => (
                     <div key={index} className="text-center">
-                      <div className="text-3xl font-bold text-primary mb-2">{stat.value}</div>
-                      <div className="text-sm text-muted-foreground">{stat.label}</div>
+                      <div className="text-xl sm:text-2xl md:text-3xl font-bold text-primary mb-1 sm:mb-2">
+                        {stat.value}
+                      </div>
+                      <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
                     </div>
                   ))}
                 </div>
@@ -118,3 +118,4 @@ export default function AboutUsPage() {
     </section>
   )
 }
+

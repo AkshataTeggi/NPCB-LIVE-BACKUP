@@ -18,7 +18,7 @@ export default function Component() {
     <div className="min-h-screen mt-16 ">
   
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[25vh] sm:h-[30vh] md:h-[35vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[35vh] sm:h-[30vh] md:h-[45vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
@@ -29,13 +29,13 @@ export default function Component() {
           >
             <div className="container mx-auto text-center py-2">
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-20">FLEX PCB BOARDS</h1>
-              <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
+              <p className="text-xs sm:text-sm md:text-lg max-w-md mx-auto">
                 Flexible circuit solutions for innovative electronic designs
               </p>
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-3 md:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-10">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-5 md:mt-10 ">
                 <li className="inline-flex items-center">
                   <Link
                     href="#"
@@ -56,7 +56,7 @@ export default function Component() {
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">FLEX PCB BOARDS</span>
+                    <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">Flex PCB Boards</span>
                   </div>
                 </li>
               </ol>
@@ -210,4 +210,12 @@ export default function Component() {
     </div></PublicLayout>
   )
 }
+
+
+
+
+
+
+
+
 
