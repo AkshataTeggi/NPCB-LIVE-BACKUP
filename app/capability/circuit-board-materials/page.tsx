@@ -54,7 +54,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
               <div className="container mx-auto text-center py-2">
-            <h1 className="text-xl md:text-3xl font-bold py-2 sm:mt-32">
+            <h1 className="text-xl md:text-3xl font-bold py-2 sm:mt-32 mt-32">
             Circuit Board Materials
             </h1>
             
@@ -86,7 +86,7 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
-                      Circuit Board Materials
+                      Circuit Board 
                     </a>
                   </div>
                 </li>

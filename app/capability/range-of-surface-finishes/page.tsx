@@ -58,7 +58,7 @@ export default function Component() {
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-14 mt-10">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-[32px] mt-10">
                 <li className="inline-flex items-center">
                   <a
                     href="#"
@@ -72,7 +72,7 @@ export default function Component() {
                 <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2">
-                      Range of Surface Finishes
+                    Capabilities
                     </a>
                   </div>
                 </li>
@@ -80,7 +80,7 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2">
-                      Range of Surface Finishes
+                      Range of Surface 
                     </a>
                   </div>
                 </li>

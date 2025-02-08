@@ -17,13 +17,23 @@ export function Herobanner() {
     { src: "/home/sliders/3.jpg", alt: "Quality Control in PCB Production" },
   ]
 
+  // const nextSlide = useCallback(() => {
+  //   setCurrentSlide((prev) => (prev + 1) % heroImages.length)
+  // }, [])
+
+  // const prevSlide = useCallback(() => {
+  //   setCurrentSlide((prev) => (prev - 1 + heroImages.length) % heroImages.length)
+  // }, [])
+
+
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % heroImages.length)
-  }, [])
-
+  }, [heroImages.length]) // 
+  
   const prevSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev - 1 + heroImages.length) % heroImages.length)
-  }, [])
+  }, [heroImages.length]) // 
+  
 
   const goToSlide = (index: number) => {
     setCurrentSlide(index)

@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import { Phone, Mail, CheckCircle } from "lucide-react"
@@ -97,7 +98,8 @@ export default function Component() {
   }, [])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value, type, checked } = e.target
+    const { name, value, type } = e.target
+    const checked = e.target instanceof HTMLInputElement ? e.target.checked : undefined
 
     setRfq((prev) => ({
       ...prev,
@@ -287,12 +289,12 @@ export default function Component() {
 
   return (
     <PublicLayout>
-      <div className="min-h-screen w-full mx-auto px-4 sm:px-2 lg:px-8 py-8 sm:py-16">
-        <div className="mt-16 ">
-          <section className=" w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden">
+      <div className="min-h-screen w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+        <div className="mt-32 border-t border-gray-200 ">
+          <section className=" w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden mt-10">
             <div className="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-6 border-b border-gray-200">
               <h1 className="font-bold text-xl sm:text-2xl mb-4 sm:mb-0">Request for Quote</h1>
-              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
                 <div className="flex items-center">
                   <Phone className="h-4 w-4 mr-2" />
                   <span className="text-sm">(408) 943-8760</span>
@@ -314,7 +316,7 @@ export default function Component() {
                   exit={{ opacity: 0 }}
                   className="p-4 sm:p-6 "
                 >
-                  <Card className="w-full ">
+                  <Card className="w-full p-2 sm:p-6">
                     <CardContent className="p-4 sm:p-6 ">
                       <form
                         onSubmit={(e) => {
@@ -323,7 +325,7 @@ export default function Component() {
                         }}
                         className="space-y-6"
                       >
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
                           <div className="space-y-2">
                             <Label htmlFor="name">Name</Label>
                             <Input
@@ -413,7 +415,7 @@ export default function Component() {
 
                         <div className="space-y-2">
                           <Label>Service Type</Label>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                             {serviceTypes.length > 0 ? (
                               serviceTypes.map((type) => (
                                 <div key={type.id} className="flex items-center space-x-2">
@@ -453,7 +455,7 @@ export default function Component() {
                             Upload Files
                           </Label>
                           <input type="file" id="file-upload" onChange={handleFileChange} multiple className="hidden" />
-                          <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 space-y-2 sm:space-y-0">
                             <label
                               htmlFor="file-upload"
                               className="cursor-pointer items-center px-4 py-2 bg-gray-50 text-gray-700 rounded-md border-2 border-gray-300 text-sm font-semibold hover:bg-gray-100 transition-colors"
@@ -552,8 +554,8 @@ export default function Component() {
                           </Label>
                         </div>
 
-                        <div className="flex justify-end">
-                          <Button type="submit" className="w-full sm:w-auto" disabled={isSubmitting}>
+                        <div className="flex justify-center sm:justify-end">
+                          <Button type="submit" className="w-full sm:w-auto px-8" disabled={isSubmitting}>
                             {isSubmitting ? "Submitting..." : "Submit RFQ"}
                           </Button>
                         </div>

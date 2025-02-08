@@ -41,11 +41,21 @@ const certifications = [
   },
 ]
 
+// const certificationLogos = [
+//   { name: "UL Logo", src: "/certificates/ul_logo.png?height=60&width=60" },
+//   { name: "ITAR Logo", src: "/certificates/itar_logo.png?height=60&width=60" },
+//   { name: "IPC Logo", src: "/certificates/ipc_logo.png?height=60&width=60" },
+//   { name: "WEEE Logo", src: "/certificates/weee_logo.png?height=60&width=60" },
+//   { name: "RoHS Logo", src: "/certificates/rohs_logo.png?height=60&width=60" },
+//   { name: "ISO 9001 Logo", src: "/certificates/iso9001-logo.png?height=60&width=60" },
+// ]
+
+
 const certificationLogos = [
   { name: "UL Logo", src: "/certificates/ul_logo.png?height=60&width=60" },
-  { name: "ITAR Logo", src: "/certificates/itar_logo.png?height=60&width=60" },
+  { name: "ISO 13485",src: "/certificates/iso 13485.png" },
   { name: "IPC Logo", src: "/certificates/ipc_logo.png?height=60&width=60" },
-  { name: "WEEE Logo", src: "/certificates/weee_logo.png?height=60&width=60" },
+  { name: "AS 9100",src: "/certificates/as 9100.jpg" },
   { name: "RoHS Logo", src: "/certificates/rohs_logo.png?height=60&width=60" },
   { name: "ISO 9001 Logo", src: "/certificates/iso9001-logo.png?height=60&width=60" },
 ]
@@ -64,7 +74,7 @@ export default function Component() {
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[3ovh] sm:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[50vh] sm:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
@@ -82,7 +92,7 @@ export default function Component() {
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-8 mt-10 mb-5">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3  mt-10 mb-5 mr-4 ml-4">
                 <li className="inline-flex items-center">
                   <a
                     href="#"
@@ -97,18 +107,21 @@ export default function Component() {
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a
                       href="#"
-                      className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2"
+                      className="text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2"
                     >
                       Capabilities
                     </a>
                   </div>
                 </li>
-                <li aria-current="page">
+                <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                    <span className="ml-1 text-xs sm:text-sm font-medium text-white sm:ml-2">
-                      Standards & Certifications
-                    </span>
+                    <a
+                      href="#"
+                      className="text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-6 "
+                    >
+                      Standards & certificates
+                    </a>
                   </div>
                 </li>
               </ol>

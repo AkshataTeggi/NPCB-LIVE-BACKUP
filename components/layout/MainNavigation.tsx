@@ -262,6 +262,7 @@ import { usePathname } from "next/navigation"
 import { Menu, X, ChevronDown, Camera, Edit, LogIn, Download, BookText } from "lucide-react"
 import Link from "next/link"
 import { handleOpenPDF } from "../shared/pdfHandler"
+import Image from "next/image"
 
 export function MainNavigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -367,8 +368,7 @@ export function MainNavigation() {
       <div className="flex items-center justify-between md:justify-start px-4 container">
         <div className="flex-grow flex items-center transition-all duration-300 py-2">
           <Link href="/">
-            <img className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" />
-          </Link>
+            <Image className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" width={64} height={64} /> </Link>
         </div>
 
         <div className="md:hidden">

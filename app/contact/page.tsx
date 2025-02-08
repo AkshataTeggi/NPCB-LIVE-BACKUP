@@ -58,7 +58,7 @@ export default function DynamicContactPage() {
           </div>
           {/* Breadcrumb */}
           <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
-            <ol className="inline-flex items-center space-x-1 md:space-x-3">
+            <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-20">
               <li className="inline-flex items-center">
                 <a
                   href="/about"

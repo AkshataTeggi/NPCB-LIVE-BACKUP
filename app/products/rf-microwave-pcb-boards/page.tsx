@@ -15,7 +15,14 @@ export default function Component() {
       <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
         <section className="relative h-[40vh] sm:h-[40vh] md:h-[50vh] lg:h-[60vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
+          <Image
+            src="/product/bib.jpg"
+            alt="BIB (BURN IN BOARD)"
+            width={600}
+            height={400}
+            className="w-full h-auto rounded-lg shadow-lg"
+          />
+
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
               className="container bg-primary text-primary-foreground py-4 sm:py-6 md:py-8 lg:py-10 px-4"
@@ -79,8 +86,10 @@ export default function Component() {
             <div>
               <Card>
                 <CardContent className="p-3 sm:p-4 md:p-5 lg:p-6">
-                  <img
-                    src="/product/bib.jpg?height=400&width=600"
+                  <Image
+                    src="/product/bib.jpg"
+                    height="400"
+                    width="600"
                     alt="BIB (BURN IN BOARD)"
                     className="w-full h-auto rounded-lg shadow-lg"
                   />

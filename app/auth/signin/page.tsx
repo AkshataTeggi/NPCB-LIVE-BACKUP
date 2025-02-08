@@ -1,6 +1,7 @@
 "use client"
 import { UserAuthForm } from "@/components/auth/user-auth-form"
 import Link from "next/link"
+import Image from "next/image"
 
 export default function LoginPage() {
   return (
@@ -8,15 +9,15 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-8 p-8">
         {/* Logo and Title */}
         <div className="flex justify-center items-center transition-all duration-300 py-2">
-          <Link href="/admin">
-            <img className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" />
-          </Link>
+            <Link href="/admin">
+              <Image className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" width={100} height={100} />
+            </Link>
         </div>
 
         {/* Auth Form */}
         <UserAuthForm />
 
-        
+
       </div>
 
       {/* Copyright Notice */}
