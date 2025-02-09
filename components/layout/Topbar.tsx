@@ -84,7 +84,7 @@ export function TopBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const handleOpenPDF = () => {
-    const pdfUrl = "/download/broucher.pdf"
+    const pdfUrl = "/download/brochure.pdf"
     window.open(pdfUrl, "_blank")
   }
 
@@ -115,7 +115,7 @@ export function TopBar() {
           <div className="flex items-center space-x-4">
             <button onClick={handleOpenPDF} className="flex items-center hover:text-accent">
               <Download className="h-4 w-4 mr-2" />
-              <span className=" ">Brochure</span>
+              <span className=" ">Brochure </span>
             </button>
             <Link href="/tour" className="flex items-center hover:text-accent transition-colors duration-200">
               <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
