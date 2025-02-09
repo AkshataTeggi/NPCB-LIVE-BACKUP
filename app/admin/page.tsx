@@ -147,7 +147,7 @@ export default function RFQs() {
                   <TableHead>Name</TableHead>
                   <TableHead>Project</TableHead>
                   <TableHead>Company</TableHead>
-                  <TableHead>Status</TableHead>
+
                   <TableHead>Created At</TableHead>
                   <TableHead>Attachment</TableHead>
                   <TableHead>Actions</TableHead>
@@ -155,14 +155,12 @@ export default function RFQs() {
               </TableHeader>
               <TableBody>
                 {rfqs.map((rfq) => (
-                  <TableRow key={rfq.id}>
+                  <TableRow key={rfq.id} onClick={() => handleViewRFQ(rfq.id)} className="cursor-pointer">
                     <TableCell className="font-medium">{rfq.id.slice(0, 8)}...</TableCell>
                     <TableCell>{rfq.name}</TableCell>
-                    <TableCell>{rfq.projectName || "N/A"}</TableCell>
-                    <TableCell>{rfq.company || "Unknown"}</TableCell>
-                    <TableCell>
-                      <Badge variant="outline">{rfq.status || "Pending"}</Badge>
-                    </TableCell>
+                    <TableCell>{rfq.projectName || ""}</TableCell>
+                    <TableCell>{rfq.company || ""}</TableCell>
+
                     <TableCell>{new Date(rfq.createdAt).toLocaleString()}</TableCell>
                     <TableCell>{rfq.rfqAttachment ? <Search className="h-4 w-4" /> : "N/A"}</TableCell>
                     <TableCell>

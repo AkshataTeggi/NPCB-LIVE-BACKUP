@@ -368,7 +368,7 @@ export function MainNavigation() {
       <div className="flex items-center justify-between md:justify-start px-4 container">
         <div className="flex-grow flex items-center transition-all duration-300 py-2">
           <Link href="/">
-            <Image className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" width={64} height={64} /> </Link>
+            <Image className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" width={210} height={64} /> </Link>
         </div>
 
         <div className="md:hidden">

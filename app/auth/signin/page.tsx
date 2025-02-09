@@ -9,9 +9,9 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-8 p-8">
         {/* Logo and Title */}
         <div className="flex justify-center items-center transition-all duration-300 py-2">
-            <Link href="/admin">
-              <Image className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" width={100} height={100} />
-            </Link>
+          <Link href="/admin">
+            <Image className="h-16 cursor-pointer" src="/npcb_logo.png" alt="NPCB Logo" width={210} height={64} />
+          </Link>
         </div>
 
         {/* Auth Form */}
