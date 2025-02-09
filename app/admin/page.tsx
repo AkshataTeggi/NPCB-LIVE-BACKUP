@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { AlertCircle, Search } from "lucide-react"
+import { AlertCircle, Download, Search } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -15,7 +15,7 @@ import { Pagination } from "@/components/ui/pagination"
 interface RFQ {
   id: string
   name: string
-  projectName?: string
+  email?: string
   company?: string
   status?: string
   createdAt: string
@@ -146,7 +146,7 @@ export default function RFQs() {
                 <TableRow>
                   <TableHead>ID</TableHead>
                   <TableHead>Name</TableHead>
-                  <TableHead>Project</TableHead>
+                  <TableHead>Email</TableHead>
                   <TableHead>Company</TableHead>
                   <TableHead>Services</TableHead>
                   <TableHead>Created At</TableHead>
@@ -159,15 +159,34 @@ export default function RFQs() {
                   <TableRow key={rfq.id} onClick={() => handleViewRFQ(rfq.id)} className="cursor-pointer">
                     <TableCell className="font-medium">{rfq.id.slice(0, 8)}...</TableCell>
                     <TableCell>{rfq.name}</TableCell>
-                    <TableCell>{rfq.projectName || ""}</TableCell>
+                    <TableCell>{rfq.email || ""}</TableCell>
                     <TableCell>{rfq.company || ""}</TableCell>
                     <TableCell>{rfq.services?.map((service) => service.name).join(", ") || "N/A"}</TableCell>
                     <TableCell>{new Date(rfq.createdAt).toLocaleString()}</TableCell>
                     <TableCell>
                       {rfq.files && rfq.files.length > 0 ? (
-                        <div className="flex items-center">
-                          <Search className="h-4 w-4 mr-2" />
-                          <span className="text-sm">{rfq.files[0].originalname}</span>
+                        <div className="flex flex-col space-y-2">
+                          {rfq.files.map((file:any) => (
+                            <div key={file.id} className="flex items-center justify-between">
+                              <span className="text-sm truncate max-w-[150px]">{file.originalname}</span>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  const downloadUrl = `https://server.networkpcb.com/upload/download/${file.id}/${file.filename}`
+                                  const link = document.createElement("a")
+                                  link.href = downloadUrl
+                                  link.setAttribute("download", file.originalname)
+                                  document.body.appendChild(link)
+                                  link.click()
+                                  document.body.removeChild(link)
+                                }}
+                              >
+                                <Download className="h-2 w-2" />
+                              </Button>
+                            </div>
+                          ))}
                         </div>
                       ) : (
                         "N/A"
