@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { AlertCircle, Search } from "lucide-react"
 import { toast } from "@/components/ui/toast"
@@ -21,6 +20,8 @@ interface RFQ {
   status?: string
   createdAt: string
   rfqAttachment?: string
+  files?: { originalname: string }[]
+  services?: { name: string }[]
 }
 
 export default function RFQs() {
@@ -147,7 +148,7 @@ export default function RFQs() {
                   <TableHead>Name</TableHead>
                   <TableHead>Project</TableHead>
                   <TableHead>Company</TableHead>
-
+                  <TableHead>Services</TableHead>
                   <TableHead>Created At</TableHead>
                   <TableHead>Attachment</TableHead>
                   <TableHead>Actions</TableHead>
@@ -160,11 +161,27 @@ export default function RFQs() {
                     <TableCell>{rfq.name}</TableCell>
                     <TableCell>{rfq.projectName || ""}</TableCell>
                     <TableCell>{rfq.company || ""}</TableCell>
-
+                    <TableCell>{rfq.services?.map((service) => service.name).join(", ") || "N/A"}</TableCell>
                     <TableCell>{new Date(rfq.createdAt).toLocaleString()}</TableCell>
-                    <TableCell>{rfq.rfqAttachment ? <Search className="h-4 w-4" /> : "N/A"}</TableCell>
                     <TableCell>
-                      <Button onClick={() => handleViewRFQ(rfq.id)}>View</Button>
+                      {rfq.files && rfq.files.length > 0 ? (
+                        <div className="flex items-center">
+                          <Search className="h-4 w-4 mr-2" />
+                          <span className="text-sm">{rfq.files[0].originalname}</span>
+                        </div>
+                      ) : (
+                        "N/A"
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handleViewRFQ(rfq.id)
+                        }}
+                      >
+                        View
+                      </Button>
                     </TableCell>
                   </TableRow>
                 ))}
