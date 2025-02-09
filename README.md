@@ -7,3 +7,5 @@ Added New layout Integrton
 Aded admin apges
 Added Login page
 Added Menu pages
+
+added rfq page
