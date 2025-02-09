@@ -196,7 +196,7 @@ export default function RFQDetails() {
                       variant="outline"
                       size="sm"
                       onClick={() => {
-                        const downloadUrl = `https://server.networkpcb.com/upload/download/${rfq.id}/${file.filename}`
+                        const downloadUrl = `https://server.networkpcb.com/upload/download/${file.id}/${file.filename}`
                         const link = document.createElement("a")
                         link.href = downloadUrl
                         link.setAttribute("download", file.originalname)
