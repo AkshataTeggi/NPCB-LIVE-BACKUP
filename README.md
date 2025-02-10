@@ -14,3 +14,4 @@ dixed the borahcer .and added adminpage
 added admin apges
 added admin download link
 added messages list
+addded messageslist iwth popup
