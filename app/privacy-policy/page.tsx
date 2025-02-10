@@ -6,7 +6,7 @@ import React from "react";
 const PrivacyPolicy = () => {
   return (<PublicLayout>
     <div className="container mx-auto text-sm py-10 mt-8">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6 mt-6">Privacy Policy</h1>
+      <h1 className="text-3xl font-bold text-gray-800 mb-6 mt-20">Privacy Policy</h1>
       <p className="mb-4">
         This privacy policy aims to give you information on how we collect and
         process your personal data which we hold about you, such as data you
