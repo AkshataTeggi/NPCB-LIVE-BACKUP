@@ -41,7 +41,7 @@ export default function Component() {
               </div>
               {/* Breadcrumb */}
               <nav className="relative z-10 flex mt-2 md:mt-4" aria-label="Breadcrumb ">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-4 md:mt-10 md:ml-5 ml-16">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-4 md:mt-10 md:ml-5 ml-5">
                   <li className="inline-flex items-center">
                     <Link
                       href="/"
@@ -65,7 +65,7 @@ export default function Component() {
                   <li>
                     <div className="flex items-center">
                       <ChevronRight className="w-4 h-4 text-white" />
-                      <span className="ml-1 text-sm font-medium text-white md:ml-2">BIB</span>
+                      <span className="ml-1 text-sm font-medium text-white md:ml-2">Back Plane Board</span>
                     </div>
                   </li>
                 </ol>

@@ -126,7 +126,7 @@ export default function Component() {
                 </form>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                   Sign up to receive updates on our PCB assembly services and capabilities.
-                  <Link className="underline underline-offset-2 ml-1" href="#">
+                  <Link className="underline underline-offset-2 ml-1" href="/terms-conditions">
                     Terms & Conditions
                   </Link>
                 </p>
