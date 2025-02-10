@@ -1,10 +1,11 @@
+
+
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { AlertCircle, Search } from "lucide-react"
+import { AlertCircle, Download, FilterX, X } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -16,11 +17,13 @@ import { Pagination } from "@/components/ui/pagination"
 interface RFQ {
   id: string
   name: string
-  projectName?: string
+  email?: string
   company?: string
   status?: string
   createdAt: string
   rfqAttachment?: string
+  files?: { originalname: string }[]
+  services?: { name: string }[]
 }
 
 export default function RFQs() {
@@ -96,47 +99,7 @@ export default function RFQs() {
 
   return (
     <Card>
-      {/* <CardHeader>
-        <CardTitle>RFQ List</CardTitle>
-        <div className="flex flex-col sm:flex-row items-center justify-between space-y-2 sm:space-y-0 sm:space-x-2 w-full">
-          <div className="flex flex-wrap items-center space-x-2 space-y-2 sm:space-y-0 w-full sm:w-auto">
-            <Input
-              type="date"
-              value={dateFilter}
-              onChange={(e) => handleFilterChange("date", e.target.value)}
-              className="w-full sm:w-auto"
-              placeholder="Filter by date"
-            />
-            <Input
-              type="text"
-              value={attachmentFilter}
-              onChange={(e) => handleFilterChange("attachment", e.target.value)}
-              className="w-full sm:w-auto"
-              placeholder="Filter by attachment"
-            />
-            <Select value={statusFilter} onValueChange={(value) => handleFilterChange("status", value)}>
-              <SelectTrigger className="w-full sm:w-[180px]">
-                <SelectValue placeholder="Filter by status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="All">All</SelectItem>
-                <SelectItem value="Pending">Pending</SelectItem>
-                <SelectItem value="Approved">Approved</SelectItem>
-                <SelectItem value="Rejected">Rejected</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <Button onClick={clearFilters} className="w-full sm:w-auto">
-            Clear Filters
-          </Button>
-        </div>
-      </CardHeader> */}
-
-
-
-
-
-<CardHeader className="flex flex-col sm:flex-row items-center justify-between space-y-2 sm:space-y-0">
+      <CardHeader className="flex flex-col sm:flex-row items-center justify-between space-y-2 sm:space-y-0">
         <CardTitle className="mr-4">RFQ List</CardTitle>
         <div className="flex flex-wrap items-center space-x-2 space-y-2 sm:space-y-0 w-full sm:w-auto">
           <Input
@@ -159,13 +122,22 @@ export default function RFQs() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="All">All</SelectItem>
-              <SelectItem value="Pending">Pending</SelectItem>
-              <SelectItem value="Approved">Approved</SelectItem>
-              <SelectItem value="Rejected">Rejected</SelectItem>
+              <SelectItem value="CREATED">Created</SelectItem>
+              <SelectItem value="PENDING">Pending</SelectItem>
+              <SelectItem value="APPROVED">Approved</SelectItem>
+              <SelectItem value="PROGRESS">In Progress</SelectItem>
+              <SelectItem value="QUOTED">Quoted</SelectItem>
+              <SelectItem value="REJECTED">Rejected</SelectItem>
+              <SelectItem value="DELETED">Deleted</SelectItem>
             </SelectContent>
           </Select>
-          <Button onClick={clearFilters} className="w-full sm:w-auto">
-            Clear Filters
+          <Button
+            onClick={clearFilters}
+            className="w-full sm:w-auto bg-white text-black border-gray-300 hover:bg-gray-800 hover:text-white transition-colors duration-200"
+            title="Clear Filters"
+          >
+            <FilterX className="h-4 w-4" />
+            <span className="sr-only">Clear Filters</span>
           </Button>
         </div>
       </CardHeader>
@@ -183,8 +155,9 @@ export default function RFQs() {
                 <TableRow>
                   <TableHead>ID</TableHead>
                   <TableHead>Name</TableHead>
-                  <TableHead>Project</TableHead>
+                  <TableHead>Email</TableHead>
                   <TableHead>Company</TableHead>
+                  <TableHead>Services</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Created At</TableHead>
                   <TableHead>Attachment</TableHead>
@@ -193,18 +166,53 @@ export default function RFQs() {
               </TableHeader>
               <TableBody>
                 {rfqs.map((rfq) => (
-                  <TableRow key={rfq.id}>
+                  <TableRow key={rfq.id} onClick={() => handleViewRFQ(rfq.id)} className="cursor-pointer">
                     <TableCell className="font-medium">{rfq.id.slice(0, 8)}...</TableCell>
                     <TableCell>{rfq.name}</TableCell>
-                    <TableCell>{rfq.projectName || "N/A"}</TableCell>
-                    <TableCell>{rfq.company || "Unknown"}</TableCell>
-                    <TableCell>
-                      <Badge variant="outline">{rfq.status || "Pending"}</Badge>
-                    </TableCell>
+                    <TableCell>{rfq.email || ""}</TableCell>
+                    <TableCell>{rfq.company || ""}</TableCell>
+                    <TableCell>{rfq.services?.map((service) => service.name).join(", ") || "N/A"}</TableCell>
+                    <TableCell>{rfq.status || "N/A"}</TableCell>
+
                     <TableCell>{new Date(rfq.createdAt).toLocaleString()}</TableCell>
-                    <TableCell>{rfq.rfqAttachment ? <Search className="h-4 w-4" /> : "N/A"}</TableCell>
                     <TableCell>
-                      <Button onClick={() => handleViewRFQ(rfq.id)}>View</Button>
+                      {rfq.files && rfq.files.length > 0 ? (
+                        <div className="flex flex-col space-y-2">
+                          {rfq.files.map((file: any) => (
+                            <div key={file.id} className="flex items-center justify-between">
+                              <span className="text-sm truncate max-w-[150px]">{file.originalname}</span>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  const downloadUrl = `https://server.networkpcb.com/upload/download/${file.id}/${file.filename}`
+                                  const link = document.createElement("a")
+                                  link.href = downloadUrl
+                                  link.setAttribute("download", file.originalname)
+                                  document.body.appendChild(link)
+                                  link.click()
+                                  document.body.removeChild(link)
+                                }}
+                              >
+                                <Download className="h-2 w-2" />
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        "N/A"
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handleViewRFQ(rfq.id)
+                        }}
+                      >
+                        View
+                      </Button>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -238,6 +246,10 @@ async function fetchAllRfqs(
   }
   return await response.json()
 }
+
+
+
+
 
 
 
