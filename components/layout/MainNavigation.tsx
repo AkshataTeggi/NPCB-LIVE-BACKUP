@@ -17,6 +17,7 @@ export function MainNavigation() {
   const dropdownRefs = useRef<HTMLDivElement[]>([])
 
   useEffect(() => {
+    
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
     }
