@@ -27,16 +27,16 @@ export function TopBar() {
   }, [])
 
   return (
-    <div className="bg-green-800 py-2 text-white text-sm hidden md:block">
+    <div className="bg-green-800 py-2 text-white text-sm hidden md:block ipad-mini:hidden">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
           <div className={`flex-1 text-center md:text-left whitespace-nowrap overflow-hidden text-ellipsis ${isVertical ? 'hidden' : 'block'} ipad-mini:hidden`}>
             <span className="text-xs md:text-sm">Cutting-edge PCB solutions for your innovative designs.</span>
           </div>
-          <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 md:mx-4 md:py-1 md:border-r md:px-4">
-            <div className="flex items-center space-x-2">
-              <Phone className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0" />
-              <span className="text-xs md:text-sm">(408) 943-8760</span>
+          <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 md:mx-4 md:py-1 md:border-r md:px-4 ">
+            <div className="flex items-center space-x-2 ipad-mini:space-x-0  ipad-mini:flex-row">
+              <Phone className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0 ipad-mini:mr-10" />
+              <span className="text-xs md:text-sm ipad-mini:-ml-8 ipad-mini:mr-20">(408) 943-8760</span>
             </div>
             <div className="flex items-center space-x-2">
               <Mail className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0" />
@@ -49,7 +49,7 @@ export function TopBar() {
               <span className="text-xs md:text-sm">Mon-Fri: 9AM - 5PM</span>
             </div>
           </div>
-          <div className="flex items-center space-x-4 md:ml-auto relative">
+          <div className="flex items-center space-x-4 md:ml-auto relative Nest ">
             <div className="flex flex-wrap justify-center ipad-mini:flex-nowrap">
               <button onClick={handleOpenPDF} className="flex items-center hover:text-accent mr-4">
                 <Download className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />

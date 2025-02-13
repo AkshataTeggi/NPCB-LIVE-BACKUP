@@ -100,13 +100,13 @@ export function UserAuthForm() {
           )}
         </Button>
       </form>
-      {isLoading && (
+      {/* {isLoading && (
         <div className="mt-4 text-sm text-green-600 animate-fade-in">
           <p>Logging in progress...</p>
           <p>Verifying credentials...</p>
           <p>Preparing your dashboard...</p>
         </div>
-      )}
+      )} */}
     </Card>
   )
 }
