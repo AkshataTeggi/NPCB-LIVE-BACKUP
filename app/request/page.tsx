@@ -596,7 +596,6 @@
 
 
 
-
 "use client"
 
 import { Phone, Mail, CheckCircle } from "lucide-react"
@@ -613,6 +612,7 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import PublicLayout from "@/components/layout/PublicLayout"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
 interface ServiceType {
   id: string
@@ -620,11 +620,21 @@ interface ServiceType {
 }
 
 interface RFQSpecification {
+  id: string
   name: string
-  label: string
-  type: string
-  options?: string[]
-  value: string | number
+  slug: string
+  type: "TEXT" | "NUMBER" | "CHECKBOX" | "SELECT"
+  isRequired: boolean
+  isActive: boolean
+  serviceId: string | null
+  createdAt: string
+  updatedAt: string
+  unit: string | null
+  partNumber: string | null
+  layers: string | null
+  options: string | null
+  values: { value: string }[]
+  value: string | number | boolean
 }
 
 interface RFQ {
@@ -646,43 +656,6 @@ interface RFQ {
   newsletter?: boolean
 }
 
-const initialRFQSpecifications: RFQSpecification[] = [
-  { name: "pcbLength", label: "PCB Length (mm)", type: "number", value: "" },
-  { name: "pcbWidth", label: "PCB Width (mm)", type: "number", value: "" },
-  { name: "pcbLayers", label: "Number of Layers", type: "number", value: "" },
-  { name: "pcbThickness", label: "Board Thickness (mm)", type: "number", value: "" },
-  {
-    name: "pcbCopperWeight",
-    label: "Copper Weight",
-    type: "select",
-    options: ["0.5 oz", "1 oz", "2 oz", "3 oz"],
-    value: "",
-  },
-  {
-    name: "pcbSoldermaskColor",
-    label: "Soldermask Color",
-    type: "select",
-    options: ["Green", "Red", "Blue", "Black", "White", "Purple"],
-    value: "",
-  },
-  {
-    name: "pcbSilkscreenColor",
-    label: "Silkscreen Color",
-    type: "select",
-    options: ["White", "Black", "Yellow"],
-    value: "",
-  },
-  {
-    name: "pcbFinish",
-    label: "Surface Finish",
-    type: "select",
-    options: ["HASL", "ENIG", "Immersion Silver", "OSP"],
-    value: "",
-  },
-  { name: "pcbMinTraceWidth", label: "Minimum Trace Width (mil)", type: "number", value: "" },
-  { name: "pcbMinSpacing", label: "Minimum Spacing (mil)", type: "number", value: "" },
-]
-
 export default function RFQForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -699,7 +672,7 @@ export default function RFQForm() {
     address: "",
     description: "",
     services: [],
-    rfqSpecifications: initialRFQSpecifications,
+    rfqSpecifications: [],
     quantity: "",
     projectName: "",
   })
@@ -707,6 +680,7 @@ export default function RFQForm() {
   const [terms, setTerms] = useState(false)
   const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([])
   const [selectedFiles, setSelectedFiles] = useState<File[]>([])
+  //const [showSpecifications, setShowSpecifications] = useState(false) //Removed
 
   const router = useRouter()
 
@@ -734,6 +708,37 @@ export default function RFQForm() {
     fetchServiceTypes()
   }, [])
 
+  useEffect(() => {
+    const fetchSpecifications = async () => {
+      try {
+        const response = await fetch("https://server.networkpcb.com/specifications")
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`)
+        }
+        const result = await response.json()
+
+        if (Array.isArray(result.data)) {
+          const mappedSpecifications = result.data.map((spec: RFQSpecification) => ({
+            ...spec,
+            value: spec.type === "SELECT" ? "" : spec.type === "NUMBER" ? 0 : spec.type === "CHECKBOX" ? false : "",
+          }))
+          setRfq((prev) => ({
+            ...prev,
+            rfqSpecifications: mappedSpecifications,
+          }))
+        } else {
+          console.error("Expected an array in 'data' but got:", result.data)
+          setRfq((prev) => ({ ...prev, rfqSpecifications: [] }))
+        }
+      } catch (error) {
+        console.error("Error fetching specifications:", error)
+        setRfq((prev) => ({ ...prev, rfqSpecifications: [] }))
+      }
+    }
+
+    fetchSpecifications()
+  }, [])
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target
     const checked = e.target instanceof HTMLInputElement ? e.target.checked : undefined
@@ -756,10 +761,10 @@ export default function RFQForm() {
     }
   }
 
-  const handleRFQSpecificationChange = (name: string, value: string | number) => {
+  const handleRFQSpecificationChange = (id: string, value: string | number | boolean) => {
     setRfq((prev) => ({
       ...prev,
-      rfqSpecifications: prev.rfqSpecifications.map((spec) => (spec.name === name ? { ...spec, value } : spec)),
+      rfqSpecifications: prev.rfqSpecifications.map((spec) => (spec.id === id ? { ...spec, value } : spec)),
     }))
   }
 
@@ -785,6 +790,14 @@ export default function RFQForm() {
       newFormErrors.terms = "You must accept the Terms & Conditions to submit."
       valid = false
     }
+
+    // Validate required specifications
+    rfq.rfqSpecifications.forEach((spec) => {
+      if (spec.isRequired && (spec.value === "" || spec.value === false)) {
+        newFormErrors[spec.id] = `${spec.name} is required.`
+        valid = false
+      }
+    })
 
     setFormErrors(newFormErrors)
     return valid
@@ -867,28 +880,8 @@ export default function RFQForm() {
     const validFiles: File[] = []
     const invalidFiles: string[] = []
     const acceptedFileExtensions = [
-      "zip",
-      "rar",
-      "xls",
-      "doc",
-      "csv",
-      "pdf",
-      "txt",
-      "sch",
-      "schdoc",
-      "cam",
-      "brd",
-      "pcb",
-      "pcbdoc",
-      "dxf",
-      "dwg",
-      "hpgl",
-      "step",
-      "stp",
-      "prjpcb",
-      "dsn",
-      "asc",
-      "job",
+      "zip", "rar","xls","doc","csv","pdf","txt","sch","schdoc","cam","brd","pcb","pcbdoc","dxf","dwg",
+      "hpgl","step","stp","prjpcb","dsn","asc","job",
     ]
 
     files.forEach((file) => {
@@ -1064,47 +1057,70 @@ export default function RFQForm() {
                             ))}
                           </div>
                         </div>
+
                         <div className="space-y-2">
-                          <Label>RFQ Specifications</Label>
-                        
-                        <div className="space-y-2 border border-gray-200 rounded-md p-4">
-                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {rfq.rfqSpecifications.map((spec) => (
-                              <div key={spec.name} className="space-y-2">
-                                <Label htmlFor={spec.name}>{spec.label}</Label>
-                                {spec.type === "select" ? (
-                                  <Select
-                                    onValueChange={(value) => handleRFQSpecificationChange(spec.name, value)}
-                                    defaultValue={spec.value as string}
-                                  >
-                                    <SelectTrigger>
-                                      <SelectValue placeholder={`Select ${spec.label}`} />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      {spec.options?.map((option) => (
-                                        <SelectItem key={option} value={option}>
-                                          {option}
-                                        </SelectItem>
-                                      ))}
-                                    </SelectContent>
-                                  </Select>
-                                ) : (
-                                  <Input
-                                    id={spec.name}
-                                    name={spec.name}
-                                    type={spec.type}
-                                    value={spec.value}
-                                    onChange={(e) => handleRFQSpecificationChange(spec.name, e.target.value)}
-                                    placeholder={`Enter ${spec.label}`}
-                                  />
-                                )}
-                                {formErrors[spec.name] && (
-                                  <p className="text-red-500 text-xs">{formErrors[spec.name]}</p>
-                                )}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
+                          <Accordion type="single" collapsible className="w-full">
+                            <AccordionItem value="specifications">
+                              <AccordionTrigger className="text-lg font-medium">Add Specifications</AccordionTrigger>
+                              <AccordionContent>
+                                <div className="space-y-4 mt-4 p-4 rounded-md bg-gray-50">
+                                  <Label className="text-md font-medium">RFQ Specifications</Label>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    {rfq.rfqSpecifications.map((spec) => (
+                                      <div key={spec.id} className="space-y-2">
+                                        <Label htmlFor={spec.id} className="font-medium">
+                                          {spec.name}
+                                        </Label>
+                                        {spec.type === "SELECT" ? (
+                                          <Select
+                                            onValueChange={(value) => handleRFQSpecificationChange(spec.id, value)}
+                                            defaultValue={spec.value as string}
+                                          >
+                                            <SelectTrigger className="w-full">
+                                              <SelectValue placeholder={`Select ${spec.name}`} />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                              {spec.values.map((option) => (
+                                                <SelectItem key={option} value={option}>
+                                                  {option}
+                                                </SelectItem>
+                                              ))}
+                                            </SelectContent>
+                                          </Select>
+                                        ) : spec.type === "CHECKBOX" ? (
+                                          <div className="flex items-center space-x-2">
+                                            <Checkbox
+                                              id={spec.id}
+                                              checked={spec.value as boolean}
+                                              onCheckedChange={(checked) =>
+                                                handleRFQSpecificationChange(spec.id, checked)
+                                              }
+                                            />
+                                            <Label htmlFor={spec.id} className="text-sm font-normal">
+                                              {spec.name}
+                                            </Label>
+                                          </div>
+                                        ) : (
+                                          <Input
+                                            id={spec.id}
+                                            name={spec.id}
+                                            type={spec.type.toLowerCase()}
+                                            value={spec.value as string | number}
+                                            onChange={(e) => handleRFQSpecificationChange(spec.id, e.target.value)}
+                                            placeholder={`Enter ${spec.name}`}
+                                            className="w-full"
+                                          />
+                                        )}
+                                        {formErrors[spec.id] && (
+                                          <p className="text-red-500 text-xs">{formErrors[spec.id]}</p>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              </AccordionContent>
+                            </AccordionItem>
+                          </Accordion>
                         </div>
 
                         <div className="space-y-2">

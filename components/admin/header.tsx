@@ -36,6 +36,9 @@ export function Header() {
                 <Button variant="ghost" asChild>
                   <Link href="/admin/message">Messages</Link>
                 </Button>
+                <Button variant="ghost" className="w-full justify-start" asChild>
+                <Link href="/admin/specification">Specifications</Link>
+              </Button>
               </div>
             </nav>
           </div>
@@ -58,6 +61,9 @@ export function Header() {
               </Button>
               <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/message">Messages</Link>
+              </Button>
+              <Button variant="ghost" className="w-full justify-start" asChild>
+                <Link href="/admin/specification">Specifications</Link>
               </Button>
             </div>
           </div>

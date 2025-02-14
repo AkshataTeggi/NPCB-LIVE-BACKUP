@@ -806,10 +806,10 @@
 
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useCallback, useEffect } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { AlertCircle, FilterX } from "lucide-react"
+import { AlertCircle, FilterX, Eye, Trash, Archive } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -817,6 +817,18 @@ import { Input } from "@/components/ui/input"
 import { useRouter } from "next/navigation"
 import { Pagination } from "@/components/ui/pagination"
 import React from "react"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 interface RFQ {
   id: string
@@ -842,6 +854,9 @@ export default function RFQs() {
   const [statusFilter, setStatusFilter] = useState("")
   const [searchQuery, setSearchQuery] = useState("")
   const router = useRouter()
+  const [rfqToDelete, setRfqToDelete] = useState<string | null>(null)
+  const [rfqToArchive, setRfqToArchive] = useState<string | null>(null)
+  //const [showArchived, setShowArchived] = useState(false) //Removed
 
   const itemsPerPage = 10
 
@@ -849,8 +864,8 @@ export default function RFQs() {
     setLoading(true)
     setError(null)
     try {
-      console.log("Fetching RFQs with filters:", { dateFilter, statusFilter, searchQuery, currentPage })
-      const data = await fetchAllRfqs(currentPage, itemsPerPage, dateFilter, statusFilter, searchQuery)
+      console.log("Fetching RFQs with filters:", { dateFilter, statusFilter, searchQuery, currentPage }) //Removed showArchived
+      const data = await fetchAllRfqs(currentPage, itemsPerPage, dateFilter, statusFilter, searchQuery, false) //Removed showArchived
       console.log("Data returned from API:", data)
       if (Array.isArray(data?.data?.data)) {
         const filteredRfqs = data.data.data.filter(
@@ -867,11 +882,11 @@ export default function RFQs() {
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred"
       setError(errorMessage)
-      toast.error(errorMessage)
+      toast.error(`Error fetching RFQs: ${errorMessage}`)
     } finally {
       setLoading(false)
     }
-  }, [currentPage, dateFilter, statusFilter, searchQuery])
+  }, [currentPage, dateFilter, statusFilter, searchQuery]) //Removed showArchived
 
   useEffect(() => {
     loadRfqs()
@@ -879,6 +894,57 @@ export default function RFQs() {
 
   const handleViewRFQ = (id: string) => {
     router.push(`/admin/rfq/${id}`)
+  }
+
+  const handleDeleteRFQ = async (id: string) => {
+    try {
+      console.log(`Attempting to delete RFQ with id: ${id}`)
+      const response = await fetch(`https://server.networkpcb.com/rfq/${id}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}))
+        throw new Error(errorData.message || "Failed to delete RFQ")
+      }
+
+      // Remove the deleted RFQ from the local state
+      setRfqs((prevRfqs) => prevRfqs.filter((rfq) => rfq.id !== id))
+      toast.success("RFQ deleted successfully")
+    } catch (error) {
+      console.error("Error deleting RFQ:", error)
+      toast.error(`Failed to delete RFQ: ${error.message}`)
+    }
+  }
+
+  const handleArchiveRFQ = async (id: string) => {
+    try {
+      console.log(`Attempting to archive RFQ with id: ${id}`)
+      const response = await fetch(`https://server.networkpcb.com/rfq/${id}/archive`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}))
+        throw new Error(errorData.message || "Failed to archive RFQ")
+      }
+
+      const archivedRfq = await response.json()
+      console.log("Archived RFQ response:", archivedRfq)
+
+      // Remove the archived RFQ from the list
+      setRfqs((prevRfqs) => prevRfqs.filter((rfq) => rfq.id !== id))
+      toast.success("RFQ archived successfully")
+    } catch (error) {
+      console.error("Error archiving RFQ:", error)
+      toast.error(`Failed to archive RFQ: ${error.message}`)
+    }
   }
 
   const handleFilterChange = (filterType: string, value: string) => {
@@ -942,6 +1008,13 @@ export default function RFQs() {
             <FilterX className="h-4 w-4" />
             <span className="sr-only">Clear Filters</span>
           </Button>
+          <Button
+            onClick={() => router.push("/admin/archive")}
+            className="w-full sm:w-auto bg-white text-black border-gray-300 hover:bg-gray-800 hover:text-white transition-colors duration-200"
+            title="View Archived RFQs"
+          >
+            View Archived RFQs
+          </Button>
         </div>
       </CardHeader>
       <CardContent>
@@ -969,7 +1042,7 @@ export default function RFQs() {
               </TableHeader>
               <TableBody>
                 {rfqs.map((rfq) => (
-                  <TableRow key={rfq.id} onClick={() => handleViewRFQ(rfq.id)} className="cursor-pointer">
+                  <TableRow key={rfq.id}>
                     <TableCell className="font-medium">{rfq.id.slice(0, 8)}...</TableCell>
                     <TableCell>{rfq.name}</TableCell>
                     <TableCell>{rfq.email || ""}</TableCell>
@@ -1000,14 +1073,100 @@ export default function RFQs() {
                       )}
                     </TableCell>
                     <TableCell>
-                      <Button
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          handleViewRFQ(rfq.id)
-                        }}
-                      >
-                        View
-                      </Button>
+                      <TooltipProvider>
+                        <div className="flex space-x-2">
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  handleViewRFQ(rfq.id)
+                                }}
+                                variant="ghost"
+                                size="icon"
+                              >
+                                <Eye className="h-4 w-4" />
+                                <span className="sr-only">View</span>
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>View</p>
+                            </TooltipContent>
+                          </Tooltip>
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  setRfqToDelete(rfq.id)
+                                }}
+                                variant="ghost"
+                                size="icon"
+                              >
+                                <Trash className="h-4 w-4" />
+                                <span className="sr-only">Delete</span>
+                              </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  This action cannot be undone. This will permanently delete the RFQ.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel onClick={() => setRfqToDelete(null)}>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                  onClick={() => {
+                                    if (rfqToDelete) {
+                                      handleDeleteRFQ(rfqToDelete)
+                                      setRfqToDelete(null)
+                                    }
+                                  }}
+                                >
+                                  Delete
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  setRfqToArchive(rfq.id)
+                                }}
+                                variant="ghost"
+                                size="icon"
+                              >
+                                <Archive className="h-4 w-4" />
+                                <span className="sr-only">Archive</span>
+                              </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  This action will archive the RFQ. You can view it later in the archived RFQs section.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel onClick={() => setRfqToArchive(null)}>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                  onClick={() => {
+                                    if (rfqToArchive) {
+                                      handleArchiveRFQ(rfqToArchive)
+                                      setRfqToArchive(null)
+                                    }
+                                  }}
+                                >
+                                  Archive
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                        </div>
+                      </TooltipProvider>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -1027,6 +1186,7 @@ async function fetchAllRfqs(
   dateFilter: string,
   statusFilter: string,
   searchQuery: string,
+  showArchived: boolean,
 ) {
   const url = new URL("https://server.networkpcb.com/rfq")
   url.searchParams.append("page", page.toString())
@@ -1034,6 +1194,7 @@ async function fetchAllRfqs(
   if (dateFilter) url.searchParams.append("date", dateFilter)
   if (statusFilter) url.searchParams.append("status", statusFilter)
   if (searchQuery) url.searchParams.append("search", searchQuery)
+  url.searchParams.append("showArchived", showArchived.toString())
 
   console.log("Fetching RFQs with URL:", url.toString())
 
