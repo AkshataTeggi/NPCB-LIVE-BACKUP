@@ -1045,20 +1045,20 @@ export function MainNavigation() {
               <Edit className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Request Quote</span>
             </Link>
-            <button onClick={handleOpenPDF} className="flex items-center hover:text-accent text-sm ipad-air:hidden">
+            <button onClick={handleOpenPDF} className="flex items-center hover:text-accent text-sm ipad-air:hidden asus-zenbook-fold:hidden surface-pro-7:hidden">
               <Download className="h-4 w-4 mr-2" />
               <span>Brochure</span>
             </button>
             <Link
               href="/tour"
-              className="flex items-center hover:text-accent transition-colors duration-200 text-sm ipad-air:hidden"
+              className="flex items-center hover:text-accent transition-colors duration-200 text-sm ipad-air:hidden asus-zenbook-fold:hidden"
             >
               <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
               <span>Virtual Tour</span>
             </Link>
             <Link
               href="/auth/signin"
-              className="flex items-center hover:text-accent transition-colors text-sm duration-200 ipad-air:hidden"
+              className="flex items-center hover:text-accent transition-colors text-sm duration-200 ipad-air:hidden asus-zenbook-fold:hidden"
             >
               <LogIn className="mr-2 h-4 w-4" aria-hidden="true" />
               <span>Login</span>
