@@ -19,6 +19,7 @@ interface ArchivedRFQ {
   company?: string
   status?: string
   createdAt: string
+  updatedAt:string
   archivedAt: string
   specification?: string
   description?: string
