@@ -8,9 +8,6 @@ import { Herobanner } from "@/components/application/home/Herobanner";
 import PublicLayout from "@/components/layout/PublicLayout";
 
 export default function Component() {
-
-
-
   return (
     <PublicLayout>
       <div className="min-h-screen mt-16 to-secondary/10">

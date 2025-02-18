@@ -1,6 +1,3 @@
-
-
-
 "use client"
 
 import { useEffect, useState } from "react"
@@ -12,7 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Pencil, Trash2 } from "lucide-react"
+import { Pencil, Trash2, X } from "lucide-react"
 
 interface Specification {
   id: string
@@ -56,6 +53,7 @@ export default function PCBSpecifications() {
     isActive: true,
     suggestions: [],
   })
+  const [newSuggestion, setNewSuggestion] = useState("")
 
   useEffect(() => {
     fetchSpecifications()
@@ -95,8 +93,18 @@ export default function PCBSpecifications() {
   }
 
   const handleSave = async (id: string) => {
-    const specToUpdate = specifications.find((spec) => spec.id === id)
-    if (!specToUpdate) return
+    const specToUpdate: any = specifications.find((spec) => spec.id === id)
+    if (newSuggestion === "") {
+      setEditingId(null)
+      setNewSuggestion("")
+      return
+    }
+    specToUpdate.suggestions = [newSuggestion, ...specToUpdate.suggestions]
+    if (!specToUpdate) {
+      setEditingId(null)
+      setNewSuggestion("")
+      return
+    }
 
     try {
       const response = await fetch(`${API_BASE_URL}/specifications/${id}/suggestions`, {
@@ -112,6 +120,7 @@ export default function PCBSpecifications() {
       }
 
       setEditingId(null)
+      setNewSuggestion("")
       toast.success("Specification updated successfully.")
       await fetchSpecifications()
     } catch (error) {
@@ -193,6 +202,28 @@ export default function PCBSpecifications() {
         toast.error("Failed to delete specification. Please try again.")
       }
     }
+  }
+
+  const handleAddSuggestion = (id: string, suggestion: string) => {
+    setSpecifications((specs) =>
+      specs.map((spec) => {
+        if (spec.id === id) {
+          return { ...spec, suggestions: [...spec.suggestions, suggestion] }
+        }
+        return spec
+      }),
+    )
+  }
+
+  const handleRemoveSuggestion = (id: string, suggestionToRemove: string) => {
+    setSpecifications((specs) =>
+      specs.map((spec) => {
+        if (spec.id === id) {
+          return { ...spec, suggestions: spec.suggestions.filter((s) => s !== suggestionToRemove) }
+        }
+        return spec
+      }),
+    )
   }
 
   if (isLoading) {
@@ -313,12 +344,47 @@ export default function PCBSpecifications() {
               <TableCell>{spec.isActive ? "Yes" : "No"}</TableCell>
               <TableCell>
                 {editingId === spec.id ? (
-                  <Input
-                    value={spec.suggestions.join(", ")}
-                    onChange={(e) => handleChange(spec.id, "suggestions", e.target.value)}
-                  />
+                  <div>
+                    <Input
+                      value={newSuggestion}
+                      onChange={(e) => setNewSuggestion(e.target.value)}
+                      onKeyPress={(e) => {
+                        if (e.key === "Enter" && newSuggestion.trim() !== "") {
+                          handleAddSuggestion(spec.id, newSuggestion.trim())
+                          setNewSuggestion("")
+                        }
+                      }}
+                      placeholder="Enter a suggestion and press Enter"
+                    />
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {spec.suggestions.map((suggestion, index) => (
+                        <span
+                          key={index}
+                          className="inline-flex items-center bg-gray-200 rounded-full px-2 py-1 text-xs font-semibold text-gray-700"
+                        >
+                          {suggestion}
+                          <button
+                            title="delete"
+                            onClick={() => handleRemoveSuggestion(spec.id, suggestion)}
+                            className="ml-1 text-gray-500 hover:text-gray-700"
+                          >
+                            <X size={12} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 ) : (
-                  spec.suggestions?.join(", ") || "N/A"
+                  <div className="flex flex-wrap gap-1">
+                    {spec.suggestions.map((suggestion, index) => (
+                      <span
+                        key={index}
+                        className="inline-flex items-center bg-gray-200 rounded-full px-2 py-1 text-xs font-semibold text-gray-700"
+                      >
+                        {suggestion}
+                      </span>
+                    ))}
+                  </div>
                 )}
               </TableCell>
               <TableCell>
@@ -351,7 +417,6 @@ export default function PCBSpecifications() {
     </div>
   )
 }
-
 
 
 
