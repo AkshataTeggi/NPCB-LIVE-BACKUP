@@ -27,7 +27,10 @@ export function DateRangePicker({ initialDateFrom, initialDateTo, onUpdate }: Da
         selected={date}
         onSelect={(newDate) => {
           setDate(newDate)
-          onUpdate(newDate || { from: undefined, to: undefined })
+          onUpdate({
+            from: newDate?.from ?? undefined,
+            to: newDate?.to ?? undefined,
+          })
         }}
         numberOfMonths={2}
       />
