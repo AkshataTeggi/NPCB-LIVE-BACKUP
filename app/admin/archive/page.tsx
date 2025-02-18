@@ -1,16 +1,17 @@
+
 "use client"
 
 import { useState, useCallback, useEffect } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { AlertCircle, FilterX, Eye } from "lucide-react"
+import { AlertCircle, FilterX } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Input } from "@/components/ui/input"
 import { useRouter } from "next/navigation"
 import { Pagination } from "@/components/ui/pagination"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { TooltipProvider } from "@/components/ui/tooltip"
 
 interface ArchivedRFQ {
   id: string
@@ -19,7 +20,7 @@ interface ArchivedRFQ {
   company?: string
   status?: string
   createdAt: string
-  updatedAt:string
+  updatedAt: string
   archivedAt: string
   specification?: string
   description?: string
@@ -65,6 +66,36 @@ export default function ArchivedRFQs() {
 
   const handleViewRFQ = (id: string) => {
     router.push(`/admin/rfq/${id}`)
+  }
+
+  const handleRestoreRFQ = async (id: string) => {
+    try {
+      console.log(`Attempting to restore RFQ with id: ${id}`)
+      const response = await fetch(`https://server.networkpcb.com/rfq/restore/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}))
+        throw new Error(errorData.message || "Failed to restore RFQ")
+      }
+
+      const restoredRfq = await response.json()
+      console.log("Restored RFQ response:", restoredRfq)
+
+      // Remove the restored RFQ from the archived list
+      setArchivedRfqs((prevRfqs) => prevRfqs.filter((rfq) => rfq.id !== id))
+      toast.success("RFQ restored successfully")
+
+      // Optionally, you can reload the archived RFQs list
+      // loadArchivedRfqs()
+    } catch (error) {
+      console.error("Error restoring RFQ:", error)
+      toast.error(`Failed to restore RFQ: ${(error as Error).message || "Unknown error"}`)
+    }
   }
 
   const handleFilterChange = (filterType: string, value: string) => {
@@ -161,24 +192,16 @@ export default function ArchivedRFQs() {
                     <TableCell>
                       <TooltipProvider>
                         <div className="flex space-x-2">
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Button
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  handleViewRFQ(rfq.id)
-                                }}
-                                variant="ghost"
-                                size="icon"
-                              >
-                                <Eye className="h-4 w-4" />
-                                <span className="sr-only">View</span>
-                              </Button>
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              <p>View</p>
-                            </TooltipContent>
-                          </Tooltip>
+                          <Button
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              handleRestoreRFQ(rfq.id)
+                            }}
+                            variant="ghost"
+                            className="bg-black text-white hover:bg-white hover:text-black w-24"
+                          >
+                            Restore
+                          </Button>
                         </div>
                       </TooltipProvider>
                     </TableCell>

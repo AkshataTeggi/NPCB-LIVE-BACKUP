@@ -1,248 +1,3 @@
-// "use client"
-
-// import { useState, useEffect } from "react"
-// import { useParams, useRouter } from "next/navigation"
-// import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-// import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-// import { AlertCircle, Download } from "lucide-react"
-// import { Button } from "@/components/ui/button"
-// import { Badge } from "@/components/ui/badge"
-// import { Label } from "@/components/ui/label"
-// import { Separator } from "@/components/ui/separator"
-
-// interface File {
-//   id: string
-//   filename: string
-//   path: string
-//   storageType: string
-//   modelType: string
-//   modelId: string
-//   version: number
-//   isActive: boolean
-//   metadata: null | any
-//   originalname: string
-//   mimetype: string
-//   size: number
-//   createdAt: string
-//   updatedAt: string
-// }
-
-// interface RFQ {
-//   id: string
-//   rfqId: string
-//   name: string
-//   customerId: string | null
-//   createdAt: string
-//   projectName: string
-//   company: string
-//   mobile: string
-//   email: string
-//   address: string
-//   description: string
-//   partNumber: string
-//   quantity: string
-//   newsletter: boolean
-//   updatedAt: string
-//   deletedAt: string | null
-//   createdBy: string | null
-//   status: string
-//   files: File[]
-// }
-
-// export default function RFQDetails() {
-//   const { id } = useParams()
-//   const router = useRouter()
-//   const [rfq, setRfq] = useState<RFQ | null>(null)
-//   const [loading, setLoading] = useState(true)
-//   const [error, setError] = useState<string | null>(null)
-
-//   useEffect(() => {
-//     const fetchRFQDetails = async () => {
-//       try {
-//         console.log(`Fetching RFQ details for ID: ${id}`)
-//         const response = await fetch(`https://server.networkpcb.com/rfq/${id}`)
-//         if (!response.ok) {
-//           throw new Error(`HTTP error! status: ${response.status}`)
-//         }
-//         const data = await response.json()
-//         console.log("Received data:", JSON.stringify(data, null, 2))
-
-//         if (data?.status === "success" && data.data) {
-//           setRfq(data.data)
-//         } else {
-//           throw new Error("No RFQ data received from the server")
-//         }
-//       } catch (error) {
-//         console.error("Error fetching RFQ details:", error)
-//         setError(error instanceof Error ? error.message : "An unexpected error occurred")
-//       } finally {
-//         setLoading(false)
-//       }
-//     }
-
-//     fetchRFQDetails()
-//   }, [id])
-
-//   if (loading) return <div>Loading...</div>
-//   if (error)
-//     return (
-//       <Alert variant="destructive">
-//         <AlertCircle className="h-4 w-4" />
-//         <AlertTitle>Error</AlertTitle>
-//         <AlertDescription>
-//           {error}
-//           <br />
-//           Please try refreshing the page or contact support if the problem persists.
-//         </AlertDescription>
-//       </Alert>
-//     )
-//   if (!rfq) return <div>RFQ not found</div>
-
-//   return (
-//     <Card className="w-full max-w-4xl mx-auto">
-//       <CardHeader>
-//         <div className="flex justify-between items-center border-b pb-8">
-//           <div className="flex justify-between items-center">
-//             <CardTitle>RFQ Details</CardTitle>
-//             <Badge variant="outline" className="mt-2 mx-8">
-//               {rfq.status}
-//             </Badge>
-//           </div>
-//           <Button onClick={() => router.back()}>Back to RFQ List</Button>
-//         </div>
-//       </CardHeader>
-//       <CardContent>
-//         <div className="space-y-6">
-//           {/* RFQ Information */}
-//           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-//             <div className="space-y-1 col-span-full">
-//               <Label className="text-sm font-medium">RFQID</Label>
-//               <p className="text-lg font-semibold">{rfq.rfqId}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Name</Label>
-//               <p className="text-sm">{rfq.name}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Project Name</Label>
-//               <p className="text-sm">{rfq.projectName}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Company</Label>
-//               <p className="text-sm">{rfq.company}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Customer ID</Label>
-//               <p className="text-sm">{rfq.customerId || "N/A"}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Mobile</Label>
-//               <p className="text-sm">{rfq.mobile}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Email</Label>
-//               <p className="text-sm">{rfq.email}</p>
-//             </div>
-//             <div className="space-y-1 col-span-full">
-//               <Label className="text-xs">Address</Label>
-//               <p className="text-sm">{rfq.address}</p>
-//             </div>
-//             <div className="space-y-1 col-span-full">
-//               <Label className="text-xs">Description</Label>
-//               <p className="text-sm whitespace-pre-wrap">{rfq.description}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Part Number</Label>
-//               <p className="text-sm">{rfq.partNumber}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Quantity</Label>
-//               <p className="text-sm">{rfq.quantity}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Newsletter</Label>
-//               <p className="text-sm">{rfq.newsletter ? "Yes" : "No"}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Created At</Label>
-//               <p className="text-sm">{new Date(rfq.createdAt).toLocaleString()}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Updated At</Label>
-//               <p className="text-sm">{new Date(rfq.updatedAt).toLocaleString()}</p>
-//             </div>
-//             <div className="space-y-1">
-//               <Label className="text-xs">Created By</Label>
-//               <p className="text-sm">{rfq.createdBy || "N/A"}</p>
-//             </div>
-//           </div>
-
-//           <Separator />
-
-//           {/* Uploaded Files */}
-//           <div>
-//             <h3 className="text-lg font-semibold mb-4">Uploaded Files</h3>
-//             {rfq.files && rfq.files.length > 0 ? (
-//               <ul className="space-y-4">
-//                 {rfq.files.map((file) => (
-//                   <li key={file.id} className="flex items-center justify-between border-b pb-2">
-//                     <div>
-//                       <p className="font-medium">{file.originalname}</p>
-//                       <p className="text-sm text-gray-600">
-//                         {(file.size / 1024).toFixed(2)} KB | {file.mimetype}
-//                       </p>
-//                     </div>
-//                     <Button
-//                       variant="outline"
-//                       size="sm"
-//                       onClick={() => {
-//                         const downloadUrl = `https://server.networkpcb.com/upload/download/${file.id}/${file.filename}`
-//                         const link = document.createElement("a")
-//                         link.href = downloadUrl
-//                         link.setAttribute("download", file.originalname)
-//                         document.body.appendChild(link)
-//                         link.click()
-//                         document.body.removeChild(link)
-//                       }}
-//                     >
-//                       <Download className="h-4 w-4 mr-2" />
-//                       Download
-//                     </Button>
-//                   </li>
-//                 ))}
-//               </ul>
-//             ) : (
-//               <p>No files uploaded</p>
-//             )}
-//           </div>
-//         </div>
-
-
-//       </CardContent>
-//     </Card>
-//   )
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 "use client"
 
@@ -363,7 +118,7 @@ export default function RFQDetails() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div className="space-y-1 col-span-full">
               <Label className="text-sm font-medium">RFQID</Label>
-              <p className="text-lg font-semibold">{rfq.rfqId}</p>
+              <p className="text-sm ">{rfq.id}</p>
             </div>
             <div className="space-y-1">
               <Label className="text-xs">Name</Label>
@@ -439,7 +194,7 @@ export default function RFQDetails() {
                         rel="noopener noreferrer"
                         className="font-medium text-blue-600 hover:text-blue-800 hover:underline"
                       >
-                        {file.originalname}
+                        {file.filename}
                       </a>
                       <p className="text-sm text-gray-600">
                         {(file.size / 1024).toFixed(2)} KB | {file.mimetype}
@@ -457,4 +212,7 @@ export default function RFQDetails() {
     </Card>
   )
 }
+
+
+
 
