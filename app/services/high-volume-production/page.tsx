@@ -58,9 +58,14 @@ export default function Component() {
                   </div>
                 </li>
                 <li>
-                  <div className="flex items-center">
+                <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                    <span className="ml-1 text-xs sm:text-sm font-medium text-gray-200 md:ml-2">High-volume PCB</span>
+                    <Link
+                      href="/services/high-volume-production"
+                      className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                    >
+                      High-volume PCB
+                    </Link>
                   </div>
                 </li>
               </ol>

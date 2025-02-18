@@ -103,24 +103,30 @@ export default function Component() {
                 <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-16">
                   <li className="inline-flex items-center">
                     <a
-                      href="#"
+                      href="/"
                       className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                     >
                       <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                       Home
                     </a>
                   </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <span className="ml-1 text-xs sm:text-sm font-medium text-white md:ml-2">Services</span>
-                    </div>
+                  <li className="inline-flex items-center">
+                    <a
+                      href="/services"
+                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                    >
+                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      Services
+                    </a>
                   </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <span className="ml-1 text-xs sm:text-sm font-medium text-white md:ml-2">Our Services</span>
-                    </div>
+                  <li className="inline-flex items-center">
+                    <a
+                      href="/services"
+                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                    >
+                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      Our Services
+                    </a>
                   </li>
                 </ol>
               </nav>

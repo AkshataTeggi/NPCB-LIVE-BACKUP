@@ -45,7 +45,7 @@ export default function Component() {
               <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-5 md:mt-10 ">
                 <li className="inline-flex items-center">
                   <Link
-                    href="#"
+                    href="/"
                     className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-4 h-4 mr-2" />
@@ -55,15 +55,17 @@ export default function Component() {
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <Link href="#" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">
+                    <Link href="/products" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">
                       Products
                     </Link>
                   </div>
                 </li>
                 <li>
-                  <div className="flex items-center">
+                <div className="flex items-center">
                     <ChevronRight className="w-4 h-4 text-white" />
-                    <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">Flex PCB Boards</span>
+                    <Link href="/products/flex-boards" className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2">
+                      Flex PCB Boards
+                    </Link>
                   </div>
                 </li>
               </ol>

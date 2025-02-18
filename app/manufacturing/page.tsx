@@ -39,7 +39,7 @@ export default function RFMicrowavePCB() {
                 <ol className="inline-flex items-center space-x-1 sm:space-x-2 md:space-x-3 mt-0 sm:mt-0 md:mt-8 lg:mt-8 xl:mt-12 ml-8">
                   <li className="inline-flex items-center">
                     <a
-                      href="#"
+                      href="/"
                       className="inline-flex items-center text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl font-medium text-white hover:text-gray-200"
                     >
                       <Home className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 mr-2" />

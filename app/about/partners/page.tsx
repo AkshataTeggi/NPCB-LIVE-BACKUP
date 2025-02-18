@@ -34,7 +34,7 @@ export default function Component() {
                 <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-16">
                   <li className="inline-flex items-center">
                     <a
-                      href="#"
+                      href="/"
                       className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                     >
                       <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
@@ -45,7 +45,7 @@ export default function Component() {
                     <div className="flex items-center">
                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                       <a
-                        href="#"
+                        href="/about"
                         className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
                         About
@@ -53,9 +53,14 @@ export default function Component() {
                     </div>
                   </li>
                   <li aria-current="page">
-                    <div className="flex items-center">
+                  <div className="flex items-center">
                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <span className="ml-1 text-xs sm:text-sm font-medium text-white md:ml-2">Our Partners</span>
+                      <a
+                        href="/about/partners"
+                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        Our Partners
+                      </a>
                     </div>
                   </li>
                 </ol>

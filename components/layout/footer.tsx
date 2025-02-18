@@ -17,7 +17,7 @@ export function LayoutFooter() {
     { name: "Return Policy", href: "/return-policy" },
   ]
 
-  const certifications = ["ISO 9001:2015", "ISO 13485", "AS 9100", "UL Certified", "IPC-A-600", "RoHS Compliant"]
+  const certifications = ["ISO 9001:2015", "ISO 13485", "AS 9100", "UL Certified", "IPC-A-600", "RoHS Compliant","ITAR"]
 
   return (
     <footer className="bg-gradient-to-r from-green-800 to-yellow-800 border-t border-gray-200 text-sm">
