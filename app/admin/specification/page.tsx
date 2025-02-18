@@ -452,8 +452,18 @@ export default function PCBSpecifications() {
   }
 
   const handleSave = async (id: string) => {
-    const specToUpdate = specifications.find((spec) => spec.id === id)
-    if (!specToUpdate) return
+    const specToUpdate: any = specifications.find((spec) => spec.id === id)
+    if (newSuggestion === "") {
+      setEditingId(null)
+      setNewSuggestion("")
+      return
+    }
+    specToUpdate.suggestions = [newSuggestion, ...specToUpdate.suggestions]
+    if (!specToUpdate) {
+      setEditingId(null)
+      setNewSuggestion("")
+      return
+    }
 
     try {
       const response = await fetch(`${API_BASE_URL}/specifications/${id}`, {
@@ -469,6 +479,7 @@ export default function PCBSpecifications() {
       }
 
       setEditingId(null)
+      setNewSuggestion("")
       toast.success("Specification updated successfully.")
       await fetchSpecifications()
     } catch (error) {
@@ -671,6 +682,8 @@ export default function PCBSpecifications() {
                       >
                         {suggestion}
                         <button
+
+                          title="suggestions"
                           onClick={() =>
                             setNewSpecification({
                               ...newSpecification,
@@ -774,6 +787,7 @@ export default function PCBSpecifications() {
                         >
                           {suggestion}
                           <button
+                            title="delete"
                             onClick={() => handleRemoveSuggestion(spec.id, suggestion)}
                             className="ml-1 text-gray-500 hover:text-gray-700"
                           >
