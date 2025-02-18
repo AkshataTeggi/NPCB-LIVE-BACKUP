@@ -201,6 +201,11 @@ export default function CertificationsPage() {
       description: "Restriction of Hazardous Substances, ensuring products are free of hazardous materials.",
       image: "/certificates/rohs_logo.png",
     },
+    {
+      name: "RoHS Compliant",
+      description: "International Traffic in Arms Regulations.",
+      image: "/certificates/itar_logo.png",
+    },
   ]
 
   return (

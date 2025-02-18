@@ -63,9 +63,14 @@ export default function Component() {
                     </div>
                   </li>
                   <li>
-                    <div className="flex items-center">
+                  <div className="flex items-center">
                       <ChevronRight className="w-4 h-4 text-white" />
-                      <span className="ml-1 text-sm font-medium text-white md:ml-2">Back Plane Board</span>
+                      <Link
+                        href="/products/back-plane-board"
+                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        Back Plane Board
+                      </Link>
                     </div>
                   </li>
                 </ol>

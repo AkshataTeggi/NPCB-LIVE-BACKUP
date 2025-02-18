@@ -59,9 +59,14 @@ export default function Component() {
                     </div>
                   </li>
                   <li>
-                    <div className="flex items-center">
+                  <div className="flex items-center">
                       <ChevronRight className="w-4 h-4 text-white" />
-                      <span className="ml-1 text-sm font-medium text-gray-200 md:ml-2">HDI BOARDS</span>
+                      <Link
+                        href="/products/hdi-boards"
+                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        HDI Boards
+                      </Link>
                     </div>
                   </li>
                 </ol>

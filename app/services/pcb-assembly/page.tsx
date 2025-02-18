@@ -56,11 +56,14 @@ export default function Component() {
                     </div>
                   </li>
                   <li>
-                    <div className="flex items-center">
+                  <div className="flex items-center">
                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <span className="ml-1 sm:ml-2 text-xs sm:text-sm font-medium text-gray-200">
-                        PCB Assembly Solutions
-                      </span>
+                      <Link
+                        href="/services/pcb-assembly"
+                        className="ml-1 sm:ml-2 text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                      >
+                       PCB Assembly Solutions
+                      </Link>
                     </div>
                   </li>
                 </ol>
