@@ -12,7 +12,7 @@ export function Header() {
 
   return (
     <header className="bg-green-50 border-b shadow-2xl shadow-green-100 py-2">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex flex-1 items-center">
             <div className="flex-grow flex items-center transition-all duration-300 py-2">
