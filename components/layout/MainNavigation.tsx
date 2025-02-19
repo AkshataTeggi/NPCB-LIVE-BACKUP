@@ -1140,7 +1140,10 @@ export function MainNavigation() {
         className="relative group"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        ref={(el) => (dropdownRefs.current[label] = el)}
+        ref={(el) => {
+          dropdownRefs.current[label] = el;
+        }}
+        
       >
         <Link
           href={href || "#"}
