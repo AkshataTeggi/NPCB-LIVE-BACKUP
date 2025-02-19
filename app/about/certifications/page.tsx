@@ -202,8 +202,8 @@ export default function CertificationsPage() {
       image: "/certificates/rohs_logo.png",
     },
     {
-      name: "RoHS Compliant",
-      description: "International Traffic in Arms Regulations.",
+      name: "ITAR",
+      description: "The International Traffic in Arms Regulations (ITAR) is the United States regulation that controls the manufacture, sale, and distribution of defense .",
       image: "/certificates/itar_logo.png",
     },
   ]

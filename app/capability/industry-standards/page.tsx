@@ -95,7 +95,7 @@ export default function Component() {
               <ol className="inline-flex items-center space-x-1 sm:space-x-3  mt-10 mb-5 mr-4 ml-4">
                 <li className="inline-flex items-center">
                   <a
-                    href="#"
+                    href="/"
                     className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
@@ -106,7 +106,7 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a
-                      href="#"
+                      href="/capability"
                       className="text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2"
                     >
                       Capabilities
@@ -117,7 +117,7 @@ export default function Component() {
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a
-                      href="#"
+                      href="/capability/industry-standards"
                       className="text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-6 "
                     >
                       Standards & certificates

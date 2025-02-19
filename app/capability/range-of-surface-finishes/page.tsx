@@ -61,7 +61,7 @@ export default function Component() {
               <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-[32px] mt-10">
                 <li className="inline-flex items-center">
                   <a
-                    href="#"
+                    href="/"
                     className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                   >
                     <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
@@ -71,7 +71,7 @@ export default function Component() {
                 <li>
                 <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2">
+                    <a href="/capability" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2">
                     Capabilities
                     </a>
                   </div>
@@ -79,7 +79,7 @@ export default function Component() {
                 <li>
                   <div className="flex items-center">
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2">
+                    <a href="/capability/range-of-surface-finishes" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2">
                       Range of Surface 
                     </a>
                   </div>

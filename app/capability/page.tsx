@@ -1,287 +1,148 @@
-
-
 "use client"
-import React, { useState } from "react"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { motion } from "framer-motion"
-import { Card } from "@/components/ui/card"
-
-import Image from "next/image"
-import { ChevronRight, Home } from "lucide-react"
+import Link from "next/link"
+import { RulerIcon, LayersIcon, PaintbrushIcon, AwardIcon, ChevronRight, Home, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import PublicLayout from "@/components/layout/PublicLayout"
-type Specification = {
-  name: string
-  standard: string
-  advanced: string
-}
+import Image from "next/image"
 
-type Category = {
-  name: string
-  description: string
-  specifications: Specification[]
-}
-
-const categories: Category[] = [
+const capabilities = [
   {
-    name: "Board Characteristics",
-    description: "Specifications for various board characteristics",
-    specifications: [
-      { name: "Minimum Layer Count", standard: "01", advanced: "01" },
-      { name: "Maximum Layer Count", standard: "16", advanced: "32" },
-      { name: "Trace/Space", standard: "0.005″", advanced: "0.003″" },
-      { name: "Controlled Impedance", standard: "+/- 10%", advanced: "+/- 5%" },
-      { name: "Annular Ring", standard: "0.005″", advanced: "0.003″ Mechanical, 0.001″ Laser" },
-      { name: "Outer Layers Finished Copper", standard: "1 oz to 2 oz", advanced: "1 oz to 4 oz" },
-      { name: "Inner Layers Finished Copper", standard: "0.5 oz to 2 oz", advanced: "0.3 oz to 3 oz" },
-      { name: "Filled Vias", standard: "N/A", advanced: "Non-Conductive Fill or Conductive Fill" },
-      { name: "Smallest Mechanical Drill Diameter", standard: "0.006″", advanced: "0.004″" },
-      { name: "Smallest Laser Drill Diameter", standard: "0.004″", advanced: "N/A" },
-      { name: "Blind Vias", standard: "No", advanced: "Yes" },
-      { name: "Buried Vias", standard: "No", advanced: "Yes" },
-      { name: "Aspect Ratio", standard: "10:01", advanced: "15:01" },
-      { name: "Plated Hole to Copper", standard: "0.008″", advanced: "0.005″" },
-      { name: "Clearance – Copper to Edge of Board (Outer Layer)", standard: "0.010″", advanced: "0.005″" },
-      { name: "Clearance – Copper to Edge of Board (Inner Layer)", standard: "0.015″", advanced: "0.005″" },
-      { name: "Minimum Panel Size", standard: "9″ x 12″", advanced: "8″ x 8″" },
-      { name: "Maximum Panel Size", standard: "18″ x 24″", advanced: "24″ x 36″" },
-      { name: "Plated Slots", standard: "Routed", advanced: "Routed or Nibbled" },
-      { name: "Non-Plated Slots", standard: "Routed", advanced: "Routed or Nibbled" },
-      { name: "Plating in Holes", standard: "0.0008″", advanced: "0.0015″" },
-      { name: "Web Soldermask (DAM)", standard: "0.004″", advanced: "0.004″" },
-      { name: "Soldermask Clearance", standard: "0.003″", advanced: "0.001″" },
-      { name: "Silkscreen Width", standard: "0.005″", advanced: "0.003″" },
-    ],
+    icon: <RulerIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
+    title: "Specifications and Tolerances",
+    description:
+      "Our advanced manufacturing processes allow for tight tolerances and high precision in PCB production.",
+    href: "/capability/specifications-tolerance",
   },
   {
-    name: "Trace / Space Characteristics",
-    description: "Specifications for trace and space characteristics",
-    specifications: [
-      { name: "Outer Layers (1 oz. Cu)", standard: "6/6", advanced: "4/4" },
-      { name: "Outer Layers (2 oz. Cu)", standard: "10/10", advanced: "8/8" },
-      { name: "Outer Layers (3 oz. Cu)", standard: "15/15", advanced: "12/12" },
-      { name: "Outer Layers (4 oz. Cu)", standard: "20/20", advanced: "20/20" },
-      { name: "Inner Layers (0.5 oz Cu)", standard: "5/5", advanced: "3/3" },
-      { name: "Inner Layers (1 oz. Cu)", standard: "6/6", advanced: "5/5" },
-      { name: "Inner Layers (2 oz. Cu)", standard: "10/10", advanced: "8/8" },
-    ],
+    icon: <LayersIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
+    title: "Circuit Board Materials",
+    description: "We offer a wide range of high-quality materials suitable for various applications and environments.",
+    href: "/capability/circuit-board-materials",
   },
   {
-    name: "Drilling Characteristics",
-    description: "Specifications for drilling characteristics",
-    specifications: [
-      { name: "Min drilled diameter, final board thickness 0.031″ or lesser", standard: "0.006″", advanced: "0.004″" },
-      {
-        name: "Min drilled diameter, final board thickness between 0.031″ and 0.062″",
-        standard: "0.008″",
-        advanced: "0.005″",
-      },
-      {
-        name: "Min drilled diameter, final board thickness between 0.062″ and 0.093″",
-        standard: "0.010″",
-        advanced: "0.006″",
-      },
-      {
-        name: "Min drilled diameter, final board thickness between 0.093″ and 0.125″",
-        standard: "0.015″",
-        advanced: "0.008″",
-      },
-      {
-        name: "Min laser diameter, dielectric thickness less than or equal to 0.004″",
-        standard: "0.004″",
-        advanced: "0.003″",
-      },
-      { name: "Controlled depth blind vias", standard: "No", advanced: "Yes, max 0.75:1 aspect ratio" },
-      { name: "Pre-drilled core blind vias", standard: "No", advanced: "Yes" },
-      { name: "Sublamination blind vias", standard: "No", advanced: "Yes" },
-      { name: "Build-up technology", standard: "No", advanced: "Upto 4-N-4, Any layer" },
-      { name: "Buried vias", standard: "No", advanced: "Yes" },
-      { name: "Filled vias", standard: "Non-Conductive filling", advanced: "Non-Conductive or Conductive filling" },
-      { name: "Nibbling", standard: "No", advanced: "Yes" },
-      { name: "Largest hole", standard: "0.247″ plated, 0.250″ non-plated", advanced: "Design Specific" },
-      { name: "Slots", standard: "Plated or non-plated, routed", advanced: "Plated or non-plated, routed or nibbled" },
-      { name: "Plating in holes", standard: "0.0008″", advanced: "0.0015″" },
-      { name: "Plated hole to copper", standard: "0.008″", advanced: "0.005″" },
-    ],
+    icon: <PaintbrushIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
+    title: "Surface Finishes",
+    description: "Multiple surface finish options to meet your specific requirements for solderability and protection.",
+    href: "/capability/range-of-surface-finishes",
   },
   {
-    name: "Soldermask Characteristics",
-    description: "Specifications for soldermask characteristics",
-    specifications: [
-      { name: "Colors", standard: "Green, Black, Blue, Red, White, Clear, Yellow", advanced: "Custom Coloring" },
-      { name: "Finish/Texture", standard: "Semi-gloss, Matte", advanced: "Semi-gloss, Matte" },
-      { name: "Tented Vias", standard: "Yes", advanced: "Yes" },
-      { name: "Soldermask Plugged Vias", standard: "Yes", advanced: "Yes" },
-      { name: "Soldermask Thickness over Copper", standard: '0.0007"', advanced: "1.0 to 1.2 mil (double coat)" },
-      { name: "Soldermask Web", standard: '0.005" (5 mil)', advanced: '0.003" (3 mil)' },
-      { name: "Soldermask Gap to Pad", standard: '0.004" (4 mil)', advanced: '0.002" (2 mil)' },
-      { name: "Copper Ring Under Mask-Defined Pad", standard: '0.003" (3 mil)', advanced: "0.001 (1 mil)" },
-      { name: "LPI Soldermask", standard: "Yes", advanced: "Yes" },
-      { name: "Dry Film Soldermask", standard: "No", advanced: "Yes" },
-    ],
-  },
-  {
-    name: "Controlled Impedance",
-    description: "Specifications for controlled impedance",
-    specifications: [
-      { name: "Layers", standard: "0 - 32 Layers", advanced: "0 - 32 Layers" },
-      { name: "Impedance Tolerance (Single-ended)", standard: "+/- 10%", advanced: "+/- 5%" },
-      { name: "Impedance Tolerance (Differential Pairs)", standard: "+/- 10%", advanced: "+/- 5%" },
-      { name: "Time-Domain Reflectometer (TDR) Testing", standard: "Yes", advanced: "Yes" },
-    ],
-  },
-  {
-    name: "Board Thickness",
-    description: "Specifications for board thickness",
-    specifications: [
-      { name: "1-Layer", standard: "Min 0.015″ | Max 0.200″", advanced: "Min 0.010″ | Max 0.250″" },
-      { name: "2-Layer", standard: "Min 0.015″ | Max 0.200″", advanced: "Min 0.010″ | Max 0.250″" },
-      { name: "4-Layer", standard: "Min 0.020″ | Max 0.200″", advanced: "Min 0.016″ | Max 0.250″" },
-      { name: "6-Layer", standard: "Min 0.031″ | Max 0.200″", advanced: "Min 0.025″ | Max 0.250″" },
-      { name: "8-Layer", standard: "Min 0.047″ | Max 0.200″", advanced: "Min 0.031″ | Max 0.250″" },
-      { name: "10-Layer", standard: "Min 0.062″ | Max 0.200″", advanced: "Min 0.040″ | Max 0.250″" },
-      { name: "12-Layer", standard: "Min 0.062″ | Max 0.200″", advanced: "Min 0.050″ | Max 0.250″" },
-      { name: "14-Layer", standard: "Min 0.075″ | Max 0.200″", advanced: "Min 0.062″ | Max 0.250″" },
-    ],
-  },
-  {
-    name: "Silkscreen",
-    description: "Specifications for silkscreen",
-    specifications: [
-      { name: "Colors", standard: "Green, Black, Blue, Red, White, Clear, Yellow", advanced: "Custom Colors" },
-      { name: "Minimum Legend Width", standard: '0.004" (4 mil)', advanced: '0.004" (4 mil)' },
-      { name: "Spacing between Silkscreen and Pad", standard: '0.005" (5 mil)', advanced: '0.004" (4 mil)' },
-    ],
+    icon: <AwardIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
+    title: "Industry Standards",
+    description:
+      "Our manufacturing processes adhere to the highest industry standards ensuring quality and reliability.",
+    href: "/capability/industry-standards",
   },
 ]
 
 export default function Component() {
-  const [activeTab, setActiveTab] = useState(categories[0].name)
-
-  
-  return (<PublicLayout>
-    <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
-      {/* Hero Section with Breadcrumb */}
-      <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+  return (
+    <PublicLayout>
+      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16 sm:pt-20">
+        {/* Hero Section with Breadcrumb */}
+        <section className="relative h-[40vh] sm:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
-        <div className=" absolute inset-0 bg-primary opacity-70">
-          <motion.header
-            className="container bg-primary text-primary-foreground py-8 px-4"
-            initial={{ opacity: 0, y: -50 }}
+          
+          <div className="absolute inset-0 bg-primary/70">
+            <motion.header
+              className="container text-primary-foreground py-4 sm:py-8 px-4"
+              initial={{ opacity: 0, y: -50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="text-center">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-20 sm:mt-20">
+                  PCB Manufacturing Capabilities
+                </h1>
+                <p className="text-sm sm:text-base md:text-lg max-w-md mx-auto">
+                  Discover our advanced PCB manufacturing capabilities and industry-leading standards.
+                </p>
+              </div>
+              {/* Breadcrumb */}
+              <nav className="flex mt-4 sm:mt-6" aria-label="Breadcrumb">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-16">
+                  <li className="inline-flex items-center">
+                    <a
+                      href="/"
+                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                    >
+                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      Home
+                    </a>
+                  </li>
+                  <li className="inline-flex items-center">
+                    <a
+                      href="/capability"
+                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                    >
+                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                     Capabilities
+                    </a>
+                  </li>
+                  <li className="inline-flex items-center">
+                    <a
+                      href="/capabilities"
+                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                    >
+                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      PCB Manufacturing Capabilities
+                    </a>
+                  </li>
+                </ol>
+              </nav>
+            </motion.header>
+          </div>
+        </section>
+
+        {/* Capabilities Introduction */}
+        <section className="container mx-auto px-4 pt-8 sm:pt-12">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
+            className="text-center mb-8 sm:mb-12"
           >
-            <div className="container mx-auto text-center py-2">
-              <h1 className="text-2xl sm:text-3xl mt-16 md:text-4xl font-bold py-2">Our Capabilites</h1>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4">Our PCB Manufacturing Expertise</h2>
+            <p className="text-sm sm:text-base text-gray-600 max-w-3xl mx-auto">
+              We pride ourselves on our cutting-edge capabilities in PCB manufacturing. From precise specifications to
+              diverse material options and industry-standard compliance, we ensure top-quality PCBs for every
+              application.
+            </p>
+          </motion.div>
+        </section>
 
-              <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
-                Complete Range Of PCB Manufacturing & Assembly Services To Suit Your Requirements
-              </p>
-            </div>
-            {/* Breadcrumb */}
-            <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-20">
-                <li className="inline-flex items-center">
-                  <a
-                    href="#"
-                    className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
-                  >
-                    <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <div className="flex items-center">
-                    <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                    <a href="#" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
-                      Our Capabilites
-                    </a>
-                  </div>
-                </li>
-              </ol>
-            </nav>{" "}
-          </motion.header>
-        </div>
-      </section>
-      <div>
-        <div className="container mx-auto py-4">
-          <Tabs
-            orientation="vertical"
-            value={activeTab}
-            onValueChange={setActiveTab}
-            className="flex flex-col sm:flex-row"
-          >
-            <div className="flex flex-col sm:flex-row w-full ">
+        {/* Capabilities Grid */}
+        <section className="container mx-auto px-4 py-8 sm:py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {capabilities.map((capability, index) => (
+              <motion.div
+                key={index}
+                className="bg-white rounded-lg shadow-lg p-6"
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="flex items-center mb-4">
+                  <div className="bg-primary p-2 sm:p-3 rounded-full mr-3 text-white">{capability.icon}</div>
+                  <h3 className="font-semibold text-lg sm:text-xl">{capability.title}</h3>
+                </div>
+                <p className="text-sm sm:text-base mb-4 text-gray-600">{capability.description}</p>
+                <Button variant="outline" className="mt-2 text-sm sm:text-base font-semibold" asChild>
+                  <Link href={capability.href}>
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+                  </Link>
+                </Button>
+              </motion.div>
+            ))}
+          </div>
+        </section>
 
-              <TabsList className="w-full sm:w-1/4 flex-row sm:flex-col flex-wrap sm:flex-nowrap overflow-x-auto sm:overflow-y-auto h-auto sm:h-[calc(100vh-120px)] py-2 sm:py-4 space-y-0 sm:space-y-2 space-x-2 sm:space-x-0 mb-4 sm:mb-0 sm:sticky sm:top-4 flex-shrink-0 sm:mr-4 ">
-                {categories.map((category) => (
-                  <TabsTrigger
-                    key={category.name}
-                    value={category.name}
-                    className={`w-full text-left md:mt-[-250px]  justify-start px-4 py-2 ${
-                      [
-                        "Board Characteristics",
-                        "Trace / Space Characteristics",
-                        "Drilling Characteristics",
-                        "Soldermask Characteristics",
-                        "Controlled Impedance",
-                        "Board Thickness",
-                        "Silkscreen",
-                      ].includes(category.name)
-                        ? "mt-1"
-                        : "mt-2"
-                    }`}
-                  >
-                    {category.name}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-              <Card className="w-full sm:w-3/4 pl-0 sm:pl-6">
-                {categories.map((category) => (
-                  <TabsContent key={category.name} value={category.name} className="mt-0 pt-4">
-                    <h2 className="text-2xl font-semibold mb-4">{category.name}</h2>
-                    <p className="mb-4">{category.description}</p>
-                    <div className="overflow-x-auto">
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead className="w-auto">Specification</TableHead>
-                            <TableHead className="w-auto">Standard</TableHead>
-                            <TableHead className="w-auto">Advanced</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {category.specifications.map((spec, index) => (
-                            <TableRow key={index}>
-                              <TableCell>{spec.name}</TableCell>
-                              <TableCell>{spec.standard}</TableCell>
-                              <TableCell>{spec.advanced}</TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                    </div>
-                  </TabsContent>
-                ))}
-              </Card>
-            </div>
-          </Tabs>
-        </div>
+       
       </div>
-    </div></PublicLayout>
+    </PublicLayout>
   )
 }
-
-
-
-
-
-
-
-
-
-
-
-
 

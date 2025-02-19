@@ -71,7 +71,7 @@ export default function ArchivedRFQs() {
   const handleRestoreRFQ = async (id: string) => {
     try {
       console.log(`Attempting to restore RFQ with id: ${id}`)
-      const response = await fetch(`https://server.networkpcb.com/rfq/restore/${id}`, {
+      const response = await fetch(`https://server.networkpcb.com/rfq/${id}/unarchive`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -90,8 +90,8 @@ export default function ArchivedRFQs() {
       setArchivedRfqs((prevRfqs) => prevRfqs.filter((rfq) => rfq.id !== id))
       toast.success("RFQ restored successfully")
 
-      // Optionally, you can reload the archived RFQs list
-      // loadArchivedRfqs()
+      // Reload the archived RFQs list
+      loadArchivedRfqs()
     } catch (error) {
       console.error("Error restoring RFQ:", error)
       toast.error(`Failed to restore RFQ: ${(error as Error).message || "Unknown error"}`)
@@ -200,7 +200,7 @@ export default function ArchivedRFQs() {
                             variant="ghost"
                             className="bg-black text-white hover:bg-white hover:text-black w-24"
                           >
-                            Restore
+                            Unarchive
                           </Button>
                         </div>
                       </TooltipProvider>

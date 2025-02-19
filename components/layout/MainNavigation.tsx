@@ -1231,7 +1231,7 @@ export function MainNavigation() {
             <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards" />
           </MenuItem>
           <MenuItem label="Manufacturing" href="/manufacturing">
-            <SubMenuItem href="/manufacturing" label="Walkthrough" />
+            <SubMenuItem href="/manufacturing/walkthrough" label="Walkthrough" />
             <SubMenuItem href="/manufacturing/pcb-design-guideline" label="Design Guidelines" />
             <SubMenuItem href="/manufacturing/design-limit" label="Design Limits" />
           </MenuItem>
@@ -1274,12 +1274,12 @@ export function MainNavigation() {
               <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards" />
             </MenuItem>
             <MenuItem label="Manufacturing" href="/manufacturing">
-              <SubMenuItem href="/manufacturing" label="Walkthrough" />
+              <SubMenuItem href="/manufacturing/walkthrough" label="Walkthrough" />
               <SubMenuItem href="/manufacturing/pcb-design-guideline" label="Design Guidelines" />
               <SubMenuItem href="/manufacturing/design-limit" label="Design Limits" />
             </MenuItem>
             <MenuItem label="Capabilities" href="/capability">
-              <SubMenuItem href="/capability" label="Specifications & Tolerances" />
+              <SubMenuItem href="/capability/specifications-tolerance" label="Specifications & Tolerances" />
               <SubMenuItem href="/capability/circuit-board-materials" label="Circuit Board Materials" />
               <SubMenuItem href="/capability/range-of-surface-finishes" label="Range of Surface Finishes" />
               <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />

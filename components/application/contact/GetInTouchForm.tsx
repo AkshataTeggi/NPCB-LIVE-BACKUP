@@ -203,6 +203,7 @@ interface ServerResponse {
     name: string
     email: string
     message: string
+    mobile:string
     [key: string]: any
   }
 }
@@ -211,6 +212,7 @@ export default function GetInTouchForm() {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [message, setMessage] = useState("")
+  const [mobile, setMobile] = useState("")
   const [acceptTerms, setAcceptTerms] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [serverResponse, setServerResponse] = useState<ServerResponse | null>(null)
@@ -246,6 +248,7 @@ export default function GetInTouchForm() {
       setName("")
       setEmail("")
       setMessage("")
+      setMobile("")
       setAcceptTerms(false)
     } catch (error) {
       console.error("Error submitting form:", error)
@@ -302,6 +305,16 @@ export default function GetInTouchForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="email">Mobile</Label>
+            <Input
+              id="mobile"
+              placeholder="Your Mobile no"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              
             />
           </div>
           <div className="space-y-2">

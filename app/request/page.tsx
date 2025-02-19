@@ -1093,30 +1093,46 @@ export default function RFQForm() {
     const files = e.target.files ? Array.from(e.target.files) : []
     const validFiles: File[] = []
     const invalidFiles: string[] = []
+    // const acceptedFileExtensions = [
+    //   "zip",
+    //   "rar",
+    //   "xls",
+    //   "doc",
+    //   "csv",
+    //   "pdf",
+    //   "txt",
+    //   "sch",
+    //   "schdoc",
+    //   "cam",
+    //   "brd",
+    //   "pcb",
+    //   "pcbdoc",
+    //   "dxf",
+    //   "dwg",
+    //   "hpgl",
+    //   "step",
+    //   "stp",
+    //   "prjpcb",
+    //   "dsn",
+    //   "asc",
+    //   "job",
+    // ]
+
     const acceptedFileExtensions = [
-      "zip",
-      "rar",
-      "xls",
-      "doc",
-      "csv",
-      "pdf",
-      "txt",
-      "sch",
-      "schdoc",
-      "cam",
-      "brd",
-      "pcb",
-      "pcbdoc",
-      "dxf",
-      "dwg",
-      "hpgl",
-      "step",
-      "stp",
-      "prjpcb",
-      "dsn",
-      "asc",
-      "job",
-    ]
+      "zip", "rar", "xls", "xlsx", "doc", "docx", "csv", "pdf", "txt",
+      "sch", "schdoc", "brd", "pcb", "pcbdoc", "dsn", "prjpcb",
+      "dxf", "dwg", "step", "stp", "iges", "igs",
+      "gbr", "ger", "gbl", "gtl", "gbs", "gts", "gbo", "gto", "gm1", "gko",
+      "drl", "xln", "ncl", "nsv",
+      "pos", "bom",
+      "fab", "asm",
+      "tgz", "tar.gz", "xmlz",
+      "sim", "net", "specctra",
+      "cam", "job",
+      "lbr", "prt",
+      "jpg", "jpeg", "png",
+      "hpgl", "asc"
+    ];
 
     files.forEach((file) => {
       const fileExtension = file.name.split(".").pop()?.toLowerCase()
@@ -1149,7 +1165,7 @@ export default function RFQForm() {
 
   return (
     <PublicLayout>
-      <div className="min-h-screen w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+      <div className="min-h-screen w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 ">
         <div className="mt-32 border-t border-gray-200 ">
           <section className=" w-full max-w-[1100px] mx-auto rounded-lg shadow-md overflow-hidden mt-10">
             <div className="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-6 border-b border-gray-200">
@@ -1403,9 +1419,20 @@ export default function RFQForm() {
                         {/* New file upload information section with green-yellow color mix */}
                         <div className=" border border-green-200 rounded-md p-4 mt-4">
                           <p className="text-sm text-green-800 font-medium mb-2">Accepted files:</p>
-                          <p className="text-sm text-green-700 mb-2">
-                            zip or rar format with BOM/P&P files; XLSX, DOC, CSV, PDF, TXT, CAD/CAM files [SCH, SCHDOC,
-                            CAM, BRD, PCB, PCBDOC, DXF, DWG, HPGL, STEP, STP, PRJPCB, DSN, ASC, JOB]
+                          <p className="text-[12px] text-green-700 mb-2">
+                            zip or rar format with BOM/P&P files; XLSX, DOC, CSV, PDF, TXT, CAD/CAM files ["zip", "rar", "xls", "xlsx", "doc", "docx", "csv", "pdf", "txt",
+                            "sch", "schdoc", "brd", "pcb", "pcbdoc", "dsn", "prjpcb",
+                            "dxf", "dwg", "step", "stp", "iges", "igs",
+                            "gbr", "ger", "gbl", "gtl", "gbs", "gts", "gbo", "gto", "gm1", "gko",
+                            "drl", "xln", "ncl", "nsv",
+                            "pos", "bom",
+                            "fab", "asm",
+                            "tgz", "tar.gz", "xmlz",
+                            "sim", "net", "specctra",
+                            "cam", "job",
+                            "lbr", "prt",
+                            "jpg", "jpeg", "png",
+                            "hpgl", "asc"]
                           </p>
                           <ul className="text-sm text-green-700 list-disc list-inside space-y-1">
                             <li>Zip files within Zip files are not accepted and will be rejected.</li>
@@ -1506,13 +1533,14 @@ export default function RFQForm() {
                   <h2 className="text-xl font-bold text-green-600 mb-4">
                     Your request has been successfully submitted!
                   </h2>
-                  
+
                 </motion.div>
               )}
             </AnimatePresence>
           </section>
         </div>
       </div>
+
     </PublicLayout>
   )
 }

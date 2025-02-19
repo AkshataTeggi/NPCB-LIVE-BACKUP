@@ -1,12 +1,13 @@
+
+
 // import { Button } from "@/components/ui/button"
 // import { Input } from "@/components/ui/input"
 // import { Card, CardHeader, CardTitle } from "@/components/ui/card"
-// import { FilterX, Archive, Search } from "lucide-react"
+// import { FilterX, Archive, Search } from 'lucide-react'
 
 // interface RFQToolbarProps {
 //   searchQuery: string
-//   startDateFilter: string
-//   endDateFilter: string
+//   dateFilter: string
 //   onFilterChange: (filterType: string, value: string) => void
 //   onSearch: () => void
 //   onClearFilters: () => void
@@ -15,8 +16,7 @@
 
 // export function RFQToolbar({
 //   searchQuery,
-//   startDateFilter,
-//   endDateFilter,
+//   dateFilter,
 //   onFilterChange,
 //   onSearch,
 //   onClearFilters,
@@ -52,17 +52,10 @@
 //             </div>
 //             <Input
 //               type="date"
-//               value={startDateFilter}
-//               onChange={(e) => onFilterChange("startDate", e.target.value)}
+//               value={dateFilter}
+//               onChange={(e) => onFilterChange("date", e.target.value)}
 //               className="w-full sm:w-auto"
-//               placeholder="Start Date"
-//             />
-//             <Input
-//               type="date"
-//               value={endDateFilter}
-//               onChange={(e) => onFilterChange("endDate", e.target.value)}
-//               className="w-full sm:w-auto"
-//               placeholder="End Date"
+//               placeholder="Filter by Date"
 //             />
 //             <Button
 //               onClick={onClearFilters}
@@ -87,14 +80,33 @@
 //   )
 // }
 
+
+
+
+
+
+
+
+
+"use client"
+
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardHeader, CardTitle } from "@/components/ui/card"
-import { FilterX, Archive, Search } from 'lucide-react'
+import { FilterX, Archive, Search } from "lucide-react"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+
+interface Service {
+  id: string
+  name: string
+}
 
 interface RFQToolbarProps {
   searchQuery: string
   dateFilter: string
+  serviceFilter: string
   onFilterChange: (filterType: string, value: string) => void
   onSearch: () => void
   onClearFilters: () => void
@@ -104,11 +116,31 @@ interface RFQToolbarProps {
 export function RFQToolbar({
   searchQuery,
   dateFilter,
+  serviceFilter,
   onFilterChange,
   onSearch,
   onClearFilters,
   onViewArchived,
 }: RFQToolbarProps) {
+  const [services, setServices] = useState<Service[]>([])
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const response = await fetch("/api/services") // Replace with your actual API endpoint
+        if (!response.ok) {
+          throw new Error("Failed to fetch services")
+        }
+        const data = await response.json()
+        setServices(data)
+      } catch (error) {
+        console.error("Error fetching services:", error)
+      }
+    }
+
+    fetchServices()
+  }, [])
+
   return (
     <Card className="bg-background">
       <CardHeader className="border-b py-2">
@@ -144,21 +176,38 @@ export function RFQToolbar({
               className="w-full sm:w-auto"
               placeholder="Filter by Date"
             />
-            <Button
-              onClick={onClearFilters}
-              className="w-full sm:w-auto bg-secondary text-white hover:bg-secondary-dark transition-colors duration-200"
-              title="Clear Filters"
-            >
-              <FilterX className="h-4 w-4 mr-2" />
-              Clear Filters
-            </Button>
+            <Select value={serviceFilter} onValueChange={(value) => onFilterChange("service", value)}>
+              <SelectTrigger className="w-full sm:w-[200px]">
+                <SelectValue placeholder="Filter by Service" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Services</SelectItem>
+                {services.map((service) => (
+                  <SelectItem key={service.id} value={service.id}>
+                    {service.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button onClick={onClearFilters} variant="ghost" size="icon" className="h-9 w-9 bg-secondary text-white">
+                    <FilterX className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Clear Filters</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
             <Button
               onClick={onViewArchived}
               className="w-full sm:w-auto bg-accent text-primary hover:bg-accent-dark transition-colors duration-200"
               title="View Archived RFQs"
             >
               <Archive className="h-4 w-4 mr-2" />
-              View Archived
+               Archived RFQs
             </Button>
           </div>
         </div>
@@ -166,3 +215,4 @@ export function RFQToolbar({
     </Card>
   )
 }
+
