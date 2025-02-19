@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -7,36 +8,60 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { AlertCircle, ArrowLeft } from "lucide-react"
 
-interface Message {
-  id: string
-  name: string
-  email: string
-  message: string
-  mobile: string
-  createdAt: string
+interface ApiResponse {
+  statusCode: number
+  status: string
+  timestamp: string
+  version: {
+    appVersion: string
+    apiVersion: string
+  }
+  data: {
+    id: string
+    name: string
+    email: string
+    message: string
+    createdAt: string
+    mobile: string
+    deletedAt: string | null
+    isDeleted: boolean
+  }
+  error: null | string
 }
 
-async function getMessage(id: string): Promise<Message> {
+async function getMessage(id: string): Promise<ApiResponse> {
+  console.log(`Fetching message with id: ${id}`)
   const res = await fetch(`https://server.networkpcb.com/contact/message/${id}`)
   if (!res.ok) {
     throw new Error(`Failed to fetch message: ${res.status}`)
   }
-  return res.json()
+  const data = await res.json()
+  console.log("API Response:", data)
+  return data
 }
 
 export default function MessageDetailsPage() {
   const params = useParams()
   const router = useRouter()
-  const [message, setMessage] = useState<Message | null>(null)
+  const [messageData, setMessageData] = useState<ApiResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const fetchMessage = async () => {
+      if (!params.id || params.id === "[id]") {
+        setError("Invalid message ID")
+        setLoading(false)
+        return
+      }
+
       try {
+        console.log("Fetching message...")
         const data = await getMessage(params.id as string)
-        setMessage(data)
+        console.log("Message data:", data)
+        setMessageData(data)
       } catch (error) {
+        console.error("Error fetching message:", error)
         setError(error instanceof Error ? error.message : "An unexpected error occurred")
       } finally {
         setLoading(false)
@@ -53,10 +78,13 @@ export default function MessageDetailsPage() {
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>Error</AlertTitle>
         <AlertDescription>{error}</AlertDescription>
+        <p className="mt-2 text-sm">Please try refreshing the page or contact support if the problem persists.</p>
       </Alert>
     )
 
-  if (!message) return <div>Message not found</div>
+  if (!messageData) return <div>Message not found</div>
+
+  const { data } = messageData
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -68,31 +96,46 @@ export default function MessageDetailsPage() {
           <CardTitle>Message Details</CardTitle>
         </CardHeader>
         <CardContent>
-          <dl className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
-            <div className="sm:col-span-1">
-              <dt className="text-sm font-medium text-gray-500">Name</dt>
-              <dd className="mt-1 text-sm text-gray-900">{message.name}</dd>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h3 className="font-semibold">ID:</h3>
+              <p>{data.id}</p>
             </div>
-            <div className="sm:col-span-1">
-              <dt className="text-sm font-medium text-gray-500">Email</dt>
-              <dd className="mt-1 text-sm text-gray-900">{message.email}</dd>
+            <div>
+              <h3 className="font-semibold">Name:</h3>
+              <p>{data.name}</p>
             </div>
-            <div className="sm:col-span-1">
-              <dt className="text-sm font-medium text-gray-500">Mobile</dt>
-              <dd className="mt-1 text-sm text-gray-900">{message.mobile}</dd>
+            <div>
+              <h3 className="font-semibold">Email:</h3>
+              <p>{data.email}</p>
             </div>
-            <div className="sm:col-span-1">
-              <dt className="text-sm font-medium text-gray-500">Date</dt>
-              <dd className="mt-1 text-sm text-gray-900">{new Date(message.createdAt).toLocaleString()}</dd>
+            <div>
+              <h3 className="font-semibold">Mobile:</h3>
+              <p>{data.mobile}</p>
             </div>
-            <div className="sm:col-span-2">
-              <dt className="text-sm font-medium text-gray-500">Message</dt>
-              <dd className="mt-1 text-sm text-gray-900 whitespace-pre-wrap">{message.message}</dd>
+            <div>
+              <h3 className="font-semibold">Created At:</h3>
+              <p>{new Date(data.createdAt).toLocaleString()}</p>
             </div>
-          </dl>
+            <div>
+              <h3 className="font-semibold">Is Deleted:</h3>
+              <p>{data.isDeleted ? "Yes" : "No"}</p>
+            </div>
+            {data.deletedAt && (
+              <div>
+                <h3 className="font-semibold">Deleted At:</h3>
+                <p>{new Date(data.deletedAt).toLocaleString()}</p>
+              </div>
+            )}
+          </div>
+          <div className="mt-4">
+            <h3 className="font-semibold">Message:</h3>
+            <p className="whitespace-pre-wrap">{data.message}</p>
+          </div>
         </CardContent>
       </Card>
     </div>
   )
 }
+
 
