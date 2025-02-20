@@ -1,3 +1,5 @@
+
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -12,10 +14,12 @@ import { Pagination } from "@/components/ui/pagination"
 
 interface DeletedMessage {
   id: string
-  subject: string
-  sender: string
-  deletedAt: string
+  name: string
+  email: string
+  message: string
+  deletedAt: string | null
 }
+
 
 export default function AdminMessageTrash() {
   const [messages, setMessages] = useState<DeletedMessage[]>([])
@@ -26,29 +30,53 @@ export default function AdminMessageTrash() {
   const [totalMessages, setTotalMessages] = useState(0)
   const router = useRouter()
 
-  const fetchDeletedMessages = async (page = 1, limit = 10) => {
-    setLoading(true)
-    try {
-      const response = await fetch(`/api/contact/message/trash?page=${page}&limit=${limit}`)
-      if (!response.ok) {
-        throw new Error("Failed to fetch deleted messages")
-      }
-      const data = await response.json()
-      setMessages(data.data)
-      setTotalMessages(data.total)
-      setTotalPages(Math.ceil(data.total / limit))
-      setCurrentPage(page)
-    } catch (error) {
-      console.error("Error fetching deleted messages:", error)
-      toast.error("Failed to load deleted messages")
-    } finally {
-      setLoading(false)
-    }
-  }
+  // Update the fetchDeletedMessages function
 
-  useEffect(() => {
-    fetchDeletedMessages()
-  }, []) // Updated useEffect dependency array
+  
+  const fetchDeletedMessages = async (page = 1, limit = 10) => {
+  setLoading(true);
+  try {
+    const response = await fetch(`https://server.networkpcb.com/contact/trashed?page=${page}&limit=${limit}`, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) throw new Error("Failed to fetch deleted messages");
+
+    const result = await response.json();
+    console.log("Fetched Trashed Contacts:", result);
+
+    if (!result?.data?.data || !Array.isArray(result.data.data)) {
+      console.error("Unexpected API response format:", result);
+      return;
+    }
+
+    const formattedMessages = result.data.data.map((msg: any) => ({
+      id: msg.id,
+      name: msg.name || "No Name Provided",
+      email: msg.email || "No Email Provided",
+      message: msg.message || "No message available",
+      mobile: msg.mobile || "No Mobile Provided",
+      deletedAt: msg.deletedAt || "Unknown",
+    }));
+
+    setMessages(formattedMessages);
+    setTotalMessages(result.data.total); // Use correct path
+    setTotalPages(Math.ceil(result.data.total / limit));
+    setCurrentPage(page);
+  } catch (error) {
+    console.error("Error fetching deleted messages:", error);
+    toast.error("Failed to load deleted messages");
+  } finally {
+    setLoading(false);
+  }
+};
+
+
+useEffect(() => {
+  fetchDeletedMessages(currentPage);
+}, [currentPage]); // Include currentPage as a dependency
+
+
 
   const handleSelectMessage = (messageId: string) => {
     setSelectedMessages((prev) =>
@@ -60,12 +88,16 @@ export default function AdminMessageTrash() {
     setSelectedMessages(selectedMessages.length === messages.length ? [] : messages.map((message) => message.id))
   }
 
+  // Update the handleRestore function
   const handleRestore = async () => {
     try {
       for (const id of selectedMessages) {
-        await fetch(`/api/contact/${id}/restore`, {
+        const response = await fetch(`https://server.networkpcb.com/contact/restore/${id}`, {
           method: "PATCH",
         })
+        if (!response.ok) {
+          throw new Error(`Failed to restore message with id ${id}`)
+        }
       }
       toast.success("Messages restored successfully")
       fetchDeletedMessages(currentPage)
@@ -76,29 +108,50 @@ export default function AdminMessageTrash() {
     }
   }
 
+
+  
+
+  // Update the handleDelete function
+
   const handleDelete = async () => {
+    if (selectedMessages.length === 0) return;
+  
     try {
-      for (const id of selectedMessages) {
-        await fetch(`/api/contact/${id}`, {
+      // Send delete requests for all selected messages
+      const deleteRequests = selectedMessages.map((id) =>
+        fetch(`https://server.networkpcb.com/contact/trash/${id}`, {
           method: "DELETE",
+          headers: { "Content-Type": "application/json" },
         })
+      );
+  
+      // Await all delete operations
+      const responses = await Promise.all(deleteRequests);
+      const failedDeletes = responses.filter((res) => !res.ok);
+  
+      if (failedDeletes.length > 0) {
+        throw new Error(`${failedDeletes.length} messages failed to delete`);
       }
-      toast.success("Messages permanently deleted")
-      fetchDeletedMessages(currentPage)
-      setSelectedMessages([])
+  
+      toast.success("Messages permanently deleted");
+  
+      // Refresh the deleted messages list
+      setSelectedMessages([]);
+      fetchDeletedMessages(currentPage);
     } catch (error) {
-      console.error("Error deleting messages:", error)
-      toast.error("Failed to delete messages")
+      console.error("Error deleting messages:", error);
+      toast.error("Failed to delete messages");
     }
-  }
+  };
+  
 
   return (
-    <div className="container mx-auto p-4 min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="container mx-auto p-4 min-h-screen ">
       <Card className="w-full">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-2xl font-bold">Deleted Messages</CardTitle>
-          <Button onClick={() => router.push("/admin")} variant="outline">
-            Back to Dashboard
+          <Button onClick={() => router.push("/admin/message")} variant="outline">
+            Back to messages
           </Button>
         </CardHeader>
         <CardContent>
@@ -130,34 +183,37 @@ export default function AdminMessageTrash() {
                 </Button>
               </div>
               <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="w-[50px]">
-                      <Checkbox
-                        checked={selectedMessages.length === messages.length}
-                        onCheckedChange={handleSelectAll}
-                      />
-                    </TableHead>
-                    <TableHead>Subject</TableHead>
-                    <TableHead>Sender</TableHead>
-                    <TableHead>Deleted At</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {messages.map((message) => (
-                    <TableRow key={message.id}>
-                      <TableCell>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-[50px]">
                         <Checkbox
-                          checked={selectedMessages.includes(message.id)}
-                          onCheckedChange={() => handleSelectMessage(message.id)}
+                          checked={selectedMessages.length === messages.length}
+                          onCheckedChange={handleSelectAll}
                         />
-                      </TableCell>
-                      <TableCell>{message.subject}</TableCell>
-                      <TableCell>{message.sender}</TableCell>
-                      <TableCell>{new Date(message.deletedAt).toLocaleString()}</TableCell>
+                      </TableHead>
+                      <TableHead>Name</TableHead>
+                      <TableHead>Email</TableHead>
+                      <TableHead>Message</TableHead>
+                      <TableHead>Deleted At</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
+                  </TableHeader>
+                  <TableBody>
+                    {messages.map((message) => (
+                      <TableRow key={message.id}>
+                        <TableCell>
+                          <Checkbox
+                            checked={selectedMessages.includes(message.id)}
+                            onCheckedChange={() => handleSelectMessage(message.id)}
+                          />
+                        </TableCell>
+                        <TableCell>{message.name}</TableCell>
+                        <TableCell>{message.email}</TableCell>
+                        <TableCell>{message.message || "No message"}</TableCell>
+                        <TableCell>{message.deletedAt ? new Date(message.deletedAt).toLocaleString() : "N/A"}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+
               </Table>
               <div className="mt-4 flex justify-center">
                 <Pagination

@@ -15,7 +15,7 @@ interface Specification {
   id: string
   name: string
   slug: string
-  type: "TEXT" | "BOOLEAN" | "SELECT"
+  type: "TEXT" | "CHECKBOX" | "SELECT"
   isRequired: boolean
   isActive: boolean
   serviceId: string | null
@@ -27,7 +27,7 @@ interface Specification {
 
 interface NewSpecification {
   name: string
-  type: "TEXT" | "BOOLEAN" | "SELECT"
+  type: "TEXT" | "CHECKBOX" | "SELECT"
   isRequired: boolean
   isActive: boolean
   suggestions: string[]
@@ -69,37 +69,41 @@ export default function PCBSpecifications() {
 
   const fetchSpecifications = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/specifications`)
+      setIsLoading(true)
+      const timestamp = new Date().getTime()
+      const response = await fetch(`${API_BASE_URL}/specifications?_t=${timestamp}`)
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`)
       }
 
-      const data: ApiResponse = await response.json()
-      console.log("Fetched data:", data)
+      const data = await response.json()
+      console.log("Fetched specifications:", data)
 
-      if (Array.isArray(data)) {
-        setSpecifications(data)
-      } else if (data.status === "success" && Array.isArray(data.data)) {
-        setSpecifications(data.data)
-      } else {
-        throw new Error("Received data is not in the expected format")
+      if (!Array.isArray(data) && !Array.isArray(data.data)) {
+        console.error("Unexpected API response format:", data)
+        throw new Error("Unexpected API response format")
       }
+
+      const specificationsArray = Array.isArray(data) ? data : data.data
+      setSpecifications(specificationsArray)
+      console.log("Specifications set in state:", specificationsArray)
     } catch (error) {
-      setError("Failed to fetch specifications. Please try again later.")
       console.error("Error fetching specifications:", error)
+      setError(`Failed to fetch specifications: ${error instanceof Error ? error.message : "Unknown error"}`)
     } finally {
       setIsLoading(false)
     }
   }
 
   const handleEdit = (spec: Specification) => {
+    console.log("Editing specification:", spec)
     setEditingId(spec.id)
     setEditingSpecification({
       name: spec.name,
       type: spec.type,
       isRequired: spec.isRequired,
       isActive: spec.isActive,
-      suggestions: [...spec.suggestions], // Spread the existing suggestions
+      suggestions: [...spec.suggestions], // Ensure all suggestions are loaded
     })
     setIsEditDialogOpen(true)
   }
@@ -116,73 +120,51 @@ export default function PCBSpecifications() {
     })
   }
 
-  const handleSave = async (id: string) => {
-    const specToUpdate = specifications.find((spec) => spec.id === id)
-    if (!specToUpdate) {
-      toast.error("Specification not found")
-      return
-    }
-
-    if (newSuggestion.trim() === "") {
-      toast.warning("Please enter a suggestion before saving")
-      return
-    }
-
-    try {
-      const updatedSuggestions = [newSuggestion.trim(), ...specToUpdate.suggestions]
-      const response = await fetch(`${API_BASE_URL}/specifications/${id}/suggestions`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ suggestions: updatedSuggestions }),
-      })
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`)
-      }
-
-      toast.success("Suggestion added successfully")
-      setSpecifications((specs) =>
-        specs.map((spec) => (spec.id === id ? { ...spec, suggestions: updatedSuggestions } : spec)),
-      )
-      setNewSuggestion("")
-    } catch (error) {
-      console.error("Error updating specification:", error)
-      toast.error("Failed to add suggestion. Please try again.")
-    }
-  }
-
   const handleUpdate = async () => {
     if (!editingId) return
 
     try {
-      // Find the current specification
-      const currentSpec = specifications.find((spec) => spec.id === editingId)
-      if (!currentSpec) {
-        throw new Error("Specification not found")
-      }
-
-      // Merge the current suggestions with the edited suggestions
-      const updatedSuggestions = Array.from(new Set([...currentSpec.suggestions, ...editingSpecification.suggestions]))
-
-      const updatedSpecification = {
-        ...editingSpecification,
-        suggestions: updatedSuggestions,
-      }
-
+      console.log("Updating specification:", editingSpecification)
       const response = await fetch(`${API_BASE_URL}/specifications/${editingId}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(updatedSpecification),
+        body: JSON.stringify({
+          name: editingSpecification.name,
+          type: editingSpecification.type,
+          isRequired: editingSpecification.isRequired,
+          isActive: editingSpecification.isActive,
+          suggestions: editingSpecification.suggestions,
+        }),
       })
 
       if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`)
+        const errorData = await response.json()
+        console.error("Error response from server:", errorData)
+        throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
       }
 
+      const updatedSpec = await response.json()
+      console.log("Update response from server:", updatedSpec)
+
+      // Update the local state with the updated specification
+      setSpecifications((prevSpecs) =>
+        prevSpecs.map((spec) =>
+          spec.id === editingId
+            ? {
+                ...spec,
+                name: editingSpecification.name,
+                type: editingSpecification.type,
+                isRequired: editingSpecification.isRequired,
+                isActive: editingSpecification.isActive,
+                suggestions: editingSpecification.suggestions,
+              }
+            : spec,
+        ),
+      )
+
+      console.log("Local state updated after edit")
       toast.success("Specification updated successfully.")
       setIsEditDialogOpen(false)
       setEditingId(null)
@@ -193,10 +175,12 @@ export default function PCBSpecifications() {
         isActive: true,
         suggestions: [],
       })
+
+      // Fetch specifications again to ensure we have the latest data
       await fetchSpecifications()
     } catch (error) {
       console.error("Error updating specification:", error)
-      toast.error("Failed to update specification. Please try again.")
+      toast.error(`Failed to update specification: ${error instanceof Error ? error.message : "Unknown error"}`)
     }
   }
 
@@ -220,7 +204,6 @@ export default function PCBSpecifications() {
 
   const handleAddSpecification = async () => {
     try {
-      console.log("Sending new specification:", newSpecification)
       const response = await fetch(`${API_BASE_URL}/specifications`, {
         method: "POST",
         headers: {
@@ -238,6 +221,9 @@ export default function PCBSpecifications() {
       const result = await response.json()
       console.log("Server response:", result)
 
+      // Add the new specification to the local state
+      setSpecifications((prevSpecs) => [...prevSpecs, result.data])
+
       toast.success("New specification added successfully.")
       setIsAddDialogOpen(false)
       setNewSpecification({
@@ -247,8 +233,6 @@ export default function PCBSpecifications() {
         isActive: true,
         suggestions: [],
       })
-
-      await fetchSpecifications()
     } catch (error) {
       console.error("Error adding new specification:", error)
       toast.error("Failed to add new specification. Please try again.")
@@ -258,43 +242,41 @@ export default function PCBSpecifications() {
   const handleDelete = async (id: string) => {
     if (window.confirm("Are you sure you want to delete this specification?")) {
       try {
+        console.log("Deleting specification with ID:", id)
         const response = await fetch(`${API_BASE_URL}/specifications/${id}/delete`, {
           method: "DELETE",
         })
 
         if (!response.ok) {
+          const errorData = await response.json()
+          console.error("Error response from server:", errorData)
           throw new Error(`HTTP error! Status: ${response.status}`)
         }
 
+        console.log("Specification deleted successfully")
         toast.success("Specification deleted successfully.")
+
+        // Fetch specifications again to ensure we have the latest data
         await fetchSpecifications()
       } catch (error) {
         console.error("Error deleting specification:", error)
-        toast.error("Failed to delete specification. Please try again.")
+        toast.error(`Failed to delete specification: ${error instanceof Error ? error.message : "Unknown error"}`)
       }
     }
   }
 
-  const handleAddSuggestion = (id: string, suggestion: string) => {
-    setSpecifications((specs) =>
-      specs.map((spec) => {
-        if (spec.id === id) {
-          return { ...spec, suggestions: [...spec.suggestions, suggestion] }
-        }
-        return spec
-      }),
-    )
+  const formatSpecificationType = (type: string) => {
+    return type.charAt(0).toUpperCase() + type.slice(1).toLowerCase()
   }
 
-  const handleRemoveSuggestion = (id: string, suggestionToRemove: string) => {
-    setSpecifications((specs) =>
-      specs.map((spec) => {
-        if (spec.id === id) {
-          return { ...spec, suggestions: spec.suggestions.filter((s) => s !== suggestionToRemove) }
-        }
-        return spec
-      }),
-    )
+  const handleAddSuggestion = () => {
+    if (newSuggestion.trim() !== "") {
+      setEditingSpecification((prev) => ({
+        ...prev,
+        suggestions: [...new Set([...prev.suggestions, newSuggestion.trim()])],
+      }))
+      setNewSuggestion("")
+    }
   }
 
   if (isLoading) {
@@ -306,7 +288,7 @@ export default function PCBSpecifications() {
   }
 
   return (
-    <div className="container mx-auto py-10">
+    <div className="container mx-auto py-10 overflow-hidden">
       <div className="flex justify-between items-center mb-5">
         <h1 className="text-2xl font-bold">PCB Specifications</h1>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -335,7 +317,7 @@ export default function PCBSpecifications() {
                 </Label>
                 <Select
                   value={newSpecification.type}
-                  onValueChange={(value: "TEXT" | "BOOLEAN" | "SELECT") =>
+                  onValueChange={(value: "TEXT" | "CHECKBOX" | "SELECT") =>
                     setNewSpecification({ ...newSpecification, type: value })
                   }
                 >
@@ -344,7 +326,7 @@ export default function PCBSpecifications() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="TEXT">Text</SelectItem>
-                    <SelectItem value="BOOLEAN">Boolean</SelectItem>
+                    <SelectItem value="CHECKBOX">Checkbox</SelectItem>
                     <SelectItem value="SELECT">Select</SelectItem>
                   </SelectContent>
                 </Select>
@@ -373,23 +355,25 @@ export default function PCBSpecifications() {
                   }
                 />
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="suggestions" className="text-right">
-                  Suggestions
-                </Label>
-                <Input
-                  id="suggestions"
-                  value={newSpecification.suggestions.join(", ")}
-                  onChange={(e) =>
-                    setNewSpecification({
-                      ...newSpecification,
-                      suggestions: e.target.value.split(",").map((s) => s.trim()),
-                    })
-                  }
-                  className="col-span-3"
-                  placeholder="Comma-separated values"
-                />
-              </div>
+              {newSpecification.type === "SELECT" && (
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="suggestions" className="text-right">
+                    Suggestions
+                  </Label>
+                  <Input
+                    id="suggestions"
+                    value={newSpecification.suggestions.join(", ")}
+                    onChange={(e) =>
+                      setNewSpecification({
+                        ...newSpecification,
+                        suggestions: e.target.value.split(",").map((s) => s.trim()),
+                      })
+                    }
+                    className="col-span-3"
+                    placeholder="Comma-separated values"
+                  />
+                </div>
+              )}
             </div>
             <Button onClick={handleAddSpecification}>Save</Button>
           </DialogContent>
@@ -417,7 +401,7 @@ export default function PCBSpecifications() {
                 </Label>
                 <Select
                   value={editingSpecification.type}
-                  onValueChange={(value: "TEXT" | "BOOLEAN" | "SELECT") =>
+                  onValueChange={(value: "TEXT" | "CHECKBOX" | "SELECT") =>
                     setEditingSpecification({ ...editingSpecification, type: value })
                   }
                 >
@@ -426,7 +410,7 @@ export default function PCBSpecifications() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="TEXT">Text</SelectItem>
-                    <SelectItem value="BOOLEAN">Boolean</SelectItem>
+                    <SelectItem value="CHECKBOX">Checkbox</SelectItem>
                     <SelectItem value="SELECT">Select</SelectItem>
                   </SelectContent>
                 </Select>
@@ -455,36 +439,60 @@ export default function PCBSpecifications() {
                   }
                 />
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="edit-suggestions" className="text-right">
-                  Suggestions
-                </Label>
-                <Input
-                  id="edit-suggestions"
-                  value={editingSpecification.suggestions.join(", ")}
-                  onChange={(e) => {
-                    const newSuggestions = e.target.value
-                      .split(",")
-                      .map((s) => s.trim())
-                      .filter(Boolean)
-                    setEditingSpecification({
-                      ...editingSpecification,
-                      suggestions: newSuggestions,
-                    })
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Backspace" && e.currentTarget.value.trim() === "") {
-                      e.preventDefault()
-                      setEditingSpecification({
-                        ...editingSpecification,
-                        suggestions: [],
-                      })
-                    }
-                  }}
-                  className="col-span-3"
-                  placeholder="Comma-separated values"
-                />
-              </div>
+              {editingSpecification.type === "SELECT" && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <div className="col-span-3 col-start-2 flex space-x-2">
+                      <Input
+                        value={newSuggestion}
+                        onChange={(e) => setNewSuggestion(e.target.value)}
+                        placeholder="Enter a new suggestion"
+                        onKeyPress={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault()
+                            handleAddSuggestion()
+                          }
+                        }}
+                      />
+                      <Button onClick={handleAddSuggestion} type="button">
+                        Add
+                      </Button>
+                    </div>
+                  </div>
+                  {editingSpecification.suggestions.length > 0 && (
+                    <div className="grid grid-cols-4 items-start gap-4">
+                      <Label className="text-right pt-2">Suggestions</Label>
+                      <div className="col-span-3">
+                        <div
+                          className={`border rounded-md p-2 ${
+                            editingSpecification.suggestions.length > 2 ? "max-h-40 overflow-y-auto" : "max-h-none"
+                          }`}
+                        >
+                          {editingSpecification.suggestions.map((suggestion, index) => (
+                            <div
+                              key={index}
+                              className="flex items-center justify-between py-1 border-b last:border-b-0"
+                            >
+                              <span className="text-sm">{suggestion}</span>
+                              <button
+                                onClick={() => {
+                                  setEditingSpecification((prev) => ({
+                                    ...prev,
+                                    suggestions: prev.suggestions.filter((_, i) => i !== index),
+                                  }))
+                                }}
+                                className="text-red-500 hover:text-red-700 focus:outline-none"
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             <div className="flex justify-end space-x-2 mt-4">
               <Button onClick={handleCancel} variant="outline">
@@ -506,40 +514,51 @@ export default function PCBSpecifications() {
             <TableHead>Actions</TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody>
-          {specifications.map((spec) => (
-            <TableRow key={spec.id}>
-              <TableCell>{spec.name}</TableCell>
-              <TableCell>{spec.type}</TableCell>
-              <TableCell>{spec.isRequired ? "Yes" : "No"}</TableCell>
-              <TableCell>{spec.isActive ? "Yes" : "No"}</TableCell>
-              <TableCell>
-                <div className="flex flex-wrap gap-1">
-                  {spec.suggestions.map((suggestion, index) => (
-                    <span
-                      key={index}
-                      className="inline-flex items-center bg-gray-200 rounded-full px-2 py-1 text-xs font-semibold text-gray-700"
-                    >
-                      {suggestion}
-                    </span>
-                  ))}
-                </div>
-              </TableCell>
-              <TableCell>
-                <div className="flex space-x-2">
-                  <Button variant="ghost" size="icon" onClick={() => handleEdit(spec)}>
-                    <Pencil className="h-4 w-4" />
-                    <span className="sr-only">Edit</span>
-                  </Button>
-                  <Button variant="ghost" size="icon" onClick={() => handleDelete(spec.id)}>
-                    <Trash2 className="h-4 w-4" />
-                    <span className="sr-only">Delete</span>
-                  </Button>
-                </div>
+        {Array.isArray(specifications) && specifications.length > 0 ? (
+          <TableBody>
+            {specifications.map((spec) => (
+              <TableRow key={spec.id}>
+                <TableCell>{spec.name}</TableCell>
+                <TableCell>{formatSpecificationType(spec.type)}</TableCell>
+                <TableCell>{spec.isRequired ? "Yes" : "No"}</TableCell>
+                <TableCell>{spec.isActive ? "Yes" : "No"}</TableCell>
+                <TableCell>
+                  {spec.type === "SELECT" && (
+                    <div className={`${spec.suggestions.length > 2 ? "max-h-24 overflow-y-auto pr-2" : "max-h-none"}`}>
+                      <ul className="list-disc pl-5">
+                        {spec.suggestions.map((suggestion, index) => (
+                          <li key={index} className="text-sm text-gray-600">
+                            {suggestion}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </TableCell>
+                <TableCell>
+                  <div className="flex space-x-2">
+                    <Button variant="ghost" size="icon" onClick={() => handleEdit(spec)}>
+                      <Pencil className="h-4 w-4" />
+                      <span className="sr-only">Edit</span>
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => handleDelete(spec.id)}>
+                      <Trash2 className="h-4 w-4" />
+                      <span className="sr-only">Delete</span>
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        ) : (
+          <TableBody>
+            <TableRow>
+              <TableCell colSpan={6} className="text-center">
+                No specifications found.
               </TableCell>
             </TableRow>
-          ))}
-        </TableBody>
+          </TableBody>
+        )}
       </Table>
     </div>
   )

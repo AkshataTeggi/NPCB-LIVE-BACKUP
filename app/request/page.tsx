@@ -1420,20 +1420,21 @@ export default function RFQForm() {
                         <div className=" border border-green-200 rounded-md p-4 mt-4">
                           <p className="text-sm text-green-800 font-medium mb-2">Accepted files:</p>
                           <p className="text-[12px] text-green-700 mb-2">
-                            zip or rar format with BOM/P&P files; XLSX, DOC, CSV, PDF, TXT, CAD/CAM files ["zip", "rar", "xls", "xlsx", "doc", "docx", "csv", "pdf", "txt",
-                            "sch", "schdoc", "brd", "pcb", "pcbdoc", "dsn", "prjpcb",
-                            "dxf", "dwg", "step", "stp", "iges", "igs",
-                            "gbr", "ger", "gbl", "gtl", "gbs", "gts", "gbo", "gto", "gm1", "gko",
-                            "drl", "xln", "ncl", "nsv",
-                            "pos", "bom",
-                            "fab", "asm",
-                            "tgz", "tar.gz", "xmlz",
-                            "sim", "net", "specctra",
-                            "cam", "job",
-                            "lbr", "prt",
-                            "jpg", "jpeg", "png",
-                            "hpgl", "asc"]
+                            {`zip or rar format with BOM/P&P files; XLSX, DOC, CSV, PDF, TXT, CAD/CAM files ["zip", "rar", "xls", "xlsx", "doc", "docx", "csv", "pdf", "txt",
+  "sch", "schdoc", "brd", "pcb", "pcbdoc", "dsn", "prjpcb",
+  "dxf", "dwg", "step", "stp", "iges", "igs",
+  "gbr", "ger", "gbl", "gtl", "gbs", "gts", "gbo", "gto", "gm1", "gko",
+  "drl", "xln", "ncl", "nsv",
+  "pos", "bom",
+  "fab", "asm",
+  "tgz", "tar.gz", "xmlz",
+  "sim", "net", "specctra",
+  "cam", "job",
+  "lbr", "prt",
+  "jpg", "jpeg", "png",
+  "hpgl", "asc"]`}
                           </p>
+
                           <ul className="text-sm text-green-700 list-disc list-inside space-y-1">
                             <li>Zip files within Zip files are not accepted and will be rejected.</li>
                             <li>Maximum file size: 50MB per file, 200MB total per upload session.</li>

@@ -1,27 +1,102 @@
 
+// "use client"
 
+// import { useState, useEffect } from "react"
 // import { Button } from "@/components/ui/button"
 // import { Input } from "@/components/ui/input"
 // import { Card, CardHeader, CardTitle } from "@/components/ui/card"
-// import { FilterX, Archive, Search } from 'lucide-react'
+// import { FilterX, Archive, Search, AlertCircle } from "lucide-react"
+// import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+// import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+// import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+
+// interface Service {
+//   id: string
+//   name: string
+//   isActive: boolean
+// }
+
+// interface ApiResponse {
+//   statusCode: number
+//   status: string
+//   timestamp: string
+//   version: {
+//     appVersion: string
+//     apiVersion: string
+//   }
+//   data: Service[]
+//   error: null | string
+// }
+
+// interface Filters {
+//   date: string
+//   search: string
+//   serviceId: string
+//   limit: number
+// }
 
 // interface RFQToolbarProps {
-//   searchQuery: string
-//   dateFilter: string
-//   onFilterChange: (filterType: string, value: string) => void
+//   filters?: Filters
+//   onFilterChange: (filterType: keyof Filters, value: string | number) => void
 //   onSearch: () => void
 //   onClearFilters: () => void
 //   onViewArchived: () => void
 // }
 
+// const fallbackServices: Service[] = [
+//   { id: "1", name: "Service 1", isActive: true },
+//   { id: "2", name: "Service 2", isActive: true },
+//   { id: "3", name: "Service 3", isActive: true },
+// ]
+
 // export function RFQToolbar({
-//   searchQuery,
-//   dateFilter,
+//   filters = { date: "", search: "", serviceId: "all", limit: 10 },
 //   onFilterChange,
 //   onSearch,
 //   onClearFilters,
 //   onViewArchived,
 // }: RFQToolbarProps) {
+//   const [services, setServices] = useState<Service[]>([])
+//   const [isLoading, setIsLoading] = useState(true)
+//   const [error, setError] = useState<string | null>(null)
+
+//   useEffect(() => {
+//     const fetchServices = async () => {
+//       try {
+//         setIsLoading(true)
+//         setError(null)
+
+//         const response = await fetch("https://server.networkpcb.com/service", {
+//           method: "GET",
+//           headers: {
+//             "Content-Type": "application/json",
+//           },
+//         })
+
+//         if (!response.ok) {
+//           throw new Error(`HTTP error! status: ${response.status}`)
+//         }
+
+//         const result: ApiResponse = await response.json()
+
+//         if (result.status !== "success" || !Array.isArray(result.data)) {
+//           throw new Error("Invalid API response structure")
+//         }
+
+//         const activeServices = result.data.filter((service) => service.isActive)
+//         setServices(activeServices)
+//       } catch (error) {
+//         console.error("Error fetching services:", error)
+//         setError(error instanceof Error ? error.message : "An unexpected error occurred")
+//         setServices(fallbackServices)
+//       } finally {
+//         setIsLoading(false)
+//       }
+//     }
+
+//     fetchServices()
+//   }, [])
+
 //   return (
 //     <Card className="bg-background">
 //       <CardHeader className="border-b py-2">
@@ -31,13 +106,8 @@
 //             <div className="flex w-full sm:w-auto relative">
 //               <Input
 //                 type="text"
-//                 value={searchQuery}
+//                 value={filters?.search}
 //                 onChange={(e) => onFilterChange("search", e.target.value)}
-//                 onKeyPress={(e) => {
-//                   if (e.key === "Enter") {
-//                     onSearch()
-//                   }
-//                 }}
 //                 className="w-full sm:w-auto pr-10"
 //                 placeholder="Search by RFQ ID, Name, or Email"
 //               />
@@ -52,33 +122,109 @@
 //             </div>
 //             <Input
 //               type="date"
-//               value={dateFilter}
+//               value={filters?.date}
 //               onChange={(e) => onFilterChange("date", e.target.value)}
 //               className="w-full sm:w-auto"
 //               placeholder="Filter by Date"
 //             />
-//             <Button
-//               onClick={onClearFilters}
-//               className="w-full sm:w-auto bg-secondary text-white hover:bg-secondary-dark transition-colors duration-200"
-//               title="Clear Filters"
+//             <Select
+//               value={filters?.serviceId}
+//               onValueChange={(value) => {
+//                 console.log("Service selected:", value)
+//                 onFilterChange("serviceId", value)
+//                 onSearch()
+//               }}
+//               disabled={isLoading}
 //             >
-//               <FilterX className="h-4 w-4 mr-2" />
-//               Clear Filters
-//             </Button>
+//               <SelectTrigger className="w-full sm:w-[200px]">
+//                 <SelectValue placeholder={isLoading ? "Loading services..." : "Filter by Service"} />
+//               </SelectTrigger>
+//               <SelectContent>
+//                 <SelectItem value="all">All Services</SelectItem>
+//                 {services.map((service) => (
+//                   <SelectItem key={service.id} value={service.id}>
+//                     {service.name}
+//                   </SelectItem>
+//                 ))}
+//               </SelectContent>
+//             </Select>
+//             <Select
+//               value={filters?.limit.toString()}
+//               onValueChange={(value) => {
+//                 console.log("Limit changed:", value)
+//                 onFilterChange("limit", Number.parseInt(value, 10))
+//               }}
+//             >
+//               <SelectTrigger className="w-full sm:w-[120px]">
+//                 <SelectValue placeholder="Items per page" />
+//               </SelectTrigger>
+//               <SelectContent>
+//                 <SelectItem value="10">10 per page</SelectItem>
+//                 <SelectItem value="25">25 per page</SelectItem>
+//                 <SelectItem value="50">50 per page</SelectItem>
+//                 <SelectItem value="100">100 per page</SelectItem>
+//                 <SelectItem value="250">250 per page</SelectItem>
+//                 <SelectItem value="500">500 per page</SelectItem>
+//                 <SelectItem value="1000">1000 per page</SelectItem>
+//               </SelectContent>
+//             </Select>
+//             <TooltipProvider>
+//               <Tooltip>
+//                 <TooltipTrigger asChild>
+//                   <Button
+//                     onClick={onClearFilters}
+//                     variant="ghost"
+//                     size="icon"
+//                     className="h-9 w-9 bg-secondary text-white"
+//                   >
+//                     <FilterX className="h-4 w-4" />
+//                   </Button>
+//                 </TooltipTrigger>
+//                 <TooltipContent>
+//                   <p>Clear Filters</p>
+//                 </TooltipContent>
+//               </Tooltip>
+//             </TooltipProvider>
 //             <Button
 //               onClick={onViewArchived}
 //               className="w-full sm:w-auto bg-accent text-primary hover:bg-accent-dark transition-colors duration-200"
 //               title="View Archived RFQs"
 //             >
 //               <Archive className="h-4 w-4 mr-2" />
-//               View Archived
+//               Archived RFQs
 //             </Button>
 //           </div>
 //         </div>
 //       </CardHeader>
+//       {error && (
+//         <Alert variant="destructive">
+//           <AlertCircle className="h-4 w-4" />
+//           <AlertTitle>Error</AlertTitle>
+//           <AlertDescription>{error}</AlertDescription>
+//         </Alert>
+//       )}
+//       {services === fallbackServices && (
+//         <Alert>
+//           <AlertCircle className="h-4 w-4" />
+//           <AlertTitle>Notice</AlertTitle>
+//           <AlertDescription>Using fallback services. Some features may be limited.</AlertDescription>
+//         </Alert>
+//       )}
 //     </Card>
 //   )
 // }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -94,47 +240,92 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardHeader, CardTitle } from "@/components/ui/card"
-import { FilterX, Archive, Search } from "lucide-react"
+import { FilterX, Archive, Search, AlertCircle } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 interface Service {
   id: string
   name: string
+  isActive: boolean
+}
+
+interface ApiResponse {
+  statusCode: number
+  status: string
+  timestamp: string
+  version: {
+    appVersion: string
+    apiVersion: string
+  }
+  data: Service[]
+  error: null | string
+}
+
+interface Filters {
+  date: string
+  search: string
+  serviceId: string
+  limit: number
 }
 
 interface RFQToolbarProps {
-  searchQuery: string
-  dateFilter: string
-  serviceFilter: string
-  onFilterChange: (filterType: string, value: string) => void
+  filters?: Filters
+  onFilterChange: (filterType: keyof Filters, value: string | number) => void
   onSearch: () => void
   onClearFilters: () => void
   onViewArchived: () => void
 }
 
+const fallbackServices: Service[] = [
+  { id: "1", name: "Service 1", isActive: true },
+  { id: "2", name: "Service 2", isActive: true },
+  { id: "3", name: "Service 3", isActive: true },
+]
+
 export function RFQToolbar({
-  searchQuery,
-  dateFilter,
-  serviceFilter,
+  filters = { date: "", search: "", serviceId: "all", limit: 10 },
   onFilterChange,
   onSearch,
   onClearFilters,
   onViewArchived,
 }: RFQToolbarProps) {
   const [services, setServices] = useState<Service[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await fetch("/api/services") // Replace with your actual API endpoint
+        setIsLoading(true)
+        setError(null)
+
+        const response = await fetch("https://server.networkpcb.com/service", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        })
+
         if (!response.ok) {
-          throw new Error("Failed to fetch services")
+          throw new Error(`HTTP error! status: ${response.status}`)
         }
-        const data = await response.json()
-        setServices(data)
+
+        const result: ApiResponse = await response.json()
+
+        if (result.status !== "success" || !Array.isArray(result.data)) {
+          throw new Error("Invalid API response structure")
+        }
+
+        const activeServices = result.data.filter((service) => service.isActive)
+        setServices(activeServices)
       } catch (error) {
         console.error("Error fetching services:", error)
+        setError(error instanceof Error ? error.message : "An unexpected error occurred")
+        setServices(fallbackServices)
+      } finally {
+        setIsLoading(false)
       }
     }
 
@@ -150,13 +341,8 @@ export function RFQToolbar({
             <div className="flex w-full sm:w-auto relative">
               <Input
                 type="text"
-                value={searchQuery}
+                value={filters?.search}
                 onChange={(e) => onFilterChange("search", e.target.value)}
-                onKeyPress={(e) => {
-                  if (e.key === "Enter") {
-                    onSearch()
-                  }
-                }}
                 className="w-full sm:w-auto pr-10"
                 placeholder="Search by RFQ ID, Name, or Email"
               />
@@ -171,14 +357,22 @@ export function RFQToolbar({
             </div>
             <Input
               type="date"
-              value={dateFilter}
+              value={filters?.date}
               onChange={(e) => onFilterChange("date", e.target.value)}
               className="w-full sm:w-auto"
               placeholder="Filter by Date"
             />
-            <Select value={serviceFilter} onValueChange={(value) => onFilterChange("service", value)}>
+            <Select
+              value={filters?.serviceId}
+              onValueChange={(value) => {
+                console.log("Service selected:", value)
+                onFilterChange("serviceId", value)
+                onSearch()
+              }}
+              disabled={isLoading}
+            >
               <SelectTrigger className="w-full sm:w-[200px]">
-                <SelectValue placeholder="Filter by Service" />
+                <SelectValue placeholder={isLoading ? "Loading services..." : "Filter by Service"} />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Services</SelectItem>
@@ -189,10 +383,35 @@ export function RFQToolbar({
                 ))}
               </SelectContent>
             </Select>
+            <Select
+              value={filters?.limit.toString()}
+              onValueChange={(value) => {
+                console.log("Limit changed:", value)
+                onFilterChange("limit", Number.parseInt(value, 10))
+              }}
+            >
+              <SelectTrigger className="w-full sm:w-[120px]">
+                <SelectValue placeholder="Items per page" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="10">10 per page</SelectItem>
+                <SelectItem value="25">25 per page</SelectItem>
+                <SelectItem value="50">50 per page</SelectItem>
+                <SelectItem value="100">100 per page</SelectItem>
+                <SelectItem value="250">250 per page</SelectItem>
+                <SelectItem value="500">500 per page</SelectItem>
+                <SelectItem value="1000">1000 per page</SelectItem>
+              </SelectContent>
+            </Select>
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button onClick={onClearFilters} variant="ghost" size="icon" className="h-9 w-9 bg-secondary text-white">
+                  <Button
+                    onClick={onClearFilters}
+                    variant="ghost"
+                    size="icon"
+                    className="h-9 w-9 bg-secondary text-white"
+                  >
                     <FilterX className="h-4 w-4" />
                   </Button>
                 </TooltipTrigger>
@@ -207,11 +426,25 @@ export function RFQToolbar({
               title="View Archived RFQs"
             >
               <Archive className="h-4 w-4 mr-2" />
-               Archived RFQs
+              Archived RFQs
             </Button>
           </div>
         </div>
       </CardHeader>
+      {error && (
+        <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Error</AlertTitle>
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
+      {services === fallbackServices && (
+        <Alert>
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Notice</AlertTitle>
+          <AlertDescription>Using fallback services. Some features may be limited.</AlertDescription>
+        </Alert>
+      )}
     </Card>
   )
 }
