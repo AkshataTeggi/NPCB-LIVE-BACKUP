@@ -57,7 +57,7 @@
 //     limit: 10,
 //   })
 //   const router = useRouter()
-//   const [rfqToDelete, setRfqToDelete] = useState<string | null>(null)
+//   const [rfqToTrash, setRfqToTrash] = useState<string | null>(null)
 //   const [rfqToArchive, setRfqToArchive] = useState<string | null>(null)
 
 //   const loadRfqs = useCallback(
@@ -121,11 +121,11 @@
 //     router.push(`/admin/rfq/${id}`)
 //   }
 
-//   const handleDeleteRFQ = async (id: string) => {
+//   const handleMoveToTrash = async (id: string) => {
 //     try {
-//       console.log(`Attempting to delete RFQ with id: ${id}`)
-//       const response = await fetch(`https://server.networkpcb.com/rfq/${id}`, {
-//         method: "DELETE",
+//       console.log(`Attempting to move RFQ with id: ${id} to trash`)
+//       const response = await fetch(`https://server.networkpcb.com/rfq/${id}/trash`, {
+//         method: "PATCH",
 //         headers: {
 //           "Content-Type": "application/json",
 //         },
@@ -133,16 +133,16 @@
 
 //       if (!response.ok) {
 //         const errorData = await response.json().catch(() => ({}))
-//         throw new Error(errorData.message || "Failed to delete RFQ")
+//         throw new Error(errorData.message || "Failed to move RFQ to trash")
 //       }
 
 //       setRfqs((prevRfqs) => prevRfqs.filter((rfq) => rfq.id !== id))
-//       toast.success("RFQ deleted successfully")
+//       toast.success("RFQ moved to trash successfully")
 //       loadRfqs(currentPage)
 //     } catch (error) {
 //       const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred"
-//       console.error("Error deleting RFQ:", errorMessage)
-//       toast.error(`Failed to delete RFQ: ${errorMessage}`)
+//       console.error("Error moving RFQ to trash:", errorMessage)
+//       toast.error(`Failed to move RFQ to trash: ${errorMessage}`)
 //     }
 //   }
 
@@ -206,7 +206,7 @@
 //               <RFQTable
 //                 rfqs={rfqs}
 //                 onViewRFQ={handleViewRFQ}
-//                 onDeleteRFQ={(id: string) => setRfqToDelete(id)}
+//                 onMoveToTrash={(id: string) => setRfqToTrash(id)}
 //                 onArchiveRFQ={(id: string) => setRfqToArchive(id)}
 //               />
 //               <div className="p-4">
@@ -217,25 +217,25 @@
 //         </CardContent>
 //       </Card>
 
-//       <AlertDialog open={!!rfqToDelete}>
+//       <AlertDialog open={!!rfqToTrash}>
 //         <AlertDialogContent>
 //           <AlertDialogHeader>
-//             <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+//             <AlertDialogTitle>Move to Trash?</AlertDialogTitle>
 //             <AlertDialogDescription>
-//               This action cannot be undone. This will permanently delete the RFQ.
+//               This action will move the RFQ to the trash. You can restore it later if needed.
 //             </AlertDialogDescription>
 //           </AlertDialogHeader>
 //           <AlertDialogFooter>
-//             <AlertDialogCancel onClick={() => setRfqToDelete(null)}>Cancel</AlertDialogCancel>
+//             <AlertDialogCancel onClick={() => setRfqToTrash(null)}>Cancel</AlertDialogCancel>
 //             <AlertDialogAction
 //               onClick={() => {
-//                 if (rfqToDelete) {
-//                   handleDeleteRFQ(rfqToDelete)
-//                   setRfqToDelete(null)
+//                 if (rfqToTrash) {
+//                   handleMoveToTrash(rfqToTrash)
+//                   setRfqToTrash(null)
 //                 }
 //               }}
 //             >
-//               Delete
+//               Move to Trash
 //             </AlertDialogAction>
 //           </AlertDialogFooter>
 //         </AlertDialogContent>
@@ -305,16 +305,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
 "use client"
 
 import { useState, useCallback, useEffect } from "react"
@@ -352,11 +342,11 @@ interface RFQ {
   rfqSpecifications?: { id: string; specification: { name: string }; value: string }[]
 }
 
-interface Filters {
+interface FilterParams {
   date: string
   search: string
   serviceId: string
-  limit: number
+
 }
 
 export function RFQListPage() {
@@ -365,22 +355,22 @@ export function RFQListPage() {
   const [error, setError] = useState<string | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
-  const [filters, setFilters] = useState<Filters>({
+  const[limit,setLimit]=useState(10)
+  const [filters, setFilters] = useState<FilterParams>({
     date: "",
     search: "",
     serviceId: "all",
-    limit: 10,
   })
   const router = useRouter()
   const [rfqToTrash, setRfqToTrash] = useState<string | null>(null)
   const [rfqToArchive, setRfqToArchive] = useState<string | null>(null)
 
   const loadRfqs = useCallback(
-    async (page: number = currentPage, newLimit?: number) => {
+    async (page: number = currentPage) => {
       setLoading(true)
       setError(null)
       try {
-        const limitToUse = newLimit || filters.limit
+        const limitToUse = limit
         console.log("Fetching RFQs with filters:", { ...filters, page, limit: limitToUse, showArchived: false })
         const data = await fetchAllRfqs(page, limitToUse, filters, false)
         console.log("Data returned from API:", data)
@@ -588,8 +578,12 @@ async function fetchAllRfqs(page: number, limit: number, filters: Filters, showA
   url.searchParams.append("page", page.toString())
   url.searchParams.append("limit", limit.toString())
   if (filters.date) url.searchParams.append("date", filters.date)
-  if (filters.search) url.searchParams.append("search", filters.search)
+  if (filters.search) {
+    // Use a single 'search' parameter for both email and other fields
+    url.searchParams.append("search", filters.search)
+  }
   if (filters.serviceId && filters.serviceId !== "all") url.searchParams.append("serviceId", filters.serviceId)
+    console.log("service filter applied:",filters.serviceId)
   url.searchParams.append("showArchived", showArchived.toString())
 
   console.log("Fetching RFQs with URL:", url.toString())

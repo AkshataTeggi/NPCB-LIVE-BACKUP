@@ -271,7 +271,7 @@ interface Filters {
 }
 
 interface RFQToolbarProps {
-  filters?: Filters
+  filters?: FilterParams
   onFilterChange: (filterType: keyof Filters, value: string | number) => void
   onSearch: () => void
   onClearFilters: () => void
