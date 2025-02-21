@@ -12,6 +12,7 @@ import RowPerPage from "@/components/common/RowPerPage"
 
 import { FilterToolbarParams } from "./rfq.type"
 import ServicesDropdown from "../services/ServicesDropdown"
+import {  DatePickerWithRange } from "@/components/common/date-picker"
 
 export function RFQToolbar({
   search,
@@ -21,6 +22,11 @@ export function RFQToolbar({
   onFilterSubmit,
   onReset,
 }: FilterToolbarParams) {
+
+  const handleDateChange=(selected:{from:Date,to:Date})=>{
+    onSearchChange("fromDate",selected.from)
+    onSearchChange("toDate",selected.to)
+  }
   return (
     <Card className="bg-background">
       <CardHeader className="border-b py-2">
@@ -30,18 +36,19 @@ export function RFQToolbar({
             <Input
               type="text"
               value={search?.query}
-              onChange={(e) => onSearchChange("search", e.target.value)}
+              onChange={(e) => onSearchChange("query", e.target.value)}
               className="w-full sm:w-auto"
               placeholder="Search by RFQ ID, Name, or Email"
             />
-
-            <Input
+             <DatePickerWithRange  toDate={search.toDate} fromDate={search.fromDate} onDateChange={handleDateChange} />
+            {/* <Input
               type="date"
-              value={search?.date}
-              onChange={(e) => onSearchChange("date", e.target.value)}
+            
+              // value={search?.date}
+              onChange={(e) => onSearchChange("toDate", e.target.value)}
               className="w-full sm:w-auto"
               placeholder="Filter by Date"
-            />
+            /> */}
 
             <ServicesDropdown
               selected={search?.service}

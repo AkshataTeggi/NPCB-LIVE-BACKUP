@@ -14,7 +14,8 @@ export interface RFQ {
 }
 
 export interface SearchParams {
-    date: string | undefined
+    toDate: any | undefined
+    fromDate:any | undefined
     query: string | undefined
     service: string | undefined
 

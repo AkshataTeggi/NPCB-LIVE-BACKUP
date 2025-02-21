@@ -18,7 +18,8 @@ import { RFQ, SearchParams } from "./rfq.type"
 export function RFQListPage() {
 
   const initFilter = {
-    date: undefined,
+   toDate:new Date(2022, 0, 20),
+   fromDate: new Date(2022, 0, 20),
     query: "",
     service: undefined,
   }
@@ -38,7 +39,7 @@ export function RFQListPage() {
       setError(null)
       try {
         const limitToUse = limit
-        console.log("Fetching RFQs with filters:", { ...filters, page, limit: limitToUse, showArchived: false })
+        console.log("Fetching RFQs with filters:", { filters, page, limit: limitToUse, showArchived: false })
         const data = await fetchAllRfqs(page, limitToUse, filters, false)
         console.log("Data returned from API:", data)
         if (Array.isArray(data?.data?.data)) {
@@ -56,7 +57,7 @@ export function RFQListPage() {
         setLoading(false)
       }
     },
-    [],
+    [filters],
   )
 
   useEffect(() => {
@@ -241,9 +242,11 @@ async function fetchAllRfqs(page: number, limit: number, filters: SearchParams, 
   const url = new URL("https://server.networkpcb.com/rfq")
   url.searchParams.append("page", page.toString())
   url.searchParams.append("limit", limit.toString())
-  if (filters.date) url.searchParams.append("date", filters.date)
+
+  console.log("fitlers passed", filters)
+  if (filters.fromDate) url.searchParams.append("fromDate", filters.fromDate)
+    if (filters.toDate) url.searchParams.append("toDate", filters.toDate)
   if (filters.query) {
-    // Use a single 'search' parameter for both email and other fields
     url.searchParams.append("query", filters.query)
   }
   if (filters.service) url.searchParams.append("service", filters.service)

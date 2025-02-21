@@ -77,3 +77,14 @@ body {
   background-size: 1px 8px;
   background-repeat: repeat-y;
 }
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
