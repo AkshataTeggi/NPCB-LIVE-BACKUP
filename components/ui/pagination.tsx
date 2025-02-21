@@ -92,6 +92,8 @@ interface PaginationProps {
 }
 
 export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
+
+  console.log(currentPage,totalPages)
   const maxVisiblePages = 5
   const pageNumbers: (number | string)[] = []
 

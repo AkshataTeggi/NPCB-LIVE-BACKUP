@@ -18,8 +18,8 @@ import { RFQ, SearchParams } from "./rfq.type"
 export function RFQListPage() {
 
   const initFilter = {
-   toDate:new Date(2022, 0, 20),
-   fromDate: new Date(2022, 0, 20),
+    toDate: new Date(2022, 0, 20),
+    fromDate: new Date(2022, 0, 20),
     query: "",
     service: undefined,
   }
@@ -44,6 +44,7 @@ export function RFQListPage() {
         console.log("Data returned from API:", data)
         if (Array.isArray(data?.data?.data)) {
           setRfqs(data.data.data)
+          console.log("data.data.total / limitToUse",data.data.total,data.data.total / limitToUse)
           setTotalPages(Math.ceil(data.data.total / limitToUse))
           setCurrentPage(page)
         } else {
@@ -57,12 +58,12 @@ export function RFQListPage() {
         setLoading(false)
       }
     },
-    [filters],
+    [filters, limit],
   )
 
   useEffect(() => {
     loadRfqs(currentPage)
-  }, [])
+  }, [limit])
 
 
   const handleViewRFQ = (id: string) => {
@@ -239,13 +240,13 @@ export function RFQListPage() {
 }
 
 async function fetchAllRfqs(page: number, limit: number, filters: SearchParams, showArchived: boolean) {
-  const url = new URL("https://server.networkpcb.com/rfq")
+  const url = new URL("https://server.networkpcb.com/rfq/search")
   url.searchParams.append("page", page.toString())
   url.searchParams.append("limit", limit.toString())
 
   console.log("fitlers passed", filters)
   if (filters.fromDate) url.searchParams.append("fromDate", filters.fromDate)
-    if (filters.toDate) url.searchParams.append("toDate", filters.toDate)
+  if (filters.toDate) url.searchParams.append("toDate", filters.toDate)
   if (filters.query) {
     url.searchParams.append("query", filters.query)
   }
