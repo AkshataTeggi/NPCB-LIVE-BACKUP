@@ -153,13 +153,13 @@ export default function PCBSpecifications() {
         prevSpecs.map((spec) =>
           spec.id === editingId
             ? {
-                ...spec,
-                name: editingSpecification.name,
-                type: editingSpecification.type,
-                isRequired: editingSpecification.isRequired,
-                isActive: editingSpecification.isActive,
-                suggestions: editingSpecification.suggestions,
-              }
+              ...spec,
+              name: editingSpecification.name,
+              type: editingSpecification.type,
+              isRequired: editingSpecification.isRequired,
+              isActive: editingSpecification.isActive,
+              suggestions: editingSpecification.suggestions,
+            }
             : spec,
         ),
       )
@@ -464,16 +464,19 @@ export default function PCBSpecifications() {
                       <Label className="text-right pt-2">Suggestions</Label>
                       <div className="col-span-3">
                         <div
-                          className={`border rounded-md p-2 ${
-                            editingSpecification.suggestions.length > 2 ? "max-h-40 overflow-y-auto" : "max-h-none"
-                          }`}
+                        style={{ maxHeight: "40px", overflowY: "auto" }}
+
+                          className={`border rounded-md p-2 ${editingSpecification.suggestions.length > 2
+                              ? " scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
+                              : "max-h-none"
+                            }`}
                         >
                           {editingSpecification.suggestions.map((suggestion, index) => (
                             <div
                               key={index}
-                              className="flex items-center justify-between py-1 border-b last:border-b-0"
+                              className="flex items-center justify-between py-1 border-b last:border-b-0 text-sm"
                             >
-                              <span className="text-sm">{suggestion}</span>
+                              <span className="truncate w-[85%]">{suggestion}</span> {/* Prevents long text from increasing height */}
                               <button
                                 onClick={() => {
                                   setEditingSpecification((prev) => ({
@@ -488,6 +491,7 @@ export default function PCBSpecifications() {
                             </div>
                           ))}
                         </div>
+
                       </div>
                     </div>
                   )}
@@ -524,7 +528,7 @@ export default function PCBSpecifications() {
                 <TableCell>{spec.isActive ? "Yes" : "No"}</TableCell>
                 <TableCell>
                   {spec.type === "SELECT" && (
-                    <div className={`${spec.suggestions.length > 2 ? "max-h-24 overflow-y-auto pr-2" : "max-h-none"}`}>
+                    <div className={`${spec.suggestions.length > 2 ? "max-h-10 overflow-y-auto pr-2" : "max-h-none"}`}>
                       <ul className="list-disc pl-5">
                         {spec.suggestions.map((suggestion, index) => (
                           <li key={index} className="text-sm text-gray-600">

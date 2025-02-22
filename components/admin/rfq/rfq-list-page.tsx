@@ -11,6 +11,8 @@ import { Pagination } from "@/components/ui/pagination"
 import { RFQTable } from "./rfq-table"
 import { RFQToolbar } from "./rfq-toolbar"
 import { RFQ, SearchParams } from "./rfq.type"
+import { AlertDialogHeader, AlertDialogFooter } from "@/components/ui/alert-dialog"
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@radix-ui/react-alert-dialog"
 
 
 
@@ -142,6 +144,14 @@ export function RFQListPage() {
     loadRfqs(currentPage)
   }
 
+  function setRfqToTrash(arg0: null): void {
+    throw new Error("Function not implemented.")
+  }
+
+  function setRfqToArchive(arg0: null): void {
+    throw new Error("Function not implemented.")
+  }
+
   return (
     <div className="space-y-4">
       <RFQToolbar
@@ -188,7 +198,7 @@ export function RFQListPage() {
         </CardContent>
       </Card>
 
-      {/*  <AlertDialog open={!!rfqToTrash}>
+       {/* <AlertDialog open={!!rfqToTrash}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Move to Trash?</AlertDialogTitle>

@@ -43,14 +43,7 @@ export function RFQToolbar({
                 placeholder="Search by RFQ ID, Name, or Email"
               />
               <DatePickerWithRange toDate={search.toDate} fromDate={search.fromDate} onDateChange={handleDateChange} />
-              {/* <Input
-              type="date"
-            
-              // value={search?.date}
-              onChange={(e) => onSearchChange("toDate", e.target.value)}
-              className="w-full sm:w-auto"
-              placeholder="Filter by Date"
-            /> */}
+             
 
               <ServicesDropdown
                 selected={search?.service}
