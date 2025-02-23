@@ -1,4 +1,4 @@
-
+//rfq-toolbar.tsx
 
 "use client"
 
@@ -23,11 +23,29 @@ export function RFQToolbar({
   onReset,
 }: FilterToolbarParams) {
 
-  const handleDateChange = (selected: { from: Date, to: Date }) => {
-    console.log('handleDateChange', selected)
-    onSearchChange("fromDate", selected.from)
-    onSearchChange("toDate", selected.to)
-  }
+  // const handleDateChange = (selected: { from: Date, to: Date }) => {
+  //   console.log('handleDateChange', selected)
+  //   onSearchChange("fromDate", selected.from)
+  //   onSearchChange("toDate", selected.to)
+  // }
+
+
+
+  const handleDateChange = (selected: { from: Date; to: Date }) => {
+    if (!selected?.from || !selected?.to) return;
+  
+    const fromDate = new Date(selected.from);
+    fromDate.setUTCHours(0, 0, 0, 0); // Convert to UTC start of day
+  
+    const toDate = new Date(selected.to);
+    toDate.setUTCHours(23, 59, 59, 999); // Convert to UTC end of day
+  
+    console.log("handleDateChange", { fromDate, toDate });
+  
+    onSearchChange("fromDate", fromDate.toISOString());
+    onSearchChange("toDate", toDate.toISOString());
+  };
+  
   return (
     <Card className="bg-background">
       <CardHeader className="border-b py-2">

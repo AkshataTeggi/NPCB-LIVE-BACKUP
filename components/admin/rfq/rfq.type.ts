@@ -1,3 +1,5 @@
+//rfq/rfq.type.ts
+
 export interface RFQ {
     id: string
     name: string

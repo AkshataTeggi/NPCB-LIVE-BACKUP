@@ -201,7 +201,7 @@
 
 
 
-
+//rfq-table.tsx
 
 
 "use client"
@@ -293,9 +293,15 @@ export function RFQTable({ rfqs, onViewRFQ, onMoveToTrash, onArchiveRFQ }: RFQTa
     return truncateText(services.map((service) => service.name).join(", "), 30)
   }
 
-  if (!rfqs || rfqs.length === 0) {
+  // if (!rfqs || rfqs.length === 0) {
+  //   return <div className="text-center py-4">No RFQs available.</div>
+  // }
+
+
+  if (!rfqs || !Array.isArray(rfqs) || rfqs.length === 0) {
     return <div className="text-center py-4">No RFQs available.</div>
   }
+  
 
   return (
     <Table>

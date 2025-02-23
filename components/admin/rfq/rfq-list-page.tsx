@@ -1,5 +1,6 @@
-"use client"
+//rfq-list-page.tsx
 
+"use client"
 import { useState, useCallback, useEffect } from "react"
 import { AlertCircle, Loader2 } from "lucide-react"
 import { toast } from "@/components/ui/toast"
@@ -11,61 +12,78 @@ import { Pagination } from "@/components/ui/pagination"
 import { RFQTable } from "./rfq-table"
 import { RFQToolbar } from "./rfq-toolbar"
 import { RFQ, SearchParams } from "./rfq.type"
-import { AlertDialogHeader, AlertDialogFooter } from "@/components/ui/alert-dialog"
-import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@radix-ui/react-alert-dialog"
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogCancel,
+  AlertDialogAction,
+  AlertDialogHeader,
+  AlertDialogFooter
+} from "@/components/ui/alert-dialog"
+
 
 
 
 
 export function RFQListPage() {
 
+
   const initFilter = {
-    toDate: new Date(2022, 0, 20),
-    fromDate: new Date(2022, 0, 20),
+    toDate: new Date(),
+    fromDate: new Date(new Date().setMonth(new Date().getMonth() - 1)), // One month back
     query: "",
     service: undefined,
   }
+
   const [rfqs, setRfqs] = useState<RFQ[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const [limit, setLimit] = useState(10)
+  const [rfqToTrash, setRfqToTrash] = useState<string | null>(null);
+  const [rfqToArchive, setRfqToArchive] = useState<string | null>(null);
+
 
   const [filters, setFilters] = useState<SearchParams>(initFilter)
   const router = useRouter()
+
+
+
+
 
   const loadRfqs = useCallback(
     async (page: number = currentPage) => {
       setLoading(true)
       setError(null)
       try {
-        const limitToUse = limit
-        console.log("Fetching RFQs with filters:", { filters, page, limit: limitToUse, showArchived: false })
-        const data = await fetchAllRfqs(page, limitToUse, filters, false)
-        console.log("Data returned from API:", data)
+        const data = await fetchAllRfqs(page, limit, filters, false)
         if (Array.isArray(data?.data?.data)) {
-          setRfqs(data.data.data)
-          console.log("data.data.total / limitToUse",data.data.total,data.data.total / limitToUse)
-          setTotalPages(Math.ceil(data.data.total / limitToUse))
+          // Filter out archived RFQs if needed
+          const filteredRfqs = data.data.data.filter((rfq: { archived: any }) => !rfq.archived)
+
+          setRfqs(filteredRfqs) // Fix: Only show unarchived RFQs
+          setTotalPages(Math.ceil(data.data.total / limit))
           setCurrentPage(page)
         } else {
           throw new Error("Unexpected response format")
         }
       } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred"
-        setError(errorMessage)
-        toast.error(`Error fetching RFQs: ${errorMessage}`)
+        setError(error instanceof Error ? error.message : "An unexpected error occurred")
+        toast.error(`Error fetching RFQs: ${error}`)
       } finally {
         setLoading(false)
       }
     },
-    [filters, limit],
+    [filters, limit, currentPage]
   )
+
 
   useEffect(() => {
     loadRfqs(currentPage)
-  }, [limit])
+  }, [filters, limit])
 
 
   const handleViewRFQ = (id: string) => {
@@ -144,13 +162,6 @@ export function RFQListPage() {
     loadRfqs(currentPage)
   }
 
-  function setRfqToTrash(arg0: null): void {
-    throw new Error("Function not implemented.")
-  }
-
-  function setRfqToArchive(arg0: null): void {
-    throw new Error("Function not implemented.")
-  }
 
   return (
     <div className="space-y-4">
@@ -187,8 +198,9 @@ export function RFQListPage() {
               <RFQTable
                 rfqs={rfqs}
                 onViewRFQ={handleViewRFQ}
-                onMoveToTrash={handleMoveToTrash}
-                onArchiveRFQ={handleArchiveRFQ}
+
+                onMoveToTrash={(id) => setRfqToTrash(id)}
+                onArchiveRFQ={(id) => setRfqToArchive(id)}
               />
               <div className="p-4">
                 <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(page) => loadRfqs(page)} />
@@ -198,7 +210,7 @@ export function RFQListPage() {
         </CardContent>
       </Card>
 
-       {/* <AlertDialog open={!!rfqToTrash}>
+      <AlertDialog open={!!rfqToTrash}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Move to Trash?</AlertDialogTitle>
@@ -244,30 +256,65 @@ export function RFQListPage() {
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
-      </AlertDialog> */}
+      </AlertDialog>
     </div>
   )
 }
+
 
 async function fetchAllRfqs(page: number, limit: number, filters: SearchParams, showArchived: boolean) {
   const url = new URL("https://server.networkpcb.com/rfq/search")
   url.searchParams.append("page", page.toString())
   url.searchParams.append("limit", limit.toString())
 
-  console.log("fitlers passed", filters)
-  if (filters.fromDate) url.searchParams.append("fromDate", filters.fromDate)
-  if (filters.toDate) url.searchParams.append("toDate", filters.toDate)
-  if (filters.query) {
-    url.searchParams.append("query", filters.query)
+url.searchParams.append("showArchived", "false"); 
+
+  console.log("Filters before sending to API:", JSON.stringify(filters, null, 2)); // Debugging
+
+  if (filters?.fromDate) {
+    const fromDate = new Date(filters.fromDate);
+    fromDate.setUTCHours(0, 0, 0, 0);
+    url.searchParams.append("fromDate", fromDate.toISOString());
   }
-  if (filters.service) url.searchParams.append("service", filters.service)
-  console.log("Fetching RFQs with URL:", url.toString())
-  const response = await fetch(url.toString())
+
+  if (filters?.toDate) {
+    const toDate = new Date(filters.toDate);
+    toDate.setUTCHours(23, 59, 59, 999);
+    url.searchParams.append("toDate", toDate.toISOString());
+  }
+
+  if (filters?.query) {
+    url.searchParams.append("query", filters.query);
+  }
+
+  if (filters?.service) {
+    url.searchParams.append("service", filters.service);
+  }
+
+  console.log("Final API URL:", url.toString()); // Debugging
+  const response = await fetch(url.toString());
+
   if (!response.ok) {
     throw new Error(`Failed to fetch RFQs: ${response.statusText}`)
   }
-  const data = await response.json()
-  console.log("API Response:", data)
-  return data
+
+  const data = await response.json();
+  console.log("API Response:", data);
+  return data;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

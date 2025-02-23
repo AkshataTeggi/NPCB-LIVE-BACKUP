@@ -38,16 +38,49 @@ export default function ArchivedRFQs() {
 
   const itemsPerPage = 10
 
+  // const loadArchivedRfqs = useCallback(async () => {
+  //   setLoading(true)
+  //   setError(null)
+  //   try {
+  //     console.log("Fetching Archived RFQs with filters:", { dateFilter, searchQuery, currentPage })
+  //     const data = await fetchArchivedRfqs(currentPage, itemsPerPage, dateFilter, searchQuery)
+  //     console.log("Data returned from API:", data)
+  //     if (Array.isArray(data?.data)) {
+  //       setArchivedRfqs(data.data)
+  //       setTotalPages(Math.ceil(data.total / itemsPerPage))
+  //     } else {
+  //       throw new Error("Unexpected response format")
+  //     }
+  //   } catch (error) {
+  //     const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred"
+  //     setError(errorMessage)
+  //     toast.error(`Error fetching Archived RFQs: ${errorMessage}`)
+  //   } finally {
+  //     setLoading(false)
+  //   }
+  // }, [currentPage, dateFilter, searchQuery])
+
+
+
+
+
+
+
+
+
   const loadArchivedRfqs = useCallback(async () => {
     setLoading(true)
     setError(null)
     try {
       console.log("Fetching Archived RFQs with filters:", { dateFilter, searchQuery, currentPage })
-      const data = await fetchArchivedRfqs(currentPage, itemsPerPage, dateFilter, searchQuery)
-      console.log("Data returned from API:", data)
-      if (Array.isArray(data?.data)) {
-        setArchivedRfqs(data.data)
-        setTotalPages(Math.ceil(data.total / itemsPerPage))
+      
+      const response = await fetchArchivedRfqs(currentPage, itemsPerPage, dateFilter, searchQuery)
+  
+      console.log("Data returned from API:", response)
+  
+      if (response?.data?.data && Array.isArray(response.data.data)) {
+        setArchivedRfqs(response.data.data)
+        setTotalPages(Math.ceil(response.data.total / itemsPerPage))
       } else {
         throw new Error("Unexpected response format")
       }
@@ -59,6 +92,7 @@ export default function ArchivedRFQs() {
       setLoading(false)
     }
   }, [currentPage, dateFilter, searchQuery])
+  
 
   useEffect(() => {
     loadArchivedRfqs()
@@ -133,7 +167,7 @@ export default function ArchivedRFQs() {
       <CardHeader className="flex flex-col sm:flex-row items-center justify-between space-y-2 sm:space-y-0">
         <CardTitle className="mr-4">Archived RFQ List</CardTitle>
         <div className="flex flex-wrap items-center space-x-2 space-y-2 sm:space-y-0 w-full sm:w-auto">
-          <Input
+          {/* <Input
             type="text"
             value={searchQuery}
             onChange={(e) => handleFilterChange("search", e.target.value)}
@@ -154,7 +188,7 @@ export default function ArchivedRFQs() {
           >
             <FilterX className="h-4 w-4" />
             <span className="sr-only">Clear Filters</span>
-          </Button>
+          </Button> */}
         </div>
       </CardHeader>
       <CardContent>
@@ -217,21 +251,48 @@ export default function ArchivedRFQs() {
   )
 }
 
+// async function fetchArchivedRfqs(page: number, limit: number, dateFilter: string, searchQuery: string) {
+//   const url = new URL("https://server.networkpcb.com/rfq/archived")
+//   url.searchParams.append("page", page.toString())
+//   url.searchParams.append("limit", limit.toString())
+//   if (dateFilter) url.searchParams.append("date", dateFilter)
+//   if (searchQuery) url.searchParams.append("search", searchQuery)
+
+//   console.log("Fetching Archived RFQs with URL:", url.toString())
+
+//   const response = await fetch(url.toString())
+//   if (!response.ok) {
+//     throw new Error(`Failed to fetch Archived RFQs: ${response.statusText}`)
+//   }
+//   const data = await response.json()
+//   console.log("API Response:", data)
+//   return data
+// }
+
 async function fetchArchivedRfqs(page: number, limit: number, dateFilter: string, searchQuery: string) {
   const url = new URL("https://server.networkpcb.com/rfq/archived")
   url.searchParams.append("page", page.toString())
   url.searchParams.append("limit", limit.toString())
-  if (dateFilter) url.searchParams.append("date", dateFilter)
-  if (searchQuery) url.searchParams.append("search", searchQuery)
+
+  if (dateFilter) {
+    const formattedDate = new Date(dateFilter).toISOString().split("T")[0] // Ensure correct format
+    url.searchParams.append("fromDate", formattedDate) // Check with backend if `fromDate` is correct
+  }
+
+  if (searchQuery) {
+    url.searchParams.append("query", searchQuery) // Adjust based on API expectations
+  }
 
   console.log("Fetching Archived RFQs with URL:", url.toString())
 
   const response = await fetch(url.toString())
+
   if (!response.ok) {
-    throw new Error(`Failed to fetch Archived RFQs: ${response.statusText}`)
+    const errorData = await response.json().catch(() => ({}))
+    throw new Error(errorData.message || `Failed to fetch Archived RFQs: ${response.statusText}`)
   }
+
   const data = await response.json()
-  console.log("API Response:", data)
+  console.log("API Response:", JSON.stringify(data, null, 2))
   return data
 }
-
