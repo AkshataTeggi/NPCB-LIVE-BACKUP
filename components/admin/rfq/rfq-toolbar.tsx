@@ -1,18 +1,22 @@
-//rfq-toolbar.tsx
 
-"use client"
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card, CardHeader, CardTitle } from "@/components/ui/card"
-import { FilterX, Search } from "lucide-react"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+"use client";
 
-import RowPerPage from "@/components/common/RowPerPage"
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardHeader } from "@/components/ui/card";
+import { FilterX, Search } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
-import { FilterToolbarParams } from "./rfq.type"
-import ServicesDropdown from "../services/ServicesDropdown"
-import { DatePickerWithRange } from "@/components/common/date-picker"
+import RowPerPage from "@/components/common/RowPerPage";
+import { FilterToolbarParams } from "./rfq.type";
+import ServicesDropdown from "../services/ServicesDropdown";
+import { DatePickerWithRange } from "@/components/common/date-picker";
 
 export function RFQToolbar({
   search,
@@ -22,36 +26,31 @@ export function RFQToolbar({
   onFilterSubmit,
   onReset,
 }: FilterToolbarParams) {
-
-  // const handleDateChange = (selected: { from: Date, to: Date }) => {
-  //   console.log('handleDateChange', selected)
-  //   onSearchChange("fromDate", selected.from)
-  //   onSearchChange("toDate", selected.to)
-  // }
-
-
-
   const handleDateChange = (selected: { from: Date; to: Date }) => {
     if (!selected?.from || !selected?.to) return;
-  
-    const fromDate = new Date(selected.from);
-    fromDate.setUTCHours(0, 0, 0, 0); // Convert to UTC start of day
-  
-    const toDate = new Date(selected.to);
-    toDate.setUTCHours(23, 59, 59, 999); // Convert to UTC end of day
-  
-    console.log("handleDateChange", { fromDate, toDate });
-  
-    onSearchChange("fromDate", fromDate.toISOString());
-    onSearchChange("toDate", toDate.toISOString());
+
+    const formatDate = (date: Date, isEndOfDay = false) => {
+      const adjustedDate = new Date(date);
+      if (isEndOfDay) {
+        adjustedDate.setUTCHours(23, 59, 59, 999);
+      } else {
+        adjustedDate.setUTCHours(0, 0, 0, 0);
+      }
+      return adjustedDate.toISOString();
+    };
+
+    const fromDate = formatDate(selected.from);
+    const toDate = formatDate(selected.to, true);
+
+    onSearchChange("fromDate", fromDate);
+    onSearchChange("toDate", toDate);
   };
-  
+
   return (
     <Card className="bg-background">
       <CardHeader className="border-b py-2">
         <div className="flex-1">
           <div className="flex flex-col sm:flex-row items-center justify-between space-y-2 sm:space-y-0 py-2">
-
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <Input
                 type="text"
@@ -60,24 +59,25 @@ export function RFQToolbar({
                 className="w-full sm:w-auto"
                 placeholder="Search by RFQ ID, Name, or Email"
               />
-              <DatePickerWithRange toDate={search.toDate} fromDate={search.fromDate} onDateChange={handleDateChange} />
-             
+
+              <DatePickerWithRange
+                toDate={search.toDate}
+                fromDate={search.fromDate}
+                onDateChange={handleDateChange}
+              />
 
               <ServicesDropdown
                 selected={search?.service}
-                onSelect={(e: any) => {
-                  console.log("select", e)
-                  onSearchChange("service", e)
-                }}
-              />
+                onSelect={(e: any) => onSearchChange("service", e)}
+              /> 
 
 
+              
 
 
-
-              {/* Search Button (Moved and Styled) */}
+              {/* Search Button */}
               <Button
-                onClick={onFilterSubmit}
+                onClick={onFilterSubmit} // Apply filters only when clicked
                 className="bg-primary hover:bg-primary-dark px-4 py-2 rounded-md flex items-center gap-2 transition"
                 type="button"
               >
@@ -85,6 +85,7 @@ export function RFQToolbar({
                 <span className="text-primary-foreground font-medium">Search</span>
               </Button>
 
+              {/* Reset Filters */}
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -103,12 +104,17 @@ export function RFQToolbar({
                 </Tooltip>
               </TooltipProvider>
             </div>
+
             <div className="flex flex-row items-center ">
-              <div className="px-2">  View </div>
-              <RowPerPage limit={noOfRows} onSelect={(e: any) => onNoOfRowsChange(e)} /></div>
+              <div className="px-2"> View </div>
+              <RowPerPage
+                limit={noOfRows}
+                onSelect={(e: any) => onNoOfRowsChange(e)}
+              />
+            </div>
           </div>
         </div>
       </CardHeader>
     </Card>
-  )
+  );
 }

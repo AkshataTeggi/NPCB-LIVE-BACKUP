@@ -83,7 +83,7 @@ export function RFQListPage() {
 
   useEffect(() => {
     loadRfqs(currentPage)
-  }, [filters, limit])
+  }, [limit])
 
 
   const handleViewRFQ = (id: string) => {
@@ -114,30 +114,34 @@ export function RFQListPage() {
     }
   }
 
+
+
+
   const handleArchiveRFQ = async (id: string) => {
     try {
-      console.log(`Attempting to archive RFQ with id: ${id}`)
+      console.log(`Attempting to archive RFQ with id: ${id}`);
       const response = await fetch(`https://server.networkpcb.com/rfq/${id}/archive`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
-      })
-
+      });
+  
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.message || "Failed to archive RFQ")
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || "Failed to archive RFQ");
       }
-
-      toast.success("RFQ archived successfully")
-
-
-      loadRfqs(currentPage)
+  
+      toast.success("RFQ archived successfully");
+  
+      // ✅ Reload RFQ list to reflect the change
+      setRfqs((prevRfqs) => prevRfqs.filter((rfq) => rfq.id !== id));
     } catch (error) {
-      console.error("Error archiving RFQ:", error)
-      toast.error(`Failed to archive RFQ: ${(error as Error).message || "Unknown error"}`)
+      console.log("Error archiving RFQ:", error);
+      toast.error(`Failed to archive RFQ: ${(error as Error).message || "Unknown error"}`);
     }
-  }
+  };
+  
 
   function onSearchChange(key: string, value: any) {
 
@@ -161,6 +165,8 @@ export function RFQListPage() {
     setFilters(initFilter)
     loadRfqs(currentPage)
   }
+
+
 
 
   return (
@@ -261,26 +267,33 @@ export function RFQListPage() {
   )
 }
 
-
 async function fetchAllRfqs(page: number, limit: number, filters: SearchParams, showArchived: boolean) {
-  const url = new URL("https://server.networkpcb.com/rfq/search")
-  url.searchParams.append("page", page.toString())
-  url.searchParams.append("limit", limit.toString())
-
-url.searchParams.append("showArchived", "false"); 
+  const url = new URL("https://server.networkpcb.com/rfq/search");
+  url.searchParams.append("page", page.toString());
+  url.searchParams.append("limit", limit.toString());
+  url.searchParams.append("showArchived", "false");
 
   console.log("Filters before sending to API:", JSON.stringify(filters, null, 2)); // Debugging
 
+  // ✅ Ensure proper UTC date-time format
+  const formatDate = (date: Date, isEndOfDay = false) => {
+    const adjustedDate = new Date(date);
+    if (isEndOfDay) {
+      adjustedDate.setUTCHours(23, 59, 59, 999); // End of the day in UTC
+    } else {
+      adjustedDate.setUTCHours(0, 0, 0, 0); // Start of the day in UTC
+    }
+    return adjustedDate.toISOString(); // Converts to YYYY-MM-DDTHH:mm:ss.sssZ format
+  };
+
   if (filters?.fromDate) {
-    const fromDate = new Date(filters.fromDate);
-    fromDate.setUTCHours(0, 0, 0, 0);
-    url.searchParams.append("fromDate", fromDate.toISOString());
+    const fromDate = formatDate(new Date(filters.fromDate));
+    url.searchParams.append("fromDate", fromDate);
   }
 
   if (filters?.toDate) {
-    const toDate = new Date(filters.toDate);
-    toDate.setUTCHours(23, 59, 59, 999);
-    url.searchParams.append("toDate", toDate.toISOString());
+    const toDate = formatDate(new Date(filters.toDate), true);
+    url.searchParams.append("toDate", toDate);
   }
 
   if (filters?.query) {
@@ -295,26 +308,21 @@ url.searchParams.append("showArchived", "false");
   const response = await fetch(url.toString());
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch RFQs: ${response.statusText}`)
+    throw new Error(`Failed to fetch RFQs: ${response.statusText}`);
   }
 
   const data = await response.json();
   console.log("API Response:", data);
+
+  // ✅ Handle empty response gracefully
+  if (!data?.data?.data?.length) {
+    return {
+      data: {
+        data: [],
+        total: 0,
+      },
+    };
+  }
+
   return data;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
