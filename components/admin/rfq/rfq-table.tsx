@@ -26,6 +26,7 @@ interface RFQ {
   specification?: string
   description?: string
   rfqSpecifications?: { id: string; specification: { name: string }; value: string }[]
+  rfqId?:any
 }
 
 // Update the RFQTableProps interface
@@ -64,7 +65,7 @@ export function RFQTable({ rfqs, onViewRFQ, onMoveToTrash, onArchiveRFQ }: RFQTa
         {files.map((file, index) => (
           <React.Fragment key={file.id}>
             <a
-              href={`https://server.networkpcb.com/upload/download/${file.id}/${file.filename}`}
+              href={`https://server.networkpcb.com/upload/download/${file.id}`}
               className="text-blue-600 hover:text-blue-800 hover:underline text-sm"
               onClick={(e) => e.stopPropagation()}
               target="_blank"
@@ -78,6 +79,7 @@ export function RFQTable({ rfqs, onViewRFQ, onMoveToTrash, onArchiveRFQ }: RFQTa
       </div>
     )
   }
+
 
   const renderServices = (services: RFQ["services"]) => {
     if (!services || services.length === 0) return "N/A"
@@ -120,7 +122,8 @@ export function RFQTable({ rfqs, onViewRFQ, onMoveToTrash, onArchiveRFQ }: RFQTa
             <TableCell>{truncateText(renderSpecifications(rfq.rfqSpecifications), 50)}</TableCell>
             <TableCell>{truncateText(rfq.description, 50)}</TableCell>
             <TableCell>{new Date(rfq.createdAt).toLocaleString()}</TableCell>
-            <TableCell>{renderFiles(rfq.files)}</TableCell>
+            <TableCell>{rfq.files ? renderFiles(rfq.files) : "No Files"}</TableCell>
+
             {/* Update the button in the Actions column */}
             <TableCell>
               <TooltipProvider>
@@ -185,4 +188,7 @@ export function RFQTable({ rfqs, onViewRFQ, onMoveToTrash, onArchiveRFQ }: RFQTa
     </Table>
   )
 }
+
+
+
 

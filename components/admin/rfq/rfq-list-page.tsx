@@ -1,5 +1,6 @@
 //rfq-list-page.tsx
 
+
 "use client"
 import { useState, useCallback, useEffect } from "react"
 import { AlertCircle, Loader2 } from "lucide-react"
@@ -24,12 +25,9 @@ import {
 } from "@/components/ui/alert-dialog"
 
 
-
-
-
 export function RFQListPage() {
 
-
+  
   const initFilter = {
     toDate: new Date(),
     fromDate: new Date(new Date().setMonth(new Date().getMonth() - 1)), // One month back
@@ -43,15 +41,10 @@ export function RFQListPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const [limit, setLimit] = useState(10)
-  const [rfqToTrash, setRfqToTrash] = useState<string | null>(null);
-  const [rfqToArchive, setRfqToArchive] = useState<string | null>(null);
-
-
+  const [rfqToTrash, setRfqToTrash] = useState<string | null>(null)
+  const [rfqToArchive, setRfqToArchive] = useState<string | null>(null)
   const [filters, setFilters] = useState<SearchParams>(initFilter)
   const router = useRouter()
-
-
-
 
 
   const loadRfqs = useCallback(
@@ -61,10 +54,8 @@ export function RFQListPage() {
       try {
         const data = await fetchAllRfqs(page, limit, filters, false)
         if (Array.isArray(data?.data?.data)) {
-          // Filter out archived RFQs if needed
           const filteredRfqs = data.data.data.filter((rfq: { archived: any }) => !rfq.archived)
-
-          setRfqs(filteredRfqs) // Fix: Only show unarchived RFQs
+          setRfqs(filteredRfqs)
           setTotalPages(Math.ceil(data.data.total / limit))
           setCurrentPage(page)
         } else {
@@ -80,11 +71,9 @@ export function RFQListPage() {
     [filters, limit, currentPage]
   )
 
-
   useEffect(() => {
     loadRfqs(currentPage)
   }, [limit])
-
 
   const handleViewRFQ = (id: string) => {
     router.push(`/admin/rfq/${id}`)
@@ -92,12 +81,9 @@ export function RFQListPage() {
 
   const handleMoveToTrash = async (id: string) => {
     try {
-      console.log(`Attempting to move RFQ with id: ${id} to trash`)
       const response = await fetch(`https://server.networkpcb.com/rfq/${id}/trash`, {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
       })
 
       if (!response.ok) {
@@ -108,66 +94,41 @@ export function RFQListPage() {
       toast.success("RFQ moved to trash successfully")
       loadRfqs(currentPage)
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred"
-      console.error("Error moving RFQ to trash:", errorMessage)
-      toast.error(`Failed to move RFQ to trash: ${errorMessage}`)
+      toast.error(`Failed to move RFQ to trash: ${error instanceof Error ? error.message : "Unknown error"}`)
     }
   }
-
-
-
 
   const handleArchiveRFQ = async (id: string) => {
     try {
-      console.log(`Attempting to archive RFQ with id: ${id}`);
       const response = await fetch(`https://server.networkpcb.com/rfq/${id}/archive`, {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-  
+        headers: { "Content-Type": "application/json" },
+      })
+
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || "Failed to archive RFQ");
+        const errorData = await response.json().catch(() => ({}))
+        throw new Error(errorData.message || "Failed to archive RFQ")
       }
-  
-      toast.success("RFQ archived successfully");
-  
-      // ✅ Reload RFQ list to reflect the change
-      setRfqs((prevRfqs) => prevRfqs.filter((rfq) => rfq.id !== id));
+
+      toast.success("RFQ archived successfully")
+      setRfqs((prevRfqs) => prevRfqs.filter((rfq) => rfq.id !== id))
     } catch (error) {
-      console.log("Error archiving RFQ:", error);
-      toast.error(`Failed to archive RFQ: ${(error as Error).message || "Unknown error"}`);
+      toast.error(`Failed to archive RFQ: ${error instanceof Error ? error.message : "Unknown error"}`)
     }
-  };
-  
+  }
 
   function onSearchChange(key: string, value: any) {
-
-
-    setFilters((prevFilters) => {
-      console.log("Previous Filters:", prevFilters);
-      const updatedFilters = { ...prevFilters, [key]: value };
-      console.log("New Filters:", updatedFilters);
-      return updatedFilters;
-    });
+    setFilters((prevFilters) => ({ ...prevFilters, [key]: value }))
   }
-
 
   function onFilterSubmit() {
-
-    loadRfqs(currentPage)
-
+    loadRfqs(1)
   }
 
-  function onFilerReset() {
-    setFilters(initFilter)
-    loadRfqs(currentPage)
+  function onFilterReset() {
+    setFilters({ ...initFilter, service: undefined })
+    setTimeout(() => loadRfqs(1), 0)
   }
-
-
-
 
   return (
     <div className="space-y-4">
@@ -177,8 +138,7 @@ export function RFQListPage() {
         search={filters}
         onSearchChange={onSearchChange}
         onFilterSubmit={onFilterSubmit}
-        onReset={onFilerReset}
-
+        onReset={onFilterReset}
       />
 
       <Card>
@@ -204,12 +164,11 @@ export function RFQListPage() {
               <RFQTable
                 rfqs={rfqs}
                 onViewRFQ={handleViewRFQ}
-
-                onMoveToTrash={(id) => setRfqToTrash(id)}
-                onArchiveRFQ={(id) => setRfqToArchive(id)}
+                onMoveToTrash={setRfqToTrash}
+                onArchiveRFQ={setRfqToArchive}
               />
               <div className="p-4">
-                <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(page) => loadRfqs(page)} />
+                <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={loadRfqs} />
               </div>
             </>
           )}
@@ -220,22 +179,11 @@ export function RFQListPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Move to Trash?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action will move the RFQ to the trash. You can restore it later if needed.
-            </AlertDialogDescription>
+            <AlertDialogDescription>This action will move the RFQ to the trash.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => setRfqToTrash(null)}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                if (rfqToTrash) {
-                  handleMoveToTrash(rfqToTrash)
-                  setRfqToTrash(null)
-                }
-              }}
-            >
-              Move to Trash
-            </AlertDialogAction>
+            <AlertDialogAction onClick={() => { if (rfqToTrash) handleMoveToTrash(rfqToTrash); setRfqToTrash(null) }}>Move to Trash</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -243,30 +191,18 @@ export function RFQListPage() {
       <AlertDialog open={!!rfqToArchive}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action will archive the RFQ. You can view it later in the archived RFQs section.
-            </AlertDialogDescription>
+            <AlertDialogTitle>Archive RFQ?</AlertDialogTitle>
+            <AlertDialogDescription>This action will archive the RFQ.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => setRfqToArchive(null)}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                if (rfqToArchive) {
-                  handleArchiveRFQ(rfqToArchive)
-                  setRfqToArchive(null)
-                }
-              }}
-            >
-              Archive
-            </AlertDialogAction>
+            <AlertDialogAction onClick={() => { if (rfqToArchive) handleArchiveRFQ(rfqToArchive); setRfqToArchive(null) }}>Archive</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>
   )
 }
-
 async function fetchAllRfqs(page: number, limit: number, filters: SearchParams, showArchived: boolean) {
   const url = new URL("https://server.networkpcb.com/rfq/search");
   url.searchParams.append("page", page.toString());
