@@ -16,3 +16,4 @@ added admin download link
 added messages list
 addded messageslist iwth popup
 added this changes tin admin page
+Chagnes added
