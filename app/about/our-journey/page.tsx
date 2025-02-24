@@ -60,7 +60,7 @@ export default function AboutPage() {
               transition={{ duration: 0.5 }}
             >
               <div className="container mx-auto text-center py-2">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-20 sm:mt-20">About us</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-20 sm:mt-20">Our Journey</h1>
                 <p className="text-sm sm:text-base md:text-lg max-w-md mx-auto">
                   Explore our cutting-edge PCB products for various applications in electronics manufacturing
                 </p>
@@ -108,6 +108,8 @@ export default function AboutPage() {
 
         <div className="container mx-auto py-6 sm:py-8 px-4 md:px-6">
           {/* About Content */}
+         
+
           <motion.section
             ref={ref}
             animate={controls}
@@ -116,16 +118,25 @@ export default function AboutPage() {
           >
             <div>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 text-primary">
-                Our Journey to Excellence
+                Our Journey
               </h2>
-              <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                Since our inception in 1994, Network PCB has been at the forefront of PCB manufacturing innovation. From
-                our roots in San Jose to our global presence today, we&apos;ve consistently pushed the boundaries of
-                what&apos;s possible in PCB technology.
+              <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4 text-justify">
+                Started in 1994, Network PCB is a Printed Circuit Board manufacturing and assembly company based in San Jose, California.
+                We specialize in prototyping, assembly, engineering excellence, innovation, and advanced manufacturing technologies
+                to deliver a diverse range of high-quality printed circuit boards.
               </p>
-              <p className="text-sm sm:text-base text-gray-700 mb-4">
-                Our commitment to quality, cutting-edge solutions, and customer satisfaction has made us a trusted
-                partner for businesses worldwide, from startups to Fortune 500 companies.
+              <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4 text-justify">
+                Our expertise extends beyond manufacturing—we offer technical guidance and services on PCB design, components,
+                software, and mechanical engineering, ensuring value-driven solutions with a fast time-to-market approach.
+                With a strong commitment to continuous improvement, we invest in employee training, cutting-edge tools,
+                and best industry practices.
+              </p>
+              <p className="text-sm sm:text-base text-gray-700 mb-4 text-justify">
+                Over the past few decades, we have built strong partnerships with top PCB manufacturers and established a loyal
+                customer base across North America, Europe, Australia, Canada, and Asia. We prioritize customer satisfaction through
+                quality products, on-time delivery, and competitive pricing. Our collaborative approach, rapid prototyping,
+                inventory management, and system-level manufacturing make us a trusted partner for all your PCB and electronic
+                manufacturing needs.
               </p>
               <Link href="/about/certifications">
                 <Button className="bg-primary text-primary-foreground hover:bg-primary/90 text-sm sm:text-base">
@@ -134,10 +145,11 @@ export default function AboutPage() {
                 </Button>
               </Link>
             </div>
-            <div className="hidden md:block relative h-72 rounded-lg overflow-hidden shadow-xl">
+            <div className="hidden md:block relative h-80 rounded-lg overflow-hidden shadow-xl">
               <Image src="/about/banner.jpg" alt="PCB Manufacturing Process" layout="fill" objectFit="cover" />
             </div>
           </motion.section>
+
 
           {/* Stats Grid */}
           <motion.section
