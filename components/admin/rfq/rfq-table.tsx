@@ -247,32 +247,6 @@ export function RFQTable({ rfqs, onViewRFQ, onMoveToTrash, onArchiveRFQ }: RFQTa
     return truncateText(rfqSpecs.map((spec) => `${spec.specification?.name}: ${spec.value}`).join(", "), 50)
   }
 
-  // const renderFiles = (rfq: RFQ) => {
-  //   if (!rfq.files?.length) return "N/A"
-  // const renderFiles = (rfq: RFQ) => {
-  //   if (!rfq.files || rfq.files.length === 0) return "N/A";
-  
-  //   return (
-  //     <div className="flex flex-wrap">
-  //       {rfq.files.map((file, index) => (
-  //         <React.Fragment key={file.id}>
-  //           <a
-  //             href={`https://server.networkpcb.com/upload/download/${rfq.id}/${file.filename}`}
-  //             className="text-blue-600 hover:text-blue-800 hover:underline text-sm"
-  //             onClick={(e) => e.stopPropagation()}
-  //             target="_blank"
-  //             rel="noopener noreferrer"
-  //           >
-  //             {truncateText(file.filename, 20)}
-  //           </a>
-  //           {index < rfq.files.length - 1 && <span className="mx-1">,</span>}
-  //         </React.Fragment>
-  //       ))}
-  //     </div>
-  //   )
-  // }
-
-
 
 
   const renderFiles = (rfq: RFQ) => {
@@ -286,7 +260,6 @@ export function RFQTable({ rfqs, onViewRFQ, onMoveToTrash, onArchiveRFQ }: RFQTa
               href={`https://server.networkpcb.com/upload/download/${rfq.id}/${file.filename}`}
               className="text-blue-600 hover:text-blue-800 hover:underline text-sm"
               onClick={(e) => e.stopPropagation()}
-              target="_blank"
               rel="noopener noreferrer"
             >
               {truncateText(file.filename, 20)}
