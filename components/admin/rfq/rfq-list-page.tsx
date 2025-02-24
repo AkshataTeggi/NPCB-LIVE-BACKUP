@@ -125,10 +125,32 @@ export function RFQListPage() {
     loadRfqs(1)
   }
 
+  // function onFilterReset() {
+  //   setFilters({ ...initFilter, service: undefined })
+  //   setTimeout(() => loadRfqs(1), 0)
+  // }
+
+
+  // function onFilterReset() {
+  //   setFilters(initFilter);  // Reset all filters properly
+  //   setTimeout(() => loadRfqs(1), 0);
+  // }
+  
+
+
   function onFilterReset() {
-    setFilters({ ...initFilter, service: undefined })
-    setTimeout(() => loadRfqs(1), 0)
+    setFilters({
+      query: "",
+      toDate: new Date().toISOString(), // Reset to today's date
+      fromDate: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString(), // Reset to one month ago
+      service: undefined, // Reset service dropdown
+    });
+  
+    setTimeout(() => loadRfqs(1), 0); // Ensures UI refresh
   }
+  
+  
+  
 
   return (
     <div className="space-y-4">
@@ -262,3 +284,14 @@ async function fetchAllRfqs(page: number, limit: number, filters: SearchParams, 
 
   return data;
 }
+
+
+
+
+
+
+
+
+
+
+

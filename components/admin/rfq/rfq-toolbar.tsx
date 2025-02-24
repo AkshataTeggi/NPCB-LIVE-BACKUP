@@ -17,6 +17,7 @@ import RowPerPage from "@/components/common/RowPerPage";
 import { FilterToolbarParams } from "./rfq.type";
 import ServicesDropdown from "../services/ServicesDropdown";
 import { DatePickerWithRange } from "@/components/common/date-picker";
+import { useEffect, useState } from "react";
 
 export function RFQToolbar({
   search,
@@ -26,6 +27,11 @@ export function RFQToolbar({
   onFilterSubmit,
   onReset,
 }: FilterToolbarParams) {
+  const [localFilters, setLocalFilters] = useState({ ...search });
+  useEffect(() => {
+    setLocalFilters({ ...search });
+  }, [search]);
+
   const handleDateChange = (selected: { from: Date; to: Date }) => {
     if (!selected?.from || !selected?.to) return;
 
@@ -72,6 +78,10 @@ export function RFQToolbar({
               />
 
 
+
+
+
+
               {/* Search Button */}
               <Button
                 onClick={onFilterSubmit} // Apply filters only when clicked
@@ -82,7 +92,7 @@ export function RFQToolbar({
                 <span className="text-primary-foreground font-medium">Search</span>
               </Button>
 
-              {/* Reset Filters */}
+              {/* Reset Filters
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -100,14 +110,38 @@ export function RFQToolbar({
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-            </div>
+            </div> */}
 
-            <div className="flex flex-row items-center ">
-              <div className="px-2"> View </div>
-              <RowPerPage
-                limit={noOfRows}
-                onSelect={(e: any) => onNoOfRowsChange(e)}
-              />
+
+              {/* Reset Filters */}
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      onClick={() => {
+                        onReset(); // Ensure the reset logic is correctly triggered
+                      }}
+                      variant="ghost"
+                      size="icon"
+                      className="h-9 w-9 bg-secondary text-white"
+                    >
+                      <FilterX className="h-4 w-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Clear Filters</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+
+
+              <div className="flex flex-row items-center ">
+                <div className="px-2"> View </div>
+                <RowPerPage
+                  limit={noOfRows}
+                  onSelect={(e: any) => onNoOfRowsChange(e)}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -115,7 +149,6 @@ export function RFQToolbar({
     </Card>
   );
 }
-
 
 
 
