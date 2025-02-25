@@ -173,7 +173,7 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-2xl sm:text-3xl mt-16 md:text-4xl font-bold py-2">Our Capabilites</h1>
+              <h1 className="text-2xl sm:text-3xl mt-16 md:text-4xl font-bold py-2">Specifications and Tolerance</h1>
 
               <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
                 Complete Range Of PCB Manufacturing & Assembly Services To Suit Your Requirements
