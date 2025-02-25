@@ -27,7 +27,7 @@
 //   })
 
 //   const handleDateSelect=(selected:DateRange | undefined)=>{
-    
+
 //     setDate(selected)
 //     if(onDateChange){
 //       onDateChange(selected||{})
@@ -112,6 +112,9 @@ export function DatePickerWithRange({
     from: fromDate,  // Fix: Corrected order
     to: toDate,
   });
+  React.useEffect(() => {
+console.log(" date",date)
+  }, [date])
 
   const handleDateSelect = (selected: DateRange | undefined) => {
     if (!selected || !selected.from || !selected.to) return;
@@ -159,9 +162,10 @@ export function DatePickerWithRange({
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
+          
             initialFocus
             mode="range"
-            defaultMonth={date?.from}
+            defaultMonth={date?.to}
             selected={date}
             onSelect={handleDateSelect}
             numberOfMonths={2}

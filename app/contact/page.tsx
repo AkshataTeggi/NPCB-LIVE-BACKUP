@@ -134,7 +134,7 @@ export default function DynamicContactPage() {
               </div>
               <div>
                 <h2 className="text-xl font-semibold mb-2">Business Hours</h2>
-                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
                
               </div>
             </div>

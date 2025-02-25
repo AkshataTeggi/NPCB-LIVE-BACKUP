@@ -27,7 +27,7 @@ import {
 
 export function RFQListPage() {
 
-  
+
   const initFilter = {
     toDate: new Date(),
     fromDate: new Date(new Date().setMonth(new Date().getMonth() - 1)), // One month back
@@ -46,13 +46,15 @@ export function RFQListPage() {
   const [filters, setFilters] = useState<SearchParams>(initFilter)
   const router = useRouter()
 
-
   const loadRfqs = useCallback(
     async (page: number = currentPage) => {
       setLoading(true)
       setError(null)
       try {
-        const data = await fetchAllRfqs(page, limit, filters, false)
+
+        const _filters = filters
+        console.log("_filters", _filters)
+        const data = await fetchAllRfqs(page, limit, _filters, false)
         if (Array.isArray(data?.data?.data)) {
           const filteredRfqs = data.data.data.filter((rfq: { archived: any }) => !rfq.archived)
           setRfqs(filteredRfqs)
@@ -68,13 +70,15 @@ export function RFQListPage() {
         setLoading(false)
       }
     },
-    [filters, limit, currentPage]
+    [filters, limit, currentPage,]
   )
 
   useEffect(() => {
     loadRfqs(currentPage)
   }, [limit])
-
+  useEffect(() => {
+    console.log("fitlers chagned")
+  }, [filters])
   const handleViewRFQ = (id: string) => {
     router.push(`/admin/rfq/${id}`)
   }
@@ -118,6 +122,11 @@ export function RFQListPage() {
   }
 
   function onSearchChange(key: string, value: any) {
+    console.log(key, value)
+    if (key === "fromDate ") {
+      setFilters((prevFilters) => ({ ...prevFilters, fromDate: value }))
+
+    }
     setFilters((prevFilters) => ({ ...prevFilters, [key]: value }))
   }
 
@@ -135,22 +144,19 @@ export function RFQListPage() {
   //   setFilters(initFilter);  // Reset all filters properly
   //   setTimeout(() => loadRfqs(1), 0);
   // }
-  
+  useEffect(() => {
+    loadRfqs(currentPage)
+  }, [filters])
 
 
-  function onFilterReset() {
-    setFilters({
-      query: "",
-      toDate: new Date().toISOString(), // Reset to today's date
-      fromDate: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString(), // Reset to one month ago
-      service: undefined, // Reset service dropdown
-    });
-  
-    setTimeout(() => loadRfqs(1), 0); // Ensures UI refresh
+
+  async function onFilterReset() {
+    setFilters((prevFilters) => ({ ...prevFilters, ...initFilter }))
+
   }
-  
-  
-  
+
+
+
 
   return (
     <div className="space-y-4">
@@ -225,7 +231,7 @@ export function RFQListPage() {
     </div>
   )
 }
-async function fetchAllRfqs(page: number, limit: number, filters: SearchParams, showArchived: boolean) {
+async function fetchAllRfqs(page: number, limit: number, filters: SearchParams, _showArchived: boolean) {
   const url = new URL("https://server.networkpcb.com/rfq/search");
   url.searchParams.append("page", page.toString());
   url.searchParams.append("limit", limit.toString());

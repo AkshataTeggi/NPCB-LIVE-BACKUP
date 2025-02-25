@@ -189,10 +189,10 @@ export default function RFQDetails() {
                   <li key={file.id} className="flex items-center justify-between border-b pb-2">
                     <div>
                       <a
-                        href={`https://server.networkpcb.com/upload/download/${file.id}/${file.filename}`}
-                        target="_blank"
+                        href={`https://server.networkpcb.com/upload/download/${rfq.id}/${file.filename}`}
+                        className="text-blue-600 hover:text-blue-800 hover:underline text-sm"
+                        onClick={(e) => e.stopPropagation()}
                         rel="noopener noreferrer"
-                        className="font-medium text-blue-600 hover:text-blue-800 hover:underline"
                       >
                         {file.filename}
                       </a>

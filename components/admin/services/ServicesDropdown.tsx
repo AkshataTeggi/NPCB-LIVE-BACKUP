@@ -8,11 +8,14 @@ type Props = {
     onSelect: (e: any) => void
 }
 
-export default function ServicesDropdown({ selected, onSelect }: Props) {
+export default function ServicesDropdown({selected   , onSelect }: Props) {
 
     const [services, setServices] = useState<Service[]>([])
     const [isLoading, setIsLoading] = useState(true)
     const [, setError] = useState<string | null>(null)
+useEffect(() => {
+  console.log("serlected",selected)
+}, [selected])
 
     useEffect(() => {
         const fetchServices = async () => {
@@ -47,24 +50,23 @@ export default function ServicesDropdown({ selected, onSelect }: Props) {
                 setIsLoading(false)
             }
         }
-
         fetchServices()
     }, [])
     return (
         <Select
-            value={selected}
+            value={selected?selected:"All"}
             onValueChange={(value) => {
-                console.log("Service selected:", value)
+              
                 onSelect(value)
 
             }}
             disabled={isLoading}
         >
             <SelectTrigger className="w-full sm:w-[200px]">
-                <SelectValue placeholder={isLoading ? "Loading services..." : "Filter by Service"} />
+                <SelectValue placeholder={isLoading ? "Loading services..." : "Filter by Service"}  />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="all">All Services</SelectItem>
+                {!selected&&<SelectItem value={"All"}>All Services</SelectItem>}
                 {services.map((service) => (
                     <SelectItem key={service.id} value={service.id}>
                         {service.name}

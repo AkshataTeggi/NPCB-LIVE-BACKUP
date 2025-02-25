@@ -27,12 +27,13 @@ export function RFQToolbar({
   onFilterSubmit,
   onReset,
 }: FilterToolbarParams) {
-  const [localFilters, setLocalFilters] = useState({ ...search });
   useEffect(() => {
-    setLocalFilters({ ...search });
-  }, [search]);
+    console.log("search", search)
+  }, [search])
+
 
   const handleDateChange = (selected: { from: Date; to: Date }) => {
+
     if (!selected?.from || !selected?.to) return;
 
     const formatDate = (date: Date, isEndOfDay = false) => {
@@ -46,8 +47,7 @@ export function RFQToolbar({
     };
 
     const fromDate = formatDate(selected.from);
-    const toDate = formatDate(selected.to, true);
-
+    const toDate = formatDate(selected.to);
     onSearchChange("fromDate", fromDate);
     onSearchChange("toDate", toDate);
   };
@@ -76,11 +76,6 @@ export function RFQToolbar({
                 selected={search?.service}
                 onSelect={(e: any) => onSearchChange("service", e)}
               />
-
-
-
-
-
 
               {/* Search Button */}
               <Button
