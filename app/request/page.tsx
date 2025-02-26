@@ -1347,9 +1347,10 @@ export default function RFQForm() {
                                               </SelectContent>
                                             </Select>
                                           ) : spec.type === "BOOLEAN" ? (
-                                            <div className="flex items-center space-x-2">
+                                            <div className="h-12">
                                               <Checkbox
                                                 id={spec.id}
+                                                className="h-[12px] w-[12px]"
                                                 checked={spec.value as boolean}
                                                 onCheckedChange={(checked) =>
                                                   handleRFQSpecificationChange(spec.id, checked)
@@ -1545,4 +1546,9 @@ export default function RFQForm() {
     </PublicLayout>
   )
 }
+
+
+
+
+
 

@@ -1,5 +1,4 @@
 
-
 // "use client"
 // import PublicLayout from "@/components/layout/PublicLayout"
 // import { Button } from "@/components/ui/button"
@@ -10,13 +9,14 @@
 // import { ChevronRight, CheckCircle, Home } from "lucide-react"
 // import Image from "next/image"
 // import Link from "next/link"
-// export default function Component() {
+
+// export default function BibProductPage() {
 //   return (
 //     <PublicLayout>
 //       <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
 //         {/* Hero Section with Breadcrumb */}
 //         <section className="relative h-[250px] md:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-//           <Image src="/about/banner.jpg" alt="PCB Manufacturing" width={600}  height={350}  objectFit="cover" quality={100} />
+//           <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
 //           <div className="absolute inset-0 bg-primary opacity-70">
 //             <motion.header
 //               className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
@@ -26,13 +26,12 @@
 //             >
 //               <div className="container mx-auto text-center py-2">
 //                 <h1 className="text-xl md:text-4xl font-bold py-2 mt-20 md:mt-20">BIB (BURN IN BOARD)</h1>
-
 //                 <p className="text-[10px] md:text-xl max-w-md mx-auto">
 //                   Advanced Printed Circuit Board for reliability testing of ASICs
 //                 </p>
 //               </div>
 //               {/* Breadcrumb */}
-//               <nav className="relative z-10 flex mt-2 md:mt-4" aria-label="Breadcrumb ">
+//               <nav className="relative z-10 flex mt-2 md:mt-4" aria-label="Breadcrumb">
 //                 <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
 //                   <li className="inline-flex items-center">
 //                     <Link
@@ -55,9 +54,14 @@
 //                     </div>
 //                   </li>
 //                   <li>
-//                     <div className="flex items-center">
+//                   <div className="flex items-center">
 //                       <ChevronRight className="w-4 h-4 text-white" />
-//                       <span className="ml-1 text-sm font-medium text-white md:ml-2">BIB</span>
+//                       <Link
+//                         href="/products/bib"
+//                         className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+//                       >
+//                         BIB
+//                       </Link>
 //                     </div>
 //                   </li>
 //                 </ol>
@@ -76,8 +80,10 @@
 //               <Card>
 //                 <CardContent className="p-6">
 //                   <Image
-//                     src="/product/bib.jpg?height=400&width=600"
+//                     src="/product/bib.jpg"
 //                     alt="BIB (BURN IN BOARD)"
+//                     width={600}
+//                     height={400}
 //                     className="w-full h-auto rounded-lg shadow-lg"
 //                   />
 //                 </CardContent>
@@ -94,8 +100,6 @@
 //                     {[
 //                       "Withstands high temperatures during tests",
 //                       "Compliant with high-temperature requirements",
-//                       "Customizable for various test conditions",
-//                       "Quick turnaround for both Universal and Custom designs",
 //                       "Customizable for various test conditions",
 //                       "Quick turnaround for both Universal and Custom designs",
 //                       "Peak temperature ranges from 125°C to 250°C",
@@ -239,8 +243,27 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 "use client"
 import PublicLayout from "@/components/layout/PublicLayout"
+import { Sidebar } from "@/components/Sidebar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -294,7 +317,7 @@ export default function BibProductPage() {
                     </div>
                   </li>
                   <li>
-                  <div className="flex items-center">
+                    <div className="flex items-center">
                       <ChevronRight className="w-4 h-4 text-white" />
                       <Link
                         href="/products/bib"
@@ -310,168 +333,172 @@ export default function BibProductPage() {
           </div>
         </section>
 
-        <div className="container px-4 md:px-6 py-8 md:py-16 ">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">BIB (BURN IN BOARD)</h1>
-            <p className="text-base md:text-lg mb-6">Advanced Printed Circuit Board for reliability testing of ASICs</p>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="container px-4 md:px-6 py-8 md:py-16 flex">
+          <Sidebar />
+          <div className="flex-1 ml-8">
             <div>
-              <Card>
-                <CardContent className="p-6">
-                  <Image
-                    src="/product/bib.jpg"
-                    alt="BIB (BURN IN BOARD)"
-                    width={600}
-                    height={400}
-                    className="w-full h-auto rounded-lg shadow-lg"
-                  />
-                </CardContent>
-              </Card>
+              <h1 className="text-3xl md:text-4xl font-bold mb-4">BIB (BURN IN BOARD)</h1>
+              <p className="text-base md:text-lg mb-6">
+                Advanced Printed Circuit Board for reliability testing of ASICs
+              </p>
             </div>
-            <div>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Product Highlights</CardTitle>
-                  <CardDescription>Key features of our BIB</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {[
-                      "Withstands high temperatures during tests",
-                      "Compliant with high-temperature requirements",
-                      "Customizable for various test conditions",
-                      "Quick turnaround for both Universal and Custom designs",
-                      "Peak temperature ranges from 125°C to 250°C",
-                    ].map((feature, index) => (
-                      <li key={index} className="flex items-center">
-                        <CheckCircle className="h-5 w-5 text-green-500 mr-2" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-              <div className="mt-6">
-                <Link href="/request">
-                  <Button className="w-full">Request a Quote</Button>
-                </Link>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              <div>
+                <Card>
+                  <CardContent className="p-6">
+                    <Image
+                      src="/product/bib.jpg"
+                      alt="BIB (BURN IN BOARD)"
+                      width={600}
+                      height={400}
+                      className="w-full h-auto rounded-lg shadow-lg"
+                    />
+                  </CardContent>
+                </Card>
+              </div>
+              <div>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Product Highlights</CardTitle>
+                    <CardDescription>Key features of our BIB</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {[
+                        "Withstands high temperatures during tests",
+                        "Compliant with high-temperature requirements",
+                        "Customizable for various test conditions",
+                        "Quick turnaround for both Universal and Custom designs",
+                        "Peak temperature ranges from 125°C to 250°C",
+                      ].map((feature, index) => (
+                        <li key={index} className="flex items-center">
+                          <CheckCircle className="h-5 w-5 text-green-500 mr-2" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+                <div className="mt-6">
+                  <Link href="/request">
+                    <Button className="w-full">Request a Quote</Button>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
 
-          <Tabs defaultValue="overview" className="mt-12">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="overview" className="text-sm md:text-base">
-                Overview
-              </TabsTrigger>
-              <TabsTrigger value="specifications" className="text-sm md:text-base">
-                Specs
-              </TabsTrigger>
-              <TabsTrigger value="services" className="text-sm md:text-base">
-                Services
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="overview" className="mt-6">
-              <Card>
-                <CardContent className="p-6">
-                  <p className="leading-relaxed text-lg">
-                    Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to
-                    function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered
-                    to withstand high temperatures during rigorous testing procedures. Our expert team ensures all
-                    components meet stringent high-temperature and oven ageing requirements, providing you with a
-                    reliable and efficient testing solution.
-                  </p>
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="specifications" className="mt-6">
-              <Card>
-                <CardContent className="p-6 ">
-                  <div className="overflow-x-auto">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead className="w-1/3">Parameter</TableHead>
-                          <TableHead className="w-1/3">mm</TableHead>
-                          <TableHead className="w-1/3">inches</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        <TableRow>
-                          <TableCell>Layer Count</TableCell>
-                          <TableCell>02 to 14</TableCell>
-                          <TableCell>0.078 to 0.55</TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>Base Materials</TableCell>
-                          <TableCell colSpan={2}>FR-4 High Tg, Polyimide, Nelco</TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell rowSpan={3}>Thickness Range</TableCell>
-                          <TableCell>1.57</TableCell>
-                          <TableCell>0.062&quot;</TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>2.36</TableCell>
-                          <TableCell>0.093&quot;</TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>3.2</TableCell>
-                          <TableCell>0.125&quot;</TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>Conductor Width</TableCell>
-                          <TableCell>0.08</TableCell>
-                          <TableCell>0.003&quot;</TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>Conductor Space</TableCell>
-                          <TableCell>0.08</TableCell>
-                          <TableCell>0.003&quot;</TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>Hole Diameter</TableCell>
-                          <TableCell>ø 0.15</TableCell>
-                          <TableCell>ø 0.006</TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>Surface Treatment</TableCell>
-                          <TableCell>1.3 μm</TableCell>
-                          <TableCell>50 μm</TableCell>
-                        </TableRow>
-                      </TableBody>
-                    </Table>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="services" className="mt-6">
-              <Card>
-                <CardContent className="p-6 ">
-                  <h3 className="text-2xl font-semibold mb-4">Our Services</h3>
-                  <ul className="space-y-3 md:space-y-2">
-                    {[
-                      "Design, layout, and testing for all types, sizes, and complexities",
-                      "Engineering support for designs of all complexities",
-                      "Prototype to Production quantities",
-                      "Mechanical design for custom heatsinks",
-                      "Vector development available",
-                    ].map((service, index) => (
-                      <li key={index} className="flex items-center">
-                        <ChevronRight className="h-5 w-5 text-blue-500 mr-2" />
-                        <span>{service}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
+            <Tabs defaultValue="overview" className="mt-12">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="overview" className="text-sm md:text-base">
+                  Overview
+                </TabsTrigger>
+                <TabsTrigger value="specifications" className="text-sm md:text-base">
+                  Specs
+                </TabsTrigger>
+                <TabsTrigger value="services" className="text-sm md:text-base">
+                  Services
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="overview" className="mt-6">
+                <Card>
+                  <CardContent className="p-6">
+                    <p className="leading-relaxed text-lg">
+                      Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to
+                      function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered
+                      to withstand high temperatures during rigorous testing procedures. Our expert team ensures all
+                      components meet stringent high-temperature and oven ageing requirements, providing you with a
+                      reliable and efficient testing solution.
+                    </p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              <TabsContent value="specifications" className="mt-6">
+                <Card>
+                  <CardContent className="p-6 ">
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead className="w-1/3">Parameter</TableHead>
+                            <TableHead className="w-1/3">mm</TableHead>
+                            <TableHead className="w-1/3">inches</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell>Layer Count</TableCell>
+                            <TableCell>02 to 14</TableCell>
+                            <TableCell>0.078 to 0.55</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>Base Materials</TableCell>
+                            <TableCell colSpan={2}>FR-4 High Tg, Polyimide, Nelco</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell rowSpan={3}>Thickness Range</TableCell>
+                            <TableCell>1.57</TableCell>
+                            <TableCell>0.062&quot;</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>2.36</TableCell>
+                            <TableCell>0.093&quot;</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>3.2</TableCell>
+                            <TableCell>0.125&quot;</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>Conductor Width</TableCell>
+                            <TableCell>0.08</TableCell>
+                            <TableCell>0.003&quot;</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>Conductor Space</TableCell>
+                            <TableCell>0.08</TableCell>
+                            <TableCell>0.003&quot;</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>Hole Diameter</TableCell>
+                            <TableCell>ø 0.15</TableCell>
+                            <TableCell>ø 0.006</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>Surface Treatment</TableCell>
+                            <TableCell>1.3 μm</TableCell>
+                            <TableCell>50 μm</TableCell>
+                          </TableRow>
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              <TabsContent value="services" className="mt-6">
+                <Card>
+                  <CardContent className="p-6 ">
+                    <h3 className="text-2xl font-semibold mb-4">Our Services</h3>
+                    <ul className="space-y-3 md:space-y-2">
+                      {[
+                        "Design, layout, and testing for all types, sizes, and complexities",
+                        "Engineering support for designs of all complexities",
+                        "Prototype to Production quantities",
+                        "Mechanical design for custom heatsinks",
+                        "Vector development available",
+                      ].map((service, index) => (
+                        <li key={index} className="flex items-center">
+                          <ChevronRight className="h-5 w-5 text-blue-500 mr-2" />
+                          <span>{service}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
         </div>
       </div>
     </PublicLayout>
   )
 }
-
 

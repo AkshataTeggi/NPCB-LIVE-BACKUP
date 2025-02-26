@@ -1,10 +1,9 @@
 
-
 // "use client"
 
 // import type React from "react"
-
 // import { useState } from "react"
+// import { useRouter } from "next/navigation"
 // import { Button } from "@/components/ui/button"
 // import { Input } from "@/components/ui/input"
 // import { Textarea } from "@/components/ui/textarea"
@@ -12,7 +11,6 @@
 // import { Checkbox } from "@/components/ui/checkbox"
 // import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
 // import Link from "next/link"
-// import { useRouter } from "next/navigation"
 
 // interface ServerResponse {
 //   message: string
@@ -30,12 +28,26 @@
 //   const [email, setEmail] = useState("")
 //   const [message, setMessage] = useState("")
 //   const [mobile, setMobile] = useState("")
+//   const [mobileError, setMobileError] = useState("")
 //   const [acceptTerms, setAcceptTerms] = useState(false)
 //   const [isSubmitting, setIsSubmitting] = useState(false)
-  
 //   const [serverResponse, setServerResponse] = useState<ServerResponse | null>(null)
 //   const router = useRouter()
 
+//   // ✅ Handle mobile number input
+//   const handleMobileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+//     const value = e.target.value
+
+//     if (!/^\d*$/.test(value)) {
+//       setMobileError("Only numbers are allowed")
+//     } else {
+//       setMobileError("")
+//     }
+
+//     setMobile(value.replace(/\D/g, "")) // Remove non-numeric characters
+//   }
+
+//   // ✅ Handle form submission
 //   const handleSubmit = async (e: React.FormEvent) => {
 //     e.preventDefault()
 //     if (!acceptTerms) {
@@ -62,7 +74,7 @@
 //       console.log("Form submitted successfully:", data)
 //       setServerResponse(data)
 
-//       // Reset form fields
+//       // ✅ Reset form fields after successful submission
 //       setName("")
 //       setEmail("")
 //       setMessage("")
@@ -76,10 +88,12 @@
 //     }
 //   }
 
+//   // ✅ Navigate to request page
 //   const handleAddRequest = () => {
 //     router.push("/request")
 //   }
 
+//   // ✅ Reset the response
 //   const handleReset = () => {
 //     setServerResponse(null)
 //   }
@@ -126,31 +140,23 @@
 //             />
 //           </div>
 //           <div className="space-y-2">
-//             <Label htmlFor="email">Mobile</Label>
-//             {/* <Input
-//               id="mobile"
-//               placeholder="Your Mobile no"
-//               value={mobile}
-//               onChange={(e) => setMobile(e.target.value)}
-//             /> */}
+//             <Label htmlFor="mobile">Mobile</Label>
 //             <Input
 //               id="mobile"
 //               type="tel"
 //               inputMode="numeric"
 //               pattern="[0-9]*"
+//               maxLength={10} // Restricts input to 10 digits
 //               placeholder="Your Mobile no"
 //               value={mobile}
-//               onChange={(e) => {
-//                 const value = e.target.value.replace(/\D/g, "") // Remove non-numeric characters
-//                 setMobile(value)
-//               }}
+//               onChange={handleMobileChange}
 //               onKeyDown={(e) => {
-//                 if (e.key === "e" || e.key === "E" || e.key === "+" || e.key === "-") {
-//                   e.preventDefault() // Prevent typing non-numeric characters
+//                 if (["e", "E", "+", "-"].includes(e.key)) {
+//                   e.preventDefault() // Prevent non-numeric input
 //                 }
 //               }}
 //             />
-
+//             {mobileError && <p className="text-red-500 text-sm">{mobileError}</p>}
 //           </div>
 //           <div className="space-y-2">
 //             <Label htmlFor="message">Message</Label>
@@ -208,11 +214,6 @@
 
 
 
-
-
-
-
-
 "use client"
 
 import type React from "react"
@@ -250,7 +251,7 @@ export default function GetInTouchForm() {
 
   // ✅ Handle mobile number input
   const handleMobileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value
+    const value = e.target.value.slice(0, 10) // Limit to 10 digits
 
     if (!/^\d*$/.test(value)) {
       setMobileError("Only numbers are allowed")
@@ -258,7 +259,7 @@ export default function GetInTouchForm() {
       setMobileError("")
     }
 
-    setMobile(value.replace(/\D/g, "")) // Remove non-numeric characters
+    setMobile(value)
   }
 
   // ✅ Handle form submission
@@ -359,16 +360,17 @@ export default function GetInTouchForm() {
               id="mobile"
               type="tel"
               inputMode="numeric"
-              pattern="[0-9]*"
-              maxLength={10} // Restricts input to 10 digits
+              pattern="[0-9]{10}"
+              maxLength={10}
               placeholder="Your Mobile no"
               value={mobile}
               onChange={handleMobileChange}
               onKeyDown={(e) => {
                 if (["e", "E", "+", "-"].includes(e.key)) {
-                  e.preventDefault() // Prevent non-numeric input
+                  e.preventDefault()
                 }
               }}
+              required
             />
             {mobileError && <p className="text-red-500 text-sm">{mobileError}</p>}
           </div>
@@ -411,3 +413,4 @@ export default function GetInTouchForm() {
     </Card>
   )
 }
+
