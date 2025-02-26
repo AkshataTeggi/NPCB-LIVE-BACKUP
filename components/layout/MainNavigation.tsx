@@ -1220,6 +1220,7 @@ export function MainNavigation() {
           <MenuItem label="About" href="/about">
             <SubMenuItem href="/about/our-journey" label="Our Journey" />
             <SubMenuItem href="/about/partners" label="Partners" />
+            <SubMenuItem label="Certifications" href="/about/certifications" />
           </MenuItem>
           <MenuItem label="Services" href="/services" />
           <MenuItem label="Products" href="/products">
@@ -1263,6 +1264,7 @@ export function MainNavigation() {
             <MenuItem label="About" href="/about">
               <SubMenuItem href="/about/our-journey" label="Our Journey" />
               <SubMenuItem href="/about/partners" label="Partners" />
+              <SubMenuItem label="Certifications" href="/about/certifications" />
             </MenuItem>
             <MenuItem label="Services" href="/services" />
             <MenuItem label="Products" href="/products">
