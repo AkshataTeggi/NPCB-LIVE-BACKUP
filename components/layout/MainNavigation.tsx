@@ -1243,7 +1243,7 @@ export function MainNavigation() {
             <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />
           </MenuItem>
           <MenuItem label="Contact Us" href="/contact" />
-          <MenuItem label="Certifications" href="/about/certifications" />
+          <MenuItem label="Blog" href="/about/blog" />
         </div>
         <div className="hidden xl:flex items-center space-x-3">
           <div className="border-l border-gray-400 h-6" aria-hidden="true" />
@@ -1287,7 +1287,7 @@ export function MainNavigation() {
               <SubMenuItem href="/capability/industry-standards" label="Industry Standards" />
             </MenuItem>
             <MenuItem label="Contact Us" href="/contact" />
-            <MenuItem label="Certifications" href="/about/certifications" />
+            <MenuItem label="Blog" href="/about/blog" />
           </div>
           <div className="px-4 py-3 border-t border-gray-700 space-y-1">
             <Link

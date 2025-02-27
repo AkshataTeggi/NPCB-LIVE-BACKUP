@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 const sidebarItems = [
   { name: "BIB", href: "/products/bib" },
   { name: "Probe Card", href: "/products/probe-card" },
-  { name: "Back Plane Boards", href: "/products/back-plane-board "},
+  { name: "Back Plane Boards", href: "/products/back-plane-board"},
   { name: "HDI Boards", href: "/products/hdi-boards" },
   { name: "Flex Boards", href: "/products/flex-boards" },
   { name: "RF & Microwave PCB Boards", href: "/products/rf-microwave-pcb-boards" },

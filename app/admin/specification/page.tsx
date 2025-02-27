@@ -15,7 +15,7 @@ interface Specification {
   id: string
   name: string
   slug: string
-  type: "TEXT" | "CHECKBOX" | "SELECT"
+  type: "TEXT" | "CHECKBOX" | "DROPDOWN"
   isRequired: boolean
   isActive: boolean
   serviceId: string | null
@@ -27,7 +27,7 @@ interface Specification {
 
 interface NewSpecification {
   name: string
-  type: "TEXT" | "CHECKBOX" | "SELECT"
+  type: "TEXT" | "CHECKBOX" | "DROPDOWN"
   isRequired: boolean
   isActive: boolean
   suggestions: string[]
@@ -317,7 +317,7 @@ export default function PCBSpecifications() {
                 </Label>
                 <Select
                   value={newSpecification.type}
-                  onValueChange={(value: "TEXT" | "CHECKBOX" | "SELECT") =>
+                  onValueChange={(value: "TEXT" | "CHECKBOX" | "DROPDOWN") =>
                     setNewSpecification({ ...newSpecification, type: value })
                   }
                 >
@@ -327,7 +327,7 @@ export default function PCBSpecifications() {
                   <SelectContent>
                     <SelectItem value="TEXT">Text</SelectItem>
                     <SelectItem value="CHECKBOX">Checkbox</SelectItem>
-                    <SelectItem value="SELECT">Select</SelectItem>
+                    <SelectItem value="DROPDOWN">Dropdown</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -355,7 +355,7 @@ export default function PCBSpecifications() {
                   }
                 />
               </div>
-              {newSpecification.type === "SELECT" && (
+              {newSpecification.type === "DROPDOWN" && (
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="suggestions" className="text-right">
                     Suggestions
@@ -401,7 +401,7 @@ export default function PCBSpecifications() {
                 </Label>
                 <Select
                   value={editingSpecification.type}
-                  onValueChange={(value: "TEXT" | "CHECKBOX" | "SELECT") =>
+                  onValueChange={(value: "TEXT" | "CHECKBOX" | "DROPDOWN") =>
                     setEditingSpecification({ ...editingSpecification, type: value })
                   }
                 >
@@ -411,7 +411,7 @@ export default function PCBSpecifications() {
                   <SelectContent>
                     <SelectItem value="TEXT">Text</SelectItem>
                     <SelectItem value="CHECKBOX">Checkbox</SelectItem>
-                    <SelectItem value="SELECT">Select</SelectItem>
+                    <SelectItem value="DROPDOWN">Dropdown</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -439,7 +439,7 @@ export default function PCBSpecifications() {
                   }
                 />
               </div>
-              {editingSpecification.type === "SELECT" && (
+              {editingSpecification.type === "DROPDOWN" && (
                 <div className="space-y-4">
                   <div className="grid grid-cols-4 items-center gap-4">
                     <div className="col-span-3 col-start-2 flex space-x-2">
@@ -527,7 +527,7 @@ export default function PCBSpecifications() {
                 <TableCell>{spec.isRequired ? "Yes" : "No"}</TableCell>
                 <TableCell>{spec.isActive ? "Yes" : "No"}</TableCell>
                 <TableCell>
-                  {spec.type === "SELECT" && (
+                  {spec.type === "DROPDOWN" && (
                     <div className={`${spec.suggestions.length > 2 ? "max-h-10 overflow-y-auto pr-2" : "max-h-none"}`}>
                       <ul className="list-disc pl-5">
                         {spec.suggestions.map((suggestion, index) => (
