@@ -20,3 +20,4 @@ Chagnes added
 Chagnes added to aboutus
 Chagnea dded to fitlers
 added new chanes
+added email integration
