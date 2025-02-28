@@ -764,7 +764,7 @@ export default function AdminMessagesPage() {
                                 </TooltipTrigger>
                                 <TooltipContent>View</TooltipContent>
                               </Tooltip>
-                              {/* <Tooltip>
+                             <Tooltip>
                                 <TooltipTrigger asChild>
                                   <Button
                                     variant="ghost"
@@ -779,8 +779,8 @@ export default function AdminMessagesPage() {
                                   </Button>
                                 </TooltipTrigger>
                                 <TooltipContent>Export PDF</TooltipContent>
-                              </Tooltip> */}
-                              {/* <Tooltip>
+                              </Tooltip> 
+                             <Tooltip>
                                 <TooltipTrigger asChild>
                                   <Button
                                     variant="ghost"
@@ -795,7 +795,7 @@ export default function AdminMessagesPage() {
                                   </Button>
                                 </TooltipTrigger>
                                 <TooltipContent>Print</TooltipContent>
-                              </Tooltip> */}
+                              </Tooltip> 
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <Button

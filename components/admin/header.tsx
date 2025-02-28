@@ -39,6 +39,9 @@ export function Header() {
                 <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/specification">Specifications</Link>
               </Button>
+              <Button variant="ghost" className="w-full justify-start" asChild>
+              <Link href="/admin/rfq/customer">Customers</Link>
+              </Button>
                 <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/archive">Archive RFQ</Link>
               </Button>
