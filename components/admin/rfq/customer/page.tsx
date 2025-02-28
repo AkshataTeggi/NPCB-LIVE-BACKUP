@@ -15,20 +15,26 @@ export default function CustomersListPage() {
 
   useEffect(() => {
     const fetchCustomers = async () => {
-        try {
-          const response = await fetch(`https://server.networkpcb.com/customer`)
-          if (!response.ok) {
-            throw new Error("Failed to fetch customers data")
-          }
-          const result = await response.json() // Expecting an array directly
-          setCustomers(result) // No need for `result.data`
-        } catch (err) {
-          setError(err instanceof Error ? err.message : "An unexpected error occurred")
-          toast.error(`Error fetching customers data: ${err}`)
-        } finally {
-          setLoading(false)
-        }
-      }
+  try {
+    const response = await fetch(`https://server.networkpcb.com/customer`)
+    if (!response.ok) {
+      throw new Error("Failed to fetch customers data")
+    }
+    const result = await response.json()
+    
+    if (result && result.data) {
+      setCustomers(result.data) // Extracting customers from `data`
+    } else {
+      throw new Error("Invalid data format received from server")
+    }
+  } catch (err) {
+    setError(err instanceof Error ? err.message : "An unexpected error occurred")
+    toast.error(`Error fetching customers data: ${err}`)
+  } finally {
+    setLoading(false)
+  }
+}
+
       
     fetchCustomers()
   }, [])
