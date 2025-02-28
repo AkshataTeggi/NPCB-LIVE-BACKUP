@@ -369,31 +369,6 @@ export default function RFQForm() {
     const files = e.target.files ? Array.from(e.target.files) : []
     const validFiles: File[] = []
     const invalidFiles: string[] = []
-    // const acceptedFileExtensions = [
-    //   "zip",
-    //   "rar",
-    //   "xls",
-    //   "doc",
-    //   "csv",
-    //   "pdf",
-    //   "txt",
-    //   "sch",
-    //   "schdoc",
-    //   "cam",
-    //   "brd",
-    //   "pcb",
-    //   "pcbdoc",
-    //   "dxf",
-    //   "dwg",
-    //   "hpgl",
-    //   "step",
-    //   "stp",
-    //   "prjpcb",
-    //   "dsn",
-    //   "asc",
-    //   "job",
-    // ]
-
     const acceptedFileExtensions = [
       "zip",
       "rar",
@@ -630,7 +605,7 @@ export default function RFQForm() {
                           </div>
                         </div>
 
-                        <div className="space-y-2">
+                        {/* <div className="space-y-2">
                           <Accordion type="single" collapsible className="w-full">
                             <AccordionItem value="specifications">
                               <AccordionTrigger className="text-lg font-medium">Add Specifications</AccordionTrigger>
@@ -723,7 +698,82 @@ export default function RFQForm() {
                               </AccordionContent>
                             </AccordionItem>
                           </Accordion>
+                        </div> */}
+
+                        <div className="space-y-2">
+                          <Accordion type="single" collapsible className="w-full">
+                            <AccordionItem value="specifications">
+                              <AccordionTrigger className="text-lg font-medium">Add Specifications</AccordionTrigger>
+                              <AccordionContent>
+                                <div className="space-y-4 mt-4 p-4 border border-gray-200 rounded-md bg-gray-50">
+                                  <Label className="text-md font-medium">RFQ Specifications</Label>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    {rfq.rfqSpecifications && rfq.rfqSpecifications.length > 0 ? (
+                                      rfq.rfqSpecifications.map((spec) => (
+                                        <div key={spec.id} className="space-y-2">
+                                          <Label htmlFor={spec.id} className="font-medium">
+                                            {spec.name}
+                                          </Label>
+                                          {spec.type === "SELECT" ? (
+                                            <Select
+                                              onValueChange={(value) => handleRFQSpecificationChange(spec.id, value)}
+                                              defaultValue={spec.value as string}
+                                            >
+                                              <SelectTrigger className="w-full">
+                                                <SelectValue placeholder={`Select ${spec.name}`} />
+                                              </SelectTrigger>
+                                              <SelectContent>
+                                                {spec.suggestions && spec.suggestions.length > 0 ? (
+                                                  spec.suggestions.map((option) => (
+                                                    <SelectItem key={option} value={option}>
+                                                      {option}
+                                                    </SelectItem>
+                                                  ))
+                                                ) : (
+                                                  <SelectItem value="default">No options available</SelectItem>
+                                                )}
+                                              </SelectContent>
+                                            </Select>
+                                          ) : spec.type === "BOOLEAN" ? (
+                                            <div className="h-5 flex items-center gap-2">
+                                              <div className="relative flex items-center">
+                                                <input
+                                                  type="checkbox"
+                                                  id={spec.id}
+                                                  checked={spec.value as boolean}
+                                                  onChange={(e) => handleRFQSpecificationChange(spec.id, e.target.checked)}
+                                                />
+                                              </div>
+                                              <Label htmlFor={spec.id} className="text-sm font-normal">
+                                                {spec.name}
+                                              </Label>
+                                            </div>
+                                          ) : (
+                                            <Input
+                                              id={spec.id}
+                                              name={spec.id}
+                                              type={spec.type.toLowerCase()}
+                                              value={spec.value as string | number}
+                                              onChange={(e) => handleRFQSpecificationChange(spec.id, e.target.value)}
+                                              placeholder={`Enter ${spec.name}`}
+                                              className="w-full"
+                                            />
+                                          )}
+                                          {formErrors[spec.id] && (
+                                            <p className="text-red-500 text-xs">{formErrors[spec.id]}</p>
+                                          )}
+                                        </div>
+                                      ))
+                                    ) : (
+                                      <p>No specifications available</p>
+                                    )}
+                                  </div>
+                                </div>
+                              </AccordionContent>
+                            </AccordionItem>
+                          </Accordion>
                         </div>
+
 
                         <div className="space-y-2">
                           <Label htmlFor="description">Description</Label>
@@ -875,15 +925,42 @@ export default function RFQForm() {
                 </motion.div>
               ) : (
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="text-center p-4"
+                  className="p-8 max-w-md mx-auto"
                 >
-                  <CheckCircle className="text-green-500 mx-auto h-16 w-16 mb-4" />
-                  <h2 className="text-xl font-bold text-green-600 mb-4">
-                    Your request has been successfully submitted!
-                  </h2>
+                  <div className="bg-white rounded-lg shadow-lg p-6 border border-green-100">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="rounded-full bg-green-50 p-3 mb-4">
+                        <CheckCircle className="text-green-500 h-12 w-12" />
+                      </div>
+                      <h2 className="text-2xl font-bold text-green-700 mb-2">Request Submitted Successfully!</h2>
+                      <p className="text-gray-600 mb-6">
+                        Thank you for your RFQ submission. Our team will review your request and get back to you
+                        shortly.
+                      </p>
+
+                      <div className="bg-gray-50 w-full p-4 rounded-md mb-6">
+                        <div className="text-left">
+                          <p className="text-sm text-gray-500 mb-1">Reference Number:</p>
+                          <p className="font-medium">{rfq.id || "RFQ-" + new Date().getTime()}</p>
+
+                          <p className="text-sm text-gray-500 mt-3 mb-1">Submitted On:</p>
+                          <p className="font-medium">{new Date().toLocaleString()}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row gap-4 w-full">
+                        <Button onClick={() => setIsSubmitted(false)} variant="outline" className="flex-1">
+                          Submit Another Request
+                        </Button>
+                        <Button onClick={() => router.push("/")} className="flex-1">
+                          Return to Home
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
