@@ -120,7 +120,7 @@ export default function BlogPost({ params }: { params: { id: string } }) {
                 </ol>
                 <h3 className="text-2xl font-semibold mb-2">Conclusion</h3>
                 <p>
-                  In conclusion, opting for a "one stop solution" for PCB fabrication and assembly needs provides numerous benefits, including streamlined processes, cost savings, improved quality control, easier communication, and reduced lead times.
+                  In conclusion, opting for a one stop solution for PCB fabrication and assembly needs provides numerous benefits, including streamlined processes, cost savings, improved quality control, easier communication, and reduced lead times.
               
                   By choosing a reliable supplier with a proven track record, you can be confident that your PCB project will be completed efficiently and effectively.
                 </p>
@@ -189,7 +189,7 @@ export default function BlogPost({ params }: { params: { id: string } }) {
                     </p>
                   </li>
                   <li>
-                    <h3 className="text-xl font-semibold mb-2">Excellent Track Record of "On-Time" Delivery</h3>
+                    <h3 className="text-xl font-semibold mb-2">Excellent Track Record of On-Time Delivery</h3>
                     <p>
                       With a well-established supply chain management system and efficient manufacturing processes,
                       Network PCB has a proven track record of delivering projects on time, every time.
@@ -240,4 +240,6 @@ export default function BlogPost({ params }: { params: { id: string } }) {
     </PublicLayout>
   )
 }
+
+
 
