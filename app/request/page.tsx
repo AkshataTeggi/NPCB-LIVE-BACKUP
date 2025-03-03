@@ -605,101 +605,6 @@ export default function RFQForm() {
                           </div>
                         </div>
 
-                        {/* <div className="space-y-2">
-                          <Accordion type="single" collapsible className="w-full">
-                            <AccordionItem value="specifications">
-                              <AccordionTrigger className="text-lg font-medium">Add Specifications</AccordionTrigger>
-                              <AccordionContent>
-                                <div className="space-y-4 mt-4 p-4 border border-gray-200 rounded-md bg-gray-50">
-                                  <Label className="text-md font-medium">RFQ Specifications</Label>
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                    {rfq.rfqSpecifications && rfq.rfqSpecifications.length > 0 ? (
-                                      rfq.rfqSpecifications.map((spec) => (
-                                        <div key={spec.id} className="space-y-2">
-                                          <Label htmlFor={spec.id} className="font-medium">
-                                            {spec.name}
-                                          </Label>
-                                          {spec.type === "SELECT" ? (
-                                            <Select
-                                              onValueChange={(value) => handleRFQSpecificationChange(spec.id, value)}
-                                              defaultValue={spec.value as string}
-                                            >
-                                              <SelectTrigger className="w-full">
-                                                <SelectValue placeholder={`Select ${spec.name}`} />
-                                              </SelectTrigger>
-                                              <SelectContent>
-                                                {spec.suggestions && spec.suggestions.length > 0 ? (
-                                                  spec.suggestions.map((option) => (
-                                                    <SelectItem key={option} value={option}>
-                                                      {option}
-                                                    </SelectItem>
-                                                  ))
-                                                ) : (
-                                                  <SelectItem value="default">No options available</SelectItem>
-                                                )}
-                                              </SelectContent>
-                                            </Select>
-                                          ) : spec.type === "BOOLEAN" ? (
-                                            <div className="h-5 flex items-center gap-2">
-                                              <div className="relative flex items-center">
-                                                <input
-                                                  type="checkbox"
-                                                  id={spec.id}
-                                                  className="opacity-0 absolute h-4 w-4"
-                                                  checked={spec.value as boolean}
-                                                  onChange={(e) =>
-                                                    handleRFQSpecificationChange(spec.id, e.target.checked)
-                                                  }
-                                                />
-                                                <div className="bg-white border rounded h-3 w-3 flex flex-shrink-0 justify-center items-center mr-2">
-                                                  <svg
-                                                    className={`h-2 w-2 text-primary-600 pointer-events-none ${
-                                                      spec.value ? "block" : "hidden"
-                                                    }`}
-                                                    viewBox="0 0 12 12"
-                                                    fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                  >
-                                                    <path
-                                                      d="M3.5 6.5L5 8L8.5 4.5"
-                                                      stroke="currentColor"
-                                                      strokeWidth="1.5"
-                                                      strokeLinecap="round"
-                                                      strokeLinejoin="round"
-                                                    />
-                                                  </svg>
-                                                </div>
-                                              </div>
-                                              <Label htmlFor={spec.id} className="text-sm font-normal">
-                                                {spec.name}
-                                              </Label>
-                                            </div>
-                                          ) : (
-                                            <Input
-                                              id={spec.id}
-                                              name={spec.id}
-                                              type={spec.type.toLowerCase()}
-                                              value={spec.value as string | number}
-                                              onChange={(e) => handleRFQSpecificationChange(spec.id, e.target.value)}
-                                              placeholder={`Enter ${spec.name}`}
-                                              className="w-full"
-                                            />
-                                          )}
-                                          {formErrors[spec.id] && (
-                                            <p className="text-red-500 text-xs">{formErrors[spec.id]}</p>
-                                          )}
-                                        </div>
-                                      ))
-                                    ) : (
-                                      <p>No specifications available</p>
-                                    )}
-                                  </div>
-                                </div>
-                              </AccordionContent>
-                            </AccordionItem>
-                          </Accordion>
-                        </div> */}
-
                         <div className="space-y-2">
                           <Accordion type="single" collapsible className="w-full">
                             <AccordionItem value="specifications">
@@ -811,18 +716,18 @@ export default function RFQForm() {
                           <p className="text-sm text-green-800 font-medium mb-2">Accepted files:</p>
                           <p className="text-[12px] text-green-700 mb-2">
                             {`zip or rar format with BOM/P&P files; XLSX, DOC, CSV, PDF, TXT, CAD/CAM files ["zip", "rar", "xls", "xlsx", "doc", "docx", "csv", "pdf", "txt",
-  "sch", "schdoc", "brd", "pcb", "pcbdoc", "dsn", "prjpcb",
-  "dxf", "dwg", "step", "stp", "iges", "igs",
-  "gbr", "ger", "gbl", "gtl", "gbs", "gts", "gbo", "gto", "gm1", "gko",
-  "drl", "xln", "ncl", "nsv",
-  "pos", "bom",
-  "fab", "asm",
-  "tgz", "tar.gz", "xmlz",
-  "sim", "net", "specctra",
-  "cam", "job",
-  "lbr", "prt",
-  "jpg", "jpeg", "png",
-  "hpgl", "asc"]`}
+                            "sch", "schdoc", "brd", "pcb", "pcbdoc", "dsn", "prjpcb",
+                            "dxf", "dwg", "step", "stp", "iges", "igs",
+                            "gbr", "ger", "gbl", "gtl", "gbs", "gts", "gbo", "gto", "gm1", "gko",
+                            "drl", "xln", "ncl", "nsv",
+                            "pos", "bom",
+                            "fab", "asm",
+                            "tgz", "tar.gz", "xmlz",
+                            "sim", "net", "specctra",
+                            "cam", "job",
+                            "lbr", "prt",
+                            "jpg", "jpeg", "png",
+                            "hpgl", "asc"]`}
                           </p>
 
                           <ul className="text-sm text-green-700 list-disc list-inside space-y-1">
