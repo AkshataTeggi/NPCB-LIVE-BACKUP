@@ -1222,7 +1222,13 @@ export function MainNavigation() {
             <SubMenuItem href="/about/partners" label="Partners" />
             <SubMenuItem label="Certifications" href="/about/certifications" />
           </MenuItem>
-          <MenuItem label="Services" href="/services" />
+          {/* <MenuItem label="Services" href="/services" /> */}
+          <MenuItem label="Services" href="/services">
+            <SubMenuItem href="/services/quick-turn-pcbs" label="Quick Turn PCBs" />
+            <SubMenuItem href="/services/high-volume-production" label="High Volume Production" />
+            <SubMenuItem href="/services/multilayer-pcbs" label="Multilayer PCBs" />
+            <SubMenuItem href="/services/pcb-assembly" label="PCB Assembly" />
+          </MenuItem>
           <MenuItem label="Products" href="/products">
             <SubMenuItem href="/products/bib" label="BIB - Burn In Board" />
             <SubMenuItem href="/products/probe-card" label="Probe Card" />
@@ -1266,7 +1272,13 @@ export function MainNavigation() {
               <SubMenuItem href="/about/partners" label="Partners" />
               <SubMenuItem label="Certifications" href="/about/certifications" />
             </MenuItem>
-            <MenuItem label="Services" href="/services" />
+            {/* <MenuItem label="Services" href="/services" /> */}
+            <MenuItem label="Services" href="/services">
+            <SubMenuItem href="/services/quick-turn-pcbs" label="Quick Turn PCBs" />
+            <SubMenuItem href="/services/high-volume-production" label="High Volume Production" />
+            <SubMenuItem href="/services/multilayer-pcbs" label="Multilayer PCBs" />
+            <SubMenuItem href="/services/pcb-assembly" label="PCB Assembly" />
+          </MenuItem>
             <MenuItem label="Products" href="/products">
               <SubMenuItem href="/products/bib" label="BIB - Burn In Board" />
               <SubMenuItem href="/products/probe-card" label="Probe Card" />
