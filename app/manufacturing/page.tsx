@@ -31,14 +31,14 @@ const manufacturingProcesses = [
     description:
       "Comprehensive guidelines and best practices for designing PCBs that are optimized for manufacturability and performance.",
     image: "/about/pcb-design.png",
-    href: "/manufacturing/pcb-design-guideline",
+    href: "/manufacturing/pcb-design-guidelines.jpg",
   },
   {
     icon: <RulerIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
     title: "Design Limits",
     description:
       "Understand our manufacturing capabilities and design constraints to optimize your PCB designs for production.",
-    image: "/about/design-limit.png",
+    image: "/manufacturing/pcb-design-limits.jpg",
     href: "/manufacturing/design-limit",
   },
  

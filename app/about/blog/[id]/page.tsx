@@ -9,17 +9,17 @@ const blogPosts = [
   {
     id: 1,
     title: "The Convenience of a 'One Stop Solution' for PCB Fabrication and Assembly Needs",
-    image: "/about/vishnu-mohanan-yQpAaMsQzYE-unsplash.jpg",
+    image: "/about/blog-pcb-fabrication.jpg",
   },
   {
     id: 2,
     title: "The Capabilities of Multilayer PCBs: From Individual Prototypes to Mass Production",
-    image: "/about/blog-multilayer.webp",
+    image: "/about/blog-multilayer.jpg",
   },
   {
     id: 3,
     title: "Why Choose Network PCB",
-    image: "/about/blog-npcb.webp",
+    image: "/about/blog-why-pcb.jpg",
   },
 ]
 
