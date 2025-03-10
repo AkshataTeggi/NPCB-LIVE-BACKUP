@@ -365,14 +365,14 @@ export default function FlexBoardsPage() {
             </div>
 
             <Tabs defaultValue="overview" className="mt-8 sm:mt-10 md:mt-12">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base">
+            <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg">
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base">
+                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg">
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base">
+                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg">
                   Applications
                 </TabsTrigger>
               </TabsList>

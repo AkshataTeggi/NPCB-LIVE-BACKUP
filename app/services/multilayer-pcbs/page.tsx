@@ -2,7 +2,7 @@
 import PublicLayout from "@/components/layout/PublicLayout"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Laptop, Zap, Clock, Shield, ChevronRight, Home } from "lucide-react"
+import { Laptop, Zap, Clock, Shield, ChevronRight, Home, Layers, PenTool } from "lucide-react"
 import Link from "next/link"
 
 export default function Component() {
@@ -78,7 +78,7 @@ export default function Component() {
             </h2>
             <div className="grid gap-6 sm:gap-8 md:gap-10 sm:grid-cols-2 lg:grid-cols-4">
               <div className="flex flex-col items-center text-center">
-                <Zap className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4" />
+              <Layers className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />
                 <h3 className="text-sm sm:text-base md:text-lg font-bold mb-2">High Layer Count Support</h3>
                 <p className="text-xs sm:text-sm md:text-base text-gray-500 dark:text-gray-400">
                   Expertise in fabricating multilayer PCBs with high layer counts for complex electronic systems.
@@ -92,7 +92,7 @@ export default function Component() {
                 </p>
               </div>
               <div className="flex flex-col items-center text-center">
-                <Laptop className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />
+              <PenTool className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />
                 <h3 className="text-sm sm:text-base md:text-lg font-bold mb-2">Tailored Designs</h3>
                 <p className="text-xs sm:text-sm md:text-base text-gray-500 dark:text-gray-400">
                   Custom-designed multilayer PCBs tailored to meet the unique requirements of your projects.

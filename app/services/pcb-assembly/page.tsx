@@ -2,7 +2,7 @@
 import PublicLayout from "@/components/layout/PublicLayout"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Laptop, Zap, Clock, Shield, ChevronRight, Home } from "lucide-react"
+import { Laptop, Zap, Clock, Shield, ChevronRight, Home, Award, Cpu, Sliders } from "lucide-react"
 import Link from "next/link"
 import type React from "react" // Import React
 
@@ -80,17 +80,17 @@ export default function Component() {
             </h2>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               <FeatureCard
-                icon={<Zap className="h-10 w-10 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
+                 icon={<Cpu className="h-10 w-10 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
                 title="Efficient Assembly"
                 description="Streamlined processes for quick and efficient PCB assembly with minimal lead times."
               />
               <FeatureCard
-                icon={<Laptop className="h-10 w-10 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
+                 icon={<Award className="h-10 w-10 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
                 title="High-Quality Standards"
                 description="Rigorous quality control measures to ensure the highest quality assembly and reliability."
               />
               <FeatureCard
-                icon={<Shield className="h-10 w-10 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
+                icon={<Sliders className="h-10 w-10 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
                 title="Custom Solutions"
                 description="Tailored PCB assembly solutions that meet your specific project requirements."
               />

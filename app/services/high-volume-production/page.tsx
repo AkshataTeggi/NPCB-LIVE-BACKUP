@@ -4,7 +4,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Laptop, Zap, Clock, Shield, ChevronRight, Home } from "lucide-react"
+import { Shield, ChevronRight, Home, Settings, Sliders, Truck } from "lucide-react"
 import Link from "next/link"
 import PublicLayout from "@/components/layout/PublicLayout"
 import type React from "react" // Import React
@@ -80,7 +80,7 @@ export default function Component() {
             </h2>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               <FeatureCard
-                icon={<Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
+                icon={<Settings className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
                 title="Efficient Production"
                 description="Advanced manufacturing processes to deliver high volumes on time."
               />
@@ -90,12 +90,12 @@ export default function Component() {
                 description="Industry-leading quality control ensures consistent excellence."
               />
               <FeatureCard
-                icon={<Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
+                 icon={<Sliders className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
                 title="Custom Solutions"
                 description="Tailored manufacturing services to match your specific requirements."
               />
               <FeatureCard
-                icon={<Clock className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
+                icon={<Truck className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
                 title="Timely Delivery"
                 description="On-time delivery, even for large orders, to keep your operations running smoothly."
               />

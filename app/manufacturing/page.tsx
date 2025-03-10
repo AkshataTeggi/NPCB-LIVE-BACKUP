@@ -17,14 +17,14 @@ import PublicLayout from "@/components/layout/PublicLayout"
 
 const manufacturingProcesses = [
   {
-    icon: <RulerIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
-    title: "Design Limits",
+    icon: <FlowChartIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
+    title: "Production Walkthrough",
     description:
-      "Understand our manufacturing capabilities and design constraints to optimize your PCB designs for production.",
-    image: "/about/design-limit.png",
-    href: "/manufacturing/design-limit",
+      "Step-by-step guide through our PCB manufacturing process, from order placement to final quality control.",
+    image: "/about/banner.jpg",
+    href: "/manufacturing/walkthrough",
   },
- 
+  
   {
     icon: <FileTextIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
     title: "PCB Design Guidelines",
@@ -34,13 +34,15 @@ const manufacturingProcesses = [
     href: "/manufacturing/pcb-design-guideline",
   },
   {
-    icon: <FlowChartIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
-    title: "Production Walkthrough",
+    icon: <RulerIcon className="h-6 w-6 sm:h-8 sm:w-8" />,
+    title: "Design Limits",
     description:
-      "Step-by-step guide through our PCB manufacturing process, from order placement to final quality control.",
-    image: "/about/banner.jpg",
-    href: "/manufacturing/walkthrough",
+      "Understand our manufacturing capabilities and design constraints to optimize your PCB designs for production.",
+    image: "/about/design-limit.png",
+    href: "/manufacturing/design-limit",
   },
+ 
+ 
 ]
 
 export default function Component() {

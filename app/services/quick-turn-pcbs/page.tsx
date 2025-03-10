@@ -1,7 +1,8 @@
 
 
 import { Button } from "@/components/ui/button"
-import { Laptop, Zap, Clock, Shield, ChevronRight, Home } from "lucide-react"
+import { Zap, Clock, Shield, Settings,ChevronRight, Home } from "lucide-react"
+
 import Link from "next/link"
 import Image from "next/image"
 import PublicLayout from "@/components/layout/PublicLayout"
@@ -92,7 +93,7 @@ export default function Component() {
                 description="Our rigorous quality control ensures flawless PCBs in every order."
               />
               <FeatureCard
-                icon={<Laptop className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
+                icon={<Settings className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
                 title="Customizable Options"
                 description="Tailored solutions to fit your specific project needs and requirements."
               />

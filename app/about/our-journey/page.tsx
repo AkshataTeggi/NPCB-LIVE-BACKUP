@@ -6,7 +6,7 @@ import { motion, useAnimation } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Shield, ChevronRight, Home, Calendar, Users, Globe, ArrowRight } from "lucide-react"
+import { Shield, ChevronRight, Home, Calendar, Users, Globe, ArrowRight, Clock } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import PublicLayout from "@/components/layout/PublicLayout"
@@ -30,12 +30,21 @@ export default function AboutPage() {
     },
   }
 
-  const stats = [
-    { icon: Calendar, value: "1994", label: "Year Established" },
-    { icon: Users, value: "500+", label: "Employees Worldwide" },
-    { icon: Globe, value: "50+", label: "Countries Served" },
-    { icon: Shield, value: "ISO 9001", label: "Certified" },
+  // const stats = [
+  //   { icon: Calendar, value: "1994", label: "Year Established" },
+  //   { icon: Users, value: "500+", label: "Employees Worldwide" },
+  //   { icon: Globe, value: "50+", label: "Countries Served" },
+  //   { icon: Shield, value: "ISO 9001", label: "Certified" },
+  // ]
+
+
+  const serviceHighlights = [
+    { icon: Calendar, value: "30+ Years", label: "of Experience" },
+    { icon: Shield, value: "Prototyping", label: "Services" },
+    { icon: Clock, value: "Quick-Turn", label: "Services" },
+    { icon: Globe, value: "Fab & Assembly", label: "Services" },
   ]
+
 
   const timeline = [
     { year: "1994", event: "Network PCB founded in San Jose, California" },
@@ -152,7 +161,7 @@ export default function AboutPage() {
 
 
           {/* Stats Grid */}
-          <motion.section
+          {/* <motion.section
             ref={ref}
             initial="hidden"
             animate={controls}
@@ -168,6 +177,29 @@ export default function AboutPage() {
                   <stat.icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary mb-2 sm:mb-3" />
                   <span className="text-lg sm:text-2xl font-bold text-primary mb-1">{stat.value}</span>
                   <span className="text-xs sm:text-sm text-gray-600 text-center">{stat.label}</span>
+                </CardContent>
+              </Card>
+            ))}
+          </motion.section> */}
+
+
+          {/* Service Highlights */}
+          <motion.section
+            ref={ref}
+            initial="hidden"
+            animate={controls}
+            variants={fadeIn}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12"
+          >
+            {serviceHighlights.map((service, index) => (
+              <Card
+                key={index}
+                className="shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 border-t-4 border-primary"
+              >
+                <CardContent className="p-4 sm:p-6 flex flex-col items-center text-center">
+                  <service.icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary mb-2 sm:mb-3" />
+                  <span className="text-lg sm:text-xl font-bold text-primary mb-1">{service.value}</span>
+                  <span className="text-xs sm:text-sm text-gray-600">{service.label}</span>
                 </CardContent>
               </Card>
             ))}

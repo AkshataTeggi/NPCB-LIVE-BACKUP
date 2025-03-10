@@ -365,10 +365,16 @@ export default function HDIBoardsPage() {
             </div>
 
             <Tabs defaultValue="overview" className="mt-12">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="overview">Overview</TabsTrigger>
-                <TabsTrigger value="specifications">Specifications</TabsTrigger>
-                <TabsTrigger value="applications">Applications</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                  Overview
+                </TabsTrigger>
+                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                  Specifications
+                </TabsTrigger>
+                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                  Applications
+                </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-6">
                 <Card>
@@ -428,7 +434,7 @@ export default function HDIBoardsPage() {
                 <Card>
                   <CardContent className="p-4 sm:p-6">
                     <h3 className="text-xl sm:text-2xl font-semibold mb-4">Applications</h3>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4">
+                    <ul className="grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 space-y-2">
                       {[
                         "Smartphones and tablets",
                         "Wearable technology",

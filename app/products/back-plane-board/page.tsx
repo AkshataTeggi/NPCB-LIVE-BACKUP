@@ -138,14 +138,14 @@ export default function BackPlaneBoardPage() {
             </div>
 
             <Tabs defaultValue="overview" className="mt-6 sm:mt-8 md:mt-10 lg:mt-12 xl:mt-16">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl">
+            <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg">
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl">
+                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg">
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl">
+                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg">
                   Applications
                 </TabsTrigger>
               </TabsList>

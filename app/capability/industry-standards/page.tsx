@@ -284,8 +284,8 @@ const certificationLogos = [
   { name: "AS 9100",src: "/certificates/as 9100.jpg" },
   { name: "RoHS Logo", src: "/certificates/rohs_logo.png?height=60&width=60" },
   { name: "ISO 9001 Logo", src: "/certificates/iso9001-logo.png?height=60&width=60" },
+  { name: "ITAR Logo", src: "/certificates/itar_logo.png?height=60&width=60" },
 ]
-
 export default function Component() {
   const [selectedCertification, setSelectedCertification] = useState<any>(null)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
@@ -346,7 +346,7 @@ export default function Component() {
                       href="/capability/industry-standards"
                       className="text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-6 "
                     >
-                      Standards & certificates
+                      Industry Standards & certificates
                     </a>
                   </div>
                 </li>

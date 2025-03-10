@@ -388,15 +388,15 @@ export default function BibProductPage() {
             </div>
 
             <Tabs defaultValue="overview" className="mt-12">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="overview" className="text-sm md:text-base">
+            <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg">
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-sm md:text-base">
-                  Specs
+                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                  Specifications
                 </TabsTrigger>
-                <TabsTrigger value="services" className="text-sm md:text-base">
-                  Services
+                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                  Applications
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-6">
