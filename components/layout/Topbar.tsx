@@ -11,7 +11,7 @@ export function TopBar() {
   const [isVertical, setIsVertical] = useState(false)
 
   const handleOpenPDF = () => {
-    const pdfUrl = "/download/brochure.pdf"
+    const pdfUrl = "/download/NetworkPCB_Brochure.pdf"
     window.open(pdfUrl, "_blank")
   }
 
