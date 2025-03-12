@@ -22,3 +22,5 @@ Chagnea dded to fitlers
 added new chanes
 added email integration
 addec customer module
+
+added feedback.
