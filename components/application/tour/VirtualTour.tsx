@@ -37,7 +37,7 @@ const scenes: Scene[] = [
     id: "floor2",
     title: "Floor 2 : AOI",
     image: "/tour/NPCB_Floor2_AOI.jpg?height=2000&width=4000",
-    description: "Floor 1: AOI",
+    description: "Floor 2: AOI",
   },
   {
     id: "fitnessroom",

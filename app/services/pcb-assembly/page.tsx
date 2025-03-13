@@ -2,7 +2,7 @@
 import PublicLayout from "@/components/layout/PublicLayout"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Laptop, Zap, Clock, Shield, ChevronRight, Home, Award, Cpu, Sliders } from "lucide-react"
+import { ChevronRight, Home, Award, Cpu, Sliders, Clock } from "lucide-react"
 import Link from "next/link"
 import type React from "react" // Import React
 
@@ -20,7 +20,7 @@ export default function Component() {
         >
           <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white p-4">
             <div className="container mx-auto px-4">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 md:mb-6 lg:mt-20 mt-24">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold mb-2 sm:mb-4 md:mb-6 lg:mt-32 mt-24">
                 PCB Assembly Solutions
               </h1>
               <p className="text-sm sm:text-base md:text-lg lg:text-xl mb-4 sm:mb-6 md:mb-8 max-w-2xl mx-auto">
@@ -118,17 +118,19 @@ export default function Component() {
               </div>
               <div className="w-full max-w-sm space-y-2">
                 <form className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
-                  <Input
+                  {/* <Input
                     className="w-full sm:max-w-[200px] md:max-w-[300px]"
                     placeholder="Enter your email"
                     type="email"
-                  />
-                  <Button type="submit" className="w-full sm:w-auto">
+                  /> */}
+                  <Link href="/contact">
+                  <Button type="submit" className="w-full sm:w-auto ml-40">
                     Contact Us
                   </Button>
+                  </Link>
                 </form>
-                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-                  Sign up to receive updates on our PCB assembly services and capabilities.
+                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-2">
+                 Contact us to receive updates on our PCB assembly services and capabilities.
                   <Link className="underline underline-offset-2 ml-1" href="/terms-conditions">
                     Terms & Conditions
                   </Link>

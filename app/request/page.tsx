@@ -732,7 +732,7 @@ export default function RFQForm() {
 
                           <ul className="text-sm text-green-700 list-disc list-inside space-y-1">
                             <li>Zip files within Zip files are not accepted and will be rejected.</li>
-                            <li>Maximum file size: 50MB per file, 200MB total per upload session.</li>
+                            <li>Maximum file size: 200MB per file, 1000MB total per upload session.</li>
                             <li>Nested archives are limited to one level deep.</li>
                             <li>BOM and P&P files must be included within zip or rar archives.</li>
                           </ul>

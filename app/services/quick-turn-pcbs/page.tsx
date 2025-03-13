@@ -75,14 +75,17 @@ export default function Component() {
           </div>
         </section>
 
-        {/* Why Choose Us */}
-        <section className="w-full py-12 sm:py-16 md:py-24 lg:py-32">
-          <div className="container px-4 md:px-6">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter text-center mb-8 sm:mb-12">
-              Why Choose Us for Quick-Turn PCB Manufacturing
+       
+
+
+        {/* Why Choose Us Section */}
+        <section className="w-full py-12 sm:py-16 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800 shadow-xl">
+          <div className="container px-4 sm:px-6 mx-auto">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter text-center mb-8 sm:mb-12 md:mb-16">
+              Why Choose Us for PCB Assembly?
             </h2>
-            <div className="grid gap-8 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4">
-              <FeatureCard
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <FeatureCard
                 icon={<Zap className="h-8 w-8 sm:h-12 sm:w-12 mb-3 sm:mb-4 text-primary" />}
                 title="Rapid Production"
                 description="Advanced processes for rapid turnaround without compromising quality."
@@ -105,6 +108,45 @@ export default function Component() {
             </div>
           </div>
         </section>
+
+
+         {/* Call to Action Section */}
+         <section className="w-full py-12 sm:py-16 md:py-24 lg:py-32">
+          <div className="container px-4 sm:px-6 mx-auto">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter">
+                  Ready to Scale Your PCB Assembly Needs?
+                </h2>
+                <p className="max-w-[600px] text-sm sm:text-base md:text-lg text-gray-500 dark:text-gray-400">
+                  Partner with us for high-quality PCB assembly services. Let us handle your assembly needs with
+                  precision, efficiency, and scalability.
+                </p>
+              </div>
+              <div className="w-full max-w-sm space-y-2">
+                <form className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
+                  {/* <Input
+                    className="w-full sm:max-w-[200px] md:max-w-[300px]"
+                    placeholder="Enter your email"
+                    type="email"
+                  /> */}
+                  <Link href="/contact">
+                  <Button type="submit" className="w-full sm:w-auto ml-40">
+                    Contact Us
+                  </Button>
+                  </Link>
+                </form>
+                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-2">
+                 Contact us to receive updates on our PCB assembly services and capabilities.
+                  <Link className="underline underline-offset-2 ml-1" href="/terms-conditions">
+                    Terms & Conditions
+                  </Link>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </PublicLayout>
   )
