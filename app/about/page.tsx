@@ -1,10 +1,27 @@
+
+
+
 // "use client"
 
+// import React from "react"
+
 // import Link from "next/link"
-// import Image from "next/image"
 // import { motion } from "framer-motion"
-// import { ChevronRight, Home } from "lucide-react"
+// import {
+//   ChevronRight,
+//   Home,
+//   Smartphone,
+//   Wifi,
+//   Car,
+//   Plane,
+//   Stethoscope,
+//   Factory,
+//   Sun,
+//   Server,
+//   Lightbulb,
+// } from "lucide-react"
 // import PublicLayout from "@/components/layout/PublicLayout"
+// import Image from "next/image"
 
 // const AboutOverview = () => {
 //   return (
@@ -104,14 +121,14 @@
 //                   key={index}
 //                   title={industry.title}
 //                   description={industry.description}
-//                   image={industry.image}
+//                   icon={industry.icon}
 //                 />
 //               ))}
 //             </div>
 //           </motion.div>
 
 //           {/* Our Journey & Our Partners */}
-//           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 max-w-7xl mx-auto border-t border-gray-300 pt-8">
+//           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mt-10 mr-20 ml-20 mx-auto border-t border-gray-300 pt-8">
 //             <InfoCard
 //               title="Our Journey"
 //               description="Started in 1994, Network PCB is a Printed Circuit Board manufacturing and assembly company based in San Jose, California..."
@@ -164,23 +181,26 @@
 // interface IndustryCardProps {
 //   title: string
 //   description: string
-//   image: string
+//   icon: React.ReactNode
 // }
 
-// const IndustryCard = ({ title, description, image }: IndustryCardProps) => (
+// const IndustryCard = ({ title, description, icon }: IndustryCardProps) => (
 //   <motion.div
-//     className="relative overflow-hidden rounded-lg shadow-lg h-[200px] sm:h-[250px] w-full group"
+//     className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-white to-gray-100 border border-gray-200 group relative h-[200px] sm:h-[220px] overflow-hidden"
 //     initial={{ opacity: 0, y: 20 }}
 //     animate={{ opacity: 1, y: 0 }}
 //     transition={{ duration: 0.5 }}
-//     whileHover={{ scale: 1.02 }}
+//     whileHover={{ y: -5 }}
 //   >
-//     <Image src={image || "/placeholder.svg"} alt={title} layout="fill" objectFit="cover" />
-//     <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-end p-4 sm:p-6 text-white transition-all duration-300">
-//       <h3 className="text-xl sm:text-2xl font-semibold mb-2">{title}</h3>
-//       <p className="text-sm sm:text-base opacity-0 max-h-0 overflow-hidden transition-all duration-300 group-hover:opacity-100 group-hover:max-h-[200px]">
-//         {description}
-//       </p>
+//     <div className="flex flex-col items-center justify-center h-full transition-all duration-300 group-hover:translate-y-[-40px]">
+//       <div className="mb-4">
+//         {React.cloneElement(icon as React.ReactElement, { className: "h-10 w-10 text-primary mx-auto" })}
+//       </div>
+//       <h3 className="text-xl sm:text-2xl font-semibold mb-2 text-gray-800">{title}</h3>
+//     </div>
+
+//     <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-white to-transparent translate-y-full transition-all duration-300 group-hover:translate-y-0">
+//       <p className="text-sm sm:text-base text-gray-600">{description}</p>
 //     </div>
 //   </motion.div>
 // )
@@ -190,74 +210,59 @@
 //     title: "Electronics & Consumer Devices",
 //     description:
 //       "PCBs are the backbone of modern gadgets like smartphones, laptops, smart home devices, and wearables, ensuring compact design and efficient functionality.",
-//     image: "/about/electronics-consumer.jpeg",
+//     icon: <Smartphone />,
 //   },
 //   {
 //     title: "Telecommunications",
 //     description:
 //       "Essential for networking and communication, PCBs are used in routers, data centers, satellites, and wireless systems, enabling high-speed data transmission.",
-//     image: "/about/telecommunication.jpeg",
+//     icon: <Wifi />,
 //   },
 //   {
 //     title: "Automotive",
 //     description:
 //       "Modern vehicles rely on PCBs for engine control, infotainment, safety features (ADAS), electric vehicle (EV) battery management, and autonomous driving technologies.",
-//     image: "/about/automotive.jpeg",
+//     icon: <Car />,
 //   },
 //   {
 //     title: "Aerospace & Defense",
 //     description:
 //       "PCBs are crucial in avionics, radar, military-grade electronics, space applications, and satellite communication, requiring high reliability and durability.",
-//     image: "/about/aerospace-defense.jpeg",
+//     icon: <Plane />,
 //   },
 //   {
 //     title: "Medical & Healthcare",
 //     description:
 //       "Used in diagnostic imaging (MRI, X-ray), wearable health devices, patient monitoring systems, and medical lab equipment for precision and reliability.",
-//     image: "/about/medical-healthcare.jpeg",
+//     icon: <Stethoscope />,
 //   },
 //   {
 //     title: "Industrial & Automation",
 //     description:
 //       "PCBs play a vital role in industrial control systems, robotics, smart manufacturing, and IoT devices, enhancing efficiency and automation in various sectors.",
-//     image: "/about/industrial-automation.jpeg",
+//     icon: <Factory />,
 //   },
 //   {
 //     title: "Renewable Energy",
 //     description:
 //       "Found in solar inverters, wind turbines, and energy storage solutions, PCBs support sustainable energy production and grid management.",
-//     image: "/about/renewable-energy.jpeg",
+//     icon: <Sun />,
 //   },
 //   {
 //     title: "Computing & Data Processing",
 //     description:
 //       "Integral to high-performance computing, AI hardware, cloud storage, and server infrastructure, ensuring seamless data processing.",
-//     image: "/about/computing-data processing.jpeg",
+//     icon: <Server />,
 //   },
 //   {
 //     title: "LED & Lighting Systems",
 //     description:
 //       "PCBs are used in LED displays, automotive lighting, smart lighting solutions, and industrial lighting, improving energy efficiency and durability.",
-//     image: "/about/led.jpeg",
+//     icon: <Lightbulb />,
 //   },
 // ]
 
 // export default AboutOverview
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -375,11 +380,20 @@ const AboutOverview = () => {
 
           {/* Industries Section */}
           <motion.div
-            className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-lg border-t border-gray-300"
+            className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-lg border-t border-gray-300 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1.0 }}
           >
+            <div className="absolute inset-0 opacity-10">
+              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-400 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-400 to-transparent"></div>
+              <div className="grid grid-cols-10 grid-rows-10 h-full w-full">
+                {Array.from({ length: 100 }).map((_, i) => (
+                  <div key={i} className="border-[0.5px] border-gray-200/20"></div>
+                ))}
+              </div>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 text-gray-800">Industries We Serve</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {industries.map((industry, index) => (
@@ -452,7 +466,7 @@ interface IndustryCardProps {
 
 const IndustryCard = ({ title, description, icon }: IndustryCardProps) => (
   <motion.div
-    className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-white to-gray-100 border border-gray-200 group relative h-[200px] sm:h-[220px] overflow-hidden"
+    className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-white to-gray-200 border border-gray-200 group relative h-[200px] sm:h-[220px] overflow-hidden"
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5 }}

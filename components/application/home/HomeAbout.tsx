@@ -4,7 +4,7 @@
 
 import { useEffect, useRef } from "react"
 import { motion, useAnimation, useInView } from "framer-motion"
-import { CircuitBoard } from "lucide-react"
+import { Award, CircuitBoard, Globe, HeartHandshake, Truck, Zap } from "lucide-react"
 
 export default function AboutUsPage() {
   const controls = useAnimation()
@@ -40,10 +40,10 @@ export default function AboutUsPage() {
   }
 
   const stats = [
-    { value: "20+", label: "Years of Experience" },
-    { value: "1000+", label: "Projects Completed" },
-    { value: "99.9%", label: "On-Time Delivery" },
-    { value: "24/7", label: "Customer Support" },
+    { value: "3+",icon: <Award className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "decades of Experience" },
+    { value: "100%", icon: <HeartHandshake className="w-6 h-6 mb-2 mx-auto text-primary/70" />,label: "Customer Satisfaction" },
+    { value: "99.9%",icon: <Truck className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "On-Time Delivery" },
+    { value: "24/7",icon: <Globe className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "Tech Support" },
   ]
 
   return (
@@ -103,6 +103,7 @@ export default function AboutUsPage() {
                 <div className="grid grid-cols-2 gap-4 sm:gap-6 backdrop-blur-sm p-4 sm:p-8 rounded-lg shadow-lg">
                   {stats.map((stat, index) => (
                     <div key={index} className="text-center">
+                      {stat.icon}
                       <div className="text-xl sm:text-2xl md:text-3xl font-bold text-primary mb-1 sm:mb-2">
                         {stat.value}
                       </div>

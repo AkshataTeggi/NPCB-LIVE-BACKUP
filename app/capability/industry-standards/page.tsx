@@ -278,13 +278,13 @@ const certifications = [
 
 
 const certificationLogos = [
-  { name: "UL Logo", src: "/certificates/ul_logo.png?height=60&width=60" },
+  { name: "UL ", src: "/certificates/ul_logo.png?height=60&width=60" },
   { name: "ISO 13485",src: "/certificates/iso 13485.png" },
-  { name: "IPC Logo", src: "/certificates/ipc_logo.png?height=60&width=60" },
+  { name: "IPC ", src: "/certificates/ipc_logo.png?height=60&width=60" },
   { name: "AS 9100",src: "/certificates/as 9100.jpg" },
-  { name: "RoHS Logo", src: "/certificates/rohs_logo.png?height=60&width=60" },
-  { name: "ISO 9001 Logo", src: "/certificates/iso9001-logo.png?height=60&width=60" },
-  { name: "ITAR Logo", src: "/certificates/itar_logo.png?height=60&width=60" },
+  { name: "RoHS ", src: "/certificates/rohs_logo.png?height=60&width=60" },
+  { name: "ISO 9001 ", src: "/certificates/iso9001-logo.png?height=60&width=60" },
+  { name: "ITAR ", src: "/certificates/itar_logo.png?height=60&width=60" },
 ]
 export default function Component() {
   const [selectedCertification, setSelectedCertification] = useState<any>(null)
