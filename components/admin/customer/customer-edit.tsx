@@ -62,14 +62,16 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
     const { name, value } = e.target
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: name === "name" && value.trim() === "" ? prev.name : value,
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
 
-    setIsSubmitting(true)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+  
     try {
       const response = await fetch(`${API_BASE_URL}/customer/${customerId}/update`, {
         method: "PUT",
@@ -77,20 +79,24 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
-      })
-
+      });
+  
+      const responseData = await response.json();
+      console.log("Update Response:", responseData);
       if (!response.ok) {
-        throw new Error("Failed to update customer")
+        throw new Error(responseData.message || "Failed to update customer");
       }
-
-      toast.success("Customer information has been successfully updated.")
-      router.push(`/admin/customer/${customerId}`)
+  
+      toast.success("Customer information has been successfully updated.");
+      router.push(`/admin/customer/${customerId}`);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "An unexpected error occurred")
+      console.error("Update Error:", error);
+      toast.error(error instanceof Error ? error.message : "An unexpected error occurred");
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
+  
 
   const handleBack = () => {
     router.back()
@@ -143,8 +149,9 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
                 id="name"
                 name="name"
                 value={formData.name}
-                onChange={handleInputChange}
+                readOnly
                 placeholder="Customer name"
+               
               />
             </div>
 

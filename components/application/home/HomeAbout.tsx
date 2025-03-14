@@ -40,10 +40,10 @@ export default function AboutUsPage() {
   }
 
   const stats = [
-    { value: "3+",icon: <Award className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "decades of Experience" },
+    { value: "3+",icon: <Award className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "Decades of Experience" },
     { value: "100%", icon: <HeartHandshake className="w-6 h-6 mb-2 mx-auto text-primary/70" />,label: "Customer Satisfaction" },
     { value: "99.9%",icon: <Truck className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "On-Time Delivery" },
-    { value: "24/7",icon: <Globe className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "Tech Support" },
+    
   ]
 
   return (
@@ -100,7 +100,7 @@ export default function AboutUsPage() {
                 </motion.div>
 
                 {/* Stats grid */}
-                <div className="grid grid-cols-2 gap-4 sm:gap-6 backdrop-blur-sm p-4 sm:p-8 rounded-lg shadow-lg">
+                <div className="flex items-center justify-center gap-x-20 sm:gap-10 lg:gap- backdrop-blur-sm p-4 sm:p-8 rounded-lg shadow-lg">
                   {stats.map((stat, index) => (
                     <div key={index} className="text-center">
                       {stat.icon}

@@ -45,7 +45,7 @@ export default function CustomerDetails({ customerId }: CustomerDetailsProps) {
   }, [customerId])
 
   const handleBack = () => {
-    router.back()
+    router.push("/admin/customer")
   }
 
   if (isLoading) {
