@@ -100,7 +100,7 @@ export default function AboutUsPage() {
                 </motion.div>
 
                 {/* Stats grid */}
-                <div className="flex items-center justify-center gap-x-20 sm:gap-10 lg:gap- backdrop-blur-sm p-4 sm:p-8 rounded-lg shadow-lg">
+                <div className="flex items-center justify-center gap-x-20 sm:gap-10 lg:gap-48 backdrop-blur-sm p-4 sm:p-8 rounded-lg shadow-lg">
                   {stats.map((stat, index) => (
                     <div key={index} className="text-center">
                       {stat.icon}

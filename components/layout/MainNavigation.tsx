@@ -1238,7 +1238,7 @@ export function MainNavigation() {
             <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards" />
           </MenuItem>
           <MenuItem label="Manufacturing" href="/manufacturing">
-            <SubMenuItem href="/manufacturing/walkthrough" label="Walkthrough" />
+            <SubMenuItem href="/manufacturing/walkthrough" label="Production Walkthrough" />
             <SubMenuItem href="/manufacturing/pcb-design-guideline" label="Design Guidelines" />
             <SubMenuItem href="/manufacturing/design-limit" label="Design Limits" />
           </MenuItem>
@@ -1288,7 +1288,7 @@ export function MainNavigation() {
               <SubMenuItem href="/products/rf-microwave-pcb-boards" label="RF & Microwave PCB Boards" />
             </MenuItem>
             <MenuItem label="Manufacturing" href="/manufacturing">
-              <SubMenuItem href="/manufacturing/walkthrough" label="Walkthrough" />
+              <SubMenuItem href="/manufacturing/walkthrough" label="Production Walkthrough" />
               <SubMenuItem href="/manufacturing/pcb-design-guideline" label="Design Guidelines" />
               <SubMenuItem href="/manufacturing/design-limit" label="Design Limits" />
             </MenuItem>
