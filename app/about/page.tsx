@@ -466,7 +466,7 @@ interface IndustryCardProps {
 
 const IndustryCard = ({ title, description, icon }: IndustryCardProps) => (
   <motion.div
-    className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-white to-gray-200 border border-gray-200 group relative h-[200px] sm:h-[220px] overflow-hidden"
+    className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-yellow-100 to-yellow-50 border border-gray-200 group relative h-[300px] sm:h-[220px] overflow-hidden"
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5 }}
