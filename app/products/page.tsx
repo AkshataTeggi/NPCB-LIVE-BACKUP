@@ -48,7 +48,7 @@ const products = [
     id: 6,
     name: "RF & Microwave PCB",
     category: "RF & Microwave PCB Boards",
-    image: "/product/rf-microwave.jpeg?height=200&width=300",
+    image: "/product/rf-microwave.jpg?height=200&width=300",
     link: "/products/rf-microwave-pcb-boards",
   },
 ]

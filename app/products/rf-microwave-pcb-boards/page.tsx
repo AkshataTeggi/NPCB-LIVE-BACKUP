@@ -354,7 +354,7 @@ export default function RFMicrowavePCBBoardsPage() {
                 <Card>
                   <CardContent className="p-3 sm:p-4 md:p-5 lg:p-6">
                     <Image
-                      src="/product/rf-microwave.jpeg"
+                      src="/product/rf-microwave.jpg"
                       height="400"
                       width="600"
                       alt="RF & MICROWAVE PCB BOARDS"
