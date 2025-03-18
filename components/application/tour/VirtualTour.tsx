@@ -24,26 +24,74 @@ const scenes: Scene[] = [
   {
     id: "entrance",
     title: "NPCB Entrance",
-    image: "/tour/NPCB_Entrance.jpg?height=2000&width=4000",
+    image: "/tour/1 NPCB_Entrance.jpg?height=2000&width=4000",
     description: "ENTRY TO NPCB",
   },
   {
-    id: "floor1",
-    title: "Floor 1: S & R",
-    image: "/tour/NPCB_Floor1_S&R.jpg?height=2000&width=4000",
-    description: "Floor 1: S & R.",
+    id: "lobby",
+    title: "NPCB Lobby",
+    image: "/tour/2 NPCB_Lobby.jpg?height=2000&width=4000",
+    description: "Lobby Area",
   },
   {
-    id: "floor2",
-    title: "Floor 2 : AOI",
-    image: "/tour/NPCB_Floor2_AOI.jpg?height=2000&width=4000",
-    description: "Floor 2: AOI",
+    id: "floor_entrance",
+    title: "NPCB Floor Entrance",
+    image: "/tour/3 NPCB_FloorEntrance.jpg?height=2000&width=4000",
+    description: "Floor Entrance",
   },
   {
-    id: "fitnessroom",
-    title: "Fitness Room",
-    image: "/tour/NPCB_Fitnessroom.jpg?height=2000&width=4000",
-    description: "Fitness Room.",
+    id: "floor4_md_oven",
+    title: "NPCB Floor4 MD&Oven",
+    image: "/tour/4 NPCB_Floor4_MD&Oven.jpg?height=2000&width=4000",
+    description: "Floor 4: MD & Oven",
+  },
+  {
+    id: "floor3_stations",
+    title: "NPCB Floor3 Stations",
+    image: "/tour/5 NPCB_Floor3_Stations.jpg?height=2000&width=4000",
+    description: "Floor 3: Stations",
+  },
+  {
+    id: "floor7_hoven",
+    title: "NPCB Floor7 Hoven",
+    image: "/tour/6 NPCB_Floor7_HOven.jpg?height=2000&width=4000",
+    description: "Floor 7: Hoven",
+  },
+  {
+    id: "floor8_dage",
+    title: "NPCB Floor8 Dage",
+    image: "/tour/7 NPCB_Floor8_Dage.jpg?height=2000&width=4000",
+    description: "Floor 8: Dage",
+  },
+  {
+    id: "floor1_S&R",
+    title: "NPCB Floor1 S&R",
+    image: "/tour/8 NPCB_Floor1_S&R.jpg?height=2000&width=4000",
+    description: "Floor 1: S & R",
+  },
+  {
+    id: "floor10_poven",
+    title: "NPCB Floor10 Poven",
+    image: "/tour/9 NPCB_Floor10_POven.jpg?height=2000&width=4000",
+    description: "Floor 10 : Poven",
+  },
+  {
+    id: "floor11_iineo",
+    title: "NPCB Floor11 Iineo",
+    image: "/tour/10 NPCB_Floor11_iineo.jpg?height=2000&width=4000",
+    description: "Floor 11: iineo",
+  },
+  {
+    id: "floor12_ekra",
+    title: "NPCB Floor12 Ekra",
+    image: "/tour/11 NPCB_Floor12_Ekra.jpg?height=2000&width=4000",
+    description: "Floor 12: Ekra",
+  },
+  {
+    id: "washerroom",
+    title: "NPCB Washerroom",
+    image: "/tour/12 NPCB_Washerroom.jpg?height=2000&width=4000",
+    description: "Washerroom",
   },
 ]
 
@@ -196,5 +244,23 @@ export default function Component() {
     </div>
   )
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
