@@ -27,7 +27,7 @@ export default function BackPlaneBoardPage() {
             >
               <div className="container mx-auto text-center py-2">
                 <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold py-2 mt-20 sm:mt-12 md:mt-16 lg:mt-20 xl:mt-24">
-                  BACK PLANE BOARD
+                  BACK PLANE BOARDS
                 </h1>
                 <p className="text-xs sm:text-sm md:text-base lg:text-xl xl:text-xl max-w-md mx-auto">
                   High-performance interconnect solutions for complex systems
