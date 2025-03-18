@@ -248,13 +248,7 @@ export default function FlexBoardsPage() {
       <div className="min-h-screen mt-16">
         {/* Hero Section with Breadcrumb */}
         <section className="relative h-[35vh] sm:h-[30vh] md:h-[45vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image
-            src="/product/probe-card.jpg"
-            alt="FLEX PCB BOARDS"
-            width={600}
-            height={400}
-            className="w-full h-auto rounded-lg shadow-lg"
-          />
+           <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
               className="container bg-primary text-primary-foreground py-4 sm:py-6 md:py-8 px-4"
@@ -322,7 +316,7 @@ export default function FlexBoardsPage() {
                 <Card>
                   <CardContent className="p-4 sm:p-5 md:p-6 ">
                     <Image
-                      src="/product/probe-card.jpg"
+                      src="/product/flex-board.png"
                       height="400"
                       width="600"
                       alt="FLEX PCB BOARDS"

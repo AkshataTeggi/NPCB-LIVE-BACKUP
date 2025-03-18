@@ -324,7 +324,7 @@ export default function HDIBoardsPage() {
               <Card>
                 <CardContent className="p-4 sm:p-6">
                   <Image
-                    src="/product/probe-card.jpg?height=400&width=600"
+                    src="/product/hdi-board.jpg"
                     alt="HIGH DENSITY INTERCONNECT (HDI) BOARDS"
                     width={600}
                     height={400}

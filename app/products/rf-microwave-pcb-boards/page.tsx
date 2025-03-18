@@ -281,13 +281,7 @@ export default function RFMicrowavePCBBoardsPage() {
       <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
         <section className="relative h-[40vh] sm:h-[40vh] md:h-[50vh] lg:h-[60vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image
-            src="/product/bib.jpg"
-            alt="RF & MICROWAVE PCB BOARDS"
-            width={600}
-            height={400}
-            className="w-full h-auto rounded-lg shadow-lg"
-          />
+          <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
 
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
@@ -360,7 +354,7 @@ export default function RFMicrowavePCBBoardsPage() {
                 <Card>
                   <CardContent className="p-3 sm:p-4 md:p-5 lg:p-6">
                     <Image
-                      src="/product/bib.jpg"
+                      src="/product/rf-microwave.jpeg"
                       height="400"
                       width="600"
                       alt="RF & MICROWAVE PCB BOARDS"
