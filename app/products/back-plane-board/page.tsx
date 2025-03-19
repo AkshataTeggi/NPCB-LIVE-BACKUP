@@ -33,6 +33,8 @@ export default function BackPlaneBoardPage() {
                   High-performance interconnect solutions for complex systems
                 </p>
               </div>
+
+              
               {/* Breadcrumb */}
               <nav className="relative z-10 flex mt-2 md:mt-4" aria-label="Breadcrumb ">
                 <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-4 md:mt-10 md:ml-5 ml-5">
