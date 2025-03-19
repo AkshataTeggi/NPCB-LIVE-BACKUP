@@ -159,6 +159,224 @@
 
 
 
+// "use client"
+
+// import { useState, useEffect } from "react"
+// import { useParams, useRouter } from "next/navigation"
+// import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+// import { Button } from "@/components/ui/button"
+// import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+// import { AlertCircle, ArrowLeft, Printer, FileText } from "lucide-react"
+// import { toast } from "@/components/ui/toast"
+// import jsPDF from "jspdf"
+
+// interface ApiResponse {
+//   statusCode: number
+//   status: string
+//   timestamp: string
+//   version: {
+//     appVersion: string
+//     apiVersion: string
+//   }
+//   data: {
+//     id: string
+//     name: string
+//     email: string
+//     message: string
+//     createdAt: string
+//     mobile: string
+//     deletedAt: string | null
+//     isDeleted: boolean
+//   }
+//   error: null | string
+// }
+
+// async function getMessage(id: string): Promise<ApiResponse> {
+//   console.log(`Fetching message with id: ${id}`)
+//   const res = await fetch(`https://server.networkpcb.com/contact/message/${id}`)
+//   if (!res.ok) {
+//     throw new Error(`Failed to fetch message: ${res.status}`)
+//   }
+//   const data = await res.json()
+//   console.log("API Response:", data)
+//   return data
+// }
+
+// const exportToPDF = (data: ApiResponse["data"]) => {
+//   const doc = new jsPDF()
+
+//   doc.setFontSize(18)
+//   doc.text("Message Details", 20, 20)
+
+//   doc.setFontSize(12)
+//   doc.text(`ID: ${data.id}`, 20, 40)
+//   doc.text(`Name: ${data.name}`, 20, 50)
+//   doc.text(`Email: ${data.email}`, 20, 60)
+//   doc.text(`Mobile: ${data.mobile}`, 20, 70)
+//   doc.text(`Created At: ${new Date(data.createdAt).toLocaleString()}`, 20, 80)
+//   doc.text(`Is Deleted: ${data.isDeleted ? "Yes" : "No"}`, 20, 90)
+//   if (data.deletedAt) {
+//     doc.text(`Deleted At: ${new Date(data.deletedAt).toLocaleString()}`, 20, 100)
+//   }
+
+//   doc.text("Message:", 20, 120)
+//   const splitMessage = doc.splitTextToSize(data.message, 170)
+//   doc.text(splitMessage, 20, 130)
+
+//   doc.save(`message_${data.id}.pdf`)
+//   toast.success("PDF exported successfully")
+// }
+
+// const handlePrint = (data: ApiResponse["data"]) => {
+//   const printWindow = window.open("", "_blank")
+//   if (printWindow) {
+//     printWindow.document.write(`
+//       <html>
+//         <head>
+//           <title>Print Message</title>
+//           <style>
+//             body { font-family: Arial, sans-serif; line-height: 1.6; }
+//             h1 { color: #333; }
+//             p { margin-bottom: 10px; }
+//           </style>
+//         </head>
+//         <body>
+//           <h1>Message Details</h1>
+//           <p><strong>ID:</strong> ${data.id}</p>
+//           <p><strong>Name:</strong> ${data.name}</p>
+//           <p><strong>Email:</strong> ${data.email}</p>
+//           <p><strong>Mobile:</strong> ${data.mobile}</p>
+//           <p><strong>Created At:</strong> ${new Date(data.createdAt).toLocaleString()}</p>
+//           <p><strong>Is Deleted:</strong> ${data.isDeleted ? "Yes" : "No"}</p>
+//           ${data.deletedAt ? `<p><strong>Deleted At:</strong> ${new Date(data.deletedAt).toLocaleString()}</p>` : ""}
+//           <p><strong>Message:</strong></p>
+//           <p>${data.message}</p>
+//         </body>
+//       </html>
+//     `)
+//     printWindow.document.close()
+//     printWindow.print()
+//   }
+// }
+
+// export default function MessageDetailsPage() {
+//   const params = useParams()
+//   const router = useRouter()
+//   const [messageData, setMessageData] = useState<ApiResponse | null>(null)
+//   const [loading, setLoading] = useState(true)
+//   const [error, setError] = useState<string | null>(null)
+
+//   useEffect(() => {
+//     const fetchMessage = async () => {
+//       if (!params.id || params.id === "[id]") {
+//         setError("Invalid message ID")
+//         setLoading(false)
+//         return
+//       }
+
+//       try {
+//         console.log("Fetching message...")
+//         const data = await getMessage(params.id as string)
+//         console.log("Message data:", data)
+//         setMessageData(data)
+//       } catch (error) {
+//         console.error("Error fetching message:", error)
+//         setError(error instanceof Error ? error.message : "An unexpected error occurred")
+//       } finally {
+//         setLoading(false)
+//       }
+//     }
+
+//     fetchMessage()
+//   }, [params.id])
+
+//   if (loading) return <div className="flex justify-center items-center h-screen">Loading...</div>
+//   if (error)
+//     return (
+//       <Alert variant="destructive">
+//         <AlertCircle className="h-4 w-4" />
+//         <AlertTitle>Error</AlertTitle>
+//         <AlertDescription>{error}</AlertDescription>
+//         <p className="mt-2 text-sm">Please try refreshing the page or contact support if the problem persists.</p>
+//       </Alert>
+//     )
+
+//   if (!messageData) return <div>Message not found</div>
+
+//   const { data } = messageData
+
+//   return (
+//     <div className="container mx-auto px-4 py-8">
+//       <div className="flex justify-between items-center mb-4">
+//         <Button variant="outline" onClick={() => router.back()} className="flex items-center">
+//           <ArrowLeft className="mr-2 h-4 w-4" /> Back to Messages
+//         </Button>
+//         <div className="space-x-2">
+//           <Button variant="outline" onClick={() => exportToPDF(data)}>
+//             <FileText className="mr-2 h-4 w-4" />
+//              Export PDF
+//           </Button>
+//           <Button variant="outline" onClick={() => handlePrint(data)}>
+//             <Printer className="mr-2 h-4 w-4" /> 
+//             Print
+//           </Button>
+//         </div>
+//       </div>
+//       <Card>
+//         <CardHeader>
+//           <CardTitle>Message Details</CardTitle>
+//         </CardHeader>
+//         <CardContent>
+//           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+//             <div>
+//               <h3 className="font-semibold">ID:</h3>
+//               <p>{data.id}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Name:</h3>
+//               <p>{data.name}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Email:</h3>
+//               <p>{data.email}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Mobile:</h3>
+//               <p>{data.mobile}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Created At:</h3>
+//               <p>{new Date(data.createdAt).toLocaleString()}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Is Deleted:</h3>
+//               <p>{data.isDeleted ? "Yes" : "No"}</p>
+//             </div>
+//             {data.deletedAt && (
+//               <div>
+//                 <h3 className="font-semibold">Deleted At:</h3>
+//                 <p>{new Date(data.deletedAt).toLocaleString()}</p>
+//               </div>
+//             )}
+//           </div>
+//           <div className="mt-4">
+//             <h3 className="font-semibold">Message:</h3>
+//             <p className="whitespace-pre-wrap">{data.message}</p>
+//           </div>
+//         </CardContent>
+//       </Card>
+//     </div>
+//   )
+// }
+
+
+
+
+
+
+
+
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -290,10 +508,10 @@ export default function MessageDetailsPage() {
     fetchMessage()
   }, [params.id])
 
-  if (loading) return <div className="flex justify-center items-center h-screen">Loading...</div>
+  if (loading) return <div className="flex justify-center items-center h-[80vh] px-4">Loading...</div>
   if (error)
     return (
-      <Alert variant="destructive">
+      <Alert variant="destructive" className=" max-w-md mt-8 mx-2">
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>Error</AlertTitle>
         <AlertDescription>{error}</AlertDescription>
@@ -306,17 +524,19 @@ export default function MessageDetailsPage() {
   const { data } = messageData
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex justify-between items-center mb-4">
+    <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
         <Button variant="outline" onClick={() => router.back()} className="flex items-center">
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to Messages
         </Button>
-        <div className="space-x-2">
-          <Button variant="outline" onClick={() => exportToPDF(data)}>
-            <FileText className="mr-2 h-4 w-4" /> Export PDF
+        <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto mr-32">
+          <Button variant="outline" onClick={() => exportToPDF(data)} className="">
+            <FileText className="mr-2 h-4 w-4" />
+            Export PDF
           </Button>
-          <Button variant="outline" onClick={() => handlePrint(data)}>
-            <Printer className="mr-2 h-4 w-4" /> Print
+          <Button variant="outline" onClick={() => handlePrint(data)} className="flex items-center justify-center">
+            <Printer className="mr-2 h-4 w-4" />
+            Print
           </Button>
         </div>
       </div>
@@ -324,8 +544,8 @@ export default function MessageDetailsPage() {
         <CardHeader>
           <CardTitle>Message Details</CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <CardContent className="p-3 sm:p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <h3 className="font-semibold">ID:</h3>
               <p>{data.id}</p>
@@ -357,9 +577,9 @@ export default function MessageDetailsPage() {
               </div>
             )}
           </div>
-          <div className="mt-4">
-            <h3 className="font-semibold">Message:</h3>
-            <p className="whitespace-pre-wrap">{data.message}</p>
+          <div className="mt-3 sm:mt-4">
+            <h3 className="font-semibold mb-1">Message:</h3>
+            <p className="whitespace-pre-wrap text-sm sm:text-base">{data.message}</p>
           </div>
         </CardContent>
       </Card>

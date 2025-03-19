@@ -1,7 +1,6 @@
 
-
 // "use client"
-// import React, { useState } from "react"
+// import { useState } from "react"
 // import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 
 // import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -159,127 +158,196 @@
 // export default function Component() {
 //   const [activeTab, setActiveTab] = useState(categories[0].name)
 
-  
-//   return (<PublicLayout>
-//     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
-//       {/* Hero Section with Breadcrumb */}
-//       <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-//         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
-//         <div className=" absolute inset-0 bg-primary opacity-70">
-//           <motion.header
-//             className="container bg-primary text-primary-foreground py-8 px-4"
-//             initial={{ opacity: 0, y: -50 }}
-//             animate={{ opacity: 1, y: 0 }}
-//             transition={{ duration: 0.5 }}
-//           >
-//             <div className="container mx-auto text-center py-2">
-//               <h1 className="text-2xl sm:text-3xl mt-16 md:text-4xl font-bold py-2">Specifications and Tolerance</h1>
+//   return (
+//     <PublicLayout>
+//       <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+//         {/* Hero Section with Breadcrumb */}
+//         <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+//           <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
+//           <div className=" absolute inset-0 bg-primary opacity-70">
+//             <motion.header
+//               className="container bg-primary text-primary-foreground py-8 px-4"
+//               initial={{ opacity: 0, y: -50 }}
+//               animate={{ opacity: 1, y: 0 }}
+//               transition={{ duration: 0.5 }}
+//             >
+//               <div className="container mx-auto text-center py-2">
+//                 <h1 className="text-2xl sm:text-3xl mt-16 md:text-4xl font-bold py-2">Specifications and Tolerance</h1>
 
-//               <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
-//                 Complete Range Of PCB Manufacturing & Assembly Services To Suit Your Requirements
-//               </p>
-//             </div>
-//             {/* Breadcrumb */}
-//             <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-//               <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-20">
-//                 <li className="inline-flex items-center">
-//                   <a
-//                     href="#"
-//                     className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
-//                   >
-//                     <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-//                     Home
-//                   </a>
-//                 </li>
-//                 <li>
-//                   <div className="flex items-center">
-//                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-//                     <a href="/capability" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
-//                        Capabilites
+//                 <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
+//                   Complete Range Of PCB Manufacturing & Assembly Services To Suit Your Requirements
+//                 </p>
+//               </div>
+//               {/* Breadcrumb */}
+//               <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
+//                 <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-20">
+//                   <li className="inline-flex items-center">
+//                     <a
+//                       href="#"
+//                       className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+//                     >
+//                       <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+//                       Home
 //                     </a>
-//                   </div>
-//                 </li>
-//                 <li>
-//                   <div className="flex items-center">
-//                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-//                     <a href="/capability/specifications-tolerance" className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2">
-//                       Our Capabilites
-//                     </a>
-//                   </div>
-//                 </li>
-//               </ol>
-//             </nav>{" "}
-//           </motion.header>
-//         </div>
-//       </section>
-//       <div>
-//         <div className="container mx-auto py-4">
-//           <Tabs
-//             orientation="vertical"
-//             value={activeTab}
-//             onValueChange={setActiveTab}
-//             className="flex flex-col sm:flex-row"
-//           >
-//             <div className="flex flex-col sm:flex-row w-full ">
-
-//               <TabsList className="w-full sm:w-1/4 flex-row sm:flex-col flex-wrap sm:flex-nowrap overflow-x-auto sm:overflow-y-auto h-auto sm:h-[calc(100vh-120px)] py-2 sm:py-4 space-y-0 sm:space-y-2 space-x-2 sm:space-x-0 mb-4 sm:mb-0 sm:sticky sm:top-4 flex-shrink-0 sm:mr-4 ">
-//                 {categories.map((category) => (
-//                   <TabsTrigger
-//                     key={category.name}
-//                     value={category.name}
-//                     className={`w-full text-left md:mt-[-250px]  justify-start px-4 py-2 ${
-//                       [
-//                         "Board Characteristics",
-//                         "Trace / Space Characteristics",
-//                         "Drilling Characteristics",
-//                         "Soldermask Characteristics",
-//                         "Controlled Impedance",
-//                         "Board Thickness",
-//                         "Silkscreen",
-//                       ].includes(category.name)
-//                         ? "mt-1"
-//                         : "mt-2"
-//                     }`}
-//                   >
-//                     {category.name}
-//                   </TabsTrigger>
-//                 ))}
-//               </TabsList>
-//               <Card className="w-full sm:w-3/4 pl-0 sm:pl-6">
-//                 {categories.map((category) => (
-//                   <TabsContent key={category.name} value={category.name} className="mt-0 pt-4">
-//                     <h2 className="text-2xl font-semibold mb-4">{category.name}</h2>
-//                     <p className="mb-4">{category.description}</p>
-//                     <div className="overflow-x-auto">
-//                       <Table>
-//                         <TableHeader>
-//                           <TableRow>
-//                             <TableHead className="w-auto">Specification</TableHead>
-//                             <TableHead className="w-auto">Standard</TableHead>
-//                             <TableHead className="w-auto">Advanced</TableHead>
-//                           </TableRow>
-//                         </TableHeader>
-//                         <TableBody>
-//                           {category.specifications.map((spec, index) => (
-//                             <TableRow key={index}>
-//                               <TableCell>{spec.name}</TableCell>
-//                               <TableCell>{spec.standard}</TableCell>
-//                               <TableCell>{spec.advanced}</TableCell>
-//                             </TableRow>
-//                           ))}
-//                         </TableBody>
-//                       </Table>
+//                   </li>
+//                   <li>
+//                     <div className="flex items-center">
+//                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+//                       <a
+//                         href="/capability"
+//                         className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+//                       >
+//                         Capabilites
+//                       </a>
 //                     </div>
-//                   </TabsContent>
-//                 ))}
-//               </Card>
-//             </div>
-//           </Tabs>
+//                   </li>
+//                   <li>
+//                     <div className="flex items-center">
+//                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+//                       <a
+//                         href="/capability/specifications-tolerance"
+//                         className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+//                       >
+//                         Our Capabilites
+//                       </a>
+//                     </div>
+//                   </li>
+//                 </ol>
+//               </nav>{" "}
+//             </motion.header>
+//           </div>
+//         </section>
+//         <div>
+//           <div className="container mx-auto py-4">
+//             <Tabs
+//               orientation="vertical"
+//               value={activeTab}
+//               onValueChange={setActiveTab}
+//               className="flex flex-col sm:flex-row"
+//             >
+//               <div className="flex flex-col sm:flex-row w-full ">
+//                 <TabsList className="w-full sm:w-1/4 flex-row sm:flex-col flex-wrap sm:flex-nowrap overflow-x-auto sm:overflow-y-auto h-auto sm:h-[calc(100vh-120px)] py-2 sm:py-4 space-y-0 sm:space-y-2 space-x-2 sm:space-x-0 mb-4 sm:mb-0 sm:sticky sm:top-4 flex-shrink-0 sm:mr-4 ">
+//                   {categories.map((category) => (
+//                     <TabsTrigger
+//                       key={category.name}
+//                       value={category.name}
+//                       className={`w-full text-left md:mt-[-250px]  justify-start px-4 py-2 ${
+//                         [
+//                           "Board Characteristics",
+//                           "Trace / Space Characteristics",
+//                           "Drilling Characteristics",
+//                           "Soldermask Characteristics",
+//                           "Controlled Impedance",
+//                           "Board Thickness",
+//                           "Silkscreen",
+//                         ].includes(category.name)
+//                           ? "mt-1"
+//                           : "mt-2"
+//                       }`}
+//                     >
+//                       {category.name}
+//                     </TabsTrigger>
+//                   ))}
+//                 </TabsList>
+//                 <Card className="w-full sm:w-3/4 pl-0 sm:pl-6">
+//                   {categories.map((category) => (
+//                     <TabsContent key={category.name} value={category.name} className="mt-0 pt-4">
+//                       <h2 className="text-2xl font-semibold mb-4">{category.name}</h2>
+//                       <p className="mb-4">{category.description}</p>
+//                       <div className="overflow-x-auto">
+//                         <Table className="w-full [&_tr:nth-child(even)]:bg-gray-50">
+//                           <TableHeader>
+//                             <TableRow>
+//                               <TableHead className="w-auto">Specification</TableHead>
+//                               <TableHead className="w-auto">Standard</TableHead>
+//                               <TableHead className="w-auto">Advanced</TableHead>
+//                             </TableRow>
+//                           </TableHeader>
+//                           <TableBody>
+//                             {category.specifications.map((spec, index) => (
+//                               <TableRow key={index} className="transition-colors hover:bg-gray-100">
+//                                 <TableCell className="font-medium">{spec.name}</TableCell>
+//                                 <TableCell>{spec.standard}</TableCell>
+//                                 <TableCell>{spec.advanced}</TableCell>
+//                               </TableRow>
+//                             ))}
+//                           </TableBody>
+//                         </Table>
+//                       </div>
+//                     </TabsContent>
+//                   ))}
+//                 </Card>
+//               </div>
+//             </Tabs>
+//           </div>
 //         </div>
 //       </div>
-//     </div></PublicLayout>
+//     </PublicLayout>
 //   )
 // }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -294,14 +362,14 @@
 "use client"
 import { useState } from "react"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
-
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { motion } from "framer-motion"
 import { Card } from "@/components/ui/card"
-
 import Image from "next/image"
 import { ChevronRight, Home } from "lucide-react"
+import Link from "next/link"
 import PublicLayout from "@/components/layout/PublicLayout"
+
 type Specification = {
   name: string
   standard: string
@@ -447,117 +515,131 @@ const categories: Category[] = [
   },
 ]
 
-export default function Component() {
+export default function SpecificationsAndTolerance() {
   const [activeTab, setActiveTab] = useState(categories[0].name)
 
   return (
     <PublicLayout>
-      <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
+      <div className="min-h-screen pt-16 sm:pt-18 md:pt-20 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
-        <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
-          <div className=" absolute inset-0 bg-primary opacity-70">
+        <section className="relative h-[40vh] sm:h-[45vh] md:h-[50vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          <Image src="/about/banner.jpg" alt="PCB Manufacturing" fill className="object-cover" priority quality={100} />
+          <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
-              className="container bg-primary text-primary-foreground py-8 px-4"
+              className="container text-primary-foreground py-4 sm:py-6 md:py-8 px-4"
               initial={{ opacity: 0, y: -50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
               <div className="container mx-auto text-center py-2">
-                <h1 className="text-2xl sm:text-3xl mt-16 md:text-4xl font-bold py-2">Specifications and Tolerance</h1>
-
-                <p className="text-xs sm:text-sm md:text-base max-w-md mx-auto">
-                  Complete Range Of PCB Manufacturing & Assembly Services To Suit Your Requirements
+                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold py-2 sm:mt-18 md:mt-20 -mt-10">
+                  Specifications and Tolerance
+                </h1>
+                <p className="text-xs sm:text-sm md:text-base lg:text-lg max-w-md sm:max-w-lg md:max-w-2xl mx-auto">
+                  Complete range of PCB manufacturing & assembly services with precise specifications and tolerances to
+                  suit your requirements
                 </p>
               </div>
+
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-20">
+              <nav className="relative z-10 flex justify-start px-4 sm:px-6 md:px-10 pb-4" aria-label="Breadcrumb">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 -ml-3 mt-3 md:ml-[460px] md:mt-4">
                   <li className="inline-flex items-center">
-                    <a
-                      href="#"
+                    <Link
+                      href="/"
                       className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                     >
-                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                       Home
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <div className="flex items-center">
                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <a
+                      <Link
                         href="/capability"
                         className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
-                        Capabilites
-                      </a>
+                        Capabilities
+                      </Link>
                     </div>
                   </li>
                   <li>
                     <div className="flex items-center">
                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <a
+                      <Link
                         href="/capability/specifications-tolerance"
                         className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
-                        Our Capabilites
-                      </a>
+                        Specifications & Tolerance
+                      </Link>
                     </div>
                   </li>
                 </ol>
-              </nav>{" "}
+              </nav>
             </motion.header>
           </div>
         </section>
-        <div>
-          <div className="container mx-auto py-4">
-            <Tabs
-              orientation="vertical"
-              value={activeTab}
-              onValueChange={setActiveTab}
-              className="flex flex-col sm:flex-row"
-            >
-              <div className="flex flex-col sm:flex-row w-full ">
-                <TabsList className="w-full sm:w-1/4 flex-row sm:flex-col flex-wrap sm:flex-nowrap overflow-x-auto sm:overflow-y-auto h-auto sm:h-[calc(100vh-120px)] py-2 sm:py-4 space-y-0 sm:space-y-2 space-x-2 sm:space-x-0 mb-4 sm:mb-0 sm:sticky sm:top-4 flex-shrink-0 sm:mr-4 ">
+
+        <div className="container mx-auto px-4 py-6 sm:py-8 md:py-10">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 md:gap-8">
+              {/* Mobile dropdown for categories */}
+              <div className="lg:hidden w-full mb-4">
+                <select
+                  className="w-full p-2 border border-gray-300 rounded-md"
+                  value={activeTab}
+                  onChange={(e) => setActiveTab(e.target.value)}
+                >
+                  {categories.map((category) => (
+                    <option key={category.name} value={category.name}>
+                      {category.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Desktop sidebar */}
+              <div className="hidden lg:block lg:w-1/4">
+                <TabsList className="flex flex-col h-auto space-y-2 bg-muted/50 p-1 rounded-lg">
                   {categories.map((category) => (
                     <TabsTrigger
                       key={category.name}
                       value={category.name}
-                      className={`w-full text-left md:mt-[-250px]  justify-start px-4 py-2 ${
-                        [
-                          "Board Characteristics",
-                          "Trace / Space Characteristics",
-                          "Drilling Characteristics",
-                          "Soldermask Characteristics",
-                          "Controlled Impedance",
-                          "Board Thickness",
-                          "Silkscreen",
-                        ].includes(category.name)
-                          ? "mt-1"
-                          : "mt-2"
-                      }`}
+                      className="justify-start px-4 py-3 text-left data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
                     >
                       {category.name}
                     </TabsTrigger>
                   ))}
                 </TabsList>
-                <Card className="w-full sm:w-3/4 pl-0 sm:pl-6">
+              </div>
+
+              {/* Content area */}
+              <div className="w-full lg:w-3/4">
+                <Card className="border rounded-lg shadow-sm">
                   {categories.map((category) => (
-                    <TabsContent key={category.name} value={category.name} className="mt-0 pt-4">
-                      <h2 className="text-2xl font-semibold mb-4">{category.name}</h2>
-                      <p className="mb-4">{category.description}</p>
-                      <div className="overflow-x-auto">
-                        <Table className="w-full [&_tr:nth-child(even)]:bg-gray-50">
-                          <TableHeader>
+                    <TabsContent key={category.name} value={category.name} className="p-4 sm:p-6 mt-0">
+                      <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-2 sm:mb-3 md:mb-4 text-primary">
+                        {category.name}
+                      </h2>
+                      <p className="text-xs sm:text-sm md:text-base mb-4 sm:mb-6 text-gray-600">
+                        {category.description}
+                      </p>
+                      <div className="overflow-x-auto -mx-4 sm:-mx-6 px-4 sm:px-6">
+                        <Table className="w-full border-collapse">
+                          <TableHeader className="bg-gray-50">
                             <TableRow>
-                              <TableHead className="w-auto">Specification</TableHead>
-                              <TableHead className="w-auto">Standard</TableHead>
-                              <TableHead className="w-auto">Advanced</TableHead>
+                              <TableHead className="w-1/2 text-xs sm:text-sm md:text-base">Specification</TableHead>
+                              <TableHead className="w-1/4 text-xs sm:text-sm md:text-base">Standard</TableHead>
+                              <TableHead className="w-1/4 text-xs sm:text-sm md:text-base">Advanced</TableHead>
                             </TableRow>
                           </TableHeader>
                           <TableBody>
                             {category.specifications.map((spec, index) => (
-                              <TableRow key={index} className="transition-colors hover:bg-gray-100">
+                              <TableRow
+                                key={index}
+                                className={`text-xs sm:text-sm md:text-base ${index % 2 === 0 ? "bg-white" : "bg-gray-50"} hover:bg-gray-100 transition-colors`}
+                              >
                                 <TableCell className="font-medium">{spec.name}</TableCell>
                                 <TableCell>{spec.standard}</TableCell>
                                 <TableCell>{spec.advanced}</TableCell>
@@ -570,8 +652,8 @@ export default function Component() {
                   ))}
                 </Card>
               </div>
-            </Tabs>
-          </div>
+            </div>
+          </Tabs>
         </div>
       </div>
     </PublicLayout>

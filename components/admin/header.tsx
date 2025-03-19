@@ -37,23 +37,23 @@ export function Header() {
                   <Link href="/admin/message">Messages</Link>
                 </Button>
                 <Button variant="ghost" className="w-full justify-start" asChild>
-                <Link href="/admin/specification">Specifications</Link>
-              </Button>
-              <Button variant="ghost" className="w-full justify-start" asChild>
-              <Link href="/admin/customer">Customers</Link>
-              </Button>
+                  <Link href="/admin/specification">Specifications</Link>
+                </Button>
                 <Button variant="ghost" className="w-full justify-start" asChild>
-                <Link href="/admin/archive">Archive RFQ</Link>
-              </Button>
-              <Button variant="ghost" className="w-full justify-start" asChild>
-                <Link href="/admin/trash">Trash</Link>
-              </Button>
-                
-                
+                  <Link href="/admin/customer">Customers</Link>
+                </Button>
                 <Button variant="ghost" className="w-full justify-start" asChild>
-                <Link href="/admin/settings">Settings</Link>
-              </Button>
-              
+                  <Link href="/admin/archive">Archive RFQ</Link>
+                </Button>
+                <Button variant="ghost" className="w-full justify-start" asChild>
+                  <Link href="/admin/trash">Trash</Link>
+                </Button>
+
+
+                <Button variant="ghost" className="w-full justify-start" asChild>
+                  <Link href="/admin/settings">Settings</Link>
+                </Button>
+
               </div>
             </nav>
           </div>
@@ -71,23 +71,28 @@ export function Header() {
         {isMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              <Button variant="ghost" className="w-full justify-start" asChild>
+              <Button variant="ghost" asChild>
                 <Link href="/admin/rfq">RFQ</Link>
               </Button>
               <Button variant="ghost" className="w-full justify-start" asChild>
-                <Link href="/admin/archive">Archive RFQ</Link>
+              <Link href="/admin/message">Messages</Link>
               </Button>
               <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/specification">Specifications</Link>
               </Button>
               <Button variant="ghost" className="w-full justify-start" asChild>
-                <Link href="/admin/message">Messages</Link>
+                <Link href="/admin/customer">Customers</Link>
               </Button>
               <Button variant="ghost" className="w-full justify-start" asChild>
-                <Link href="/admin/settings">Settings</Link>
+                <Link href="/admin/archive">Archive RFQ</Link>
               </Button>
               <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/trash">Trash</Link>
+              </Button>
+
+
+              <Button variant="ghost" className="w-full justify-start" asChild>
+                <Link href="/admin/settings">Settings</Link>
               </Button>
             </div>
           </div>

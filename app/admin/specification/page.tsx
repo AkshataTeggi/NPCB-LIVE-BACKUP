@@ -290,7 +290,7 @@ export default function PCBSpecifications() {
   return (
     <div className="container mx-auto py-10 overflow-hidden">
       <div className="flex justify-between items-center mb-5">
-        <h1 className="text-2xl font-bold">PCB Specifications</h1>
+        <h1 className="md:text-2xl text-lg font-bold">PCB Specifications</h1>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button>New</Button>

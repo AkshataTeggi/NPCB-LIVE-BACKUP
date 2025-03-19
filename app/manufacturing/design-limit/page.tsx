@@ -158,15 +158,19 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-4xl md:text-3xl font-bold py-2 mt-20">
+              <h1 className="text-xl md:text-3xl font-bold py-2 mt-10 sm:mt-10 md:mt-10 lg:mt-10">
                Design Limits             
                 </h1>
+                <p className="text-xs sm:text-sm md:text-base lg:text-lg max-w-md sm:max-w-lg md:max-w-2xl mx-auto">
+                Understanding PCB manufacturing design limits is crucial for creating reliable and manufacturable circuit boards.
+                 These specifications define the technical boundaries and capabilities of our manufacturing process.
+                </p>
               
            
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-10">
+              <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-5 md:ml-[550px]">
                 <li className="inline-flex items-center">
                   <a
                     href="#"
@@ -247,8 +251,6 @@ export default function Component() {
   
   );
 }
-
-
 
 
 

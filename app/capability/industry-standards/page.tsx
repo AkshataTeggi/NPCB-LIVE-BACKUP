@@ -318,7 +318,7 @@ export default function Component() {
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3  mt-10 mb-5 mr-4 ml-4">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3  mt-10 mb-5  -ml-3 sm:ml-[500px]">
                 <li className="inline-flex items-center">
                   <a
                     href="/"
@@ -333,7 +333,7 @@ export default function Component() {
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a
                       href="/capability"
-                      className="text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-2"
+                      className="text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                     >
                       Capabilities
                     </a>
@@ -344,7 +344,7 @@ export default function Component() {
                     <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     <a
                       href="/capability/industry-standards"
-                      className="text-xs sm:text-sm font-medium text-white hover:text-gray-200 sm:ml-6 "
+                      className="text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                     >
                       Industry Standards & certificates
                     </a>
@@ -437,4 +437,16 @@ export default function Component() {
     </div></PublicLayout>
   )
 }
+
+
+
+
+
+
+
+
+
+
+
+
 

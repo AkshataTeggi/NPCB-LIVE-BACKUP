@@ -709,7 +709,7 @@ export default function AdminMessagesPage() {
   return (
     <div className="mx-auto px-4 py-6">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Contact Request</h1>
+        <h1 className="text-xl font-bold">Contact Request</h1>
         
       </div>
       {messages.length === 0 ? (

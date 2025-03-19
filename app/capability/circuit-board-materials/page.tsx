@@ -44,7 +44,7 @@ export default function Component() {
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[40vh] sm:h-[45vh] md:h-[50vh]  bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
@@ -54,17 +54,18 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
               <div className="container mx-auto text-center py-2">
-            <h1 className="text-xl md:text-3xl font-bold py-2 sm:mt-32 mt-32">
+            <h1 className="text-xl md:text-3xl font-bold py-2 sm:mt-20 mt-16 ">
             Circuit Board Materials
             </h1>
             
-            <p className="text-sm md:text-md max-w-md mx-auto">
-           
-            </p>
+            <p className="text-xs sm:text-sm md:text-base lg:text-lg max-w-md sm:max-w-lg md:max-w-2xl mx-auto">
+            Explore our extensive range of high-quality circuit board materials designed for optimal performance
+            across various applications and industries.
+                </p>
           </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-14 mt-10">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-10 mt-8 md:ml-[550px]">
                 <li className="inline-flex items-center">
                   <a
                     href="/"
@@ -100,7 +101,7 @@ export default function Component() {
         <div className="container mx-auto py-4">
           <section className="py-6 sm:py-12" id="circuitBoardMaterials">
             <div className="container mx-auto px-4">
-              <p className="text-xs sm:text-sm mb-4 sm:mb-8">
+              <p className="text-xs sm:text-sm mb-4 sm:mb-8 text-justify">
                 <strong>
                   Material selection and integration is an essential facet of Printed Circuit Board fabrication. With
                   our extensive expertise with standard & advanced material types and related combinations, we offer a

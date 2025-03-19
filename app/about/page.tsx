@@ -1,6 +1,5 @@
 
 
-
 // "use client"
 
 // import React from "react"
@@ -38,7 +37,7 @@
 //               transition={{ duration: 0.5 }}
 //             >
 //               <div className="text-center py-2">
-//                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-16 sm:mt-32 mb-4">About Us</h1>
+//                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-24 sm:mt-32 mb-4">About Us</h1>
 //                 <p className="text-xs sm:text-sm md:text-base max-w-2xl mx-auto px-4 sm:px-6 leading-relaxed">
 //                   At Network PCB, we specialize in providing high-quality printed circuit board (PCB) solutions tailored
 //                   to the needs of various industries. With a commitment to precision, innovation, and reliability, we
@@ -48,7 +47,7 @@
 
 //               {/* Breadcrumb */}
 //               <nav className="relative z-10 flex mt-4 sm:mt-10" aria-label="Breadcrumb">
-//                 <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-16 -mt-5">
+//                 <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-16 ">
 //                   <li className="inline-flex items-center">
 //                     <a
 //                       href="/"
@@ -94,9 +93,9 @@
 //             animate={{ opacity: 1, y: 0 }}
 //             transition={{ duration: 0.5, delay: 0.8 }}
 //           >
-//             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 text-gray-800 -mt-14">Our Mission</h2>
+//             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 text-gray-800 ">Our Mission</h2>
 //             <div className="max-w-7xl mx-auto">
-//               <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+//               <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4 text-justify">
 //                 At Network PCB, our mission is to be recognized as a leading global PCB manufacturing and assembly
 //                 services company that embraces innovation, values people, and upholds the highest ethical standards. We
 //                 are committed to delivering world-class products by integrating cutting-edge technologies, ensuring
@@ -109,12 +108,21 @@
 
 //           {/* Industries Section */}
 //           <motion.div
-//             className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-lg border-t border-gray-300"
+//             className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-lg border-t border-gray-300 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden"
 //             initial={{ opacity: 0, y: 20 }}
 //             animate={{ opacity: 1, y: 0 }}
 //             transition={{ duration: 0.5, delay: 1.0 }}
 //           >
-//             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 text-gray-800">Industries We Serve</h2>
+//             <div className="absolute inset-0 opacity-10">
+//               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-400 to-transparent"></div>
+//               <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-400 to-transparent"></div>
+//               <div className="grid grid-cols-10 grid-rows-10 h-full w-full">
+//                 {Array.from({ length: 100 }).map((_, i) => (
+//                   <div key={i} className="border-[0.5px] border-gray-200/20"></div>
+//                 ))}
+//               </div>
+//             </div>
+//             <h2 className="text-xl sm:text-4xl font-bold text-center mb-8 text-gray-800">Industries We Serve</h2>
 //             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
 //               {industries.map((industry, index) => (
 //                 <IndustryCard
@@ -186,7 +194,7 @@
 
 // const IndustryCard = ({ title, description, icon }: IndustryCardProps) => (
 //   <motion.div
-//     className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-white to-gray-100 border border-gray-200 group relative h-[200px] sm:h-[220px] overflow-hidden"
+//     className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-green-100 to-yellow-50 border border-gray-200 group relative h-[300px] sm:h-[220px] overflow-hidden"
 //     initial={{ opacity: 0, y: 20 }}
 //     animate={{ opacity: 1, y: 0 }}
 //     transition={{ duration: 0.5 }}
@@ -272,10 +280,20 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 "use client"
 
 import React from "react"
-
 import Link from "next/link"
 import { motion } from "framer-motion"
 import {
@@ -297,19 +315,19 @@ import Image from "next/image"
 const AboutOverview = () => {
   return (
     <PublicLayout>
-      <div className="min-h-screen flex flex-col justify-start md:justify-center bg-gradient-to-b from-gray-50 to-white">
+      <div className="min-h-screen flex flex-col justify-start bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section */}
-        <section className="relative h-[50vh] sm:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="About Us" layout="fill" objectFit="cover" quality={100} />
+        <section className="relative h-[50vh] sm:h-[50vh] md:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          <Image src="/about/banner.jpg" alt="About Us" fill className="object-cover" priority quality={100} />
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
-              className="bg-primary text-primary-foreground py-4 sm:py-6 px-4"
+              className="bg-primary text-primary-foreground py-4 sm:py-6 px-4 h-full flex flex-col justify-between"
               initial={{ opacity: 0, y: -50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="text-center py-2">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-16 sm:mt-32 mb-4">About Us</h1>
+              <div className="text-center py-2 flex-1 flex flex-col justify-center">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mb-2 sm:mb-4 sm:mt-28 mt-20">About Us</h1>
                 <p className="text-xs sm:text-sm md:text-base max-w-2xl mx-auto px-4 sm:px-6 leading-relaxed">
                   At Network PCB, we specialize in providing high-quality printed circuit board (PCB) solutions tailored
                   to the needs of various industries. With a commitment to precision, innovation, and reliability, we
@@ -318,14 +336,14 @@ const AboutOverview = () => {
               </div>
 
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex mt-4 sm:mt-10" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-16 -mt-5">
+              <nav className="relative z-10 flex justify-start px-4 sm:px-6 md:px-10 pb-4" aria-label="Breadcrumb">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 sm:ml-10 ml-16">
                   <li className="inline-flex items-center">
                     <a
                       href="/"
                       className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
                     >
-                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                       Home
                     </a>
                   </li>
@@ -357,17 +375,19 @@ const AboutOverview = () => {
           </div>
         </section>
 
-        <div className="py-8 px-6 sm:px-10 sm:py-12 md:py-16 lg:py-20">
+        <div className="py-6 px-4 sm:px-6 md:px-10 lg:px-16 sm:py-10 md:py-16">
           {/* Our Mission Section */}
           <motion.div
-            className="mt-4 sm:mt-12"
+            className="mt-4 sm:mt-8 md:mt-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.8 }}
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 text-gray-800 -mt-14">Our Mission</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-6 sm:mb-8 text-gray-800">
+              Our Mission
+            </h2>
             <div className="max-w-7xl mx-auto">
-              <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+              <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4 text-justify sm:text-left">
                 At Network PCB, our mission is to be recognized as a leading global PCB manufacturing and assembly
                 services company that embraces innovation, values people, and upholds the highest ethical standards. We
                 are committed to delivering world-class products by integrating cutting-edge technologies, ensuring
@@ -380,7 +400,7 @@ const AboutOverview = () => {
 
           {/* Industries Section */}
           <motion.div
-            className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-lg border-t border-gray-300 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden"
+            className="mt-10 sm:mt-16 md:mt-24 p-4 sm:p-8 md:p-12 rounded-lg border-t border-gray-300 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1.0 }}
@@ -394,8 +414,10 @@ const AboutOverview = () => {
                 ))}
               </div>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 text-gray-800">Industries We Serve</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <h2 className="text-xl sm:text-2xl md:text-4xl font-bold text-center mb-6 sm:mb-8 text-gray-800">
+              Industries We Serve
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
               {industries.map((industry, index) => (
                 <IndustryCard
                   key={index}
@@ -408,7 +430,7 @@ const AboutOverview = () => {
           </motion.div>
 
           {/* Our Journey & Our Partners */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mt-10 mr-20 ml-20 mx-auto border-t border-gray-300 pt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 md:gap-16 mt-10 mx-4 sm:mx-6 md:mx-10 border-t border-gray-300 pt-8">
             <InfoCard
               title="Our Journey"
               description="Started in 1994, Network PCB is a Printed Circuit Board manufacturing and assembly company based in San Jose, California..."
@@ -440,17 +462,17 @@ interface InfoCardProps {
 
 const InfoCard = ({ title, description, link, delay, showLink }: InfoCardProps) => (
   <motion.div
-    className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 mt-16 bg-gradient-to-br from-white to-gray-100 border border-gray-200"
+    className="text-center p-4 sm:p-6 md:p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 mt-6 sm:mt-10 md:mt-16 bg-gradient-to-br from-white to-gray-100 border border-gray-200"
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, delay }}
   >
-    <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 sm:mb-6">{title}</h2>
-    <p className="text-base sm:text-lg text-gray-600 mb-6">{description}</p>
+    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-3 sm:mb-4 md:mb-6">{title}</h2>
+    <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-4 sm:mb-6">{description}</p>
     {showLink && link && (
       <Link
         href={link}
-        className="inline-block text-black font-semibold hover:text-black underline text-base sm:text-lg transition-colors duration-300"
+        className="inline-block text-black font-semibold hover:text-black underline text-sm sm:text-base md:text-lg transition-colors duration-300"
       >
         Learn More
       </Link>
@@ -466,21 +488,21 @@ interface IndustryCardProps {
 
 const IndustryCard = ({ title, description, icon }: IndustryCardProps) => (
   <motion.div
-    className="text-center p-6 sm:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-green-100 to-yellow-50 border border-gray-200 group relative h-[300px] sm:h-[220px] overflow-hidden"
+    className="text-center p-4 sm:p-6 md:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-green-100 to-yellow-50 border border-gray-200 group relative h-[250px] sm:h-[220px] md:h-[250px] overflow-hidden"
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5 }}
     whileHover={{ y: -5 }}
   >
     <div className="flex flex-col items-center justify-center h-full transition-all duration-300 group-hover:translate-y-[-40px]">
-      <div className="mb-4">
-        {React.cloneElement(icon as React.ReactElement, { className: "h-10 w-10 text-primary mx-auto" })}
+      <div className="mb-3 sm:mb-4">
+        {React.cloneElement(icon as React.ReactElement, { className: "h-8 w-8 sm:h-10 sm:w-10 text-primary mx-auto" })}
       </div>
-      <h3 className="text-xl sm:text-2xl font-semibold mb-2 text-gray-800">{title}</h3>
+      <h3 className="text-lg sm:text-xl md:text-2xl font-semibold mb-2 text-gray-800">{title}</h3>
     </div>
 
-    <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-white to-transparent translate-y-full transition-all duration-300 group-hover:translate-y-0">
-      <p className="text-sm sm:text-base text-gray-600">{description}</p>
+    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 bg-gradient-to-t from-white to-transparent translate-y-full transition-all duration-300 group-hover:translate-y-0">
+      <p className="text-xs sm:text-sm md:text-base text-gray-600">{description}</p>
     </div>
   </motion.div>
 )

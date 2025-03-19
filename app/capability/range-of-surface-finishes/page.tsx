@@ -43,7 +43,7 @@ export default function Component() {
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section with Breadcrumb */}
-      <section className="relative h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+      <section className="relative h-[40vh] sm:h-[45vh] md:h-[50vh]  bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
         <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
         <div className="absolute inset-0 bg-primary opacity-70">
           <motion.header
@@ -53,12 +53,15 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="container mx-auto text-center py-2">
-              <h1 className="text-2xl mt-24 sm:text-4xl md:text-3xl font-bold py-2">Range of Surface Finishes</h1>
-              <p className="text-xs sm:text-sm md:text-md max-w-md mx-auto"></p>
+              <h1 className="text-2xl mt-10 sm:mt-20 sm:text-4xl md:text-3xl font-bold py-2">Range of Surface Finishes</h1>
+              <p className="text-xs sm:text-sm md:text-base lg:text-lg max-w-md sm:max-w-lg md:max-w-2xl mx-auto">
+              Discover our comprehensive selection of high-quality surface finishes that enhance
+               connectivity, protect circuitry, and ensure long-term performance for your PCB applications.
+                </p>
             </div>
             {/* Breadcrumb */}
             <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-[32px] mt-10">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-[32px] mt-3 sm:mt-5 md:ml-[520px]">
                 <li className="inline-flex items-center">
                   <a
                     href="/"
@@ -94,7 +97,7 @@ export default function Component() {
         <div className="container mx-auto py-4">
           <section className="py-6 sm:py-12" id="rangeOfSurfaceFinishes">
             <div className="container mx-auto px-4">
-              <p className="text-xs sm:text-sm mb-4 sm:mb-8">
+              <p className="text-xs sm:text-sm mb-4 sm:mb-8 text-justify">
                 <strong>
                   The choice of the surface finish is an essential step in the design & fabrication of the Printed
                   Circuit Boards. Surface Finishing ensures the connectivity between the PCB and component devices,
