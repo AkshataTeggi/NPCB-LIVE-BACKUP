@@ -15,7 +15,7 @@ import { MarkersPlugin } from "@photo-sphere-viewer/markers-plugin"
 
 interface Scene {
   id: string
-  title: string
+  // title: string
   image: string
   description: string
 }
@@ -28,67 +28,56 @@ const scenes: Scene[] = [
   },
   {
     id: "lobby",
-    title: "NPCB Lobby",
     image: "/tour/2 NPCB_Lobby.jpg?height=2000&width=4000",
     description: "Lobby Area",
   },
   {
     id: "floor_entrance",
-    title: "NPCB Floor Entrance",
     image: "/tour/3 NPCB_FloorEntrance.jpg?height=2000&width=4000",
     description: "Floor Entrance",
   },
   {
     id: "floor4_md_oven",
-    title: "NPCB Floor4 MD&Oven",
     image: "/tour/4 NPCB_Floor4_MD&Oven.jpg?height=2000&width=4000",
     description: "Floor 4: MD & Oven",
   },
   {
     id: "floor3_stations",
-    title: "NPCB Floor3 Stations",
     image: "/tour/5 NPCB_Floor3_Stations.jpg?height=2000&width=4000",
     description: "Floor 3: Stations",
   },
   {
     id: "floor7_hoven",
-    title: "NPCB Floor7 Hoven",
     image: "/tour/6 NPCB_Floor7_HOven.jpg?height=2000&width=4000",
     description: "Floor 7: Hoven",
   },
   {
     id: "floor8_dage",
-    title: "NPCB Floor8 Dage",
     image: "/tour/7 NPCB_Floor8_Dage.jpg?height=2000&width=4000",
     description: "Floor 8: Dage",
   },
   {
     id: "floor1_S&R",
-    title: "NPCB Floor1 S&R",
     image: "/tour/8 NPCB_Floor1_S&R.jpg?height=2000&width=4000",
     description: "Floor 1: S & R",
   },
   {
     id: "floor10_poven",
-    title: "NPCB Floor10 Poven",
     image: "/tour/9 NPCB_Floor10_POven.jpg?height=2000&width=4000",
     description: "Floor 10 : Poven",
   },
   {
     id: "floor11_iineo",
-    title: "NPCB Floor11 Iineo",
     image: "/tour/10 NPCB_Floor11_iineo.jpg?height=2000&width=4000",
     description: "Floor 11: iineo",
   },
   {
     id: "floor12_ekra",
-    title: "NPCB Floor12 Ekra",
     image: "/tour/11 NPCB_Floor12_Ekra.jpg?height=2000&width=4000",
     description: "Floor 12: Ekra",
   },
   {
     id: "washerroom",
-    title: "NPCB Washerroom",
     image: "/tour/12 NPCB_Washerroom.jpg?height=2000&width=4000",
     description: "Washerroom",
   },
@@ -170,9 +159,9 @@ export default function Component() {
   }
 
   return (
-    <div className="w-full h-screen flex flex-col relative bg-primary-900 text-white mt-16">
-       <h2 className="text-[18px] sm:text-2xl font-semibold p-2 sm:p-4 bg-primary/80 absolute top-0 left-0 right-0 z-10 text-center -mt-16 sm:-mt-20">
-        Virtual Tour: {scenes[currentScene].title}
+    <div className="w-full h-screen flex flex-col relative bg-primary text-white mt-16">
+       <h2 className="text-[18px] sm:text-2xl font-semibold p-2 sm:p-4 bg-primary/80 absolute top-0 left-0 right-0 z-10 text-center h-10 -mt-16 sm:-mt-20">
+        {/* Virtual Tour: {scenes[currentScene].title} */}
       </h2>
       
       <div className="flex-grow relative -mt-10">
@@ -219,7 +208,7 @@ export default function Component() {
         </Button>
         {showInfo && (
           <div className="absolute bottom-16 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 p-2 sm:p-4 bg-gray-800/80 rounded-lg">
-            <h3 className="text-base sm:text-lg font-semibold mb-1 sm:mb-2">{scenes[currentScene].title}</h3>
+            {/* <h3 className="text-base sm:text-lg font-semibold mb-1 sm:mb-2">{scenes[currentScene].title}</h3> */}
             <p className="text-sm sm:text-base">{scenes[currentScene].description}</p>
           </div>
         )}
@@ -231,7 +220,7 @@ export default function Component() {
             onClick={() => handleSceneChange(index)}
             className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${index === currentScene ? "bg-white" : "bg-gray-500"}`}
           >
-            <span className="sr-only">{scene.title}</span>
+            {/* <span className="sr-only">{scene.title}</span> */}
           </button>
         ))}
       </div>

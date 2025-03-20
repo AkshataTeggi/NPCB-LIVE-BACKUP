@@ -653,7 +653,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              a.
+                              1.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Design and Preparation</h5>
                           </div>
@@ -673,7 +673,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              b.
+                              2.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Material Selection</h5>
                           </div>
@@ -693,7 +693,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              c.
+                              3.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Printing the Design</h5>
                           </div>
@@ -717,7 +717,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              d.
+                              4.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">
                               Layer Alignment and Lamination
@@ -735,7 +735,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              e.
+                              5.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Drilling</h5>
                           </div>
@@ -748,7 +748,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              f.
+                              6.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Plating</h5>
                           </div>
@@ -763,7 +763,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              g.
+                              7.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Solder Mask Application</h5>
                           </div>
@@ -778,7 +778,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              h.
+                              8.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Silkscreen Printing</h5>
                           </div>
@@ -793,7 +793,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              i.
+                              9.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Surface Finish</h5>
                           </div>
@@ -809,7 +809,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              j.
+                              10.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Testing</h5>
                           </div>
@@ -845,7 +845,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              a.
+                              1.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Panelization</h5>
                           </div>
@@ -858,7 +858,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              b.
+                              2.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Quality Control</h5>
                           </div>
@@ -871,7 +871,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              c.
+                              3.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Environmental Safety</h5>
                           </div>
@@ -908,7 +908,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              a.
+                              1.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">
                               Solder Paste Application
@@ -923,7 +923,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              b.
+                              2.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Pick-and-Place Assembly</h5>
                           </div>
@@ -936,7 +936,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              c.
+                              3.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Soldering</h5>
                           </div>
@@ -956,7 +956,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              d.
+                              4.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Inspection</h5>
                           </div>
@@ -976,7 +976,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              e.
+                              5.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Manual Assembly</h5>
                           </div>
@@ -989,7 +989,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              f.
+                              6.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Functional Testing</h5>
                           </div>
@@ -1023,7 +1023,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              a.
+                              1.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Cleaning</h5>
                           </div>
@@ -1036,7 +1036,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              b.
+                              2.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Packaging</h5>
                           </div>
@@ -1049,7 +1049,7 @@ export default function ProductionWalkthrough() {
                         <div>
                           <div className="flex items-center mb-2">
                             <div className="w-5 h-5 sm:w-6 sm:h-6 text-black flex items-center justify-center text-base sm:text-lg mr-2 flex-shrink-0">
-                              c.
+                              3.
                             </div>
                             <h5 className="font-semibold text-primary text-sm sm:text-base">Shipping</h5>
                           </div>
