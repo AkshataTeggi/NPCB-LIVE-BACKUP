@@ -297,7 +297,7 @@ export default function PCBSpecifications() {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add New Specification</DialogTitle>
+              <DialogTitle>Add Board Specification</DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">

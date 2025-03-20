@@ -180,7 +180,7 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
           </div>
         </form>
       </CardContent>
-      <CardFooter className="flex justify-between border-t pt-6">
+      <CardFooter className="flex justify-between border-t pt-6 md:ml-[1000px]">
         <Button variant="outline" onClick={handleBack}>
           Cancel
         </Button>
@@ -192,7 +192,7 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
             </>
           ) : (
             <>
-              <Save className="mr-2 h-4 w-4" />
+              {/* <Save className="mr-2 h-4 w-4" /> */}
               Save Changes
             </>
           )}
@@ -201,4 +201,25 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
     </Card>
   )
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

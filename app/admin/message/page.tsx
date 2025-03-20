@@ -725,11 +725,11 @@ export default function AdminMessagesPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                  <TableHead>Date</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Email</TableHead>
+                    <TableHead>Contact Number</TableHead>
                     <TableHead>Message</TableHead>
-                    <TableHead>Mobile</TableHead>
-                    <TableHead>Date</TableHead>
                     <TableHead>Actions</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -741,11 +741,13 @@ export default function AdminMessagesPage() {
                           className="cursor-pointer hover:bg-gray-100"
                           onClick={() => handleMessageClick(message.id)}
                         >
+                          
+                          <TableCell>{new Date(message.createdAt).toLocaleString()}</TableCell>
                           <TableCell className="font-medium">{message.name}</TableCell>
                           <TableCell>{message.email}</TableCell>
-                          <TableCell className="max-w-xs truncate">{message.message}</TableCell>
                           <TableCell>{message.mobile}</TableCell>
-                          <TableCell>{new Date(message.createdAt).toLocaleString()}</TableCell>
+                          <TableCell className="max-w-xs truncate">{message.message}</TableCell>
+                          
                           <TableCell>
                             <div className="flex space-x-2">
                               <Tooltip>
@@ -822,12 +824,13 @@ export default function AdminMessagesPage() {
                         className="w-96 p-4 bg-white border border-gray-200 rounded-lg shadow-lg"
                       >
                         <div className="space-y-2">
+                        <p className="text-sm text-gray-500">
+                            Sent on: {new Date(message.createdAt).toLocaleString()}
+                          </p>
                           <h3 className="font-bold text-lg">{message.name}</h3>
                           <p className="text-sm">{message.email}</p>
                           <p className="text-sm">{message.mobile}</p>
-                          <p className="text-sm text-gray-500">
-                            Sent on: {new Date(message.createdAt).toLocaleString()}
-                          </p>
+                          
                           <p className="text-sm whitespace-pre-wrap break-words">{message.message}</p>
                         </div>
                       </TooltipContent>

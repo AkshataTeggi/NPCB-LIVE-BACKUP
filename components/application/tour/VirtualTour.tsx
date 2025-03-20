@@ -23,7 +23,6 @@ interface Scene {
 const scenes: Scene[] = [
   {
     id: "entrance",
-    title: "NPCB Entrance",
     image: "/tour/1 NPCB_Entrance.jpg?height=2000&width=4000",
     description: "ENTRY TO NPCB",
   },
@@ -172,9 +171,10 @@ export default function Component() {
 
   return (
     <div className="w-full h-screen flex flex-col relative bg-primary-900 text-white mt-16">
-      <h2 className="text-[18px] sm:text-2xl font-semibold p-2 sm:p-4 bg-primary/80 absolute top-0 left-0 right-0 z-10 text-center -mt-16 sm:-mt-20">
+       <h2 className="text-[18px] sm:text-2xl font-semibold p-2 sm:p-4 bg-primary/80 absolute top-0 left-0 right-0 z-10 text-center -mt-16 sm:-mt-20">
         Virtual Tour: {scenes[currentScene].title}
       </h2>
+      
       <div className="flex-grow relative -mt-10">
         <ReactPhotoSphereViewer
           src={scenes[currentScene].image}

@@ -30,7 +30,7 @@ export default function AdminTrashPage() {
   return (
     <div className="container mx-auto p-4 min-h-screen ">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100">Admin Trash</h1>
+        <h1 className="text-xl md:text-3xl font-bold text-gray-800 dark:text-gray-100">Admin Trash</h1>
         <Button onClick={() => router.push("/admin")} variant="outline">
           Back to Dashboard
         </Button>
