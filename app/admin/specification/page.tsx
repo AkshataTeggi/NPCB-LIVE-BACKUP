@@ -583,6 +583,619 @@
 
 
 
+// "use client"
+
+// import { useEffect, useState } from "react"
+// import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+// import { Input } from "@/components/ui/input"
+// import { Button } from "@/components/ui/button"
+// import { toast } from "@/components/ui/toast"
+// import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+// import { Label } from "@/components/ui/label"
+// import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+// import { Checkbox } from "@/components/ui/checkbox"
+// import { Pencil, Trash2 } from "lucide-react"
+
+// interface Specification {
+//   id: string
+//   name: string
+//   slug: string
+//   type: "TEXT" | "CHECKBOX" | "DROPDOWN"
+//   isRequired: boolean
+//   isActive: boolean
+//   serviceId: string | null
+//   suggestions: string[]
+//   createdAt: string
+//   updatedAt: string
+//   unit: string | null
+//   allowCustom?: boolean
+// }
+
+// interface NewSpecification {
+//   name: string
+//   type: "TEXT" | "CHECKBOX" | "DROPDOWN"
+//   isRequired: boolean
+//   isActive: boolean
+//   suggestions: string[]
+//   allowCustom?: boolean
+// }
+
+// interface ApiResponse {
+//   status: string
+//   data: Specification[]
+// }
+
+// const API_BASE_URL = "https://server.networkpcb.com"
+
+// export default function PCBSpecifications() {
+//   const [specifications, setSpecifications] = useState<Specification[]>([])
+//   const [isLoading, setIsLoading] = useState(true)
+//   const [error, setError] = useState<string | null>(null)
+//   const [editingId, setEditingId] = useState<string | null>(null)
+//   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
+//   const [newSpecification, setNewSpecification] = useState<NewSpecification>({
+//     name: "",
+//     type: "TEXT",
+//     isRequired: false,
+//     isActive: true,
+//     suggestions: [],
+//     allowCustom: false,
+//   })
+//   const [newSuggestion, setNewSuggestion] = useState("")
+//   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
+//   const [editingSpecification, setEditingSpecification] = useState<NewSpecification>({
+//     name: "",
+//     type: "TEXT",
+//     isRequired: false,
+//     isActive: true,
+//     suggestions: [],
+//     allowCustom: false,
+//   })
+
+//   useEffect(() => {
+//     fetchSpecifications()
+//   }, [])
+
+//   const fetchSpecifications = async () => {
+//     try {
+//       setIsLoading(true)
+//       const timestamp = new Date().getTime()
+//       const response = await fetch(`${API_BASE_URL}/specifications?_t=${timestamp}`)
+//       if (!response.ok) {
+//         throw new Error(`HTTP error! Status: ${response.status}`)
+//       }
+
+//       const data = await response.json()
+//       console.log("Fetched specifications:", data)
+
+//       if (!Array.isArray(data) && !Array.isArray(data.data)) {
+//         console.error("Unexpected API response format:", data)
+//         throw new Error("Unexpected API response format")
+//       }
+
+//       const specificationsArray = Array.isArray(data) ? data : data.data
+//       setSpecifications(specificationsArray)
+//       console.log("Specifications set in state:", specificationsArray)
+//     } catch (error) {
+//       console.error("Error fetching specifications:", error)
+//       setError(`Failed to fetch specifications: ${error instanceof Error ? error.message : "Unknown error"}`)
+//     } finally {
+//       setIsLoading(false)
+//     }
+//   }
+
+//   const handleEdit = (spec: Specification) => {
+//     console.log("Editing specification:", spec)
+//     setEditingId(spec.id)
+//     setEditingSpecification({
+//       name: spec.name,
+//       type: spec.type,
+//       isRequired: spec.isRequired,
+//       isActive: spec.isActive,
+//       suggestions: [...spec.suggestions], // Ensure all suggestions are loaded
+//       allowCustom: spec.allowCustom || false,
+//     })
+//     setIsEditDialogOpen(true)
+//   }
+
+//   const handleCancel = () => {
+//     setEditingId(null)
+//     setIsEditDialogOpen(false)
+//     setEditingSpecification({
+//       name: "",
+//       type: "TEXT",
+//       isRequired: false,
+//       isActive: true,
+//       suggestions: [],
+//       allowCustom: false,
+//     })
+//   }
+
+//   const handleUpdate = async () => {
+//     if (!editingId) return
+
+//     try {
+//       console.log("Updating specification:", editingSpecification)
+//       const response = await fetch(`${API_BASE_URL}/specifications/${editingId}`, {
+//         method: "PUT",
+//         headers: {
+//           "Content-Type": "application/json",
+//         },
+//         body: JSON.stringify({
+//           name: editingSpecification.name,
+//           type: editingSpecification.type,
+//           isRequired: editingSpecification.isRequired,
+//           isActive: editingSpecification.isActive,
+//           suggestions: editingSpecification.suggestions,
+//           allowCustom: editingSpecification.allowCustom || false,
+//         }),
+//       })
+
+//       if (!response.ok) {
+//         const errorData = await response.json()
+//         console.error("Error response from server:", errorData)
+//         throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
+//       }
+
+//       const updatedSpec = await response.json()
+//       console.log("Update response from server:", updatedSpec)
+
+//       // Update the local state with the updated specification
+//       setSpecifications((prevSpecs) =>
+//         prevSpecs.map((spec) =>
+//           spec.id === editingId
+//             ? {
+//                 ...spec,
+//                 name: editingSpecification.name,
+//                 type: editingSpecification.type,
+//                 isRequired: editingSpecification.isRequired,
+//                 isActive: editingSpecification.isActive,
+//                 suggestions: editingSpecification.suggestions,
+//                 allowCustom: editingSpecification.allowCustom || false,
+//               }
+//             : spec,
+//         ),
+//       )
+
+//       console.log("Local state updated after edit")
+//       toast.success("Specification updated successfully.")
+//       setIsEditDialogOpen(false)
+//       setEditingId(null)
+//       setEditingSpecification({
+//         name: "",
+//         type: "TEXT",
+//         isRequired: false,
+//         isActive: true,
+//         suggestions: [],
+//         allowCustom: false,
+//       })
+
+//       // Fetch specifications again to ensure we have the latest data
+//       await fetchSpecifications()
+//     } catch (error) {
+//       console.error("Error updating specification:", error)
+//       toast.error(`Failed to update specification: ${error instanceof Error ? error.message : "Unknown error"}`)
+//     }
+//   }
+
+//   const handleChange = (id: string, field: keyof Specification, value: any) => {
+//     setSpecifications((specs) =>
+//       specs.map((spec) => {
+//         if (spec.id === id) {
+//           if (field === "suggestions" && typeof value === "string") {
+//             const newSuggestions: string[] = value
+//               .split(",")
+//               .map((s) => s.trim())
+//               .filter((s) => s !== "")
+//             return { ...spec, suggestions: Array.from(new Set(newSuggestions)) }
+//           }
+//           return { ...spec, [field]: value }
+//         }
+//         return spec
+//       }),
+//     )
+//   }
+
+//   const handleAddSpecification = async () => {
+//     try {
+//       const response = await fetch(`${API_BASE_URL}/specifications`, {
+//         method: "POST",
+//         headers: {
+//           "Content-Type": "application/json",
+//         },
+//         body: JSON.stringify(newSpecification),
+//       })
+
+//       if (!response.ok) {
+//         const errorData = await response.json()
+//         console.error("Server error response:", errorData)
+//         throw new Error(`HTTP error! Status: ${response.status}`)
+//       }
+
+//       const result = await response.json()
+//       console.log("Server response:", result)
+
+//       // Add the new specification to the local state
+//       setSpecifications((prevSpecs) => [...prevSpecs, result.data])
+
+//       toast.success("New specification added successfully.")
+//       setIsAddDialogOpen(false)
+//       setNewSpecification({
+//         name: "",
+//         type: "TEXT",
+//         isRequired: false,
+//         isActive: true,
+//         suggestions: [],
+//         allowCustom: false,
+//       })
+//     } catch (error) {
+//       console.error("Error adding new specification:", error)
+//       toast.error("Failed to add new specification. Please try again.")
+//     }
+//   }
+
+//   const handleDelete = async (id: string) => {
+//     if (window.confirm("Are you sure you want to delete this specification?")) {
+//       try {
+//         console.log("Deleting specification with ID:", id)
+//         const response = await fetch(`${API_BASE_URL}/specifications/${id}/delete`, {
+//           method: "DELETE",
+//         })
+
+//         if (!response.ok) {
+//           const errorData = await response.json()
+//           console.error("Error response from server:", errorData)
+//           throw new Error(`HTTP error! Status: ${response.status}`)
+//         }
+
+//         console.log("Specification deleted successfully")
+//         toast.success("Specification deleted successfully.")
+
+//         // Fetch specifications again to ensure we have the latest data
+//         await fetchSpecifications()
+//       } catch (error) {
+//         console.error("Error deleting specification:", error)
+//         toast.error(`Failed to delete specification: ${error instanceof Error ? error.message : "Unknown error"}`)
+//       }
+//     }
+//   }
+
+//   const formatSpecificationType = (type: string) => {
+//     return type.charAt(0).toUpperCase() + type.slice(1).toLowerCase()
+//   }
+
+//   const handleAddSuggestion = () => {
+//     if (newSuggestion.trim() !== "") {
+//       setEditingSpecification((prev) => ({
+//         ...prev,
+//         suggestions: [...new Set([...prev.suggestions, newSuggestion.trim()])],
+//         allowCustom: prev.allowCustom,
+//       }))
+//       setNewSuggestion("")
+//     }
+//   }
+
+//   if (isLoading) {
+//     return <div>Loading specifications...</div>
+//   }
+
+//   if (error) {
+//     return <div className="text-red-500">{error}</div>
+//   }
+
+//   return (
+//     <div className="container mx-auto py-10 overflow-hidden">
+//       <div className="flex justify-between items-center mb-5">
+//         <h1 className="md:text-2xl text-lg font-bold">PCB Specifications</h1>
+//         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+//           <DialogTrigger asChild>
+//             <Button>New</Button>
+//           </DialogTrigger>
+//           <DialogContent>
+//             <DialogHeader>
+//               <DialogTitle>Add Board Specification</DialogTitle>
+//             </DialogHeader>
+//             <div className="grid gap-4 py-4">
+//               <div className="grid grid-cols-4 items-center gap-4">
+//                 <Label htmlFor="name" className="text-right">
+//                   Name
+//                 </Label>
+//                 <Input
+//                   id="name"
+//                   value={newSpecification.name}
+//                   onChange={(e) => setNewSpecification({ ...newSpecification, name: e.target.value })}
+//                   className="col-span-3"
+//                 />
+//               </div>
+//               <div className="grid grid-cols-4 items-center gap-4">
+//                 <Label htmlFor="type" className="text-right">
+//                   Type
+//                 </Label>
+//                 <Select
+//                   value={newSpecification.type}
+//                   onValueChange={(value: "TEXT" | "CHECKBOX" | "DROPDOWN") =>
+//                     setNewSpecification({ ...newSpecification, type: value })
+//                   }
+//                 >
+//                   <SelectTrigger className="col-span-3">
+//                     <SelectValue placeholder="Select type" />
+//                   </SelectTrigger>
+//                   <SelectContent>
+//                     <SelectItem value="TEXT">Text</SelectItem>
+//                     <SelectItem value="CHECKBOX">Checkbox</SelectItem>
+//                     <SelectItem value="DROPDOWN">Dropdown</SelectItem>
+//                   </SelectContent>
+//                 </Select>
+//               </div>
+//               <div className="grid grid-cols-4 items-center gap-4">
+//                 <Label htmlFor="isRequired" className="text-right">
+//                   Required
+//                 </Label>
+//                 <Checkbox
+//                   id="isRequired"
+//                   checked={newSpecification.isRequired}
+//                   onCheckedChange={(checked) =>
+//                     setNewSpecification({ ...newSpecification, isRequired: checked as boolean })
+//                   }
+//                 />
+//               </div>
+//               <div className="grid grid-cols-4 items-center gap-4">
+//                 <Label htmlFor="isActive" className="text-right">
+//                   Active
+//                 </Label>
+//                 <Checkbox
+//                   id="isActive"
+//                   checked={newSpecification.isActive}
+//                   onCheckedChange={(checked) =>
+//                     setNewSpecification({ ...newSpecification, isActive: checked as boolean })
+//                   }
+//                 />
+//               </div>
+//               {newSpecification.type === "DROPDOWN" && (
+//                 <div className="grid grid-cols-4 items-center gap-4">
+//                   <Label htmlFor="suggestions" className="text-right">
+//                     Suggestions
+//                   </Label>
+//                   <Input
+//                     id="suggestions"
+//                     value={newSpecification.suggestions.join(", ")}
+//                     onChange={(e) =>
+//                       setNewSpecification({
+//                         ...newSpecification,
+//                         suggestions: e.target.value.split(",").map((s) => s.trim()),
+//                       })
+//                     }
+//                     className="col-span-3"
+//                     placeholder="Comma-separated values"
+//                   />
+//                 </div>
+//               )}
+//               {newSpecification.type === "DROPDOWN" && (
+//                 <div className="grid grid-cols-4 items-center gap-4">
+//                   <Label htmlFor="new-allow-custom" className="text-right">
+//                     Allow Custom Input
+//                   </Label>
+//                   <div className="col-span-3 flex items-center gap-2">
+//                     <Checkbox
+//                       id="new-allow-custom"
+//                       checked={newSpecification.allowCustom || false}
+//                       onCheckedChange={(checked) =>
+//                         setNewSpecification({ ...newSpecification, allowCustom: checked as boolean })
+//                       }
+//                     />
+//                     <span className="text-sm text-muted-foreground">
+//                       Allow users to enter custom values not in the suggestions list
+//                     </span>
+//                   </div>
+//                 </div>
+//               )}
+//             </div>
+//             <Button onClick={handleAddSpecification}>Save</Button>
+//           </DialogContent>
+//         </Dialog>
+//         <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+//           <DialogContent>
+//             <DialogHeader>
+//               <DialogTitle>Edit Specification</DialogTitle>
+//             </DialogHeader>
+//             <div className="grid gap-4 py-4">
+//               <div className="grid grid-cols-4 items-center gap-4">
+//                 <Label htmlFor="edit-name" className="text-right">
+//                   Name
+//                 </Label>
+//                 <Input
+//                   id="edit-name"
+//                   value={editingSpecification.name}
+//                   onChange={(e) => setEditingSpecification({ ...editingSpecification, name: e.target.value })}
+//                   className="col-span-3"
+//                 />
+//               </div>
+//               <div className="grid grid-cols-4 items-center gap-4">
+//                 <Label htmlFor="edit-type" className="text-right">
+//                   Type
+//                 </Label>
+//                 <Select
+//                   value={editingSpecification.type}
+//                   onValueChange={(value: "TEXT" | "CHECKBOX" | "DROPDOWN") =>
+//                     setEditingSpecification({ ...editingSpecification, type: value })
+//                   }
+//                 >
+//                   <SelectTrigger className="col-span-3">
+//                     <SelectValue placeholder="Select type" />
+//                   </SelectTrigger>
+//                   <SelectContent>
+//                     <SelectItem value="TEXT">Text</SelectItem>
+//                     <SelectItem value="CHECKBOX">Checkbox</SelectItem>
+//                     <SelectItem value="DROPDOWN">Dropdown</SelectItem>
+//                   </SelectContent>
+//                 </Select>
+//               </div>
+//               <div className="grid grid-cols-4 items-center gap-4">
+//                 <Label htmlFor="edit-isRequired" className="text-right">
+//                   Required
+//                 </Label>
+//                 <Checkbox
+//                   id="edit-isRequired"
+//                   checked={editingSpecification.isRequired}
+//                   onCheckedChange={(checked) =>
+//                     setEditingSpecification({ ...editingSpecification, isRequired: checked as boolean })
+//                   }
+//                 />
+//               </div>
+//               <div className="grid grid-cols-4 items-center gap-4">
+//                 <Label htmlFor="edit-isActive" className="text-right">
+//                   Active
+//                 </Label>
+//                 <Checkbox
+//                   id="edit-isActive"
+//                   checked={editingSpecification.isActive}
+//                   onCheckedChange={(checked) =>
+//                     setEditingSpecification({ ...editingSpecification, isActive: checked as boolean })
+//                   }
+//                 />
+//               </div>
+//               {editingSpecification.type === "DROPDOWN" && (
+//                 <div className="space-y-4">
+//                   <div className="grid grid-cols-4 items-center gap-4">
+//                     <div className="col-span-3 col-start-2 flex space-x-2">
+//                       <Input
+//                         value={newSuggestion}
+//                         onChange={(e) => setNewSuggestion(e.target.value)}
+//                         placeholder="Enter a new suggestion"
+//                         onKeyPress={(e) => {
+//                           if (e.key === "Enter") {
+//                             e.preventDefault()
+//                             handleAddSuggestion()
+//                           }
+//                         }}
+//                       />
+//                       <Button onClick={handleAddSuggestion} type="button">
+//                         Add
+//                       </Button>
+//                     </div>
+//                   </div>
+//                   {editingSpecification.suggestions.length > 0 && (
+//                     <div className="grid grid-cols-4 items-start gap-4">
+//                       <Label className="text-right pt-2">Suggestions</Label>
+//                       <div className="col-span-3">
+//                         <div
+//                           style={{ maxHeight: "150px", overflowY: "auto" }}
+//                           className={`border rounded-md p-2 ${
+//                             editingSpecification.suggestions.length > 2
+//                               ? " scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
+//                               : "max-h-none"
+//                           }`}
+//                         >
+//                           {editingSpecification.suggestions.map((suggestion, index) => (
+//                             <div
+//                               key={index}
+//                               className="flex items-center justify-between py-1 border-b last:border-b-0 text-sm"
+//                             >
+//                               <span className="truncate w-[85%]">{suggestion}</span>{" "}
+//                               {/* Prevents long text from increasing height */}
+//                               <button
+//                                 onClick={() => {
+//                                   setEditingSpecification((prev) => ({
+//                                     ...prev,
+//                                     suggestions: prev.suggestions.filter((_, i) => i !== index),
+//                                   }))
+//                                 }}
+//                                 className="text-red-500 hover:text-red-700 focus:outline-none"
+//                               >
+//                                 ×
+//                               </button>
+//                             </div>
+//                           ))}
+//                         </div>
+//                       </div>
+//                     </div>
+//                   )}
+//                 </div>
+//               )}
+              
+//             </div>
+//             <div className="flex justify-end space-x-2 mt-4">
+//               <Button onClick={handleCancel} variant="outline">
+//                 Cancel
+//               </Button>
+//               <Button onClick={handleUpdate}>Update</Button>
+//             </div>
+//           </DialogContent>
+//         </Dialog>
+//       </div>
+//       <Table>
+//         <TableHeader>
+//           <TableRow>
+//             <TableHead>Name</TableHead>
+//             <TableHead>Type</TableHead>
+//             <TableHead>Required</TableHead>
+//             <TableHead>Active</TableHead>
+//             <TableHead>Suggestions</TableHead>
+//             <TableHead>Actions</TableHead>
+//           </TableRow>
+//         </TableHeader>
+//         {Array.isArray(specifications) && specifications.length > 0 ? (
+//           <TableBody>
+//             {specifications.map((spec) => (
+//               <TableRow key={spec.id}>
+//                 <TableCell>{spec.name}</TableCell>
+//                 <TableCell>{formatSpecificationType(spec.type)}</TableCell>
+//                 <TableCell>{spec.isRequired ? "Yes" : "No"}</TableCell>
+//                 <TableCell>{spec.isActive ? "Yes" : "No"}</TableCell>
+//                 <TableCell>
+//                   {spec.type === "DROPDOWN" && (
+//                     <div className={`${spec.suggestions.length > 2 ? "max-h-10 overflow-y-auto pr-2" : "max-h-none"}`}>
+//                       <ul className="list-disc pl-5">
+//                         {spec.suggestions.map((suggestion, index) => (
+//                           <li key={index} className="text-sm text-gray-600">
+//                             {suggestion}
+//                           </li>
+//                         ))}
+//                       </ul>
+//                     </div>
+//                   )}
+//                 </TableCell>
+//                 <TableCell>
+//                   <div className="flex space-x-2">
+//                     <Button variant="ghost" size="icon" onClick={() => handleEdit(spec)}>
+//                       <Pencil className="h-4 w-4" />
+//                       <span className="sr-only">Edit</span>
+//                     </Button>
+//                     <Button variant="ghost" size="icon" onClick={() => handleDelete(spec.id)}>
+//                       <Trash2 className="h-4 w-4" />
+//                       <span className="sr-only">Delete</span>
+//                     </Button>
+//                   </div>
+//                 </TableCell>
+//               </TableRow>
+//             ))}
+//           </TableBody>
+//         ) : (
+//           <TableBody>
+//             <TableRow>
+//               <TableCell colSpan={7} className="text-center">
+//                 No specifications found.
+//               </TableCell>
+//             </TableRow>
+//           </TableBody>
+//         )}
+//       </Table>
+//     </div>
+//   )
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
 "use client"
 
 import { useEffect, useState } from "react"
@@ -596,6 +1209,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox"
 import { Pencil, Trash2 } from "lucide-react"
 
+// Remove the isSubcategory and parentId fields from the Specification interface
 interface Specification {
   id: string
   name: string
@@ -607,10 +1221,14 @@ interface Specification {
   suggestions: string[]
   createdAt: string
   updatedAt: string
-  unit: string | null
+  unit: "MM" | "CM" | "INCH" | null
   allowCustom?: boolean
+  supportedUnits?: ("MM" | "CM" | "INCH")[]
+  showConversion?: boolean
+  hasDimension?: boolean
 }
 
+// Remove the isSubcategory and parentId fields from the NewSpecification interface
 interface NewSpecification {
   name: string
   type: "TEXT" | "CHECKBOX" | "DROPDOWN"
@@ -618,6 +1236,10 @@ interface NewSpecification {
   isActive: boolean
   suggestions: string[]
   allowCustom?: boolean
+  unit?: "MM" | "CM" | "INCH" | null
+  supportedUnits?: ("MM" | "CM" | "INCH")[]
+  showConversion?: boolean
+  hasDimension?: boolean
 }
 
 interface ApiResponse {
@@ -633,6 +1255,7 @@ export default function PCBSpecifications() {
   const [error, setError] = useState<string | null>(null)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
+  // Update the initial state for newSpecification to remove isSubcategory and parentId
   const [newSpecification, setNewSpecification] = useState<NewSpecification>({
     name: "",
     type: "TEXT",
@@ -640,9 +1263,14 @@ export default function PCBSpecifications() {
     isActive: true,
     suggestions: [],
     allowCustom: false,
+    unit: "INCH",
+    supportedUnits: ["INCH", "CM", "MM"],
+    showConversion: false,
+    hasDimension: false,
   })
   const [newSuggestion, setNewSuggestion] = useState("")
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
+  // Update the initial state for editingSpecification to remove isSubcategory and parentId
   const [editingSpecification, setEditingSpecification] = useState<NewSpecification>({
     name: "",
     type: "TEXT",
@@ -650,12 +1278,24 @@ export default function PCBSpecifications() {
     isActive: true,
     suggestions: [],
     allowCustom: false,
+    unit: "INCH",
+    supportedUnits: ["INCH", "CM", "MM"],
+    showConversion: false,
+    hasDimension: false,
   })
+
+  // Remove the availableParents state
+  // Remove this line: const [availableParents, setAvailableParents] = useState<Specification[]>([])
+
+  // Add a new state for editing suggestions
+  const [editingSuggestionIndex, setEditingSuggestionIndex] = useState<number | null>(null)
+  const [editingSuggestionValue, setEditingSuggestionValue] = useState<string>("")
 
   useEffect(() => {
     fetchSpecifications()
   }, [])
 
+  // Update the fetchSpecifications function to organize specifications hierarchically
   const fetchSpecifications = async () => {
     try {
       setIsLoading(true)
@@ -684,6 +1324,7 @@ export default function PCBSpecifications() {
     }
   }
 
+  // Update the handleEdit function to handle dimensions separately
   const handleEdit = (spec: Specification) => {
     console.log("Editing specification:", spec)
     setEditingId(spec.id)
@@ -692,15 +1333,48 @@ export default function PCBSpecifications() {
       type: spec.type,
       isRequired: spec.isRequired,
       isActive: spec.isActive,
-      suggestions: [...spec.suggestions], // Ensure all suggestions are loaded
+      suggestions: [...spec.suggestions],
       allowCustom: spec.allowCustom || false,
+      unit: spec.unit || "INCH",
+      supportedUnits: spec.supportedUnits || ["INCH", "CM", "MM"],
+      showConversion: spec.showConversion || false,
+      hasDimension: spec.hasDimension || false,
     })
     setIsEditDialogOpen(true)
   }
 
+  // Add this function to handle editing suggestions
+  const handleEditSuggestion = (index: number, value: string) => {
+    setEditingSuggestionIndex(index)
+    setEditingSuggestionValue(value)
+  }
+
+  // Add this function to save edited suggestions
+  const handleSaveSuggestionEdit = () => {
+    if (editingSuggestionIndex !== null && editingSuggestionValue.trim() !== "") {
+      setEditingSpecification((prev) => ({
+        ...prev,
+        suggestions: prev.suggestions.map((suggestion, i) =>
+          i === editingSuggestionIndex ? editingSuggestionValue.trim() : suggestion,
+        ),
+      }))
+      setEditingSuggestionIndex(null)
+      setEditingSuggestionValue("")
+    }
+  }
+
+  // Add this function to cancel suggestion editing
+  const handleCancelSuggestionEdit = () => {
+    setEditingSuggestionIndex(null)
+    setEditingSuggestionValue("")
+  }
+
+  // Update the handleCancel function
   const handleCancel = () => {
     setEditingId(null)
     setIsEditDialogOpen(false)
+    setEditingSuggestionIndex(null)
+    setEditingSuggestionValue("")
     setEditingSpecification({
       name: "",
       type: "TEXT",
@@ -708,9 +1382,14 @@ export default function PCBSpecifications() {
       isActive: true,
       suggestions: [],
       allowCustom: false,
+      unit: "INCH",
+      supportedUnits: ["INCH", "CM", "MM"],
+      showConversion: false,
+      hasDimension: false,
     })
   }
 
+  // Update the handleUpdate function to include dimension information
   const handleUpdate = async () => {
     if (!editingId) return
 
@@ -728,6 +1407,10 @@ export default function PCBSpecifications() {
           isActive: editingSpecification.isActive,
           suggestions: editingSpecification.suggestions,
           allowCustom: editingSpecification.allowCustom || false,
+          unit: editingSpecification.hasDimension ? editingSpecification.unit : null,
+          supportedUnits: editingSpecification.hasDimension ? editingSpecification.supportedUnits : null,
+          showConversion: editingSpecification.hasDimension ? editingSpecification.showConversion : false,
+          hasDimension: editingSpecification.hasDimension,
         }),
       })
 
@@ -740,24 +1423,9 @@ export default function PCBSpecifications() {
       const updatedSpec = await response.json()
       console.log("Update response from server:", updatedSpec)
 
-      // Update the local state with the updated specification
-      setSpecifications((prevSpecs) =>
-        prevSpecs.map((spec) =>
-          spec.id === editingId
-            ? {
-                ...spec,
-                name: editingSpecification.name,
-                type: editingSpecification.type,
-                isRequired: editingSpecification.isRequired,
-                isActive: editingSpecification.isActive,
-                suggestions: editingSpecification.suggestions,
-                allowCustom: editingSpecification.allowCustom || false,
-              }
-            : spec,
-        ),
-      )
+      // Fetch specifications again to ensure we have the latest data
+      await fetchSpecifications()
 
-      console.log("Local state updated after edit")
       toast.success("Specification updated successfully.")
       setIsEditDialogOpen(false)
       setEditingId(null)
@@ -768,10 +1436,11 @@ export default function PCBSpecifications() {
         isActive: true,
         suggestions: [],
         allowCustom: false,
+        unit: "INCH",
+        supportedUnits: ["INCH", "CM", "MM"],
+        showConversion: false,
+        hasDimension: false,
       })
-
-      // Fetch specifications again to ensure we have the latest data
-      await fetchSpecifications()
     } catch (error) {
       console.error("Error updating specification:", error)
       toast.error(`Failed to update specification: ${error instanceof Error ? error.message : "Unknown error"}`)
@@ -796,14 +1465,22 @@ export default function PCBSpecifications() {
     )
   }
 
+  // Update the handleAddSpecification function
   const handleAddSpecification = async () => {
     try {
+      const specToAdd = {
+        ...newSpecification,
+        unit: newSpecification.hasDimension ? newSpecification.unit : null,
+        supportedUnits: newSpecification.hasDimension ? newSpecification.supportedUnits : null,
+        showConversion: newSpecification.hasDimension ? newSpecification.showConversion : false,
+      }
+
       const response = await fetch(`${API_BASE_URL}/specifications`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(newSpecification),
+        body: JSON.stringify(specToAdd),
       })
 
       if (!response.ok) {
@@ -815,8 +1492,8 @@ export default function PCBSpecifications() {
       const result = await response.json()
       console.log("Server response:", result)
 
-      // Add the new specification to the local state
-      setSpecifications((prevSpecs) => [...prevSpecs, result.data])
+      // Fetch specifications again to ensure we have the latest data
+      await fetchSpecifications()
 
       toast.success("New specification added successfully.")
       setIsAddDialogOpen(false)
@@ -827,6 +1504,10 @@ export default function PCBSpecifications() {
         isActive: true,
         suggestions: [],
         allowCustom: false,
+        unit: "INCH",
+        supportedUnits: ["INCH", "CM", "MM"],
+        showConversion: false,
+        hasDimension: false,
       })
     } catch (error) {
       console.error("Error adding new specification:", error)
@@ -883,6 +1564,13 @@ export default function PCBSpecifications() {
     return <div className="text-red-500">{error}</div>
   }
 
+  // Update the unit labels
+  const unitLabels = {
+    INCH: "inches",
+    CM: "centimeters",
+    MM: "millimeters",
+  }
+
   return (
     <div className="container mx-auto py-10 overflow-hidden">
       <div className="flex justify-between items-center mb-5">
@@ -927,6 +1615,110 @@ export default function PCBSpecifications() {
                   </SelectContent>
                 </Select>
               </div>
+              {/* Has Dimension option */}
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="has-dimension" className="text-right">
+                  Has Dimension
+                </Label>
+                <Checkbox
+                  id="has-dimension"
+                  checked={newSpecification.hasDimension || false}
+                  onCheckedChange={(checked) =>
+                    setNewSpecification({ ...newSpecification, hasDimension: checked as boolean })
+                  }
+                />
+              </div>
+              {newSpecification.hasDimension && (
+                <>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="default-unit" className="text-right">
+                      Default Unit
+                    </Label>
+                    <Select
+                      value={newSpecification.unit || "INCH"}
+                      onValueChange={(value) =>
+                        setNewSpecification({ ...newSpecification, unit: value as "MM" | "CM" | "INCH" })
+                      }
+                    >
+                      <SelectTrigger className="col-span-3">
+                        <SelectValue placeholder="Select default unit" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="INCH">inches</SelectItem>
+                        <SelectItem value="CM">centimeters</SelectItem>
+                        <SelectItem value="MM">millimeters</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="supported-units" className="text-right">
+                      Supported Units
+                    </Label>
+                    <div className="col-span-3 flex flex-wrap gap-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="unit-INCH"
+                          checked={newSpecification.supportedUnits?.includes("INCH") ?? true}
+                          onCheckedChange={(checked) => {
+                            const current = newSpecification.supportedUnits || ["INCH", "CM", "MM"]
+                            setNewSpecification({
+                              ...newSpecification,
+                              supportedUnits: checked
+                                ? [...current.filter((u) => u !== "INCH"), "INCH"]
+                                : current.filter((u) => u !== "INCH"),
+                            })
+                          }}
+                        />
+                        <label htmlFor="unit-INCH">inches</label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="unit-CM"
+                          checked={newSpecification.supportedUnits?.includes("CM") ?? true}
+                          onCheckedChange={(checked) => {
+                            const current = newSpecification.supportedUnits || ["INCH", "CM", "MM"]
+                            setNewSpecification({
+                              ...newSpecification,
+                              supportedUnits: checked
+                                ? [...current.filter((u) => u !== "CM"), "CM"]
+                                : current.filter((u) => u !== "CM"),
+                            })
+                          }}
+                        />
+                        <label htmlFor="unit-CM">centimeters</label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="unit-MM"
+                          checked={newSpecification.supportedUnits?.includes("MM") ?? true}
+                          onCheckedChange={(checked) => {
+                            const current = newSpecification.supportedUnits || ["INCH", "CM", "MM"]
+                            setNewSpecification({
+                              ...newSpecification,
+                              supportedUnits: checked
+                                ? [...current.filter((u) => u !== "MM"), "MM"]
+                                : current.filter((u) => u !== "MM"),
+                            })
+                          }}
+                        />
+                        <label htmlFor="unit-MM">millimeters</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="show-conversion" className="text-right">
+                      Show Conversions
+                    </Label>
+                    <Checkbox
+                      id="show-conversion"
+                      checked={newSpecification.showConversion || false}
+                      onCheckedChange={(checked) =>
+                        setNewSpecification({ ...newSpecification, showConversion: checked as boolean })
+                      }
+                    />
+                  </div>
+                </>
+              )}
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="isRequired" className="text-right">
                   Required
@@ -952,42 +1744,42 @@ export default function PCBSpecifications() {
                 />
               </div>
               {newSpecification.type === "DROPDOWN" && (
-                <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="suggestions" className="text-right">
-                    Suggestions
-                  </Label>
-                  <Input
-                    id="suggestions"
-                    value={newSpecification.suggestions.join(", ")}
-                    onChange={(e) =>
-                      setNewSpecification({
-                        ...newSpecification,
-                        suggestions: e.target.value.split(",").map((s) => s.trim()),
-                      })
-                    }
-                    className="col-span-3"
-                    placeholder="Comma-separated values"
-                  />
-                </div>
-              )}
-              {newSpecification.type === "DROPDOWN" && (
-                <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="new-allow-custom" className="text-right">
-                    Allow Custom Input
-                  </Label>
-                  <div className="col-span-3 flex items-center gap-2">
-                    <Checkbox
-                      id="new-allow-custom"
-                      checked={newSpecification.allowCustom || false}
-                      onCheckedChange={(checked) =>
-                        setNewSpecification({ ...newSpecification, allowCustom: checked as boolean })
+                <>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="suggestions" className="text-right">
+                      Suggestions
+                    </Label>
+                    <Input
+                      id="suggestions"
+                      value={newSpecification.suggestions.join(", ")}
+                      onChange={(e) =>
+                        setNewSpecification({
+                          ...newSpecification,
+                          suggestions: e.target.value.split(",").map((s) => s.trim()),
+                        })
                       }
+                      className="col-span-3"
+                      placeholder="Comma-separated values"
                     />
-                    <span className="text-sm text-muted-foreground">
-                      Allow users to enter custom values not in the suggestions list
-                    </span>
                   </div>
-                </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="new-allow-custom" className="text-right">
+                      Allow Custom Input
+                    </Label>
+                    <div className="col-span-3 flex items-center gap-2">
+                      <Checkbox
+                        id="new-allow-custom"
+                        checked={newSpecification.allowCustom || false}
+                        onCheckedChange={(checked) =>
+                          setNewSpecification({ ...newSpecification, allowCustom: checked as boolean })
+                        }
+                      />
+                      <span className="text-sm text-muted-foreground">
+                        Allow users to enter custom values not in the suggestions list
+                      </span>
+                    </div>
+                  </div>
+                </>
               )}
             </div>
             <Button onClick={handleAddSpecification}>Save</Button>
@@ -1030,6 +1822,112 @@ export default function PCBSpecifications() {
                   </SelectContent>
                 </Select>
               </div>
+              {/* Has Dimension option */}
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-has-dimension" className="text-right">
+                  Has Dimension
+                </Label>
+                <Checkbox
+                  id="edit-has-dimension"
+                  checked={editingSpecification.hasDimension || false}
+                  onCheckedChange={(checked) =>
+                    setEditingSpecification({ ...editingSpecification, hasDimension: checked as boolean })
+                  }
+                />
+              </div>
+              {/* Remove Subcategory options */}
+
+              {editingSpecification.hasDimension && (
+                <>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="edit-default-unit" className="text-right">
+                      Default Unit
+                    </Label>
+                    <Select
+                      value={editingSpecification.unit || "INCH"}
+                      onValueChange={(value) =>
+                        setEditingSpecification({ ...editingSpecification, unit: value as "MM" | "CM" | "INCH" })
+                      }
+                    >
+                      <SelectTrigger className="col-span-3">
+                        <SelectValue placeholder="Select default unit" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="INCH">inches</SelectItem>
+                        <SelectItem value="CM">centimeters</SelectItem>
+                        <SelectItem value="MM">millimeters</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="edit-supported-units" className="text-right">
+                      Supported Units
+                    </Label>
+                    <div className="col-span-3 flex flex-wrap gap-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="edit-unit-INCH"
+                          checked={editingSpecification.supportedUnits?.includes("INCH") ?? true}
+                          onCheckedChange={(checked) => {
+                            const current = editingSpecification.supportedUnits || ["INCH", "CM", "MM"]
+                            setEditingSpecification({
+                              ...editingSpecification,
+                              supportedUnits: checked
+                                ? [...current.filter((u) => u !== "INCH"), "INCH"]
+                                : current.filter((u) => u !== "INCH"),
+                            })
+                          }}
+                        />
+                        <label htmlFor="edit-unit-INCH">inches</label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="edit-unit-CM"
+                          checked={editingSpecification.supportedUnits?.includes("CM") ?? true}
+                          onCheckedChange={(checked) => {
+                            const current = editingSpecification.supportedUnits || ["INCH", "CM", "MM"]
+                            setEditingSpecification({
+                              ...editingSpecification,
+                              supportedUnits: checked
+                                ? [...current.filter((u) => u !== "CM"), "CM"]
+                                : current.filter((u) => u !== "CM"),
+                            })
+                          }}
+                        />
+                        <label htmlFor="edit-unit-CM">centimeters</label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="edit-unit-MM"
+                          checked={editingSpecification.supportedUnits?.includes("MM") ?? true}
+                          onCheckedChange={(checked) => {
+                            const current = editingSpecification.supportedUnits || ["INCH", "CM", "MM"]
+                            setEditingSpecification({
+                              ...editingSpecification,
+                              supportedUnits: checked
+                                ? [...current.filter((u) => u !== "MM"), "MM"]
+                                : current.filter((u) => u !== "MM"),
+                            })
+                          }}
+                        />
+                        <label htmlFor="edit-unit-MM">millimeters</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="edit-show-conversion" className="text-right">
+                      Show Conversions
+                    </Label>
+                    <Checkbox
+                      id="edit-show-conversion"
+                      checked={editingSpecification.showConversion || false}
+                      onCheckedChange={(checked) =>
+                        setEditingSpecification({ ...editingSpecification, showConversion: checked as boolean })
+                      }
+                    />
+                  </div>
+                </>
+              )}
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="edit-isRequired" className="text-right">
                   Required
@@ -1055,23 +1953,42 @@ export default function PCBSpecifications() {
                 />
               </div>
               {editingSpecification.type === "DROPDOWN" && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <div className="col-span-3 col-start-2 flex space-x-2">
-                      <Input
-                        value={newSuggestion}
-                        onChange={(e) => setNewSuggestion(e.target.value)}
-                        placeholder="Enter a new suggestion"
-                        onKeyPress={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault()
-                            handleAddSuggestion()
+                <>
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="edit-allow-custom" className="text-right">
+                        Allow Custom Input
+                      </Label>
+                      <div className="col-span-3 flex items-center gap-2">
+                        <Checkbox
+                          id="edit-allow-custom"
+                          checked={editingSpecification.allowCustom || false}
+                          onCheckedChange={(checked) =>
+                            setEditingSpecification({ ...editingSpecification, allowCustom: checked as boolean })
                           }
-                        }}
-                      />
-                      <Button onClick={handleAddSuggestion} type="button">
-                        Add
-                      </Button>
+                        />
+                        <span className="text-sm text-muted-foreground">
+                          Allow users to enter custom values not in the suggestions list
+                        </span>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <div className="col-span-3 col-start-2 flex space-x-2">
+                        <Input
+                          value={newSuggestion}
+                          onChange={(e) => setNewSuggestion(e.target.value)}
+                          placeholder="Enter a new suggestion"
+                          onKeyPress={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault()
+                              handleAddSuggestion()
+                            }
+                          }}
+                        />
+                        <Button onClick={handleAddSuggestion} type="button">
+                          Add
+                        </Button>
+                      </div>
                     </div>
                   </div>
                   {editingSpecification.suggestions.length > 0 && (
@@ -1091,28 +2008,73 @@ export default function PCBSpecifications() {
                               key={index}
                               className="flex items-center justify-between py-1 border-b last:border-b-0 text-sm"
                             >
-                              <span className="truncate w-[85%]">{suggestion}</span>{" "}
-                              {/* Prevents long text from increasing height */}
-                              <button
-                                onClick={() => {
-                                  setEditingSpecification((prev) => ({
-                                    ...prev,
-                                    suggestions: prev.suggestions.filter((_, i) => i !== index),
-                                  }))
-                                }}
-                                className="text-red-500 hover:text-red-700 focus:outline-none"
-                              >
-                                ×
-                              </button>
+                              {editingSuggestionIndex === index ? (
+                                <div className="flex items-center w-full pr-2">
+                                  <Input
+                                    value={editingSuggestionValue}
+                                    onChange={(e) => setEditingSuggestionValue(e.target.value)}
+                                    className="mr-2"
+                                    autoFocus
+                                    onKeyPress={(e) => {
+                                      if (e.key === "Enter") {
+                                        e.preventDefault()
+                                        handleSaveSuggestionEdit()
+                                      }
+                                    }}
+                                  />
+                                  <div className="flex space-x-1">
+                                    <Button
+                                      onClick={handleSaveSuggestionEdit}
+                                      size="sm"
+                                      variant="outline"
+                                      className="h-7 px-2"
+                                    >
+                                      Save
+                                    </Button>
+                                    <Button
+                                      onClick={handleCancelSuggestionEdit}
+                                      size="sm"
+                                      variant="outline"
+                                      className="h-7 px-2"
+                                    >
+                                      Cancel
+                                    </Button>
+                                  </div>
+                                </div>
+                              ) : (
+                                <>
+                                  <span className="truncate w-[70%]">{suggestion}</span>
+                                  <div className="flex space-x-1">
+                                    <button
+                                      onClick={() => handleEditSuggestion(index, suggestion)}
+                                      className="text-blue-500 hover:text-blue-700 focus:outline-none"
+                                      title="Edit suggestion"
+                                    >
+                                      <Pencil className="h-3.5 w-3.5" />
+                                    </button>
+                                    <button
+                                      onClick={() => {
+                                        setEditingSpecification((prev) => ({
+                                          ...prev,
+                                          suggestions: prev.suggestions.filter((_, i) => i !== index),
+                                        }))
+                                      }}
+                                      className="text-red-500 hover:text-red-700 focus:outline-none"
+                                      title="Delete suggestion"
+                                    >
+                                      ×
+                                    </button>
+                                  </div>
+                                </>
+                              )}
                             </div>
                           ))}
                         </div>
                       </div>
                     </div>
                   )}
-                </div>
+                </>
               )}
-              
             </div>
             <div className="flex justify-end space-x-2 mt-4">
               <Button onClick={handleCancel} variant="outline">
@@ -1130,7 +2092,7 @@ export default function PCBSpecifications() {
             <TableHead>Type</TableHead>
             <TableHead>Required</TableHead>
             <TableHead>Active</TableHead>
-            <TableHead>Suggestions</TableHead>
+            <TableHead>Suggestions/Units</TableHead>
             <TableHead>Actions</TableHead>
           </TableRow>
         </TableHeader>
@@ -1152,6 +2114,25 @@ export default function PCBSpecifications() {
                           </li>
                         ))}
                       </ul>
+                      {spec.allowCustom && (
+                        <p className="text-sm text-green-600 mt-1 font-medium">Custom input allowed</p>
+                      )}
+                    </div>
+                  )}
+                  {spec.hasDimension && (
+                    <div>
+                      <p className="text-sm">
+                        Default: <span className="font-medium">{unitLabels[spec.unit || "INCH"]}</span>
+                      </p>
+                      <p className="text-sm">
+                        Supported:{" "}
+                        <span className="font-medium">
+                          {(spec.supportedUnits || ["INCH", "CM", "MM"]).map((unit) => unitLabels[unit]).join(", ")}
+                        </span>
+                      </p>
+                      <p className="text-sm">
+                        Show conversions: <span className="font-medium">{spec.showConversion ? "Yes" : "No"}</span>
+                      </p>
                     </div>
                   )}
                 </TableCell>

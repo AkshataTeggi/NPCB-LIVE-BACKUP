@@ -1553,9 +1553,9 @@ export default function RFQForm() {
                               type="tel"
                               placeholder="Enter your contact number"
                               onChange={handleInputChange}
-                              pattern="[0-9]{10}"
-                              maxLength={10}
-                              title="Please enter a 10-digit phone number"
+                              // pattern="[0-9]{10}"
+                              // maxLength={10}
+                              // title="Please enter a 10-digit phone number"
                             />
                           </div>
                           <div className="space-y-2">
@@ -1650,7 +1650,7 @@ export default function RFQForm() {
                         <div className="space-y-2">
                           <Accordion type="single" collapsible className="w-full">
                             <AccordionItem value="specifications">
-                              <AccordionTrigger>Specifications</AccordionTrigger>
+                              <AccordionTrigger>Add Board Specifications</AccordionTrigger>
                               <AccordionContent>
                                 {rfq.rfqSpecifications.length > 0 ? (
                                   <div className="space-y-6">

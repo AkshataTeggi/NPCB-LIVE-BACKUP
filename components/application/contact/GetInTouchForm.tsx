@@ -355,24 +355,23 @@ export default function GetInTouchForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="mobile">Mobile</Label>
+            <Label htmlFor="mobile">Contact Number</Label>
             <Input
               id="mobile"
               type="tel"
               inputMode="numeric"
               pattern="[0-9]{10}"
               maxLength={10}
-              placeholder="Your Mobile no"
+              placeholder="Your contact no"
               value={mobile}
               onChange={handleMobileChange}
-              onKeyDown={(e) => {
-                if (["e", "E", "+", "-"].includes(e.key)) {
-                  e.preventDefault()
-                }
-              }}
-              required
+              // onKeyDown={(e) => {
+              //   if (["e", "E", "+", "-"].includes(e.key)) {
+              //     e.preventDefault()
+              //   }
+              // }}
             />
-            {mobileError && <p className="text-red-500 text-sm">{mobileError}</p>}
+            {/* {mobileError && <p className="text-red-500 text-sm">{mobileError}</p>} */}
           </div>
           <div className="space-y-2">
             <Label htmlFor="message">Message</Label>
