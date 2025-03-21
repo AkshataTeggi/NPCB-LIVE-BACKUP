@@ -1,5 +1,4 @@
 
-
 // "use client"
 
 // import type React from "react"
@@ -601,16 +600,16 @@
 //                             />
 //                           </div>
 //                           <div className="space-y-2">
-//                             <Label htmlFor="mobile">Mobile</Label>
+//                             <Label htmlFor="mobile">Contact Number</Label>
 //                             <Input
 //                               id="mobile"
 //                               name="mobile"
 //                               type="tel"
-//                               placeholder="Enter your mobile number"
+//                               placeholder="Enter your contact number"
 //                               onChange={handleInputChange}
-//                               pattern="[0-9]{10}"
-//                               maxLength={10}
-//                               title="Please enter a 10-digit phone number"
+//                               // pattern="[0-9]{10}"
+//                               // maxLength={10}
+//                               // title="Please enter a 10-digit phone number"
 //                             />
 //                           </div>
 //                           <div className="space-y-2">
@@ -646,6 +645,32 @@
 
 //                         <div className="space-y-2">
 //                           <Label>Service Type</Label>
+//                           <div className="mb-2">
+//                             <div className="flex items-center space-x-2">
+//                               <Checkbox
+//                                 id="all-services"
+//                                 checked={serviceTypes.length > 0 && rfq.services?.length === serviceTypes.length}
+//                                 onCheckedChange={(checked) => {
+//                                   if (checked) {
+//                                     // Check all services
+//                                     setRfq((prev) => ({
+//                                       ...prev,
+//                                       services: serviceTypes.map((type) => ({ id: type.id, name: type.name })),
+//                                     }))
+//                                   } else {
+//                                     // Uncheck all services
+//                                     setRfq((prev) => ({
+//                                       ...prev,
+//                                       services: [],
+//                                     }))
+//                                   }
+//                                 }}
+//                               />
+//                               <Label htmlFor="all-services" className="font-medium">
+//                                 All Services
+//                               </Label>
+//                             </div>
+//                           </div>
 //                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 //                             {serviceTypes && serviceTypes.length > 0 ? (
 //                               [0, 1, 2].map((columnIndex) => (
@@ -676,11 +701,10 @@
 //                           </div>
 //                         </div>
 
-
 //                         <div className="space-y-2">
 //                           <Accordion type="single" collapsible className="w-full">
 //                             <AccordionItem value="specifications">
-//                               <AccordionTrigger>Specifications</AccordionTrigger>
+//                               <AccordionTrigger>Add Board Specifications</AccordionTrigger>
 //                               <AccordionContent>
 //                                 {rfq.rfqSpecifications.length > 0 ? (
 //                                   <div className="space-y-6">
@@ -718,10 +742,6 @@
 //                             </AccordionItem>
 //                           </Accordion>
 //                         </div>
-
-
-
-
 
 //                         <div className="space-y-2">
 //                           <Label htmlFor="description">Description</Label>
@@ -938,13 +958,6 @@
 
 
 
-
-
-
-
-
-
-
 "use client"
 
 import type React from "react"
@@ -974,18 +987,20 @@ interface RFQSpecification {
   id: string
   name: string
   slug: string
-  type: "TEXT" | "CHECKBOX" | "DROPDOWN"
+  type: "TEXT" | "CHECKBOX" | "DROPDOWN" | "SELECT"
   isRequired: boolean
   isActive: boolean
   serviceId: string | null
   createdAt: string
   updatedAt: string
-  unit: string | null
+  unit: string[] | string | null
   partNumber: string | null
   layers: string | null
   options: string | null
   suggestions?: string[]
   value: string | number | boolean
+  allowCustom?: boolean
+  selectedUnits?: string[] // For UI purposes
 }
 
 interface RFQ {
@@ -1056,6 +1071,11 @@ export default function RFQForm() {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([])
   const [showSpecifications, setShowSpecifications] = useState(false)
 
+  // Add these state variables at the component level, near the other useState declarations:
+  const [customInputStates, setCustomInputStates] = useState<
+    Record<string, { showCustomInput: boolean; customValue: string; selectedUnit?: string }>
+  >({})
+
   const router = useRouter()
 
   useEffect(() => {
@@ -1094,11 +1114,32 @@ export default function RFQForm() {
         console.log("Fetched specifications:", result)
 
         if (Array.isArray(result.data)) {
-          const mappedSpecifications = result.data.map((spec: RFQSpecification) => ({
-            ...spec,
-            value: spec.type === "DROPDOWN" ? "" : spec.type === "CHECKBOX" ? false : "",
-            suggestions: Array.isArray(spec.suggestions) ? spec.suggestions : [],
-          }))
+          const mappedSpecifications = result.data.map((spec: RFQSpecification) => {
+            // Parse the unit into an array if it exists
+            let selectedUnits: string[] = []
+            if (spec.unit) {
+              if (Array.isArray(spec.unit)) {
+                // If unit is already an array, use it directly
+                selectedUnits = [...spec.unit]
+              } else if (typeof spec.unit === "string") {
+                // If unit is a string like "MM,CM,INCH", split it into an array
+                selectedUnits = spec.unit.split(",")
+              } else {
+                // If unit is something else, convert it to a string and use as a single unit
+                selectedUnits = [String(spec.unit)]
+              }
+            }
+
+            return {
+              ...spec,
+              value: spec.type === "DROPDOWN" || spec.type === "SELECT" ? "" : spec.type === "CHECKBOX" ? false : "",
+              suggestions: Array.isArray(spec.suggestions) ? spec.suggestions : [],
+              selectedUnits,
+            }
+          })
+
+          console.log("Mapped specifications:", mappedSpecifications)
+
           setRfq((prev) => ({
             ...prev,
             rfqSpecifications: mappedSpecifications,
@@ -1193,6 +1234,7 @@ export default function RFQForm() {
     return valid
   }
 
+  // Update the handleSubmit function to include the selected unit in the form submission
   const handleSubmit = async () => {
     setSubmissionError(null)
     setUserFriendlyError(null) // Clear previous user-friendly error
@@ -1245,6 +1287,23 @@ export default function RFQForm() {
         }))
       }
 
+      // Include the selected unit in the form submission for specifications with dimensions
+      const rfqSpecs = rfq.rfqSpecifications
+        .filter((spec) => spec.value !== "" && spec.value !== false)
+        .map((spec) => {
+          const specData: any = {
+            specId: spec.id,
+            value: spec.value,
+          }
+
+          // If this specification has a unit and a custom unit was selected, include it
+          if (spec.unit && customInputStates[spec.id]?.selectedUnit) {
+            specData.unit = customInputStates[spec.id].selectedUnit
+          }
+
+          return specData
+        })
+
       const requestData = {
         name: rfq.name,
         projectName: rfq.projectName,
@@ -1255,12 +1314,7 @@ export default function RFQForm() {
         description: rfq.description,
         quantity: rfq.quantity,
         services: rfq.services?.filter((service) => service && service.id).map((service) => ({ id: service.id })) || [],
-        rfqSpecs: rfq.rfqSpecifications
-          .filter((spec) => spec.value !== "" && spec.value !== false)
-          .map((spec) => ({
-            specId: spec.id,
-            value: spec.value,
-          })),
+        rfqSpecs: rfqSpecs,
         files: uploadedFiles,
         newsletter: rfq.newsletter,
       }
@@ -1400,10 +1454,107 @@ export default function RFQForm() {
     URL.revokeObjectURL(url)
   }
 
-  // Implement the missing renderSpecificationInput function
+  // Update the renderSpecificationInput function to handle unit as an array
   function renderSpecificationInput(spec: RFQSpecification): React.ReactNode {
+    // Get the state for this specification from the component-level state
+    const specState = customInputStates[spec.id] || {
+      showCustomInput: false,
+      customValue: "",
+      selectedUnit: spec.selectedUnits && spec.selectedUnits.length > 0 ? spec.selectedUnits[0] : "MM",
+    }
+
+    // Determine if this specification has dimensions based on the unit property
+    const hasDimension = spec.unit !== null && spec.unit !== undefined
+
+    // Handler for custom value changes
+    const handleCustomValueChange = (value: string) => {
+      setCustomInputStates((prev) => ({
+        ...prev,
+        [spec.id]: { ...(prev[spec.id] || specState), customValue: value },
+      }))
+      handleRFQSpecificationChange(spec.id, value)
+    }
+
+    // Handler for unit changes
+    const handleUnitChange = (unit: string) => {
+      setCustomInputStates((prev) => ({
+        ...prev,
+        [spec.id]: { ...(prev[spec.id] || specState), selectedUnit: unit },
+      }))
+      // You might want to store the selected unit with the specification value
+      // For now, we'll just update the UI
+    }
+
+    // Handler for toggling custom input visibility
+    const handleToggleCustomInput = (show: boolean, value?: string) => {
+      setCustomInputStates((prev) => ({
+        ...prev,
+        [spec.id]: {
+          ...(prev[spec.id] || {
+            selectedUnit: spec.selectedUnits && spec.selectedUnits.length > 0 ? spec.selectedUnits[0] : "MM",
+          }),
+          showCustomInput: show,
+          customValue: show ? prev[spec.id]?.customValue || "" : "",
+        },
+      }))
+
+      if (!show && value) {
+        handleRFQSpecificationChange(spec.id, value)
+      }
+    }
+
     switch (spec.type) {
       case "TEXT":
+        // If the specification has a unit, display it next to the input with a dropdown
+        if (hasDimension) {
+          return (
+            <div>
+              <div className="flex items-center space-x-2">
+                <Input
+                  id={`spec-${spec.id}`}
+                  value={spec.value as string}
+                  onChange={(e) => handleRFQSpecificationChange(spec.id, e.target.value)}
+                  placeholder={`Enter ${spec.name}`}
+                  className="flex-1"
+                />
+                <Select
+                  value={
+                    specState.selectedUnit ||
+                    (spec.selectedUnits && spec.selectedUnits.length > 0 ? spec.selectedUnits[0] : "MM")
+                  }
+                  onValueChange={handleUnitChange}
+                >
+                  <SelectTrigger className="w-[120px]">
+                    <SelectValue placeholder="Unit" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {spec.selectedUnits && spec.selectedUnits.includes("MM") && (
+                      <SelectItem value="MM">millimeters</SelectItem>
+                    )}
+                    {spec.selectedUnits && spec.selectedUnits.includes("CM") && (
+                      <SelectItem value="CM">centimeters</SelectItem>
+                    )}
+                    {spec.selectedUnits && spec.selectedUnits.includes("INCH") && (
+                      <SelectItem value="INCH">inches</SelectItem>
+                    )}
+                    {/* If no selectedUnits are available, show the default unit */}
+                    {(!spec.selectedUnits || spec.selectedUnits.length === 0) && (
+                      <SelectItem value={Array.isArray(spec.unit) && spec.unit.length > 0 ? spec.unit[0] : "MM"}>
+                        {Array.isArray(spec.unit) && spec.unit.includes("INCH")
+                          ? "inches"
+                          : Array.isArray(spec.unit) && spec.unit.includes("CM")
+                            ? "centimeters"
+                            : "millimeters"}
+                      </SelectItem>
+                    )}
+                  </SelectContent>
+                </Select>
+              </div>
+              {formErrors[spec.id] && <p className="text-red-500 text-xs">{formErrors[spec.id]}</p>}
+            </div>
+          )
+        }
+
         return (
           <div>
             <Input
@@ -1416,6 +1567,7 @@ export default function RFQForm() {
           </div>
         )
       case "DROPDOWN":
+      case "SELECT":
         // Parse options if they exist
         let options: string[] = []
         try {
@@ -1428,11 +1580,137 @@ export default function RFQForm() {
           console.error("Error parsing options for specification:", spec.id, e)
         }
 
+        // Check if this specification allows custom input
+        const allowCustom = spec.allowCustom !== undefined ? spec.allowCustom : true
+
+        // If the specification has a unit, display it next to the dropdown with a unit dropdown
+        if (hasDimension) {
+          return (
+            <div className="space-y-2">
+              <div className="flex items-center space-x-2">
+                <div className="flex-1">
+                  <Select
+                    value={spec.value as string}
+                    onValueChange={(value) => {
+                      if (value === "custom") {
+                        handleToggleCustomInput(true)
+                        // Don't update the spec value yet, wait for custom input
+                      } else {
+                        handleToggleCustomInput(false, value)
+                      }
+                    }}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder={`Select ${spec.name}`} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="default">Select an option</SelectItem>
+                      {options.map((option, index) => (
+                        <SelectItem key={index} value={option}>
+                          {option}
+                        </SelectItem>
+                      ))}
+                      {allowCustom && <SelectItem value="custom">Other (specify)</SelectItem>}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Select
+                  value={
+                    specState.selectedUnit ||
+                    (spec.selectedUnits && spec.selectedUnits.length > 0 ? spec.selectedUnits[0] : "MM")
+                  }
+                  onValueChange={handleUnitChange}
+                >
+                  <SelectTrigger className="w-[120px]">
+                    <SelectValue placeholder="Unit" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {spec.selectedUnits && spec.selectedUnits.includes("MM") && (
+                      <SelectItem value="MM">millimeters</SelectItem>
+                    )}
+                    {spec.selectedUnits && spec.selectedUnits.includes("CM") && (
+                      <SelectItem value="CM">centimeters</SelectItem>
+                    )}
+                    {spec.selectedUnits && spec.selectedUnits.includes("INCH") && (
+                      <SelectItem value="INCH">inches</SelectItem>
+                    )}
+                    {/* If no selectedUnits are available, show the default unit */}
+                    {(!spec.selectedUnits || spec.selectedUnits.length === 0) && (
+                      <SelectItem value={Array.isArray(spec.unit) && spec.unit.length > 0 ? spec.unit[0] : "MM"}>
+                        {Array.isArray(spec.unit) && spec.unit.includes("INCH")
+                          ? "inches"
+                          : Array.isArray(spec.unit) && spec.unit.includes("CM")
+                            ? "centimeters"
+                            : "millimeters"}
+                      </SelectItem>
+                    )}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {allowCustom && specState.showCustomInput && (
+                <div className="mt-2 flex items-center space-x-2">
+                  <Input
+                    placeholder="Enter custom value"
+                    value={specState.customValue}
+                    onChange={(e) => {
+                      const newValue = e.target.value
+                      handleCustomValueChange(newValue)
+                    }}
+                    className="border-green-300 focus:border-green-500 flex-1"
+                  />
+                  <Select
+                    value={
+                      specState.selectedUnit ||
+                      (spec.selectedUnits && spec.selectedUnits.length > 0 ? spec.selectedUnits[0] : "MM")
+                    }
+                    onValueChange={handleUnitChange}
+                  >
+                    <SelectTrigger className="w-[120px]">
+                      <SelectValue placeholder="Unit" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {spec.selectedUnits && spec.selectedUnits.includes("MM") && (
+                        <SelectItem value="MM">millimeters</SelectItem>
+                      )}
+                      {spec.selectedUnits && spec.selectedUnits.includes("CM") && (
+                        <SelectItem value="CM">centimeters</SelectItem>
+                      )}
+                      {spec.selectedUnits && spec.selectedUnits.includes("INCH") && (
+                        <SelectItem value="INCH">inches</SelectItem>
+                      )}
+                      {/* If no selectedUnits are available, show the default unit */}
+                      {(!spec.selectedUnits || spec.selectedUnits.length === 0) && (
+                        <SelectItem value={Array.isArray(spec.unit) && spec.unit.length > 0 ? spec.unit[0] : "MM"}>
+                          {Array.isArray(spec.unit) && spec.unit.includes("INCH")
+                            ? "inches"
+                            : Array.isArray(spec.unit) && spec.unit.includes("CM")
+                              ? "centimeters"
+                              : "millimeters"}
+                        </SelectItem>
+                      )}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
+              {formErrors[spec.id] && <p className="text-red-500 text-xs">{formErrors[spec.id]}</p>}
+            </div>
+          )
+        }
+
         return (
-          <div>
+          <div className="space-y-2">
             <Select
               value={spec.value as string}
-              onValueChange={(value) => handleRFQSpecificationChange(spec.id, value)}
+              onValueChange={(value) => {
+                if (value === "custom") {
+                  handleToggleCustomInput(true)
+                  // Don't update the spec value yet, wait for custom input
+                } else {
+                  handleToggleCustomInput(false, value)
+                }
+              }}
             >
               <SelectTrigger>
                 <SelectValue placeholder={`Select ${spec.name}`} />
@@ -1444,8 +1722,24 @@ export default function RFQForm() {
                     {option}
                   </SelectItem>
                 ))}
+                {allowCustom && <SelectItem value="custom">Other (specify)</SelectItem>}
               </SelectContent>
             </Select>
+
+            {allowCustom && specState.showCustomInput && (
+              <div className="mt-2">
+                <Input
+                  placeholder="Enter custom value"
+                  value={specState.customValue}
+                  onChange={(e) => {
+                    const newValue = e.target.value
+                    handleCustomValueChange(newValue)
+                  }}
+                  className="border-green-300 focus:border-green-500"
+                />
+              </div>
+            )}
+
             {formErrors[spec.id] && <p className="text-red-500 text-xs">{formErrors[spec.id]}</p>}
           </div>
         )
