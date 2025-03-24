@@ -1,3 +1,4 @@
+
 // "use client"
 
 // import { useEffect, useState } from "react"
@@ -11,34 +12,19 @@
 // import { Pencil, Trash2, ArrowLeft } from "lucide-react"
 // import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 
-// // Define interfaces
-// interface Specification {
-//   id: string
-//   name: string
-//   slug: string
-//   type: "TEXT" | "CHECKBOX" | "DROPDOWN"
-//   isRequired: boolean
-//   isActive: boolean
-//   serviceId: string | null
-//   suggestions: string[]
-//   createdAt: string
-//   updatedAt: string
-//   isDeleted: boolean
-//   unit: "MM" | "CM" | "INCH" | null
-//   priority: number
-//   allowCustom: boolean
-// }
 
+// // Update the EditingSpecification interface
 // interface EditingSpecification {
 //   name: string
-//   type: "TEXT" | "CHECKBOX" | "DROPDOWN"
+//   type: "TEXT" | "CHECKBOX" | "DROPDOWN" | "SELECT"
 //   isRequired: boolean
 //   isActive: boolean
 //   suggestions: string[]
 //   allowCustom: boolean
-//   unit?: "MM" | "CM" | "INCH" | null
+//   unit?: string[] | null // This will be an array of units
 //   priority?: number
 //   hasDimension?: boolean
+//   selectedUnits?: string[] // For UI purposes only
 // }
 
 // const API_BASE_URL = "https://server.networkpcb.com"
@@ -58,10 +44,29 @@
 //     unit: null,
 //     priority: 0,
 //     hasDimension: false,
+//     selectedUnits: ["MM"],
 //   })
 //   const [newSuggestion, setNewSuggestion] = useState("")
 //   const [editingSuggestionIndex, setEditingSuggestionIndex] = useState<number | null>(null)
 //   const [editingSuggestionValue, setEditingSuggestionValue] = useState<string>("")
+//   const [units, setUnits] = useState<string[]>([]);
+//     const [selectedUnit, setSelectedUnit] = useState<string>("");
+
+//     useEffect(() => {
+//       const fetchUnits = async () => {
+//         try {
+//           const response = await fetch(`${API_BASE_URL}/specifications/units`);
+//           const result = await response.json();
+//           if (result.status === "success") {
+//             setUnits(result.data);
+//           }
+//         } catch (error) {
+//           console.error("Error fetching units:", error);
+//         }
+//       };
+
+//       fetchUnits();
+//     }, []);
 
 //   useEffect(() => {
 //     // Store the ID in state to avoid the async params issue
@@ -77,7 +82,7 @@
 //     }
 //   }, [specId])
 
-//   // Update the fetchSpecification function to properly set hasDimension based on unit
+//   // Update the fetchSpecification function to handle unit as an array
 //   const fetchSpecification = async () => {
 //     try {
 //       setIsLoading(true)
@@ -91,6 +96,23 @@
 
 //       const specData = data.data || data
 
+//       // Parse the unit into an array of selected units
+//       const hasDimension = specData.unit !== null && specData.unit !== undefined
+//       let selectedUnits: string[] = []
+
+//       if (hasDimension) {
+//         if (Array.isArray(specData.unit)) {
+//           // If unit is already an array, use it directly
+//           selectedUnits = [...specData.unit]
+//         } else if (typeof specData.unit === "string") {
+//           // If unit is a string like "MM,CM,INCH", split it into an array
+//           selectedUnits = specData.unit.split(",")
+//         } else {
+//           // If unit is something else, convert it to a string and use as a single unit
+//           selectedUnits = [String(specData.unit)]
+//         }
+//       }
+
 //       setSpecification({
 //         name: specData.name,
 //         type: specData.type,
@@ -98,9 +120,10 @@
 //         isActive: specData.isActive,
 //         suggestions: [...specData.suggestions],
 //         allowCustom: specData.allowCustom || false,
-//         unit: specData.unit,
+//         unit: hasDimension ? selectedUnits : null,
 //         priority: specData.priority || 0,
-//         hasDimension: specData.unit !== null,
+//         hasDimension,
+//         selectedUnits,
 //       })
 //     } catch (error) {
 //       console.error("Error fetching specification:", error)
@@ -108,6 +131,33 @@
 //     } finally {
 //       setIsLoading(false)
 //     }
+//   }
+
+//   // Function to toggle a unit selection
+//   const toggleUnitSelection = (unit: string) => {
+//     setSpecification((prev) => {
+//       const currentUnits = prev.selectedUnits || []
+//       let updatedUnits: string[]
+
+//       if (currentUnits.includes(unit)) {
+//         // Remove the unit if it's already selected
+//         updatedUnits = currentUnits.filter((u) => u !== unit)
+//       } else {
+//         // Add the unit if it's not already selected
+//         updatedUnits = [...currentUnits, unit]
+//       }
+
+//       // Ensure at least one unit is selected
+//       if (updatedUnits.length === 0) {
+//         updatedUnits = ["MM"] // Default to MM if no units are selected
+//       }
+
+//       return {
+//         ...prev,
+//         selectedUnits: updatedUnits,
+//         unit: updatedUnits, // Store as array directly
+//       }
+//     })
 //   }
 
 //   const handleEditSuggestion = (index: number, value: string) => {
@@ -143,7 +193,7 @@
 //     }
 //   }
 
-//   // Update the handleUpdate function to properly handle hasDimension
+//   // Update the handleUpdate function to handle unit as an array
 //   const handleUpdate = async () => {
 //     try {
 //       console.log("Updating specification:", specification)
@@ -159,6 +209,8 @@
 //         priority: specification.priority || 0,
 //         unit: specification.hasDimension ? specification.unit : null,
 //       }
+
+//       console.log("Sending update data:", updateData)
 
 //       const response = await fetch(`${API_BASE_URL}/specifications/${specId}`, {
 //         method: "PUT",
@@ -179,16 +231,17 @@
 
 //       toast.success("Specification updated successfully.")
 
-//       // Navigate back to the specifications list
-//       router.push("/")
+//       // Navigate back to the specifications list - updated path
+//       router.push("/admin/specification")
 //     } catch (error) {
 //       console.error("Error updating specification:", error)
 //       toast.error(`Failed to update specification: ${error instanceof Error ? error.message : "Unknown error"}`)
 //     }
 //   }
 
+//   // Update the handleCancel function to redirect to the specifications page
 //   const handleCancel = () => {
-//     router.push("/")
+//     router.push("/admin/specification")
 //   }
 
 //   if (isLoading) {
@@ -237,7 +290,7 @@
 //                 <Label htmlFor="edit-type">Type</Label>
 //                 <Select
 //                   value={specification.type}
-//                   onValueChange={(value: "TEXT" | "CHECKBOX" | "DROPDOWN") =>
+//                   onValueChange={(value: "TEXT" | "CHECKBOX" | "DROPDOWN" | "SELECT") =>
 //                     setSpecification({ ...specification, type: value })
 //                   }
 //                 >
@@ -248,6 +301,7 @@
 //                     <SelectItem value="TEXT">Text</SelectItem>
 //                     <SelectItem value="CHECKBOX">Checkbox</SelectItem>
 //                     <SelectItem value="DROPDOWN">Dropdown</SelectItem>
+//                     <SelectItem value="SELECT">Select</SelectItem>
 //                   </SelectContent>
 //                 </Select>
 //               </div>
@@ -273,30 +327,74 @@
 //                   id="edit-has-dimension"
 //                   checked={specification.hasDimension || false}
 //                   onCheckedChange={(checked) =>
-//                     setSpecification({ ...specification, hasDimension: checked as boolean })
+//                     setSpecification({
+//                       ...specification,
+//                       hasDimension: checked as boolean,
+//                       // If hasDimension is unchecked, clear the unit
+//                       unit: checked ? specification.unit : null,
+//                     })
 //                   }
 //                 />
 //                 <Label htmlFor="edit-has-dimension">Has Dimension</Label>
 //               </div>
 
 //               {specification.hasDimension && (
-//                 <div>
-//                   <Label htmlFor="edit-unit">Unit</Label>
+//                 <div className="space-y-2 mt-2">
+//                   <Label>Units</Label>
 //                   <Select
-//                     value={specification.unit || "INCH"}
-//                     onValueChange={(value) =>
-//                       setSpecification({ ...specification, unit: value as "MM" | "CM" | "INCH" })
-//                     }
+//                     value={specification.selectedUnits?.length === 1 ? specification.selectedUnits[0] : "multiple"}
+//                     onValueChange={(value) => {
+//                       if (value !== "multiple") {
+//                         // If a single unit is selected, update the selectedUnits array
+//                         setSpecification((prev) => ({
+//                           ...prev,
+//                           selectedUnits: [value],
+//                           unit: [value], // Store as array
+//                         }))
+//                       }
+//                     }}
 //                   >
-//                     <SelectTrigger id="edit-unit" className="mt-1">
-//                       <SelectValue placeholder="Select unit" />
+//                     <SelectTrigger className="w-full">
+//                       <SelectValue placeholder="Select units">
+//                         {specification.selectedUnits?.length === 0
+//                           ? "Select units"
+//                           : specification.selectedUnits?.length === 1
+//                             ? `${specification.selectedUnits[0]} (${specification.selectedUnits[0] === "MM" ? "millimeters" : specification.selectedUnits[0] === "CM" ? "centimeters" : "inches"})`
+//                             : `${specification.selectedUnits?.length} units selected`}
+//                       </SelectValue>
 //                     </SelectTrigger>
 //                     <SelectContent>
-//                       <SelectItem value="INCH">inches</SelectItem>
-//                       <SelectItem value="CM">centimeters</SelectItem>
-//                       <SelectItem value="MM">millimeters</SelectItem>
+//                       <div className="p-2 space-y-2">
+//                         <div className="flex items-center space-x-2">
+//                           <Checkbox
+//                             id="edit-unit-mm"
+//                             checked={(specification.selectedUnits || []).includes("MM")}
+//                             onCheckedChange={(checked) => toggleUnitSelection("MM")}
+//                           />
+//                           <Label htmlFor="edit-unit-mm">millimeters (MM)</Label>
+//                         </div>
+//                         <div className="flex items-center space-x-2">
+//                           <Checkbox
+//                             id="edit-unit-cm"
+//                             checked={(specification.selectedUnits || []).includes("CM")}
+//                             onCheckedChange={(checked) => toggleUnitSelection("CM")}
+//                           />
+//                           <Label htmlFor="edit-unit-cm">centimeters (CM)</Label>
+//                         </div>
+//                         <div className="flex items-center space-x-2">
+//                           <Checkbox
+//                             id="edit-unit-inch"
+//                             checked={(specification.selectedUnits || []).includes("INCH")}
+//                             onCheckedChange={() => toggleUnitSelection("INCH")}
+//                           />
+//                           <Label htmlFor="edit-unit-inch">inches (INCH)</Label>
+//                         </div>
+//                       </div>
 //                     </SelectContent>
 //                   </Select>
+//                   <div className="mt-2 text-sm text-muted-foreground">
+//                     Selected units: {specification.selectedUnits?.join(", ") || "None"}
+//                   </div>
 //                 </div>
 //               )}
 
@@ -320,7 +418,7 @@
 //             </div>
 //           </div>
 
-//           {specification.type === "DROPDOWN" && (
+//           {(specification.type === "DROPDOWN" || specification.type === "SELECT") && (
 //             <div className="space-y-4 pt-4 border-t">
 //               <div className="flex items-center space-x-2">
 //                 <Checkbox
@@ -453,6 +551,10 @@
 
 
 
+
+
+
+
 "use client"
 
 import { useEffect, useState } from "react"
@@ -466,23 +568,6 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Pencil, Trash2, ArrowLeft } from "lucide-react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 
-// Define interfaces
-interface Specification {
-  id: string
-  name: string
-  slug: string
-  type: "TEXT" | "CHECKBOX" | "DROPDOWN" | "SELECT"
-  isRequired: boolean
-  isActive: boolean
-  serviceId: string | null
-  suggestions: string[]
-  createdAt: string
-  updatedAt: string
-  isDeleted: boolean
-  unit: string[] | string | null // This can be an array of units or a string
-  priority: number
-  allowCustom: boolean
-}
 
 // Update the EditingSpecification interface
 interface EditingSpecification {
@@ -520,6 +605,25 @@ export default function EditSpecification({ params }: { params: { id: string } }
   const [newSuggestion, setNewSuggestion] = useState("")
   const [editingSuggestionIndex, setEditingSuggestionIndex] = useState<number | null>(null)
   const [editingSuggestionValue, setEditingSuggestionValue] = useState<string>("")
+  const [units, setUnits] = useState<string[]>([]);
+  const [availableUnits, setAvailableUnits] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchUnits = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/specifications/units`);
+        if (!response.ok) throw new Error("Failed to fetch units");
+
+        const data = await response.json();
+        setAvailableUnits(data.data || []);
+      } catch (error) {
+        console.error("Error fetching units:", error);
+      }
+    };
+
+    fetchUnits();
+  }, []);
+
 
   useEffect(() => {
     // Store the ID in state to avoid the async params issue
@@ -538,35 +642,35 @@ export default function EditSpecification({ params }: { params: { id: string } }
   // Update the fetchSpecification function to handle unit as an array
   const fetchSpecification = async () => {
     try {
-      setIsLoading(true)
-      const response = await fetch(`${API_BASE_URL}/specifications/${specId}`)
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`)
-      }
+      setIsLoading(true);
+      const response = await fetch(`${API_BASE_URL}/specifications/${specId}`);
+      if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
 
-      const data = await response.json()
-      console.log("Fetched specification:", data)
+      const data = await response.json();
+      console.log("Fetched specification:", data);
 
-      const specData = data.data || data
+      const specData = data.data || data;
 
-      // Parse the unit into an array of selected units
-      const hasDimension = specData.unit !== null && specData.unit !== undefined
-      let selectedUnits: string[] = []
+      // Parse units correctly
+      const hasDimension = specData.hasDimension || false;
+      let selectedUnits: string[] = [];
 
       if (hasDimension) {
-        if (Array.isArray(specData.unit)) {
-          // If unit is already an array, use it directly
-          selectedUnits = [...specData.unit]
-        } else if (typeof specData.unit === "string") {
-          // If unit is a string like "MM,CM,INCH", split it into an array
-          selectedUnits = specData.unit.split(",")
-        } else {
-          // If unit is something else, convert it to a string and use as a single unit
-          selectedUnits = [String(specData.unit)]
+        if (Array.isArray(specData.units) && specData.units.length > 0) {
+          selectedUnits = [...specData.units]; // Use units array if available
+        } else if (typeof specData.unit === "string" && specData.unit.length > 0) {
+          selectedUnits = specData.unit.split(",");
         }
       }
 
+      // If hasDimension is true and no units are selected, use the first available unit
+      if (hasDimension && selectedUnits.length === 0 && availableUnits.length > 0) {
+        selectedUnits = [availableUnits[0]]; // Dynamically set the first unit
+      }
+
+
       setSpecification({
+        ...specData,
         name: specData.name,
         type: specData.type,
         isRequired: specData.isRequired,
@@ -576,42 +680,37 @@ export default function EditSpecification({ params }: { params: { id: string } }
         unit: hasDimension ? selectedUnits : null,
         priority: specData.priority || 0,
         hasDimension,
-        selectedUnits,
-      })
+        selectedUnits, // Set selectedUnits properly
+      });
     } catch (error) {
-      console.error("Error fetching specification:", error)
-      setError(`Failed to fetch specification: ${error instanceof Error ? error.message : "Unknown error"}`)
+      console.error("Error fetching specification:", error);
+      setError(`Failed to fetch specification: ${error instanceof Error ? error.message : "Unknown error"}`);
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
+
 
   // Function to toggle a unit selection
   const toggleUnitSelection = (unit: string) => {
     setSpecification((prev) => {
-      const currentUnits = prev.selectedUnits || []
-      let updatedUnits: string[]
+      const currentUnits = prev.selectedUnits || [];
+      let updatedUnits: string[];
 
       if (currentUnits.includes(unit)) {
-        // Remove the unit if it's already selected
-        updatedUnits = currentUnits.filter((u) => u !== unit)
+        updatedUnits = currentUnits.filter((u) => u !== unit);
       } else {
-        // Add the unit if it's not already selected
-        updatedUnits = [...currentUnits, unit]
-      }
-
-      // Ensure at least one unit is selected
-      if (updatedUnits.length === 0) {
-        updatedUnits = ["MM"] // Default to MM if no units are selected
+        updatedUnits = [...currentUnits, unit];
       }
 
       return {
         ...prev,
         selectedUnits: updatedUnits,
-        unit: updatedUnits, // Store as array directly
-      }
-    })
-  }
+        unit: updatedUnits.length > 0 ? updatedUnits : null, // Ensure at least one unit is stored
+      };
+    });
+  };
+
 
   const handleEditSuggestion = (index: number, value: string) => {
     setEditingSuggestionIndex(index)
@@ -649,9 +748,9 @@ export default function EditSpecification({ params }: { params: { id: string } }
   // Update the handleUpdate function to handle unit as an array
   const handleUpdate = async () => {
     try {
-      console.log("Updating specification:", specification)
+      console.log("Updating specification:", specification);
 
-      // Create a data object with all required fields
+      // Ensure `unit` (single string) & `units` (array) are sent correctly
       const updateData = {
         name: specification.name,
         type: specification.type,
@@ -660,10 +759,15 @@ export default function EditSpecification({ params }: { params: { id: string } }
         suggestions: specification.suggestions,
         allowCustom: specification.allowCustom,
         priority: specification.priority || 0,
-        unit: specification.hasDimension ? specification.unit : null,
-      }
+        unit: specification.hasDimension
+          ? specification.selectedUnits.length > 0
+            ? specification.selectedUnits[0] // Send first unit as string
+            : null
+          : null,
+        units: specification.hasDimension ? specification.selectedUnits : [], // Send full array in `units`
+      };
 
-      console.log("Sending update data:", updateData)
+      console.log("Sending update data:", updateData);
 
       const response = await fetch(`${API_BASE_URL}/specifications/${specId}`, {
         method: "PUT",
@@ -671,26 +775,25 @@ export default function EditSpecification({ params }: { params: { id: string } }
           "Content-Type": "application/json",
         },
         body: JSON.stringify(updateData),
-      })
+      });
 
       if (!response.ok) {
-        const errorData = await response.json()
-        console.error("Error response from server:", errorData)
-        throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
+        const errorData = await response.json();
+        console.error("Error response from server:", errorData);
+        throw new Error(errorData.message || `HTTP error! Status: ${response.status}`);
       }
 
-      const updatedSpec = await response.json()
-      console.log("Update response from server:", updatedSpec)
+      const updatedSpec = await response.json();
+      console.log("Update response from server:", updatedSpec);
 
-      toast.success("Specification updated successfully.")
-
-      // Navigate back to the specifications list - updated path
-      router.push("/admin/specification")
+      toast.success("Specification updated successfully.");
+      router.push("/admin/specification");
     } catch (error) {
-      console.error("Error updating specification:", error)
-      toast.error(`Failed to update specification: ${error instanceof Error ? error.message : "Unknown error"}`)
+      console.error("Error updating specification:", error);
+      toast.error(`Failed to update specification: ${error instanceof Error ? error.message : "Unknown error"}`);
     }
-  }
+  };
+
 
   // Update the handleCancel function to redirect to the specifications page
   const handleCancel = () => {
@@ -703,13 +806,6 @@ export default function EditSpecification({ params }: { params: { id: string } }
 
   if (error) {
     return <div className="container mx-auto py-10 text-red-500">{error}</div>
-  }
-
-  // Unit labels
-  const unitLabels = {
-    INCH: "inches",
-    CM: "centimeters",
-    MM: "millimeters",
   }
 
   return (
@@ -794,62 +890,42 @@ export default function EditSpecification({ params }: { params: { id: string } }
               {specification.hasDimension && (
                 <div className="space-y-2 mt-2">
                   <Label>Units</Label>
-                  <Select
-                    value={specification.selectedUnits?.length === 1 ? specification.selectedUnits[0] : "multiple"}
-                    onValueChange={(value) => {
-                      if (value !== "multiple") {
-                        // If a single unit is selected, update the selectedUnits array
-                        setSpecification((prev) => ({
-                          ...prev,
-                          selectedUnits: [value],
-                          unit: [value], // Store as array
-                        }))
-                      }
-                    }}
-                  >
+                  <Select>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select units">
-                        {specification.selectedUnits?.length === 0
-                          ? "Select units"
-                          : specification.selectedUnits?.length === 1
-                            ? `${specification.selectedUnits[0]} (${specification.selectedUnits[0] === "MM" ? "millimeters" : specification.selectedUnits[0] === "CM" ? "centimeters" : "inches"})`
-                            : `${specification.selectedUnits?.length} units selected`}
+                        {specification.selectedUnits.length > 0
+                          ? specification.selectedUnits.join(", ")
+                          : "Select units"}
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       <div className="p-2 space-y-2">
-                        <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="edit-unit-mm"
-                            checked={(specification.selectedUnits || []).includes("MM")}
-                            onCheckedChange={(checked) => toggleUnitSelection("MM")}
-                          />
-                          <Label htmlFor="edit-unit-mm">millimeters (MM)</Label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="edit-unit-cm"
-                            checked={(specification.selectedUnits || []).includes("CM")}
-                            onCheckedChange={(checked) => toggleUnitSelection("CM")}
-                          />
-                          <Label htmlFor="edit-unit-cm">centimeters (CM)</Label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="edit-unit-inch"
-                            checked={(specification.selectedUnits || []).includes("INCH")}
-                            onCheckedChange={() => toggleUnitSelection("INCH")}
-                          />
-                          <Label htmlFor="edit-unit-inch">inches (INCH)</Label>
-                        </div>
+                        {availableUnits.map((unit) => (
+                          <div key={unit} className="flex items-center space-x-2 px-3 py-1 hover:bg-gray-100 rounded">
+                            <Checkbox
+                              id={`unit-${unit}`}
+                              checked={specification.selectedUnits.includes(unit)}
+                              onCheckedChange={() => toggleUnitSelection(unit)}
+                            />
+                            <Label htmlFor={`unit-${unit}`} className="cursor-pointer">
+                              {unit}
+                            </Label>
+                          </div>
+                        ))}
                       </div>
                     </SelectContent>
                   </Select>
                   <div className="mt-2 text-sm text-muted-foreground">
-                    Selected units: {specification.selectedUnits?.join(", ") || "None"}
+                    Selected units: {specification.selectedUnits.join(", ") || "None"}
                   </div>
                 </div>
               )}
+
+
+
+
+
+
 
               <div className="flex items-center space-x-2">
                 <Checkbox
@@ -995,4 +1071,5 @@ export default function EditSpecification({ params }: { params: { id: string } }
     </div>
   )
 }
+
 
