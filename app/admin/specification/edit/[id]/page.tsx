@@ -760,8 +760,8 @@ export default function EditSpecification({ params }: { params: { id: string } }
         allowCustom: specification.allowCustom,
         priority: specification.priority || 0,
         unit: specification.hasDimension
-          ? specification.selectedUnits.length > 0
-            ? specification.selectedUnits[0] // Send first unit as string
+          ? (specification.selectedUnits ?? []).length > 0
+            ? specification.selectedUnits?.[0] ?? null // Send first unit as string or null if undefined
             : null
           : null,
         units: specification.hasDimension ? specification.selectedUnits : [], // Send full array in `units`
@@ -893,8 +893,8 @@ export default function EditSpecification({ params }: { params: { id: string } }
                   <Select>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select units">
-                        {specification.selectedUnits.length > 0
-                          ? specification.selectedUnits.join(", ")
+                        {(specification.selectedUnits ?? []).length > 0
+                          ? (specification.selectedUnits ?? []).join(", ")
                           : "Select units"}
                       </SelectValue>
                     </SelectTrigger>
@@ -904,7 +904,7 @@ export default function EditSpecification({ params }: { params: { id: string } }
                           <div key={unit} className="flex items-center space-x-2 px-3 py-1 hover:bg-gray-100 rounded">
                             <Checkbox
                               id={`unit-${unit}`}
-                              checked={specification.selectedUnits.includes(unit)}
+                              checked={specification.selectedUnits?.includes(unit) || false}
                               onCheckedChange={() => toggleUnitSelection(unit)}
                             />
                             <Label htmlFor={`unit-${unit}`} className="cursor-pointer">
@@ -916,7 +916,7 @@ export default function EditSpecification({ params }: { params: { id: string } }
                     </SelectContent>
                   </Select>
                   <div className="mt-2 text-sm text-muted-foreground">
-                    Selected units: {specification.selectedUnits.join(", ") || "None"}
+                    Selected units: {(specification.selectedUnits?.join(", ") || "None")}
                   </div>
                 </div>
               )}

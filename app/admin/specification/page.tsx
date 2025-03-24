@@ -4825,6 +4825,7 @@ import { Pencil, Trash2 } from "lucide-react"
 
 // Update the Specification interface to allow unit to be an array
 interface Specification {
+  units: any
   id: string
   name: string
   slug: string
@@ -4954,7 +4955,7 @@ export default function PCBSpecifications() {
       const specificationsArray = Array.isArray(data) ? data : data.data
 
       // Add hasDimension property and parse unit into selectedUnits array
-      const specificationsWithHasDimension = specificationsArray.map((spec) => {
+      const specificationsWithHasDimension = specificationsArray.map((spec: Specification) => {
         const hasDimension = spec.hasDimension || false;
         let selectedUnits: string[] = [];
 
