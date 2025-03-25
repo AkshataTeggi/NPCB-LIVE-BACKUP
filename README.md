@@ -25,4 +25,5 @@ addec customer module
 
 added feedback.added feedback.'
 added chnaged
-v tour added
+V Tour added
+Configuration added
