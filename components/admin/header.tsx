@@ -36,15 +36,15 @@ export function Header() {
                 <Button variant="ghost" asChild>
                   <Link href="/admin/message">Messages</Link>
                 </Button>
-                <Button variant="ghost" className="w-full justify-start" asChild>
+                {/* <Button variant="ghost" className="w-full justify-start" asChild>
                   <Link href="/admin/specification">Specifications</Link>
-                </Button>
+                </Button> */}
                 <Button variant="ghost" className="w-full justify-start" asChild>
                   <Link href="/admin/customer">Customers</Link>
                 </Button>
-                <Button variant="ghost" className="w-full justify-start" asChild>
+                {/* <Button variant="ghost" className="w-full justify-start" asChild>
                   <Link href="/admin/archive">Archive RFQ</Link>
-                </Button>
+                </Button> */}
                 <Button variant="ghost" className="w-full justify-start" asChild>
                   <Link href="/admin/trash">Trash</Link>
                 </Button>
@@ -77,15 +77,15 @@ export function Header() {
               <Button variant="ghost" className="w-full justify-start" asChild>
               <Link href="/admin/message">Messages</Link>
               </Button>
-              <Button variant="ghost" className="w-full justify-start" asChild>
+              {/* <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/specification">Specifications</Link>
-              </Button>
+              </Button> */}
               <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/customer">Customers</Link>
               </Button>
-              <Button variant="ghost" className="w-full justify-start" asChild>
+              {/* <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/archive">Archive RFQ</Link>
-              </Button>
+              </Button> */}
               <Button variant="ghost" className="w-full justify-start" asChild>
                 <Link href="/admin/trash">Trash</Link>
               </Button>
