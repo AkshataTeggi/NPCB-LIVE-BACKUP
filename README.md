@@ -27,3 +27,4 @@ added feedback.added feedback.'
 added chnaged
 V Tour added
 Configuration added
+Configuration added fruther
