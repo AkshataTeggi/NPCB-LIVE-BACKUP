@@ -30,7 +30,7 @@ interface EditingSpecification {
   selectedUnits?: string[] // For UI purposes only
 }
 
-const API_BASE_URL = "https://server.networkpcb.com"
+const API_BASE_URL = "https://server.networkpcb.com";
 
 export default function EditSpecification({ params }: { params: { id: string } }) {
   const router = useRouter()
