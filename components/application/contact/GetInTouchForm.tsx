@@ -482,20 +482,12 @@ export default function GetInTouchForm() {
   // Create notification after successful contact submission
   const createNotification = async (contactId: string, userName: string) => {
     try {
-      const notificationData = {
-        type: "CONTACT",
-        contactId: contactId,
-        user: userName,
-        message: "New contact message received",
-        isRead: false,
-      }
-
+   
       const notificationResponse = await fetch("https://server.networkpcb.com/rfq/notifications", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(notificationData),
       })
 
       if (notificationResponse.ok) {
@@ -595,11 +587,11 @@ export default function GetInTouchForm() {
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">Name<span className="text-red-500 ml-1">*</span></Label>
             <Input id="name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">Email<span className="text-red-500 ml-1">*</span></Label>
             <Input
               id="email"
               type="email"
@@ -629,7 +621,7 @@ export default function GetInTouchForm() {
             {/* {mobileError && <p className="text-red-500 text-sm">{mobileError}</p>} */}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="message">Message</Label>
+            <Label htmlFor="message">Message<span className="text-red-500 ml-1">*</span></Label>
             <Textarea
               id="message"
               placeholder="Your message"
@@ -649,6 +641,7 @@ export default function GetInTouchForm() {
               <Link href="/terms-conditions" className="underline">
                 Terms & Conditions
               </Link>
+              <span className="text-red-500 ml-1">*</span>
             </Label>
           </div>
           <Button type="submit" className="w-full" disabled={isSubmitting}>

@@ -137,7 +137,7 @@ interface Notification {
   message: string
   createdAt: string
   isRead: boolean
-  type: "RFQ" | "CONTACT" | "SYSTEM"
+  type: "RFQ" | "MESSAGE"
   rfqId?: string
   contactId?: string
   link?: string
@@ -154,7 +154,7 @@ export function Header() {
 
   // Filter notifications by type
   const rfqNotifications = notifications.filter((n) => n.type === "RFQ")
-  const contactNotifications = notifications.filter((n) => n.type === "CONTACT")
+  const contactNotifications = notifications.filter((n) => n.type === "MESSAGE")
   const unreadRfqCount = rfqNotifications.filter((n) => !n.isRead).length
   const unreadContactCount = contactNotifications.filter((n) => !n.isRead).length
 
@@ -375,19 +375,6 @@ export function Header() {
                   </TabsContent>
                 </Tabs>
 
-                {/* <DropdownMenuFooter className="text-center">
-                  <div className="grid grid-cols-3 gap-2 w-full">
-                    <Button variant="ghost" size="sm" asChild className="w-full">
-                      <Link href="/admin/rfq">View RFQs</Link>
-                    </Button>
-                    <Button variant="ghost" size="sm" asChild className="w-full">
-                      <Link href="/admin/message">View Messages</Link>
-                    </Button>
-                    <Button variant="ghost" size="sm" asChild className="w-full">
-                      <Link href="/admin/notifications">All Notifications</Link>
-                    </Button>
-                  </div>
-                </DropdownMenuFooter> */}
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -442,7 +429,7 @@ function NotificationItem({
         onMarkAsRead(notification.id)
         if (notification.type === "RFQ" && notification.rfqId) {
           window.location.href = `/admin/rfq/${notification.rfqId}`
-        } else if (notification.type === "CONTACT" && notification.contactId) {
+        } else if (notification.type === "MESSAGE" && notification.contactId) {
           window.location.href = `/admin/message/${notification.contactId}`
         } else if (notification.link) {
           window.location.href = notification.link
@@ -455,11 +442,10 @@ function NotificationItem({
             <div className="mt-0.5">
               {notification.type === "RFQ" ? (
                 <span className="text-xs bg-blue-100 text-blue-800 rounded px-1.5 py-0.5">RFQ</span>
-              ) : notification.type === "CONTACT" ? (
+              ) : notification.type === "MESSAGE" ? (
                 <span className="text-xs bg-green-100 text-green-800 rounded px-1.5 py-0.5">Message</span>
-              ) : (
-                <span className="text-xs bg-gray-100 text-gray-800 rounded px-1.5 py-0.5">System</span>
-              )}
+              ) : null
+            }
             </div>
             <span className="font-medium">{notification.message}</span>
           </div>
