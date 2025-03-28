@@ -377,6 +377,290 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+// "use client"
+
+// import { useState, useEffect } from "react"
+// import { useParams, useRouter } from "next/navigation"
+// import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+// import { Button } from "@/components/ui/button"
+// import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+// import { AlertCircle, ArrowLeft, Printer, FileText, Archive, Badge, Trash2 } from "lucide-react"
+// import { toast } from "@/components/ui/toast"
+// import jsPDF from "jspdf"
+
+// interface ApiResponse {
+//   statusCode: number
+//   status: string
+//   timestamp: string
+//   version: {
+//     appVersion: string
+//     apiVersion: string
+//   }
+//   data: {
+//     isArchived: any
+//     id: string
+//     name: string
+//     email: string
+//     message: string
+//     createdAt: string
+//     mobile: string
+//     deletedAt: string | null
+//     isDeleted: boolean
+//   }
+//   error: null | string
+// }
+
+// async function getMessage(id: string): Promise<ApiResponse> {
+//   console.log(`Fetching message with id: ${id}`)
+//   const res = await fetch(`https://server.networkpcb.com/contact/message/${id}`)
+//   if (!res.ok) {
+//     throw new Error(`Failed to fetch message: ${res.status}`)
+//   }
+//   const data = await res.json()
+//   console.log("API Response:", data)
+//   return data
+// }
+
+// const exportToPDF = (data: ApiResponse["data"]) => {
+//   const doc = new jsPDF()
+
+//   doc.setFontSize(18)
+//   doc.text("Message Details", 20, 20)
+
+//   doc.setFontSize(12)
+//   doc.text(`ID: ${data.id}`, 20, 40)
+//   doc.text(`Name: ${data.name}`, 20, 50)
+//   doc.text(`Email: ${data.email}`, 20, 60)
+//   doc.text(`Mobile: ${data.mobile}`, 20, 70)
+//   doc.text(`Created At: ${new Date(data.createdAt).toLocaleString()}`, 20, 80)
+//   doc.text(`Is Deleted: ${data.isDeleted ? "Yes" : "No"}`, 20, 90)
+//   if (data.deletedAt) {
+//     doc.text(`Deleted At: ${new Date(data.deletedAt).toLocaleString()}`, 20, 100)
+//   }
+
+//   doc.text("Message:", 20, 120)
+//   const splitMessage = doc.splitTextToSize(data.message, 170)
+//   doc.text(splitMessage, 20, 130)
+
+//   doc.save(`message_${data.id}.pdf`)
+//   toast.success("PDF exported successfully")
+// }
+
+// const handlePrint = (data: ApiResponse["data"]) => {
+//   const printWindow = window.open("", "_blank")
+//   if (printWindow) {
+//     printWindow.document.write(`
+//       <html>
+//         <head>
+//           <title>Print Message</title>
+//           <style>
+//             body { font-family: Arial, sans-serif; line-height: 1.6; }
+//             h1 { color: #333; }
+//             p { margin-bottom: 10px; }
+//           </style>
+//         </head>
+//         <body>
+//           <h1>Message Details</h1>
+//           <p><strong>ID:</strong> ${data.id}</p>
+//           <p><strong>Name:</strong> ${data.name}</p>
+//           <p><strong>Email:</strong> ${data.email}</p>
+//           <p><strong>Mobile:</strong> ${data.mobile}</p>
+//           <p><strong>Created At:</strong> ${new Date(data.createdAt).toLocaleString()}</p>
+//           <p><strong>Is Deleted:</strong> ${data.isDeleted ? "Yes" : "No"}</p>
+//           ${data.deletedAt ? `<p><strong>Deleted At:</strong> ${new Date(data.deletedAt).toLocaleString()}</p>` : ""}
+//           <p><strong>Message:</strong></p>
+//           <p>${data.message}</p>
+//         </body>
+//       </html>
+//     `)
+//     printWindow.document.close()
+//     printWindow.print()
+//   }
+// }
+
+// export default function MessageDetailsPage() {
+//   const params = useParams()
+//   const router = useRouter()
+//   const [messageData, setMessageData] = useState<ApiResponse | null>(null)
+//   const [loading, setLoading] = useState(true)
+//   const [error, setError] = useState<string | null>(null)
+
+//   useEffect(() => {
+//     const fetchMessage = async () => {
+//       if (!params.id || params.id === "[id]") {
+//         setError("Invalid message ID")
+//         setLoading(false)
+//         return
+//       }
+
+//       try {
+//         console.log("Fetching message...")
+//         const data = await getMessage(params.id as string)
+//         console.log("Message data:", data)
+//         setMessageData(data)
+//       } catch (error) {
+//         console.error("Error fetching message:", error)
+//         setError(error instanceof Error ? error.message : "An unexpected error occurred")
+//       } finally {
+//         setLoading(false)
+//       }
+//     }
+
+//     fetchMessage()
+//   }, [params.id])
+
+//   if (loading) return <div className="flex justify-center items-center h-[80vh] px-4">Loading...</div>
+//   if (error)
+//     return (
+//       <Alert variant="destructive" className=" max-w-md mt-8 mx-2">
+//         <AlertCircle className="h-4 w-4" />
+//         <AlertTitle>Error</AlertTitle>
+//         <AlertDescription>{error}</AlertDescription>
+//         <p className="mt-2 text-sm">Please try refreshing the page or contact support if the problem persists.</p>
+//       </Alert>
+//     )
+
+//   if (!messageData) return <div>Message not found</div>
+
+//   const { data } = messageData
+
+//   function setIsArchiveDialogOpen(arg0: boolean): void {
+//     throw new Error("Function not implemented.")
+//   }
+
+//   function setIsTrashDialogOpen(arg0: boolean): void {
+//     throw new Error("Function not implemented.")
+//   }
+
+//   return (
+//     <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8">
+//       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
+//         <Button variant="outline" onClick={() => router.back()} className="flex items-center">
+//           <ArrowLeft className="mr-2 h-4 w-4" /> Back to Messages
+//         </Button>
+//         <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto mr-32">
+//           <Button variant="outline" onClick={() => exportToPDF(data)} className="">
+//             <FileText className="mr-2 h-4 w-4" />
+//             Export PDF
+//           </Button>
+//           <Button variant="outline" onClick={() => handlePrint(data)} className="flex items-center justify-center">
+//             <Printer className="mr-2 h-4 w-4" />
+//             Print
+//           </Button>
+//         </div>
+//       </div>
+//       <Card>
+//       <CardHeader className="flex flex-row items-start justify-between">
+//           <div>
+//             <CardTitle className="text-xl">Message Details</CardTitle>
+//             <div className="flex flex-wrap items-center gap-2 mt-2">
+//               {data.isDeleted && <Badge variant="destructive">Deleted</Badge>}
+//               {data.isArchived && (
+//                 <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-300">
+//                   Archived
+//                 </Badge>
+//               )}
+//               <span className="text-sm text-muted-foreground">
+//                 Created: {new Date(data.createdAt).toLocaleString()}
+//               </span>
+//             </div>
+//           </div>
+//           <div className="flex gap-2">
+//             <Button
+//               variant="outline"
+//               onClick={() => setIsArchiveDialogOpen(true)}
+//               className="text-amber-600 border-amber-600 hover:bg-amber-50"
+//             >
+//               <Archive className="mr-2 h-4 w-4" />
+//               Archive
+//             </Button>
+//             <Button
+//               variant="outline"
+//               onClick={() => setIsTrashDialogOpen(true)}
+//               className="text-red-600 border-red-600 hover:bg-red-50"
+//             >
+//               <Trash2 className="mr-2 h-4 w-4" />
+//               Trash
+//             </Button>
+//           </div>
+//         </CardHeader>
+//         <CardContent className="p-3 sm:p-6">
+//           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+//             <div>
+//               <h3 className="font-semibold">ID:</h3>
+//               <p>{data.id}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Name:</h3>
+//               <p>{data.name}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Email:</h3>
+//               <p>{data.email}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Mobile:</h3>
+//               <p>{data.mobile}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Created At:</h3>
+//               <p>{new Date(data.createdAt).toLocaleString()}</p>
+//             </div>
+//             <div>
+//               <h3 className="font-semibold">Is Deleted:</h3>
+//               <p>{data.isDeleted ? "Yes" : "No"}</p>
+//             </div>
+//             {data.deletedAt && (
+//               <div>
+//                 <h3 className="font-semibold">Deleted At:</h3>
+//                 <p>{new Date(data.deletedAt).toLocaleString()}</p>
+//               </div>
+//             )}
+//           </div>
+//           <div className="mt-3 sm:mt-4">
+//             <h3 className="font-semibold mb-1">Message:</h3>
+//             <p className="whitespace-pre-wrap text-sm sm:text-base">{data.message}</p>
+//           </div>
+//         </CardContent>
+//       </Card>
+//     </div>
+//   )
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -384,9 +668,18 @@ import { useParams, useRouter } from "next/navigation"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { AlertCircle, ArrowLeft, Printer, FileText } from "lucide-react"
+import { AlertCircle, ArrowLeft, Printer, FileText, Archive, AlertTriangle, Trash2 } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 import jsPDF from "jspdf"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Badge } from "@/components/ui/badge"
 
 interface ApiResponse {
   statusCode: number
@@ -397,6 +690,7 @@ interface ApiResponse {
     apiVersion: string
   }
   data: {
+    isArchived: any
     id: string
     name: string
     email: string
@@ -409,15 +703,57 @@ interface ApiResponse {
   error: null | string
 }
 
+const API_BASE_URL = "https://server.networkpcb.com"
+
 async function getMessage(id: string): Promise<ApiResponse> {
   console.log(`Fetching message with id: ${id}`)
-  const res = await fetch(`https://server.networkpcb.com/contact/message/${id}`)
+  const res = await fetch(`${API_BASE_URL}/contact/message/${id}`)
   if (!res.ok) {
     throw new Error(`Failed to fetch message: ${res.status}`)
   }
   const data = await res.json()
   console.log("API Response:", data)
   return data
+}
+
+async function archiveMessage(id: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/contact/message/${id}/archive`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to archive message: ${response.status}`)
+    }
+
+    return true
+  } catch (error) {
+    console.error("Error archiving message:", error)
+    throw error
+  }
+}
+
+async function trashMessage(id: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/contact/${id}/trash`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to trash message: ${response.status}`)
+    }
+
+    return true
+  } catch (error) {
+    console.error("Error trashing message:", error)
+    throw error
+  }
 }
 
 const exportToPDF = (data: ApiResponse["data"]) => {
@@ -483,6 +819,9 @@ export default function MessageDetailsPage() {
   const [messageData, setMessageData] = useState<ApiResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [isArchiveDialogOpen, setIsArchiveDialogOpen] = useState(false)
+  const [isTrashDialogOpen, setIsTrashDialogOpen] = useState(false)
+  const [isProcessing, setIsProcessing] = useState(false)
 
   useEffect(() => {
     const fetchMessage = async () => {
@@ -508,6 +847,38 @@ export default function MessageDetailsPage() {
     fetchMessage()
   }, [params.id])
 
+  const handleArchive = async () => {
+    if (!messageData?.data.id) return
+
+    setIsProcessing(true)
+    try {
+      await archiveMessage(messageData.data.id)
+      toast.success("Message archived successfully")
+      router.push("/admin/message")
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to archive message")
+    } finally {
+      setIsProcessing(false)
+      setIsArchiveDialogOpen(false)
+    }
+  }
+
+  const handleTrash = async () => {
+    if (!messageData?.data.id) return
+
+    setIsProcessing(true)
+    try {
+      await trashMessage(messageData.data.id)
+      toast.success("Message moved to trash successfully")
+      router.push("/admin/message")
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to move message to trash")
+    } finally {
+      setIsProcessing(false)
+      setIsTrashDialogOpen(false)
+    }
+  }
+
   if (loading) return <div className="flex justify-center items-center h-[80vh] px-4">Loading...</div>
   if (error)
     return (
@@ -530,6 +901,13 @@ export default function MessageDetailsPage() {
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to Messages
         </Button>
         <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto mr-32">
+        <Button
+              variant="outline"
+              onClick={() => setIsTrashDialogOpen(true)}
+            >
+              <Trash2 className="mr-2 h-4 w-4" />
+              Trash
+            </Button>
           <Button variant="outline" onClick={() => exportToPDF(data)} className="">
             <FileText className="mr-2 h-4 w-4" />
             Export PDF
@@ -541,8 +919,22 @@ export default function MessageDetailsPage() {
         </div>
       </div>
       <Card>
-        <CardHeader>
-          <CardTitle>Message Details</CardTitle>
+        <CardHeader className="flex flex-row items-start justify-between">
+          <div>
+            <CardTitle className="text-xl">Message Details</CardTitle>
+            <div className="flex flex-wrap items-center gap-2 mt-2">
+              {data.isDeleted && <Badge variant="destructive">Deleted</Badge>}
+              {data.isArchived && (
+                <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-300">
+                  Archived
+                </Badge>
+              )}
+              <span className="text-sm text-muted-foreground">
+                Created: {new Date(data.createdAt).toLocaleString()}
+              </span>
+            </div>
+          </div>
+          
         </CardHeader>
         <CardContent className="p-3 sm:p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
@@ -583,6 +975,57 @@ export default function MessageDetailsPage() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Archive Confirmation Dialog */}
+      <Dialog open={isArchiveDialogOpen} onOpenChange={setIsArchiveDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center">
+              <AlertTriangle className="h-5 w-5 text-amber-500 mr-2" />
+              Archive Message
+            </DialogTitle>
+            <DialogDescription>
+              Are you sure you want to archive this message? Archived messages can be accessed from the archive section.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsArchiveDialogOpen(false)} disabled={isProcessing}>
+              Cancel
+            </Button>
+            <Button
+              variant="default"
+              onClick={handleArchive}
+              disabled={isProcessing}
+              className="bg-amber-600 hover:bg-amber-700"
+            >
+              {isProcessing ? "Archiving..." : "Archive Message"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Trash Confirmation Dialog */}
+      <Dialog open={isTrashDialogOpen} onOpenChange={setIsTrashDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center">
+              <AlertTriangle className="h-5 w-5 text-red-500 mr-2" />
+              Move to Trash
+            </DialogTitle>
+            <DialogDescription>
+              Are you sure you want to move this message to trash? You can restore it from the trash section later.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsTrashDialogOpen(false)} disabled={isProcessing}>
+              Cancel
+            </Button>
+            <Button variant="destructive" onClick={handleTrash} disabled={isProcessing}>
+              {isProcessing ? "Moving to Trash..." : "Move to Trash"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

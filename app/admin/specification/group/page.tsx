@@ -116,7 +116,7 @@ export default function SpecificationGroups() {
   return (
     <div className="container mx-auto py-10">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="md:text-2xl text-lg font-bold">Specification Category</h1>
+        <h1 className="md:text-2xl text-lg font-bold">Service Types</h1>
         <Button className="flex items-center gap-2 -mr-[630px]" onClick={handleClick}>
            <ArrowLeft className="h-4 w-4 " />
               Back to specifications
@@ -125,22 +125,22 @@ export default function SpecificationGroups() {
           <DialogTrigger asChild>
             <Button className="flex items-center gap-2">
               <Plus className="h-5 w-5" />
-              New Category
+              New Service
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{editGroupId ? "Edit Specification Group" : "Create Specification Category"}</DialogTitle>
+              <DialogTitle>{editGroupId ? "Edit Specification Group" : "Create Service Types"}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <div>
-                <Label htmlFor="group-name">Category Name</Label>
+                <Label htmlFor="group-name">Service Name</Label>
                 <Input
                   id="group-name"
                   className="mt-3"
                   value={groupName}
                   onChange={(e) => setGroupName(e.target.value)}
-                  placeholder="Enter category name"
+                  placeholder="Enter service name"
                 />
               </div>
               {/* <div>

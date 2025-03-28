@@ -1,4 +1,5 @@
 export type Customer = {
+    newsletter: any;
     id: number;
     name?: string;
     email?: string;

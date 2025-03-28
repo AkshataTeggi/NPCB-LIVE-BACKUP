@@ -444,6 +444,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import Link from "next/link"
 
 interface ServerResponse {
+  data: any
   message: string
   details?: {
     name: string

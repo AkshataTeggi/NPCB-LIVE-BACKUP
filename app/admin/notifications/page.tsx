@@ -5,6 +5,7 @@ import type React from "react"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { format, formatDistanceToNow } from "date-fns"
+import { io } from "socket.io-client"
 import {
   Bell,
   CheckCheck,
@@ -64,9 +65,37 @@ export default function NotificationsPage() {
   const [selectedNotifications, setSelectedNotifications] = useState<string[]>([])
   const [selectAll, setSelectAll] = useState(false)
 
-  // Fetch notifications when component mounts
+  // Fetch notifications when component mounts and set up WebSocket connection
   useEffect(() => {
     fetchNotifications()
+
+    // Connect to WebSocket server
+    const socket = io("ws://server.networkpcb.com/ws")
+
+    socket.on("connect", () => {
+      console.log("Connected to WebSocket server ✅")
+    })
+
+    // Listen for new notifications
+    socket.on("newNotification", (data) => {
+      console.log("New Notification received:", data)
+      // Add the new notification to the state
+      setNotifications((prev) => [data, ...prev])
+    })
+
+    // Listen for notification updates (e.g., when marked as read by another client)
+    socket.on("notificationUpdate", (updatedNotification) => {
+      console.log("Notification updated:", updatedNotification)
+      setNotifications((prev) =>
+        prev.map((notification) => (notification.id === updatedNotification.id ? updatedNotification : notification)),
+      )
+    })
+
+    // Clean up the socket connection when the component unmounts
+    return () => {
+      console.log("Disconnecting from WebSocket server")
+      socket.disconnect()
+    }
   }, [])
 
   // Apply filters when notifications, search query, or filters change

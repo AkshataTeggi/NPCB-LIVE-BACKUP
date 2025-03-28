@@ -932,10 +932,10 @@ export default function RFQForm() {
 
   return (
     <PublicLayout>
-      <div className="min-h-screen bg-green-50">
+      <div className="min-h-screen ">
         <div className="min-h-screen w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
-          <div className="mt-32 border-t border-gray-200 ">
-            <section className="w-full max-w-[1100px] mx-auto rounded-lg shadow-xl overflow-hidden mt-10 bg-gradient-to-br from-blue-50 via-gray-50 to-blue-50 border  border-gray-200b">
+          <div className="mt-32 ">
+            <section className="w-full max-w-[1100px] mx-auto rounded-lg shadow-xl overflow-hidden mt-10  border  border-gray-200b">
               <div className="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-6  text-black">
                 <h1 className="font-bold text-xl sm:text-2xl mb-4 sm:mb-0 mt-5">Request for Quote</h1>
                 <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left ">

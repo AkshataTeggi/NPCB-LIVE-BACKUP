@@ -1677,12 +1677,12 @@ export default function PCBSpecifications() {
   return (
     <div className="container mx-auto py-10 overflow-hidden">
       <div className="flex justify-between items-center mb-5">
-        <h1 className="md:text-2xl text-lg font-bold ">PCB Specifications</h1>
+        <h1 className="md:text-2xl text-lg font-bold ">Specifications</h1>
         <Button
-          className="bg-primary text-white  -mr-[780px]"
+          className="bg-primary text-white  -mr-[850px]"
           onClick={() => (window.location.href = "/admin/specification/group")}
         >
-          Specification Category
+         Categories
         </Button>
 
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -1917,12 +1917,12 @@ export default function PCBSpecifications() {
       <Table>
         <TableHeader>
           <TableRow>
+          <TableHead>Priority</TableHead>
             <TableHead>Name</TableHead>
             <TableHead>Type</TableHead>
-            <TableHead>Category</TableHead>
+            <TableHead>Services</TableHead>
             <TableHead>Required</TableHead>
             <TableHead>Active</TableHead>
-            <TableHead>Priority</TableHead>
             <TableHead>Unit</TableHead>
             <TableHead>Suggestions</TableHead>
             <TableHead>Custom Input</TableHead>
@@ -1933,12 +1933,13 @@ export default function PCBSpecifications() {
           <TableBody>
             {specifications.map((spec) => (
               <TableRow key={spec.id}>
+                
+                <TableCell>{spec.priority}</TableCell>
                 <TableCell>{spec.name}</TableCell>
                 <TableCell>{formatSpecificationType(spec.type)}</TableCell>
                 <TableCell>{spec.specificationGroupName}</TableCell>
                 <TableCell>{spec.isRequired ? "Yes" : "No"}</TableCell>
                 <TableCell>{spec.isActive ? "Yes" : "No"}</TableCell>
-                <TableCell>{spec.priority}</TableCell>
                 <TableCell>
                   {spec.hasDimension ? (
                     <div>

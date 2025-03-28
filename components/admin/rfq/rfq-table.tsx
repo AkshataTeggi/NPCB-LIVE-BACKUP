@@ -9,7 +9,7 @@
 import React from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { Eye, Archive, Trash2 } from "lucide-react"
+import { Eye, Archive, Trash2, FileArchive } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { useRouter } from "next/navigation"
 
@@ -165,7 +165,7 @@ export function RFQTable({ rfqs, onViewRFQ, onMoveToTrash, onArchiveRFQ }: RFQTa
                         variant="ghost"
                         size="icon"
                       >
-                        <Archive className="h-4 w-4" />
+                       <FileArchive />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
