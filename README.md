@@ -29,3 +29,4 @@ V Tour added
 Configuration added
 Configuration added fruther
 added notifiaitons
+added few changes 
