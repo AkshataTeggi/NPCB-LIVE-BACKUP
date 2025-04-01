@@ -1682,7 +1682,7 @@ export default function PCBSpecifications() {
           className="bg-primary text-white  -mr-[850px]"
           onClick={() => (window.location.href = "/admin/specification/group")}
         >
-         Categories
+         Services
         </Button>
 
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
