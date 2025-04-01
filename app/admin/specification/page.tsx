@@ -608,7 +608,7 @@
 //           </DialogContent>
 //         </Dialog>
 //       </div>
-//       <Table>
+//       <Table className="border border-gray-300 rounded-lg shadow-sm">
 //         <TableHeader>
 //           <TableRow>
 //             <TableHead>Name</TableHead>
@@ -1430,7 +1430,7 @@ interface NewSpecification {
   groupId?: string // Add this for specification group selection
 }
 
-const API_BASE_URL = "https://server.networkpcb.com"
+const API_BASE_URL = "https://server.networkpcb.com";
 
 export default function PCBSpecifications() {
   const [specifications, setSpecifications] = useState<Specification[]>([])
@@ -1515,7 +1515,7 @@ export default function PCBSpecifications() {
       })
 
       // Sort specifications: priorities 1-4 first (in ascending order), then others
-      const sortedSpecifications = specificationsWithHasDimension.sort((a, b) => {
+      const sortedSpecifications = specificationsWithHasDimension.sort((a: { priority: number }, b: { priority: number }) => {
         const priorityA = a.priority || 0
         const priorityB = b.priority || 0
 
@@ -2005,4 +2005,13 @@ export default function PCBSpecifications() {
     </div>
   )
 }
+
+
+
+
+
+
+
+
+
 
