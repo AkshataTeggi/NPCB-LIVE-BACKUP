@@ -3955,9 +3955,6 @@ export default function RFQForm() {
                                 type="tel"
                                 placeholder="Enter your contact number"
                                 onChange={handleInputChange}
-                                // pattern="[0-9]{10}"
-                                // maxLength={10}
-                                // title="Please enter a 10-digit phone number"
                               />
                             </div>
                             <div className="space-y-2">

@@ -583,14 +583,14 @@ export default function PCBSpecifications() {
 
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="group" className="text-right">
-                  Specification Category
+                  Specification service
                 </Label>
                 <Select
                   value={newSpecification.groupId || ""}
                   onValueChange={(value) => setNewSpecification({ ...newSpecification, groupId: value })}
                 >
                   <SelectTrigger className="col-span-3">
-                    <SelectValue placeholder="Select a category" />
+                    <SelectValue placeholder="Select a service" />
                   </SelectTrigger>
                   <SelectContent>
                     {specGroups && specGroups.length > 0 ? (
@@ -983,7 +983,7 @@ export default function PCBSpecifications() {
                   </div>
 
                   <div>
-                    <Label htmlFor="edit-group">Category</Label>
+                    <Label htmlFor="edit-group">Services</Label>
                     <Select
                       value={editingSpecification.specificationGroupId || ""}
                       onValueChange={(value) =>
@@ -991,7 +991,7 @@ export default function PCBSpecifications() {
                       }
                     >
                       <SelectTrigger id="edit-group" className="mt-1">
-                        <SelectValue placeholder="Select a category" />
+                        <SelectValue placeholder="Select a services" />
                       </SelectTrigger>
                       <SelectContent>
                         {specGroups.map((group) => (

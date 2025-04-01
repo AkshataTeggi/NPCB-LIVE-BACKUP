@@ -110,7 +110,7 @@ export default function SpecificationGroups() {
     }
   }
 
-  if (isLoading) return <div className="container mx-auto py-10">Loading specification categories...</div>
+  if (isLoading) return <div className="container mx-auto py-10">Loading specification Services...</div>
   if (error) return <div className="container mx-auto py-10 text-red-500">{error}</div>
 
   return (
