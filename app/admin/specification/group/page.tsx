@@ -117,15 +117,15 @@ export default function SpecificationGroups() {
     <div className="container mx-auto py-10">
       <div className="flex justify-between items-center mb-6">
         <h1 className="md:text-2xl text-lg font-bold">Service Types</h1>
-        <Button className="flex items-center gap-2 -mr-[630px]" onClick={handleClick}>
+        <Button className="flex items-center gap-2 -mr-[900px]" onClick={handleClick}>
            <ArrowLeft className="h-4 w-4 " />
-              Back to specifications
+              Back
             </Button>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button className="flex items-center gap-2">
               <Plus className="h-5 w-5" />
-              New Service
+              New
             </Button>
           </DialogTrigger>
           <DialogContent>
