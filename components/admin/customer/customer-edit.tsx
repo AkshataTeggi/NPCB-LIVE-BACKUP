@@ -18,6 +18,9 @@ interface CustomerEditProps {
   customerId: string
 }
 
+
+
+
 export default function CustomerEdit({ customerId }: CustomerEditProps) {
   const router = useRouter()
   const [customer, setCustomer] = useState<Customer | null>(null)
@@ -29,7 +32,24 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
     name: "",
     email: "",
     mobile: "",
+    company: "",
+    address: "",
   })
+
+
+
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === "name" && value.trim() === "" ? prev.name : value,
+    }))
+  }
+
+
+
+
 
   useEffect(() => {
     const fetchCustomer = async () => {
@@ -45,6 +65,8 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
           name: data.data.name || "",
           email: data.data.email || "",
           mobile: data.data.mobile || "",
+          company: data.data.company || "", 
+          address: data.data.address || "", 
         })
         setError(null)
       } catch (err) {
@@ -54,18 +76,10 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
         setIsLoading(false)
       }
     }
-
+  
     fetchCustomer()
   }, [customerId])
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: name === "name" && value.trim() === "" ? prev.name : value,
-    }))
-  }
-
+  
 
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -177,10 +191,30 @@ export default function CustomerEdit({ customerId }: CustomerEditProps) {
                 placeholder="Phone number"
               />
             </div>
+            <div className="grid gap-3">
+              <Label htmlFor="company">Company</Label>
+              <Input
+                id="company"
+                name="company"
+                value={formData.company}
+                onChange={handleInputChange}
+                placeholder="Company name"
+              />
+            </div>
+            <div className="grid gap-3">
+              <Label htmlFor="address">Address</Label>
+              <Input
+                id="address"
+                name="address"
+                value={formData.address}
+                onChange={handleInputChange}
+                placeholder="address"
+              />
+            </div>
           </div>
         </form>
       </CardContent>
-      <CardFooter className="flex justify-between border-t pt-6 md:ml-[1000px]">
+      <CardFooter className="flex justify-between  pt-6 md:ml-[1000px]">
         <Button variant="outline" onClick={handleBack}>
           Cancel
         </Button>

@@ -610,7 +610,7 @@ export default function GetInTouchForm() {
               inputMode="numeric"
               pattern="[0-9]{10}"
               maxLength={10}
-              placeholder="Your contact no"
+              placeholder="Your contact number"
               value={mobile}
               onChange={handleMobileChange}
               // onKeyDown={(e) => {

@@ -5,6 +5,8 @@ export type Customer = {
     email?: string;
     mobile?: string;
     deleted?: boolean;
+    company?: string;
+    address?: string
   };
   
   

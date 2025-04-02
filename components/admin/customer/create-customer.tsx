@@ -303,9 +303,9 @@ export default function CreateCustomer() {
       newErrors.email = "Email is invalid"
     }
 
-    if (!formData.mobile.trim()) {
-      newErrors.mobile = "Mobile number is required"
-    }
+    // if (!formData.mobile.trim()) {
+    //   newErrors.mobile = "Mobile number is required"
+    // }
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -335,6 +335,7 @@ export default function CreateCustomer() {
       }
 
       const data = await response.json()
+      console.log("create response:",data)
 
       toast.success("Customer created successfully")
       router.push("/admin/customer")
@@ -400,7 +401,7 @@ export default function CreateCustomer() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               <div className="space-y-2">
                 <Label htmlFor="mobile" className="text-sm md:text-base">
-                  Mobile <span className="text-destructive">*</span>
+                  Mobile <span className="text-destructive"></span>
                 </Label>
                 <Input
                   id="mobile"
