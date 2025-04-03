@@ -71,7 +71,7 @@ export function RFQListPage() {
 
   useEffect(() => {
     loadRfqs(1)
-  }, [filters,limit])
+  }, [filters,limit,loadRfqs])
 
   const handleFilterSubmit = useCallback(() => {
     console.log("handleFilterSubmit called")

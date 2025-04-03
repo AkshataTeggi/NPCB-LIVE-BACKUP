@@ -460,6 +460,7 @@ export default function GetInTouchForm() {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [message, setMessage] = useState("")
+const [company, setCompany] = useState("")
   const [mobile, setMobile] = useState("")
   const [mobileError, setMobileError] = useState("")
   const [acceptTerms, setAcceptTerms] = useState(false)
@@ -542,6 +543,7 @@ export default function GetInTouchForm() {
       setEmail("")
       setMessage("")
       setMobile("")
+setCompany("")
       setAcceptTerms(false)
     } catch (error) {
       console.error("Error submitting form:", error)
@@ -590,6 +592,15 @@ export default function GetInTouchForm() {
           <div className="space-y-2">
             <Label htmlFor="name">Name<span className="text-red-500 ml-1">*</span></Label>
             <Input id="name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="company">Company</Label>
+            <Input
+              id="company"
+              placeholder="Your company name"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email<span className="text-red-500 ml-1">*</span></Label>
@@ -661,4 +672,6 @@ export default function GetInTouchForm() {
     </Card>
   )
 }
+
+
 

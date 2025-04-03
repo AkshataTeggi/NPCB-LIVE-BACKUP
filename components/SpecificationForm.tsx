@@ -10,13 +10,12 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { BASE_URL } from "@/lib/constants"
-import { useToast } from "@/hooks/use-toast"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Card, CardContent } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { toast } from "./ui/toast"
 
 // Define types for specifications
 interface Specification {
@@ -74,7 +73,6 @@ export function SpecificationsSection({
   onShowSaveButton,
   onAddSpecification,
 }: SpecificationsSectionProps) {
-  const { toast } = useToast()
   const [isAddingSpec, setIsAddingSpec] = useState(false)
   const [availableSpecsToAdd, setAvailableSpecsToAdd] = useState<AvailableSpecification[]>([])
   const [isEditingSpecs, setIsEditingSpecs] = useState(false)

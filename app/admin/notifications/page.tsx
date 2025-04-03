@@ -1,26 +1,14 @@
+
+
 "use client"
 
 import type React from "react"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { format, formatDistanceToNow } from "date-fns"
 import { io } from "socket.io-client"
-import {
-  Bell,
-  CheckCheck,
-  Filter,
-  RefreshCw,
-  Search,
-  Eye,
-  CheckCircle,
-  AlertCircle,
-  MessageSquare,
-  FileText,
-  MoreVertical,
-  Trash2,
-  Archive,
-} from "lucide-react"
+import { Bell, CheckCheck, Filter, RefreshCw, Search, Eye, CheckCircle, AlertCircle, MessageSquare, FileText, MoreVertical, Trash2, Archive } from 'lucide-react'
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -98,10 +86,40 @@ export default function NotificationsPage() {
     }
   }, [])
 
+  // Wrap applyFilters in useCallback to stabilize its reference
+  const applyFilters = useCallback(() => {
+    let filtered = [...notifications]
+
+    // Apply type filter
+    if (typeFilter !== "ALL") {
+      filtered = filtered.filter((notification) => notification.type === typeFilter)
+    }
+
+    // Apply status filter
+    if (statusFilter === "READ") {
+      filtered = filtered.filter((notification) => notification.isRead)
+    } else if (statusFilter === "UNREAD") {
+      filtered = filtered.filter((notification) => !notification.isRead)
+    }
+
+    // Apply search filter
+    if (searchQuery.trim() !== "") {
+      const query = searchQuery.toLowerCase()
+      filtered = filtered.filter(
+        (notification) =>
+          notification.message.toLowerCase().includes(query) ||
+          notification.user.toLowerCase().includes(query) ||
+          (notification.rfqId && notification.rfqId.toLowerCase().includes(query)),
+      )
+    }
+
+    setFilteredNotifications(filtered)
+  }, [notifications, searchQuery, typeFilter, statusFilter])
+
   // Apply filters when notifications, search query, or filters change
   useEffect(() => {
     applyFilters()
-  }, [notifications, searchQuery, typeFilter, statusFilter])
+  }, [applyFilters])
 
   const fetchNotifications = async () => {
     setIsLoading(true)
@@ -138,35 +156,6 @@ export default function NotificationsPage() {
     } finally {
       setIsLoading(false)
     }
-  }
-
-  const applyFilters = () => {
-    let filtered = [...notifications]
-
-    // Apply type filter
-    if (typeFilter !== "ALL") {
-      filtered = filtered.filter((notification) => notification.type === typeFilter)
-    }
-
-    // Apply status filter
-    if (statusFilter === "READ") {
-      filtered = filtered.filter((notification) => notification.isRead)
-    } else if (statusFilter === "UNREAD") {
-      filtered = filtered.filter((notification) => !notification.isRead)
-    }
-
-    // Apply search filter
-    if (searchQuery.trim() !== "") {
-      const query = searchQuery.toLowerCase()
-      filtered = filtered.filter(
-        (notification) =>
-          notification.message.toLowerCase().includes(query) ||
-          notification.user.toLowerCase().includes(query) ||
-          (notification.rfqId && notification.rfqId.toLowerCase().includes(query)),
-      )
-    }
-
-    setFilteredNotifications(filtered)
   }
 
   const markAsRead = async (notificationId: string) => {
@@ -705,4 +694,3 @@ function NotificationsTable({
     </div>
   )
 }
-
