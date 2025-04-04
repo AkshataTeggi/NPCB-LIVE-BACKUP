@@ -1,4 +1,5 @@
 
+
 // "use client"
 
 // import { useState, useEffect } from "react"
@@ -13,7 +14,6 @@
 
 // // Define required interfaces
 // interface Specification {
-//   allowedUnits: any
 //   id: string
 //   name: string
 //   type: "TEXT" | "CHECKBOX" | "DROPDOWN"
@@ -31,6 +31,10 @@
 //   specificationGroupId?: string
 //   specificationGroupName?: string
 //   units?: any
+//   serviceId?: string
+//   slug?: string
+//   allowedUnits?: string[]
+//   defaultUnit?: string | null
 // }
 
 // interface SpecificationGroup {
@@ -66,6 +70,60 @@
 //   const [searchSubSpecTerm, setSearchSubSpecTerm] = useState("")
 //   const [searchSubSpecResults, setSearchSubSpecResults] = useState<Specification[]>([])
 //   const [isSearchingSubSpecs, setIsSearchingSubSpecs] = useState(false)
+//   const [hasSubSpecs, setHasSubSpecs] = useState(false)
+//   const [isCheckingName, setIsCheckingName] = useState(false)
+//   const [nameError, setNameError] = useState<string | null>(null)
+//   const [linkedSubSpecIds, setLinkedSubSpecIds] = useState<string[]>([])
+
+//   // Track original subspecifications to detect which ones were removed
+//   const [originalSubSpecIds, setOriginalSubSpecIds] = useState<string[]>([])
+//   const [removedSubSpecIds, setRemovedSubSpecIds] = useState<string[]>([])
+
+//   // Add state for specification search
+//   const [specSearchTerm, setSpecSearchTerm] = useState("")
+//   const [specSearchResults, setSpecSearchResults] = useState<Specification[]>([])
+//   const [isSearchingSpecs, setIsSearchingSpecs] = useState(false)
+
+//   // Add a function to handle specification search
+//   const handleSpecificationSearch = async (term: string) => {
+//     setSpecSearchTerm(term)
+
+//     if (!term.trim()) {
+//       setSpecSearchResults([])
+//       return
+//     }
+
+//     setIsSearchingSpecs(true)
+//     try {
+//       const results = await searchForSpecifications(term)
+//       setSpecSearchResults(results)
+//     } finally {
+//       setIsSearchingSpecs(false)
+//     }
+//   }
+
+//   // Add this function to handle the case when hasSubSpecs is toggled off
+//   const handleHasSubSpecsChange = (checked: boolean) => {
+//     setHasSubSpecs(checked as boolean)
+
+//     // If turning off subspecs, confirm with user first
+//     if (!checked && editTempSubSpecNames.length > 0) {
+//       const confirmRemove = window.confirm(
+//         `Are you sure you want to remove all ${editTempSubSpecNames.length} subspecifications? This action cannot be undone once you save.`,
+//       )
+
+//       if (!confirmRemove) {
+//         // If user cancels, keep subspecs enabled
+//         setHasSubSpecs(true)
+//         return
+//       }
+
+//       // If user confirms, mark all current subspecs as removed
+//       setRemovedSubSpecIds(originalSubSpecIds)
+//       setLinkedSubSpecIds([])
+//       setEditTempSubSpecNames([])
+//     }
+//   }
 
 //   // Initialize editingSpecification when specification changes
 //   useEffect(() => {
@@ -100,6 +158,16 @@
 //           ? specification.subSpecifications.map((subSpec) => (typeof subSpec === "string" ? subSpec : subSpec.name))
 //           : []
 
+//       // Check if the specification has subspecifications
+//       const hasSubSpecifications =
+//         specification.hasSubSpecification === true ||
+//         subSpecNames.length > 0 ||
+//         (specification.subSpecifications &&
+//           Array.isArray(specification.subSpecifications) &&
+//           specification.subSpecifications.length > 0)
+
+//       setHasSubSpecs(hasSubSpecifications || false)
+
 //       // Set the editing specification with properly parsed units
 //       setEditingSpecification({
 //         ...specification,
@@ -109,6 +177,25 @@
 
 //       // Set the temporary sub spec names for editing
 //       setEditTempSubSpecNames(subSpecNames)
+
+//       // Initialize linked subspec IDs
+//       const subSpecIds = Array.isArray(specification.subSpecifications)
+//         ? specification.subSpecifications
+//             .map((subSpec) => (typeof subSpec === "string" ? subSpec : subSpec.id))
+//             .filter(Boolean)
+//         : []
+
+//       setLinkedSubSpecIds(subSpecIds)
+
+//       // Store original subspec IDs to track removals
+//       setOriginalSubSpecIds(subSpecIds)
+
+//       // Reset removed subspecs when opening a new specification
+//       setRemovedSubSpecIds([])
+
+//       // Log for debugging
+//       console.log("Initial subspecification names:", subSpecNames)
+//       console.log("Initial subspecification IDs:", subSpecIds)
 //     }
 //   }, [specification, availableUnits])
 
@@ -188,8 +275,32 @@
 //   }
 
 //   // Handle removing a sub specification
-//   const handleRemoveSubSpec = (index: number) => {
+//   const handleRemoveSubSpec = (index: number, subSpecId?: string) => {
+//     // Get the name that's being removed
+//     const removedName = editTempSubSpecNames[index]
+
+//     // Update the list of names
 //     setEditTempSubSpecNames((prev) => prev.filter((_, i) => i !== index))
+
+//     // If we have the ID and it was in the original list, track it as removed
+//     if (subSpecId && originalSubSpecIds.includes(subSpecId)) {
+//       setRemovedSubSpecIds((prev) => [...prev, subSpecId])
+
+//       // Also remove from linkedSubSpecIds
+//       setLinkedSubSpecIds((prev) => prev.filter((id) => id !== subSpecId))
+//     } else {
+//       // If we don't have the ID, try to find it by name in the search results
+//       const foundSpec = searchSubSpecResults.find((spec) => spec.name === removedName)
+//       if (foundSpec && foundSpec.id) {
+//         // Remove from linkedSubSpecIds
+//         setLinkedSubSpecIds((prev) => prev.filter((id) => id !== foundSpec.id))
+
+//         // Add to removedSubSpecIds if it was an original subspec
+//         if (originalSubSpecIds.includes(foundSpec.id)) {
+//           setRemovedSubSpecIds((prev) => [...prev, foundSpec.id])
+//         }
+//       }
+//     }
 //   }
 
 //   // Search for subspecifications
@@ -208,7 +319,10 @@
 //       const results = Array.isArray(data) ? data : data.data || []
 
 //       // Filter out specifications that already have subspecs or are subspecs themselves
-//       const filteredResults = results.filter((spec: Specification) => !spec.hasSubSpecification && !spec.parentId)
+//       // Also filter out the current specification being edited
+//       const filteredResults = results.filter(
+//         (spec: Specification) => !spec.hasSubSpecification && !spec.parentId && spec.id !== editingSpecification?.id,
+//       )
 
 //       setSearchSubSpecResults(filteredResults)
 //     } catch (error) {
@@ -219,24 +333,44 @@
 //     }
 //   }
 
-//   // Link an existing specification as a subspec
+//   // Add a function to handle redirecting to the new specification dialog
+//   const handleCreateNewSubSpec = () => {
+//     // Close the current dialog
+//     onOpenChange(false)
+
+//     // We need to trigger the new specification dialog to open
+//     // This requires coordination with the parent component
+//     // Let's pass this information through the onUpdate callback
+//     onUpdate()
+
+//     // Use a small timeout to ensure the current dialog is closed first
+//     setTimeout(() => {
+//       // Dispatch a custom event that the parent component can listen for
+//       const event = new CustomEvent("openNewSpecDialog", {
+//         detail: { initialName: searchSubSpecTerm },
+//       })
+//       document.dispatchEvent(event)
+//     }, 100)
+//   }
+
+//   // Update the linkExistingSubSpec function to properly handle linking without affecting the parent
 //   const linkExistingSubSpec = (spec: Specification) => {
 //     console.log("Linking existing subspec:", spec)
 
+//     // Check if this spec is already in our list of subspecs
 //     if (!editTempSubSpecNames.includes(spec.name)) {
 //       console.log("Adding to edit mode:", spec.name)
 //       setEditTempSubSpecNames((prev) => [...prev, spec.name])
+
 //       // Store the ID for API calls
-//       setEditingSpecification((prev) => {
-//         if (!prev) return prev
-//         const currentSubSpecs = Array.isArray(prev.subSpecifications)
-//           ? prev.subSpecifications.map((s) => (typeof s === "string" ? s : s.id))
-//           : []
-//         return {
-//           ...prev,
-//           subSpecifications: [...currentSubSpecs, spec.id],
-//         }
-//       })
+//       if (!linkedSubSpecIds.includes(spec.id)) {
+//         setLinkedSubSpecIds((prev) => [...prev, spec.id])
+//       }
+
+//       // If this spec was previously removed, remove it from the removed list
+//       if (removedSubSpecIds.includes(spec.id)) {
+//         setRemovedSubSpecIds((prev) => prev.filter((id) => id !== spec.id))
+//       }
 //     }
 
 //     // Clear search after linking
@@ -258,54 +392,207 @@
 //     }
 //   }
 
-//   // Handle updating the specification
+//   // Add this function to check if a name already exists (excluding the current specification)
+//   const checkNameExists = async (name: string): Promise<boolean> => {
+//     try {
+//       setIsCheckingName(true)
+//       setNameError(null)
+
+//       const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(name)}`)
+//       if (!response.ok) throw new Error("Failed to check specification name")
+
+//       const data = await response.json()
+//       const results = Array.isArray(data) ? data : data.data || []
+
+//       // Check if any specification has the exact same name (case insensitive)
+//       // Exclude the current specification being edited
+//       const nameExists = results.some(
+//         (spec: Specification) => spec.name.toLowerCase() === name.toLowerCase() && spec.id !== editingSpecification?.id,
+//       )
+
+//       if (nameExists) {
+//         setNameError(`A specification with the name "${name}" already exists.`)
+//       }
+
+//       return nameExists
+//     } catch (error) {
+//       console.error("Error checking specification name:", error)
+//       return false
+//     } finally {
+//       setIsCheckingName(false)
+//     }
+//   }
+
+//   // Add a new function to search for specifications
+//   const searchForSpecifications = async (term: string) => {
+//     if (!term.trim()) {
+//       return []
+//     }
+
+//     try {
+//       const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(term)}`)
+//       if (!response.ok) throw new Error("Failed to search specifications")
+
+//       const data = await response.json()
+//       const results = Array.isArray(data) ? data : data.data || []
+//       return results
+//     } catch (error) {
+//       console.error("Error searching for specifications:", error)
+//       toast.error("Failed to search for specifications")
+//       return []
+//     }
+//   }
+
+//   // Add a function to handle specification selection
+//   const handleSpecificationSelect = async (specId: string) => {
+//     try {
+//       console.log("Selected specification ID:", specId)
+
+//       // Fetch the selected specification details
+//       const response = await fetch(`${API_BASE_URL}/specifications/${specId}`)
+//       if (!response.ok) throw new Error("Failed to fetch specification details")
+
+//       const specData = await response.json()
+//       console.log("Fetched specification details:", specData)
+
+//       // Update the editing specification with the selected specification data
+//       setEditingSpecification((prev) => {
+//         if (!prev) return prev
+
+//         return {
+//           ...prev,
+//           id: specId,
+//           name: specData.name,
+//           type: specData.type,
+//           isRequired: specData.isRequired,
+//           isActive: specData.isActive,
+//           suggestions: specData.suggestions || [],
+//           allowCustom: specData.allowCustom,
+//           hasDimension: specData.hasDimension,
+//           selectedUnits: specData.allowedUnits || specData.selectedUnits || [],
+//           specificationGroupId: specData.specificationGroupId,
+//           priority: specData.priority || 0,
+//           // Include other properties as needed
+//         }
+//       })
+
+//       toast.success("Specification loaded successfully")
+//     } catch (error) {
+//       console.error("Error selecting specification:", error)
+//       toast.error(`Failed to load specification: ${error instanceof Error ? error.message : "Unknown error"}`)
+//     }
+//   }
+
+//   // Function to format specification type for display
+//   const formatSpecificationType = (type: string) => {
+//     switch (type) {
+//       case "TEXT":
+//         return "Text"
+//       case "CHECKBOX":
+//         return "Checkbox"
+//       case "DROPDOWN":
+//         return "Dropdown"
+//       default:
+//         return "Unknown"
+//     }
+//   }
+
+//   // Update the handleUpdateSpecification function to properly handle the tree structure
 //   const handleUpdateSpecification = async () => {
 //     if (!editingSpecification) return
 
 //     try {
-//       console.log("Updating specification:", editingSpecification)
+//       // Check if name is empty
+//       if (!editingSpecification.name.trim()) {
+//         toast.error("Specification name cannot be empty")
+//         return
+//       }
 
-//       // Ensure `unit` (single string) & `units` (array) are sent correctly
-//       const updateData = {
+//       // Check if name already exists (excluding current specification)
+//       const nameExists = await checkNameExists(editingSpecification.name)
+//       if (nameExists) {
+//         toast.error(`A specification with the name "${editingSpecification.name}" already exists.`)
+//         return
+//       }
+
+//       console.log("Updating specification:", editingSpecification)
+//       console.log("Current subspecification names:", editTempSubSpecNames)
+//       console.log("Linked subspecification IDs:", linkedSubSpecIds)
+//       console.log("Removed subspecification IDs:", removedSubSpecIds)
+
+//       // First, verify that the specification still exists
+//       try {
+//         const checkResponse = await fetch(`${API_BASE_URL}/specifications/${editingSpecification.id}`)
+//         if (!checkResponse.ok) {
+//           if (checkResponse.status === 404) {
+//             toast.error("This specification no longer exists. It may have been deleted.")
+//             onOpenChange(false)
+//             onUpdate() // Refresh the list
+//             return
+//           }
+//           throw new Error(`Failed to verify specification: HTTP error ${checkResponse.status}`)
+//         }
+//       } catch (checkError) {
+//         console.error("Error verifying specification:", checkError)
+//         toast.error("Failed to verify if the specification still exists. Please try again.")
+//         return
+//       }
+
+//       // Generate slug from name
+//       const slug = editingSpecification.name.toLowerCase().replace(/\s+/g, "-")
+
+//       // Add this check to prevent accidental deletion of all subspecs
+//       if (hasSubSpecs && editTempSubSpecNames.length === 0) {
+//         const confirmRemoveAll = window.confirm(
+//           "You are about to remove all subspecifications. Are you sure you want to continue?",
+//         )
+//         if (!confirmRemoveAll) {
+//           toast.info("Update cancelled to preserve subspecifications")
+//           return
+//         }
+//       }
+
+//       // Prepare update data with ONLY the fields that are valid for the specification model
+//       const updateData: {
+//         name: string
+//         slug: string
+//         type: "TEXT" | "CHECKBOX" | "DROPDOWN"
+//         isRequired: boolean
+//         isActive: boolean
+//         suggestions: string[]
+//         allowCustom: boolean
+//         priority: number
+//         hasDimension: boolean | undefined
+//         hasSubSpecification: boolean
+//         allowedUnits: string[] | undefined
+//         defaultUnit: string | null
+//         serviceId?: string | null
+//       } = {
 //         name: editingSpecification.name,
+//         slug: slug,
 //         type: editingSpecification.type,
 //         isRequired: editingSpecification.isRequired,
 //         isActive: editingSpecification.isActive,
 //         suggestions: editingSpecification.suggestions,
-//         // Remove specificationGroupId and use the correct format if it exists
-//         ...(editingSpecification.specificationGroupId
-//           ? {
-//               specificationGroup: {
-//                 connect: { id: editingSpecification.specificationGroupId },
-//               },
-//             }
-//           : {
-//               specificationGroup: { disconnect: true },
-//             }),
 //         allowCustom: editingSpecification.allowCustom,
 //         priority: editingSpecification.priority || 0,
 //         hasDimension: editingSpecification.hasDimension,
-//         hasSubSpecification: editingSpecification.hasSubSpecification,
-//         // Don't include subSpecifications in the update
-//         ...(editingSpecification.parentId
-//           ? {
-//               parent: {
-//                 connect: { id: editingSpecification.parentId },
-//               },
-//             }
-//           : {
-//               parent: { disconnect: true },
-//             }),
-//         defaultUnit: editingSpecification.hasDimension
-//           ? (editingSpecification.selectedUnits ?? []).length > 0
-//             ? (editingSpecification.selectedUnits?.[0] ?? null)
-//             : null
-//           : null,
+//         hasSubSpecification: hasSubSpecs,
 //         allowedUnits: editingSpecification.hasDimension ? editingSpecification.selectedUnits : [],
+//         defaultUnit:
+//           editingSpecification.hasDimension && (editingSpecification.selectedUnits?.length ?? 0) > 0
+//             ? editingSpecification.selectedUnits?.[0] ?? null
+//             : null,
+//       }
+
+//       // Add the service ID if it exists
+//       if (editingSpecification.specificationGroupId) {
+//         updateData.serviceId = editingSpecification.specificationGroupId
 //       }
 
 //       console.log("Sending update data:", updateData)
 
+//       // Send the update request
 //       const response = await fetch(`${API_BASE_URL}/specifications/${editingSpecification.id}`, {
 //         method: "PUT",
 //         headers: {
@@ -317,79 +604,166 @@
 //       if (!response.ok) {
 //         const errorData = await response.json()
 //         console.error("Error response from server:", errorData)
+
+//         // Handle 404 Not Found error specifically
+//         if (response.status === 404) {
+//           throw new Error(`Specification with ID ${editingSpecification.id} not found. It may have been deleted.`)
+//         }
+
 //         throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
 //       }
 
 //       const updatedSpec = await response.json()
 //       console.log("Update response from server:", updatedSpec)
 
-//       // Handle sub specifications separately
-//       if (editingSpecification.hasSubSpecification) {
-//         // First, fetch existing sub specs to compare
-//         const subSpecsResponse = await fetch(`${API_BASE_URL}/specifications?parentId=${editingSpecification.id}`)
-//         const subSpecsData = await subSpecsResponse.json()
-//         const existingSubSpecs = Array.isArray(subSpecsData) ? subSpecsData : subSpecsData.data || []
-//         console.log("Existing subspecs:", existingSubSpecs)
+//       // Process removed subspecifications - convert them to parent specifications
+//       let updateErrors = 0
+//       for (const removedId of removedSubSpecIds) {
+//         try {
+//           console.log(`Converting subspecification ${removedId} to parent specification`)
 
-//         // Get existing names and IDs
-//         const existingNames = existingSubSpecs.map((spec: Specification) => spec.name)
-//         const existingIds = existingSubSpecs.map((spec: Specification) => spec.id)
+//           // First, fetch the current state of the subspecification
+//           const getResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`)
+//           if (!getResponse.ok) {
+//             console.error(`Failed to fetch subspecification ${removedId}`)
+//             updateErrors++
+//             continue
+//           }
 
-//         // Find names to add (in editTempSubSpecNames but not in existingNames)
-//         const namesToAdd = editTempSubSpecNames.filter((name) => !existingNames.includes(name))
-//         console.log("Names to add:", namesToAdd)
+//           const subSpec = await getResponse.json()
 
-//         // Handle linked subspecs (update their parentId)
-//         if (editingSpecification.subSpecifications && editingSpecification.subSpecifications.length > 0) {
-//           console.log("Linking subspecs with IDs:", editingSpecification.subSpecifications)
+//           // Only include valid fields for the update
+//           const updateSubSpecData = {
+//             name: subSpec.name,
+//             slug: subSpec.slug,
+//             type: subSpec.type,
+//             isRequired: subSpec.isRequired,
+//             isActive: subSpec.isActive,
+//             suggestions: subSpec.suggestions || [],
+//             allowCustom: subSpec.allowCustom,
+//             priority: subSpec.priority || 0,
+//             hasDimension: subSpec.hasDimension || false,
+//             hasSubSpecification: false,
+//             allowedUnits: subSpec.allowedUnits || [],
+//             defaultUnit: subSpec.defaultUnit,
+//             parentId: null, // Remove parent reference
+//           }
 
-//           // Only link specs that aren't already linked
-//           const specsToLink = editingSpecification.subSpecifications.filter((id) => !existingIds.includes(id))
-//           console.log("Specs to link:", specsToLink)
+//           // Send the update
+//           const updateResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`, {
+//             method: "PUT",
+//             headers: {
+//               "Content-Type": "application/json",
+//             },
+//             body: JSON.stringify(updateSubSpecData),
+//           })
 
-//           for (const subSpecId of specsToLink) {
+//           if (!updateResponse.ok) {
+//             console.error(`Failed to update subspecification ${removedId}:`, await updateResponse.text())
+//             updateErrors++
+//           }
+//         } catch (error) {
+//           console.error(`Error converting subspecification ${removedId} to parent:`, error)
+//           updateErrors++
+//           // Continue with other operations even if this one fails
+//         }
+//       }
+
+//       // Handle linking subspecifications by updating each one individually
+//       if (hasSubSpecs && linkedSubSpecIds.length > 0) {
+//         try {
+//           console.log("Linking subspecifications by updating each one individually:", linkedSubSpecIds)
+
+//           // Update each subspecification to set its parentId
+//           for (const subSpecId of linkedSubSpecIds) {
 //             try {
-//               console.log(`Linking subspec ${subSpecId} to parent ${editingSpecification.id}`)
-//               const linkResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`, {
+//               // Skip if this is already a child of the current specification
+//               const existingSubSpec = originalSubSpecIds.includes(subSpecId)
+//               if (existingSubSpec) {
+//                 console.log(`Subspecification ${subSpecId} is already linked, skipping`)
+//                 continue
+//               }
+
+//               console.log(`Setting parentId for subspecification ${subSpecId}`)
+
+//               // First, fetch the current state of the subspecification
+//               const getResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`)
+//               if (!getResponse.ok) {
+//                 console.error(`Failed to fetch subspecification ${subSpecId}`)
+//                 updateErrors++
+//                 continue
+//               }
+
+//               const subSpec = await getResponse.json()
+
+//               // Only include valid fields for the update
+//               const updateSubSpecData = {
+//                 name: subSpec.name,
+//                 slug: subSpec.slug,
+//                 type: subSpec.type,
+//                 isRequired: subSpec.isRequired,
+//                 isActive: subSpec.isActive,
+//                 suggestions: subSpec.suggestions || [],
+//                 allowCustom: subSpec.allowCustom,
+//                 priority: subSpec.priority || 0,
+//                 hasDimension: subSpec.hasDimension || false,
+//                 hasSubSpecification: false,
+//                 allowedUnits: subSpec.allowedUnits || [],
+//                 defaultUnit: subSpec.defaultUnit,
+//                 parentId: editingSpecification.id, // Set parent reference
+//               }
+
+//               // Send the update
+//               const updateResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`, {
 //                 method: "PUT",
 //                 headers: {
 //                   "Content-Type": "application/json",
 //                 },
-//                 body: JSON.stringify({
-//                   parentId: editingSpecification.id,
-//                 }),
+//                 body: JSON.stringify(updateSubSpecData),
 //               })
 
-//               if (!linkResponse.ok) {
-//                 const linkErrorData = await linkResponse.json()
-//                 console.error(`Error linking subspec ${subSpecId}:`, linkErrorData)
-//               } else {
-//                 console.log(`Successfully linked subspec ${subSpecId}`)
+//               if (!updateResponse.ok) {
+//                 console.error(`Failed to update subspecification ${subSpecId}:`, await updateResponse.text())
+//                 updateErrors++
 //               }
-//             } catch (linkError) {
-//               console.error(`Error during linking of subspec ${subSpecId}:`, linkError)
+//             } catch (subSpecError) {
+//               console.error(`Error updating subspecification ${subSpecId}:`, subSpecError)
+//               updateErrors++
+//               // Continue with other subspecifications even if one fails
 //             }
 //           }
+//         } catch (linkError) {
+//           console.error("Error linking subspecifications:", linkError)
+//           toast.error("Some subspecifications may not have been linked properly.")
 //         }
+//       }
 
-//         // Create new sub specs (only for names that aren't linked)
+//       // Create new sub specs (only for names that aren't linked)
+//       if (hasSubSpecs) {
+//         // First, fetch existing sub specs to compare
+//         const subSpecsResponse = await fetch(`${API_BASE_URL}/specifications?parentId=${editingSpecification.id}`)
+//         const subSpecsData = await subSpecsResponse.json()
+//         const existingSubSpecs = Array.isArray(subSpecsData) ? subSpecsData : subSpecsData.data || []
+
+//         // Get existing names
+//         const existingNames = existingSubSpecs.map((spec: Specification) => spec.name)
+
+//         // Find names to add (in editTempSubSpecNames but not in existingNames)
+//         const namesToAdd = editTempSubSpecNames.filter((name) => !existingNames.includes(name))
+
 //         // Get names of specs that are being linked
 //         const linkedSpecNames = searchSubSpecResults
-//           .filter((spec) =>
-//             editingSpecification.subSpecifications?.some((subSpec) =>
-//               typeof subSpec === "string" ? subSpec === spec.id : subSpec.id === spec.id,
-//             ),
-//           )
+//           .filter((spec) => linkedSubSpecIds.includes(spec.id))
 //           .map((spec) => spec.name)
-//         console.log("Linked spec names:", linkedSpecNames)
 
 //         // Filter out names that are already linked
 //         const newSubSpecNames = namesToAdd.filter((name) => !linkedSpecNames.includes(name))
-//         console.log("New subspec names to create:", newSubSpecNames)
 
+//         // Create new subspecifications
 //         for (const name of newSubSpecNames) {
 //           const subSpecData = {
 //             name,
+//             slug: name.toLowerCase().replace(/\s+/g, "-"),
 //             type: "TEXT",
 //             isRequired: false,
 //             isActive: true,
@@ -397,35 +771,44 @@
 //             allowCustom: true,
 //             priority: 0,
 //             parentId: editingSpecification.id,
-//             specificationGroupId: editingSpecification.specificationGroupId || null,
+//             hasSubSpecification: false,
+//             serviceId: editingSpecification.specificationGroupId || null, // Add serviceId
+//           }
+
+//           // Add service ID if it exists
+//           if (editingSpecification.specificationGroupId) {
+//             subSpecData.serviceId = editingSpecification.specificationGroupId
 //           }
 
 //           console.log(`Creating new subspec with name: ${name}`)
-//           await fetch(`${API_BASE_URL}/specifications`, {
-//             method: "POST",
-//             headers: {
-//               "Content-Type": "application/json",
-//             },
-//             body: JSON.stringify(subSpecData),
-//           })
-//         }
+//           try {
+//             const createResponse = await fetch(`${API_BASE_URL}/specifications`, {
+//               method: "POST",
+//               headers: {
+//                 "Content-Type": "application/json",
+//               },
+//               body: JSON.stringify(subSpecData),
+//             })
 
-//         // Find specs to delete (in existingSubSpecs but name not in editTempSubSpecNames)
-//         const specsToDelete = existingSubSpecs.filter(
-//           (spec: Specification) => !editTempSubSpecNames.includes(spec.name),
-//         )
-//         console.log("Specs to delete:", specsToDelete)
-
-//         // Delete removed sub specs
-//         for (const spec of specsToDelete) {
-//           console.log(`Deleting subspec with ID: ${spec.id}`)
-//           await fetch(`${API_BASE_URL}/specifications/${spec.id}`, {
-//             method: "DELETE",
-//           })
+//             if (!createResponse.ok) {
+//               console.error(`Failed to create subspecification ${name}:`, await createResponse.text())
+//               updateErrors++
+//             }
+//           } catch (createError) {
+//             console.error(`Error creating subspecification ${name}:`, createError)
+//             updateErrors++
+//           }
 //         }
 //       }
 
-//       toast.success("Specification updated successfully.")
+//       if (updateErrors > 0) {
+//         toast.warning(
+//           `Specification updated but ${updateErrors} subspecification updates failed. Please check and try again.`,
+//         )
+//       } else {
+//         toast.success("Specification updated successfully.")
+//       }
+
 //       onOpenChange(false)
 //       onUpdate() // Refresh the list
 //     } catch (error) {
@@ -434,12 +817,73 @@
 //     }
 //   }
 
+//   // Get the ID for a subspecification by name
+//   const getSubSpecIdByName = (name: string): string | undefined => {
+//     // First check in the search results
+//     const foundInSearch = searchSubSpecResults.find((spec) => spec.name === name)
+//     if (foundInSearch) return foundInSearch.id
+
+//     // If not found and we have the original specification with subSpecifications
+//     if (specification && specification.subSpecifications && Array.isArray(specification.subSpecifications)) {
+//       const foundInOriginal = specification.subSpecifications.find(
+//         (subSpec) => typeof subSpec !== "string" && subSpec.name === name,
+//       )
+//       if (foundInOriginal && typeof foundInOriginal !== "string") {
+//         return foundInOriginal.id
+//       }
+//     }
+
+//     return undefined
+//   }
+
 //   return (
 //     <Dialog open={isOpen} onOpenChange={onOpenChange}>
 //       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
 //         <DialogHeader>
 //           <DialogTitle>Edit Specification</DialogTitle>
 //         </DialogHeader>
+
+//         <div className="mb-6 border-b pb-4">
+//           <h3 className="text-lg font-medium mb-2">Search Specifications</h3>
+//           <div className="space-y-4">
+//             <div className="flex space-x-2">
+//               <Input
+//                 placeholder="Search for specifications..."
+//                 value={specSearchTerm}
+//                 onChange={(e) => handleSpecificationSearch(e.target.value)}
+//               />
+//             </div>
+
+//             {isSearchingSpecs && <div className="text-sm text-muted-foreground">Searching...</div>}
+
+//             {specSearchResults.length > 0 && (
+//               <div className="border rounded-md p-2 max-h-[200px] overflow-y-auto">
+//                 {specSearchResults.map((spec) => (
+//                   <div
+//                     key={spec.id}
+//                     className="flex items-center justify-between py-2 border-b last:border-b-0 cursor-pointer hover:bg-muted"
+//                     onClick={() => handleSpecificationSelect(spec.id)}
+//                   >
+//                     <div>
+//                       <div className="font-medium">{spec.name}</div>
+//                       <div className="text-sm text-muted-foreground">
+//                         Type: {formatSpecificationType(spec.type)} | Service: {spec.specificationGroupName || "None"}
+//                       </div>
+//                     </div>
+//                     <Button size="sm" variant="outline">
+//                       Select
+//                     </Button>
+//                   </div>
+//                 ))}
+//               </div>
+//             )}
+
+//             {specSearchTerm && !isSearchingSpecs && specSearchResults.length === 0 && (
+//               <div className="text-sm text-muted-foreground">No specifications found matching "{specSearchTerm}".</div>
+//             )}
+//           </div>
+//         </div>
+
 //         {editingSpecification && (
 //           <div className="space-y-6">
 //             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -449,9 +893,16 @@
 //                   <Input
 //                     id="edit-name"
 //                     value={editingSpecification.name}
-//                     onChange={(e) => setEditingSpecification({ ...editingSpecification, name: e.target.value })}
-//                     className="mt-1"
+//                     onChange={(e) => {
+//                       setEditingSpecification({ ...editingSpecification, name: e.target.value })
+//                       // Clear name error when user types
+//                       if (nameError) setNameError(null)
+//                     }}
+//                     onBlur={() => checkNameExists(editingSpecification.name)}
+//                     className={`mt-1 ${nameError ? "border-red-500" : ""}`}
 //                   />
+//                   {nameError && <p className="text-red-500 text-sm mt-1">{nameError}</p>}
+//                   {isCheckingName && <p className="text-gray-500 text-sm mt-1">Checking name availability...</p>}
 //                 </div>
 
 //                 <div className="space-y-4">
@@ -660,107 +1111,33 @@
 //                         {availableUnits.map((unit) => (
 //                           <div key={unit} className="flex items-center space-x-2">
 //                             <Checkbox
-//                               id={`edit-unit-${unit}`}
+//                               id={`unit-${unit}`}
 //                               checked={(editingSpecification.selectedUnits || []).includes(unit)}
 //                               onCheckedChange={() => toggleUnitSelection(unit)}
 //                             />
-//                             <Label htmlFor={`edit-unit-${unit}`}>{getUnitDisplayName(unit)}</Label>
+//                             <Label htmlFor={`unit-${unit}`}>{getUnitDisplayName(unit)}</Label>
 //                           </div>
 //                         ))}
-//                       </div>
-//                       <div className="mt-2 text-sm text-muted-foreground">
-//                         Selected units: {(editingSpecification.selectedUnits || []).join(", ") || "None"}
 //                       </div>
 //                     </div>
 //                   </div>
 //                 )}
 
 //                 <div className="flex items-center space-x-2">
-//                   <Checkbox
-//                     id="edit-has-sub-spec"
-//                     checked={editingSpecification.hasSubSpecification || false}
-//                     onCheckedChange={(checked) =>
-//                       setEditingSpecification({
-//                         ...editingSpecification,
-//                         hasSubSpecification: checked as boolean,
-//                       })
-//                     }
-//                   />
-//                   <Label htmlFor="edit-has-sub-spec">Has Sub Spec</Label>
+//                   <Checkbox id="edit-has-subspecs" checked={hasSubSpecs} onCheckedChange={handleHasSubSpecsChange} />
+//                   <Label htmlFor="edit-has-subspecs">Has Sub-specifications</Label>
 //                 </div>
 
-//                 {editingSpecification.hasSubSpecification && (
-//                   <div className="space-y-2 mt-2">
-//                     <Label>Sub Specifications</Label>
-
-//                     <div className="space-y-2">
-//                       <Label htmlFor="edit-search-subspec">Search Existing Specifications</Label>
-//                       <div className="flex space-x-2">
-//                         <Input
-//                           id="edit-search-subspec"
-//                           value={searchSubSpecTerm}
-//                           onChange={(e) => {
-//                             setSearchSubSpecTerm(e.target.value)
-//                             if (e.target.value.trim().length > 2) {
-//                               searchForSubSpecs(e.target.value)
-//                             } else {
-//                               setSearchSubSpecResults([])
-//                             }
-//                           }}
-//                           placeholder="Search for existing specifications to link"
-//                         />
-//                       </div>
-
-//                       {isSearchingSubSpecs && <div className="text-sm text-muted-foreground">Searching...</div>}
-
-//                       {searchSubSpecResults.length > 0 && (
-//                         <div className="border rounded-md p-2 max-h-[150px] overflow-y-auto">
-//                           {searchSubSpecResults.map((spec) => (
-//                             <div
-//                               key={spec.id}
-//                               className="flex items-center justify-between py-1 border-b last:border-b-0"
-//                             >
-//                               <span className="truncate">{spec.name}</span>
-//                               <Button
-//                                 onClick={() => linkExistingSubSpec(spec)}
-//                                 size="sm"
-//                                 variant="outline"
-//                                 className="h-8 px-2"
-//                               >
-//                                 Link
-//                               </Button>
-//                             </div>
-//                           ))}
-//                         </div>
-//                       )}
-
-//                       {searchSubSpecTerm.trim().length > 2 &&
-//                         searchSubSpecResults.length === 0 &&
-//                         !isSearchingSubSpecs && (
-//                           <div className="space-y-2">
-//                             <div className="text-sm text-muted-foreground">
-//                               No specifications found matching "{searchSubSpecTerm}".
-//                             </div>
-//                             <Button
-//                               onClick={() => setSearchSubSpecTerm("")}
-//                               variant="outline"
-//                               size="sm"
-//                               className="mt-1"
-//                             >
-//                               Clear Search
-//                             </Button>
-//                           </div>
-//                         )}
-//                     </div>
-
-//                     <div className="pt-2">
-//                       <Label htmlFor="edit-new-subspec">Add New Sub Specification</Label>
+//                 {hasSubSpecs && (
+//                   <div className="space-y-4">
+//                     <div>
+//                       <Label htmlFor="new-subspec">Add Sub-specification</Label>
 //                       <div className="flex space-x-2 mt-1">
 //                         <Input
-//                           id="edit-new-subspec"
+//                           id="new-subspec"
 //                           value={newSubSpec}
 //                           onChange={(e) => setNewSubSpec(e.target.value)}
-//                           placeholder="Enter a sub specification name"
+//                           placeholder="Enter a new sub-specification"
 //                           onKeyPress={(e) => {
 //                             if (e.key === "Enter") {
 //                               e.preventDefault()
@@ -774,58 +1151,83 @@
 //                       </div>
 //                     </div>
 
-//                     {editTempSubSpecNames.length > 0 && (
-//                       <div className="border rounded-md p-2 max-h-[200px] overflow-y-auto mt-2">
-//                         <Label className="text-sm font-medium mb-1 block">Selected Sub Specifications</Label>
-//                         {editTempSubSpecNames.map((subSpec, index) => (
-//                           <div key={index} className="flex items-center justify-between py-1 border-b last:border-b-0">
-//                             <span className="truncate">{subSpec}</span>
-//                             <Button
-//                               onClick={() => handleRemoveSubSpec(index)}
-//                               size="sm"
-//                               variant="ghost"
-//                               className="h-8 w-8 p-0 text-red-500 hover:text-red-700"
-//                             >
-//                               <Trash2 className="h-4 w-4" />
-//                               <span className="sr-only">Remove</span>
-//                             </Button>
+//                     <div>
+//                       <Label htmlFor="search-subspec">Link Existing Sub-specification</Label>
+//                       <Input
+//                         id="search-subspec"
+//                         placeholder="Search for existing specifications"
+//                         value={searchSubSpecTerm}
+//                         onChange={(e) => {
+//                           setSearchSubSpecTerm(e.target.value)
+//                           searchForSubSpecs(e.target.value)
+//                         }}
+//                       />
+
+//                       {isSearchingSubSpecs && <p>Searching...</p>}
+
+//                       {searchSubSpecResults.length > 0 && (
+//                         <div className="border rounded-md p-2 mt-2">
+//                           <Label className="block mb-2">Search Results</Label>
+//                           <div style={{ maxHeight: "200px", overflowY: "auto" }}>
+//                             {searchSubSpecResults.map((spec) => (
+//                               <div
+//                                 key={spec.id}
+//                                 className="flex items-center justify-between py-2 border-b last:border-b-0"
+//                               >
+//                                 <span>{spec.name}</span>
+//                                 <Button onClick={() => linkExistingSubSpec(spec)} size="sm" variant="outline">
+//                                   Link
+//                                 </Button>
+//                               </div>
+//                             ))}
 //                           </div>
-//                         ))}
+//                         </div>
+//                       )}
+
+//                       {searchSubSpecTerm && !isSearchingSubSpecs && searchSubSpecResults.length === 0 && (
+//                         <div className="border rounded-md p-4 mt-2">
+//                           <p className="text-sm text-muted-foreground mb-3">
+//                             No specifications found matching "{searchSubSpecTerm}". Would you like to create it?
+//                           </p>
+//                           <Button onClick={handleCreateNewSubSpec} variant="default">
+//                             Create Specification
+//                           </Button>
+//                         </div>
+//                       )}
+//                     </div>
+
+//                     {editTempSubSpecNames.length > 0 && (
+//                       <div>
+//                         <Label className="block mb-2">Current Sub-specifications</Label>
+//                         <div style={{ maxHeight: "200px", overflowY: "auto" }} className="border rounded-md p-2">
+//                           {editTempSubSpecNames.map((name, index) => (
+//                             <div
+//                               key={index}
+//                               className="flex items-center justify-between py-2 border-b last:border-b-0"
+//                             >
+//                               <span>{name}</span>
+//                               <Button
+//                                 onClick={() => handleRemoveSubSpec(index, getSubSpecIdByName(name))}
+//                                 size="sm"
+//                                 variant="ghost"
+//                                 className="h-8 w-8 p-0 text-red-500 hover:text-red-700"
+//                               >
+//                                 <Trash2 className="h-4 w-4" />
+//                                 <span className="sr-only">Delete</span>
+//                               </Button>
+//                             </div>
+//                           ))}
+//                         </div>
 //                       </div>
 //                     )}
 //                   </div>
 //                 )}
-
-//                 {/* Move Required and Active checkboxes outside of the subspecification section */}
-//                 <div className="flex items-center space-x-2">
-//                   <Checkbox
-//                     id="edit-isRequired"
-//                     checked={editingSpecification.isRequired}
-//                     onCheckedChange={(checked) =>
-//                       setEditingSpecification({ ...editingSpecification, isRequired: checked as boolean })
-//                     }
-//                   />
-//                   <Label htmlFor="edit-isRequired">Required</Label>
-//                 </div>
-
-//                 <div className="flex items-center space-x-2">
-//                   <Checkbox
-//                     id="edit-isActive"
-//                     checked={editingSpecification.isActive}
-//                     onCheckedChange={(checked) =>
-//                       setEditingSpecification({ ...editingSpecification, isActive: checked as boolean })
-//                     }
-//                   />
-//                   <Label htmlFor="edit-isActive">Active</Label>
-//                 </div>
 //               </div>
 //             </div>
-
-//             <div className="flex justify-end space-x-2 pt-4">
-//               <Button onClick={() => onOpenChange(false)} variant="outline">
-//                 Cancel
+//             <div className="flex justify-end">
+//               <Button onClick={handleUpdateSpecification} disabled={isCheckingName || !!nameError}>
+//                 {isCheckingName ? "Checking..." : "Update Specification"}
 //               </Button>
-//               <Button onClick={handleUpdateSpecification}>Save Changes</Button>
 //             </div>
 //           </div>
 //         )}
@@ -833,6 +1235,8 @@
 //     </Dialog>
 //   )
 // }
+
+
 
 
 
@@ -885,6 +1289,10 @@ interface Specification {
   specificationGroupId?: string
   specificationGroupName?: string
   units?: any
+  serviceId?: string
+  slug?: string
+  allowedUnits?: string[]
+  defaultUnit?: string | null
 }
 
 interface SpecificationGroup {
@@ -921,6 +1329,60 @@ export default function EditSpecificationDialog({
   const [searchSubSpecResults, setSearchSubSpecResults] = useState<Specification[]>([])
   const [isSearchingSubSpecs, setIsSearchingSubSpecs] = useState(false)
   const [hasSubSpecs, setHasSubSpecs] = useState(false)
+  const [isCheckingName, setIsCheckingName] = useState(false)
+  const [nameError, setNameError] = useState<string | null>(null)
+  const [linkedSubSpecIds, setLinkedSubSpecIds] = useState<string[]>([])
+
+  // Track original subspecifications to detect which ones were removed
+  const [originalSubSpecIds, setOriginalSubSpecIds] = useState<string[]>([])
+  const [removedSubSpecIds, setRemovedSubSpecIds] = useState<string[]>([])
+
+  // Add state for specification search
+  const [specSearchTerm, setSpecSearchTerm] = useState("")
+  const [specSearchResults, setSpecSearchResults] = useState<Specification[]>([])
+  const [isSearchingSpecs, setIsSearchingSpecs] = useState(false)
+
+  // Add a function to handle specification search
+  const handleSpecificationSearch = async (term: string) => {
+    setSpecSearchTerm(term)
+
+    if (!term.trim()) {
+      setSpecSearchResults([])
+      return
+    }
+
+    setIsSearchingSpecs(true)
+    try {
+      const results = await searchForSpecifications(term)
+      setSpecSearchResults(results)
+    } finally {
+      setIsSearchingSpecs(false)
+    }
+  }
+
+  // Add this function to handle the case when hasSubSpecs is toggled off
+  const handleHasSubSpecsChange = (checked: boolean) => {
+    setHasSubSpecs(checked as boolean)
+
+    // If turning off subspecs, confirm with user first
+    if (!checked && editTempSubSpecNames.length > 0) {
+      const confirmRemove = window.confirm(
+        `Are you sure you want to unlink ${editTempSubSpecNames.length} subspecification(s)?`,
+      )
+
+      if (!confirmRemove) {
+        // If user cancels, keep subspecs enabled
+        setHasSubSpecs(true)
+        return
+      }
+
+      // If user confirms, mark all current subspecs as removed
+      // but don't actually delete them, just track them for later processing
+      setRemovedSubSpecIds(originalSubSpecIds)
+      setLinkedSubSpecIds([])
+      setEditTempSubSpecNames([])
+    }
+  }
 
   // Initialize editingSpecification when specification changes
   useEffect(() => {
@@ -963,7 +1425,7 @@ export default function EditSpecificationDialog({
           Array.isArray(specification.subSpecifications) &&
           specification.subSpecifications.length > 0)
 
-      setHasSubSpecs(hasSubSpecifications)
+      setHasSubSpecs(hasSubSpecifications || false)
 
       // Set the editing specification with properly parsed units
       setEditingSpecification({
@@ -974,6 +1436,25 @@ export default function EditSpecificationDialog({
 
       // Set the temporary sub spec names for editing
       setEditTempSubSpecNames(subSpecNames)
+
+      // Initialize linked subspec IDs
+      const subSpecIds = Array.isArray(specification.subSpecifications)
+        ? specification.subSpecifications
+            .map((subSpec) => (typeof subSpec === "string" ? subSpec : subSpec.id))
+            .filter(Boolean)
+        : []
+
+      setLinkedSubSpecIds(subSpecIds)
+
+      // Store original subspec IDs to track removals
+      setOriginalSubSpecIds(subSpecIds)
+
+      // Reset removed subspecs when opening a new specification
+      setRemovedSubSpecIds([])
+
+      // Log for debugging
+      console.log("Initial subspecification names:", subSpecNames)
+      console.log("Initial subspecification IDs:", subSpecIds)
     }
   }, [specification, availableUnits])
 
@@ -1053,8 +1534,41 @@ export default function EditSpecificationDialog({
   }
 
   // Handle removing a sub specification
-  const handleRemoveSubSpec = (index: number) => {
+  const handleRemoveSubSpec = (index: number, subSpecId?: string) => {
+    // Get the name that's being removed
+    const removedName = editTempSubSpecNames[index]
+
+    // Confirm with user before removing
+    const confirmRemove = window.confirm(
+      `Are you sure you want to unlink "${removedName}"? It will still exist as an independent specification.`,
+    )
+
+    if (!confirmRemove) {
+      return
+    }
+
+    // Update the list of names
     setEditTempSubSpecNames((prev) => prev.filter((_, i) => i !== index))
+
+    // If we have the ID and it was in the original list, track it as removed
+    if (subSpecId && originalSubSpecIds.includes(subSpecId)) {
+      setRemovedSubSpecIds((prev) => [...prev, subSpecId])
+
+      // Also remove from linkedSubSpecIds
+      setLinkedSubSpecIds((prev) => prev.filter((id) => id !== subSpecId))
+    } else {
+      // If we don't have the ID, try to find it by name in the search results
+      const foundSpec = searchSubSpecResults.find((spec) => spec.name === removedName)
+      if (foundSpec && foundSpec.id) {
+        // Remove from linkedSubSpecIds
+        setLinkedSubSpecIds((prev) => prev.filter((id) => id !== foundSpec.id))
+
+        // Add to removedSubSpecIds if it was an original subspec
+        if (originalSubSpecIds.includes(foundSpec.id)) {
+          setRemovedSubSpecIds((prev) => [...prev, foundSpec.id])
+        }
+      }
+    }
   }
 
   // Search for subspecifications
@@ -1066,14 +1580,17 @@ export default function EditSpecificationDialog({
 
     setIsSearchingSubSpecs(true)
     try {
-      const response = await fetch(`${API_BASE_URL}/specifications/search?term=${encodeURIComponent(term)}`)
+      const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(term)}`)
       if (!response.ok) throw new Error("Failed to search specifications")
 
       const data = await response.json()
       const results = Array.isArray(data) ? data : data.data || []
 
       // Filter out specifications that already have subspecs or are subspecs themselves
-      const filteredResults = results.filter((spec: Specification) => !spec.hasSubSpecification && !spec.parentId)
+      // Also filter out the current specification being edited
+      const filteredResults = results.filter(
+        (spec: Specification) => !spec.hasSubSpecification && !spec.parentId && spec.id !== editingSpecification?.id,
+      )
 
       setSearchSubSpecResults(filteredResults)
     } catch (error) {
@@ -1084,26 +1601,44 @@ export default function EditSpecificationDialog({
     }
   }
 
-  // Link an existing specification as a subspec
+  // Add a function to handle redirecting to the new specification dialog
+  const handleCreateNewSubSpec = () => {
+    // Close the current dialog
+    onOpenChange(false)
+
+    // We need to trigger the new specification dialog to open
+    // This requires coordination with the parent component
+    // Let's pass this information through the onUpdate callback
+    onUpdate()
+
+    // Use a small timeout to ensure the current dialog is closed first
+    setTimeout(() => {
+      // Dispatch a custom event that the parent component can listen for
+      const event = new CustomEvent("openNewSpecDialog", {
+        detail: { initialName: searchSubSpecTerm },
+      })
+      document.dispatchEvent(event)
+    }, 100)
+  }
+
+  // Update the linkExistingSubSpec function to properly handle linking without affecting the parent
   const linkExistingSubSpec = (spec: Specification) => {
     console.log("Linking existing subspec:", spec)
 
+    // Check if this spec is already in our list of subspecs
     if (!editTempSubSpecNames.includes(spec.name)) {
       console.log("Adding to edit mode:", spec.name)
       setEditTempSubSpecNames((prev) => [...prev, spec.name])
+
       // Store the ID for API calls
-      setEditingSpecification((prev) => {
-        if (!prev) return prev
-        const currentSubSpecs = Array.isArray(prev.subSpecifications)
-          ? typeof prev.subSpecifications[0] === "string"
-            ? prev.subSpecifications
-            : prev.subSpecifications.map((s) => (typeof s === "object" && "id" in s ? s.id : s))
-          : []
-        return {
-          ...prev,
-          subSpecifications: [...currentSubSpecs, spec.id],
-        }
-      })
+      if (!linkedSubSpecIds.includes(spec.id)) {
+        setLinkedSubSpecIds((prev) => [...prev, spec.id])
+      }
+
+      // If this spec was previously removed, remove it from the removed list
+      if (removedSubSpecIds.includes(spec.id)) {
+        setRemovedSubSpecIds((prev) => prev.filter((id) => id !== spec.id))
+      }
     }
 
     // Clear search after linking
@@ -1125,55 +1660,207 @@ export default function EditSpecificationDialog({
     }
   }
 
-  // Handle updating the specification
+  // Add this function to check if a name already exists (excluding the current specification)
+  const checkNameExists = async (name: string): Promise<boolean> => {
+    try {
+      setIsCheckingName(true)
+      setNameError(null)
+
+      const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(name)}`)
+      if (!response.ok) throw new Error("Failed to check specification name")
+
+      const data = await response.json()
+      const results = Array.isArray(data) ? data : data.data || []
+
+      // Check if any specification has the exact same name (case insensitive)
+      // Exclude the current specification being edited
+      const nameExists = results.some(
+        (spec: Specification) => spec.name.toLowerCase() === name.toLowerCase() && spec.id !== editingSpecification?.id,
+      )
+
+      if (nameExists) {
+        setNameError(`A specification with the name "${name}" already exists.`)
+      }
+
+      return nameExists
+    } catch (error) {
+      console.error("Error checking specification name:", error)
+      return false
+    } finally {
+      setIsCheckingName(false)
+    }
+  }
+
+  // Add a new function to search for specifications
+  const searchForSpecifications = async (term: string) => {
+    if (!term.trim()) {
+      return []
+    }
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(term)}`)
+      if (!response.ok) throw new Error("Failed to search specifications")
+
+      const data = await response.json()
+      const results = Array.isArray(data) ? data : data.data || []
+      return results
+    } catch (error) {
+      console.error("Error searching for specifications:", error)
+      toast.error("Failed to search for specifications")
+      return []
+    }
+  }
+
+  // Add a function to handle specification selection
+  const handleSpecificationSelect = async (specId: string) => {
+    try {
+      console.log("Selected specification ID:", specId)
+
+      // Fetch the selected specification details
+      const response = await fetch(`${API_BASE_URL}/specifications/${specId}`)
+      if (!response.ok) throw new Error("Failed to fetch specification details")
+
+      const specData = await response.json()
+      console.log("Fetched specification details:", specData)
+
+      // Update the editing specification with the selected specification data
+      setEditingSpecification((prev) => {
+        if (!prev) return prev
+
+        return {
+          ...prev,
+          id: specId,
+          name: specData.name,
+          type: specData.type,
+          isRequired: specData.isRequired,
+          isActive: specData.isActive,
+          suggestions: specData.suggestions || [],
+          allowCustom: specData.allowCustom,
+          hasDimension: specData.hasDimension,
+          selectedUnits: specData.allowedUnits || specData.selectedUnits || [],
+          specificationGroupId: specData.specificationGroupId,
+          priority: specData.priority || 0,
+          // Include other properties as needed
+        }
+      })
+
+      toast.success("Specification loaded successfully")
+    } catch (error) {
+      console.error("Error selecting specification:", error)
+      toast.error(`Failed to load specification: ${error instanceof Error ? error.message : "Unknown error"}`)
+    }
+  }
+
+  // Function to format specification type for display
+  const formatSpecificationType = (type: string) => {
+    switch (type) {
+      case "TEXT":
+        return "Text"
+      case "CHECKBOX":
+        return "Checkbox"
+      case "DROPDOWN":
+        return "Dropdown"
+      default:
+        return "Unknown"
+    }
+  }
+
+  // Update the handleUpdateSpecification function to properly handle the tree structure
   const handleUpdateSpecification = async () => {
     if (!editingSpecification) return
 
     try {
-      console.log("Updating specification:", editingSpecification)
+      // Check if name is empty
+      if (!editingSpecification.name.trim()) {
+        toast.error("Specification name cannot be empty")
+        return
+      }
 
-      // Ensure `unit` (single string) & `units` (array) are sent correctly
-      const updateData = {
+      // Check if name already exists (excluding current specification)
+      const nameExists = await checkNameExists(editingSpecification.name)
+      if (nameExists) {
+        toast.error(`A specification with the name "${editingSpecification.name}" already exists.`)
+        return
+      }
+
+      console.log("Updating specification:", editingSpecification)
+      console.log("Current subspecification names:", editTempSubSpecNames)
+      console.log("Linked subspecification IDs:", linkedSubSpecIds)
+      console.log("Removed subspecification IDs:", removedSubSpecIds)
+
+      // First, verify that the specification still exists
+      try {
+        const checkResponse = await fetch(`${API_BASE_URL}/specifications/${editingSpecification.id}`)
+        if (!checkResponse.ok) {
+          if (checkResponse.status === 404) {
+            toast.error("This specification no longer exists. It may have been deleted.")
+            onOpenChange(false)
+            onUpdate() // Refresh the list
+            return
+          }
+          throw new Error(`Failed to verify specification: HTTP error ${checkResponse.status}`)
+        }
+      } catch (checkError) {
+        console.error("Error verifying specification:", checkError)
+        toast.error("Failed to verify if the specification still exists. Please try again.")
+        return
+      }
+
+      // Generate slug from name
+      const slug = editingSpecification.name.toLowerCase().replace(/\s+/g, "-")
+
+      // Add this check to prevent accidental deletion of all subspecs
+      if (hasSubSpecs && editTempSubSpecNames.length === 0) {
+        const confirmRemoveAll = window.confirm(
+          "You are about to unlink all subspecifications. They will still exist as independent specifications. Are you sure you want to continue?",
+        )
+        if (!confirmRemoveAll) {
+          toast.info("Update cancelled to preserve subspecification links")
+          return
+        }
+      }
+
+      // Prepare update data with ONLY the fields that are valid for the specification model
+      const updateData: {
+        name: string
+        slug: string
+        type: "TEXT" | "CHECKBOX" | "DROPDOWN"
+        isRequired: boolean
+        isActive: boolean
+        suggestions: string[]
+        allowCustom: boolean
+        priority: number
+        hasDimension: boolean | undefined
+        hasSubSpecification: boolean
+        allowedUnits: string[] | undefined
+        defaultUnit: string | null
+        serviceId?: string | null
+      } = {
         name: editingSpecification.name,
+        slug: slug,
         type: editingSpecification.type,
         isRequired: editingSpecification.isRequired,
         isActive: editingSpecification.isActive,
         suggestions: editingSpecification.suggestions,
-        // Remove specificationGroupId and use the correct format if it exists
-        ...(editingSpecification.specificationGroupId
-          ? {
-              specificationGroup: {
-                connect: { id: editingSpecification.specificationGroupId },
-              },
-            }
-          : {
-              specificationGroup: { disconnect: true },
-            }),
         allowCustom: editingSpecification.allowCustom,
         priority: editingSpecification.priority || 0,
         hasDimension: editingSpecification.hasDimension,
-        // Don't include hasSubSpecification as it's not in the Prisma schema
-        // hasSubSpecification: editingSpecification.hasSubSpecification,
-        // Don't include subSpecifications in the update
-        ...(editingSpecification.parentId
-          ? {
-              parent: {
-                connect: { id: editingSpecification.parentId },
-              },
-            }
-          : {
-              parent: { disconnect: true },
-            }),
-        defaultUnit: editingSpecification.hasDimension
-          ? (editingSpecification.selectedUnits ?? []).length > 0
-            ? (editingSpecification.selectedUnits?.[0] ?? null)
-            : null
-          : null,
+        hasSubSpecification: hasSubSpecs,
         allowedUnits: editingSpecification.hasDimension ? editingSpecification.selectedUnits : [],
+        defaultUnit:
+          editingSpecification.hasDimension && (editingSpecification.selectedUnits?.length ?? 0) > 0
+            ? (editingSpecification.selectedUnits?.[0] ?? null)
+            : null,
+      }
+
+      // Add the service ID if it exists
+      if (editingSpecification.specificationGroupId) {
+        updateData.serviceId = editingSpecification.specificationGroupId
       }
 
       console.log("Sending update data:", updateData)
 
+      // Send the update request
       const response = await fetch(`${API_BASE_URL}/specifications/${editingSpecification.id}`, {
         method: "PUT",
         headers: {
@@ -1185,79 +1872,166 @@ export default function EditSpecificationDialog({
       if (!response.ok) {
         const errorData = await response.json()
         console.error("Error response from server:", errorData)
+
+        // Handle 404 Not Found error specifically
+        if (response.status === 404) {
+          throw new Error(`Specification with ID ${editingSpecification.id} not found. It may have been deleted.`)
+        }
+
         throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
       }
 
       const updatedSpec = await response.json()
       console.log("Update response from server:", updatedSpec)
 
-      // Handle sub specifications separately
+      // Process removed subspecifications - convert them to parent specifications
+      let updateErrors = 0
+      for (const removedId of removedSubSpecIds) {
+        try {
+          console.log(`Converting subspecification ${removedId} to parent specification`)
+
+          // First, fetch the current state of the subspecification
+          const getResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`)
+          if (!getResponse.ok) {
+            console.error(`Failed to fetch subspecification ${removedId}`)
+            updateErrors++
+            continue
+          }
+
+          const subSpec = await getResponse.json()
+
+          // Only include valid fields for the update
+          const updateSubSpecData = {
+            name: subSpec.name,
+            slug: subSpec.slug,
+            type: subSpec.type,
+            isRequired: subSpec.isRequired,
+            isActive: subSpec.isActive,
+            suggestions: subSpec.suggestions || [],
+            allowCustom: subSpec.allowCustom,
+            priority: subSpec.priority || 0,
+            hasDimension: subSpec.hasDimension || false,
+            hasSubSpecification: subSpec.hasSubSpecification || false,
+            allowedUnits: subSpec.allowedUnits || [],
+            defaultUnit: subSpec.defaultUnit,
+            parentId: null, // Remove parent reference
+          }
+
+          // Send the update
+          const updateResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(updateSubSpecData),
+          })
+
+          if (!updateResponse.ok) {
+            console.error(`Failed to update subspecification ${removedId}:`, await updateResponse.text())
+            updateErrors++
+          }
+        } catch (error) {
+          console.error(`Error converting subspecification ${removedId} to parent:`, error)
+          updateErrors++
+          // Continue with other operations even if this one fails
+        }
+      }
+
+      // Handle linking subspecifications by updating each one individually
+      if (hasSubSpecs && linkedSubSpecIds.length > 0) {
+        try {
+          console.log("Linking subspecifications by updating each one individually:", linkedSubSpecIds)
+
+          // Update each subspecification to set its parentId
+          for (const subSpecId of linkedSubSpecIds) {
+            try {
+              // Skip if this is already a child of the current specification
+              const existingSubSpec = originalSubSpecIds.includes(subSpecId)
+              if (existingSubSpec) {
+                console.log(`Subspecification ${subSpecId} is already linked, skipping`)
+                continue
+              }
+
+              console.log(`Setting parentId for subspecification ${subSpecId}`)
+
+              // First, fetch the current state of the subspecification
+              const getResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`)
+              if (!getResponse.ok) {
+                console.error(`Failed to fetch subspecification ${subSpecId}`)
+                updateErrors++
+                continue
+              }
+
+              const subSpec = await getResponse.json()
+
+              // Only include valid fields for the update
+              const updateSubSpecData = {
+                name: subSpec.name,
+                slug: subSpec.slug,
+                type: subSpec.type,
+                isRequired: subSpec.isRequired,
+                isActive: subSpec.isActive,
+                suggestions: subSpec.suggestions || [],
+                allowCustom: subSpec.allowCustom,
+                priority: subSpec.priority || 0,
+                hasDimension: subSpec.hasDimension || false,
+                hasSubSpecification: false,
+                allowedUnits: subSpec.allowedUnits || [],
+                defaultUnit: subSpec.defaultUnit,
+                parentId: editingSpecification.id, // Set parent reference
+              }
+
+              // Send the update
+              const updateResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`, {
+                method: "PUT",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(updateSubSpecData),
+              })
+
+              if (!updateResponse.ok) {
+                console.error(`Failed to update subspecification ${subSpecId}:`, await updateResponse.text())
+                updateErrors++
+              }
+            } catch (subSpecError) {
+              console.error(`Error updating subspecification ${subSpecId}:`, subSpecError)
+              updateErrors++
+              // Continue with other subspecifications even if one fails
+            }
+          }
+        } catch (linkError) {
+          console.error("Error linking subspecifications:", linkError)
+          toast.error("Some subspecifications may not have been linked properly.")
+        }
+      }
+
+      // Create new sub specs (only for names that aren't linked)
       if (hasSubSpecs) {
         // First, fetch existing sub specs to compare
         const subSpecsResponse = await fetch(`${API_BASE_URL}/specifications?parentId=${editingSpecification.id}`)
         const subSpecsData = await subSpecsResponse.json()
         const existingSubSpecs = Array.isArray(subSpecsData) ? subSpecsData : subSpecsData.data || []
-        console.log("Existing subspecs:", existingSubSpecs)
 
-        // Get existing names and IDs
+        // Get existing names
         const existingNames = existingSubSpecs.map((spec: Specification) => spec.name)
-        const existingIds = existingSubSpecs.map((spec: Specification) => spec.id)
 
         // Find names to add (in editTempSubSpecNames but not in existingNames)
         const namesToAdd = editTempSubSpecNames.filter((name) => !existingNames.includes(name))
-        console.log("Names to add:", namesToAdd)
 
-        // Handle linked subspecs (update their parentId)
-        if (editingSpecification.subSpecifications && editingSpecification.subSpecifications.length > 0) {
-          console.log("Linking subspecs with IDs:", editingSpecification.subSpecifications)
-
-          // Only link specs that aren't already linked
-          const specsToLink = editingSpecification.subSpecifications.filter((id) => !existingIds.includes(id))
-          console.log("Specs to link:", specsToLink)
-
-          for (const subSpecId of specsToLink) {
-            try {
-              console.log(`Linking subspec ${subSpecId} to parent ${editingSpecification.id}`)
-              const linkResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`, {
-                method: "PUT",
-                headers: {
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                  parentId: editingSpecification.id,
-                }),
-              })
-
-              if (!linkResponse.ok) {
-                const linkErrorData = await linkResponse.json()
-                console.error(`Error linking subspec ${subSpecId}:`, linkErrorData)
-              } else {
-                console.log(`Successfully linked subspec ${subSpecId}`)
-              }
-            } catch (linkError) {
-              console.error(`Error during linking of subspec ${subSpecId}:`, linkError)
-            }
-          }
-        }
-
-        // Create new sub specs (only for names that aren't linked)
         // Get names of specs that are being linked
         const linkedSpecNames = searchSubSpecResults
-          .filter((spec) =>
-            editingSpecification.subSpecifications?.some((subSpec) =>
-              typeof subSpec === "string" ? subSpec === spec.id : subSpec.id === spec.id,
-            ),
-          )
+          .filter((spec) => linkedSubSpecIds.includes(spec.id))
           .map((spec) => spec.name)
-        console.log("Linked spec names:", linkedSpecNames)
 
         // Filter out names that are already linked
         const newSubSpecNames = namesToAdd.filter((name) => !linkedSpecNames.includes(name))
-        console.log("New subspec names to create:", newSubSpecNames)
 
+        // Create new subspecifications
         for (const name of newSubSpecNames) {
           const subSpecData = {
             name,
+            slug: name.toLowerCase().replace(/\s+/g, "-"),
             type: "TEXT",
             isRequired: false,
             isActive: true,
@@ -1265,35 +2039,44 @@ export default function EditSpecificationDialog({
             allowCustom: true,
             priority: 0,
             parentId: editingSpecification.id,
-            specificationGroupId: editingSpecification.specificationGroupId || null,
+            hasSubSpecification: false,
+            serviceId: editingSpecification.specificationGroupId || null, // Add serviceId
+          }
+
+          // Add service ID if it exists
+          if (editingSpecification.specificationGroupId) {
+            subSpecData.serviceId = editingSpecification.specificationGroupId
           }
 
           console.log(`Creating new subspec with name: ${name}`)
-          await fetch(`${API_BASE_URL}/specifications`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(subSpecData),
-          })
-        }
+          try {
+            const createResponse = await fetch(`${API_BASE_URL}/specifications`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(subSpecData),
+            })
 
-        // Find specs to delete (in existingSubSpecs but name not in editTempSubSpecNames)
-        const specsToDelete = existingSubSpecs.filter(
-          (spec: Specification) => !editTempSubSpecNames.includes(spec.name),
-        )
-        console.log("Specs to delete:", specsToDelete)
-
-        // Delete removed sub specs
-        for (const spec of specsToDelete) {
-          console.log(`Deleting subspec with ID: ${spec.id}`)
-          await fetch(`${API_BASE_URL}/specifications/${spec.id}`, {
-            method: "DELETE",
-          })
+            if (!createResponse.ok) {
+              console.error(`Failed to create subspecification ${name}:`, await createResponse.text())
+              updateErrors++
+            }
+          } catch (createError) {
+            console.error(`Error creating subspecification ${name}:`, createError)
+            updateErrors++
+          }
         }
       }
 
-      toast.success("Specification updated successfully.")
+      if (updateErrors > 0) {
+        toast.warning(
+          `Specification updated but ${updateErrors} subspecification updates failed. Please check and try again.`,
+        )
+      } else {
+        toast.success("Specification updated successfully.")
+      }
+
       onOpenChange(false)
       onUpdate() // Refresh the list
     } catch (error) {
@@ -1302,12 +2085,73 @@ export default function EditSpecificationDialog({
     }
   }
 
+  // Get the ID for a subspecification by name
+  const getSubSpecIdByName = (name: string): string | undefined => {
+    // First check in the search results
+    const foundInSearch = searchSubSpecResults.find((spec) => spec.name === name)
+    if (foundInSearch) return foundInSearch.id
+
+    // If not found and we have the original specification with subSpecifications
+    if (specification && specification.subSpecifications && Array.isArray(specification.subSpecifications)) {
+      const foundInOriginal = specification.subSpecifications.find(
+        (subSpec) => typeof subSpec !== "string" && subSpec.name === name,
+      )
+      if (foundInOriginal && typeof foundInOriginal !== "string") {
+        return foundInOriginal.id
+      }
+    }
+
+    return undefined
+  }
+
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Edit Specification</DialogTitle>
         </DialogHeader>
+
+        <div className="mb-6 border-b pb-4">
+          <h3 className="text-lg font-medium mb-2">Search Specifications</h3>
+          <div className="space-y-4">
+            <div className="flex space-x-2">
+              <Input
+                placeholder="Search for specifications..."
+                value={specSearchTerm}
+                onChange={(e) => handleSpecificationSearch(e.target.value)}
+              />
+            </div>
+
+            {isSearchingSpecs && <div className="text-sm text-muted-foreground">Searching...</div>}
+
+            {specSearchResults.length > 0 && (
+              <div className="border rounded-md p-2 max-h-[200px] overflow-y-auto">
+                {specSearchResults.map((spec) => (
+                  <div
+                    key={spec.id}
+                    className="flex items-center justify-between py-2 border-b last:border-b-0 cursor-pointer hover:bg-muted"
+                    onClick={() => handleSpecificationSelect(spec.id)}
+                  >
+                    <div>
+                      <div className="font-medium">{spec.name}</div>
+                      <div className="text-sm text-muted-foreground">
+                        Type: {formatSpecificationType(spec.type)} | Service: {spec.specificationGroupName || "None"}
+                      </div>
+                    </div>
+                    <Button size="sm" variant="outline">
+                      Select
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {specSearchTerm && !isSearchingSpecs && specSearchResults.length === 0 && (
+              <div className="text-sm text-muted-foreground">No specifications found matching "{specSearchTerm}".</div>
+            )}
+          </div>
+        </div>
+
         {editingSpecification && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1317,9 +2161,16 @@ export default function EditSpecificationDialog({
                   <Input
                     id="edit-name"
                     value={editingSpecification.name}
-                    onChange={(e) => setEditingSpecification({ ...editingSpecification, name: e.target.value })}
-                    className="mt-1"
+                    onChange={(e) => {
+                      setEditingSpecification({ ...editingSpecification, name: e.target.value })
+                      // Clear name error when user types
+                      if (nameError) setNameError(null)
+                    }}
+                    onBlur={() => checkNameExists(editingSpecification.name)}
+                    className={`mt-1 ${nameError ? "border-red-500" : ""}`}
                   />
+                  {nameError && <p className="text-red-500 text-sm mt-1">{nameError}</p>}
+                  {isCheckingName && <p className="text-gray-500 text-sm mt-1">Checking name availability...</p>}
                 </div>
 
                 <div className="space-y-4">
@@ -1541,13 +2392,7 @@ export default function EditSpecificationDialog({
                 )}
 
                 <div className="flex items-center space-x-2">
-                  <Checkbox
-                    id="edit-has-subspecs"
-                    checked={hasSubSpecs}
-                    onCheckedChange={(checked) => {
-                      setHasSubSpecs(checked as boolean)
-                    }}
-                  />
+                  <Checkbox id="edit-has-subspecs" checked={hasSubSpecs} onCheckedChange={handleHasSubSpecsChange} />
                   <Label htmlFor="edit-has-subspecs">Has Sub-specifications</Label>
                 </div>
 
@@ -1606,6 +2451,17 @@ export default function EditSpecificationDialog({
                           </div>
                         </div>
                       )}
+
+                      {searchSubSpecTerm && !isSearchingSubSpecs && searchSubSpecResults.length === 0 && (
+                        <div className="border rounded-md p-4 mt-2">
+                          <p className="text-sm text-muted-foreground mb-3">
+                            No specifications found matching "{searchSubSpecTerm}". Would you like to create it?
+                          </p>
+                          <Button onClick={handleCreateNewSubSpec} variant="default">
+                            Create Specification
+                          </Button>
+                        </div>
+                      )}
                     </div>
 
                     {editTempSubSpecNames.length > 0 && (
@@ -1619,7 +2475,7 @@ export default function EditSpecificationDialog({
                             >
                               <span>{name}</span>
                               <Button
-                                onClick={() => handleRemoveSubSpec(index)}
+                                onClick={() => handleRemoveSubSpec(index, getSubSpecIdByName(name))}
                                 size="sm"
                                 variant="ghost"
                                 className="h-8 w-8 p-0 text-red-500 hover:text-red-700"
@@ -1637,7 +2493,9 @@ export default function EditSpecificationDialog({
               </div>
             </div>
             <div className="flex justify-end">
-              <Button onClick={handleUpdateSpecification}>Update Specification</Button>
+              <Button onClick={handleUpdateSpecification} disabled={isCheckingName || !!nameError}>
+                {isCheckingName ? "Checking..." : "Update Specification"}
+              </Button>
             </div>
           </div>
         )}

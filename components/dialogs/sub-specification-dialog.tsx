@@ -1,3 +1,5 @@
+
+
 "use client"
 
 import { useState } from "react"
@@ -58,6 +60,7 @@ export default function SubSpecificationDialog({
   const [searchParentTerm, setSearchParentTerm] = useState("")
   const [searchParentResults, setSearchParentResults] = useState<Specification[]>([])
   const [isSearchingParents, setIsSearchingParents] = useState(false)
+  const [isCheckingName, setIsCheckingName] = useState(false)
 
   const [newSpecification, setNewSpecification] = useState({
     name: "",
@@ -91,7 +94,7 @@ export default function SubSpecificationDialog({
 
     setIsSearchingParents(true)
     try {
-      const response = await fetch(`${API_BASE_URL}/specifications/search?term=${encodeURIComponent(term)}`)
+      const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(term)}`)
       if (!response.ok) throw new Error("Failed to search specifications")
 
       const data = await response.json()
@@ -106,6 +109,28 @@ export default function SubSpecificationDialog({
       toast.error("Failed to search for specifications")
     } finally {
       setIsSearchingParents(false)
+    }
+  }
+
+  // Check if a specification name already exists
+  const checkNameExists = async (name: string): Promise<boolean> => {
+    try {
+      setIsCheckingName(true)
+      const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(name)}`)
+      if (!response.ok) throw new Error("Failed to check specification name")
+
+      const data = await response.json()
+      const results = Array.isArray(data) ? data : data.data || []
+
+      // Check if any specification has the exact same name (case insensitive)
+      const nameExists = results.some((spec: Specification) => spec.name.toLowerCase() === name.toLowerCase())
+
+      return nameExists
+    } catch (error) {
+      console.error("Error checking specification name:", error)
+      return false
+    } finally {
+      setIsCheckingName(false)
     }
   }
 
@@ -130,7 +155,7 @@ export default function SubSpecificationDialog({
       hasSubSpecification: false,
       newSubSpecifications: [],
       subSpecifications: [],
-      parentId: spec.id,
+      parentId: spec.id, // Set the parentId from the selected parent
       selectedUnits: availableUnits.length > 0 ? [availableUnits[0]] : [],
       groupId: spec.specificationGroupId || "",
     })
@@ -175,7 +200,7 @@ export default function SubSpecificationDialog({
     })
   }
 
-  // Handle adding a subspecification
+  // Modify the handleAddSubSpecification function to match backend expectations
   const handleAddSubSpecification = async () => {
     try {
       if (!subSpecParent) {
@@ -189,6 +214,33 @@ export default function SubSpecificationDialog({
         return
       }
 
+      // Double-check if a specification with this name already exists
+      const nameExists = await checkNameExists(newSpecification.name)
+      if (nameExists) {
+        toast.error(
+          `A specification with the name "${newSpecification.name}" already exists. Please use a different name.`,
+        )
+        return
+      }
+
+      // Verify that the parent specification still exists
+      try {
+        const checkResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecParent.id}`)
+        if (!checkResponse.ok) {
+          if (checkResponse.status === 404) {
+            toast.error("The parent specification no longer exists. It may have been deleted.")
+            onOpenChange(false)
+            return
+          }
+          throw new Error(`Failed to verify parent specification: HTTP error ${checkResponse.status}`)
+        }
+      } catch (checkError) {
+        console.error("Error verifying parent specification:", checkError)
+        toast.error("Failed to verify if the parent specification still exists. Please try again.")
+        return
+      }
+
+      // Create the subspecification with a direct parentId reference
       const subSpecData = {
         name: newSpecification.name,
         type: newSpecification.type,
@@ -197,13 +249,14 @@ export default function SubSpecificationDialog({
         suggestions: newSpecification.suggestions,
         allowCustom: newSpecification.allowCustom,
         priority: newSpecification.priority || 0,
-        unit: newSpecification.hasDimension ? newSpecification.unit : null,
+        allowedUnits: newSpecification.hasDimension ? newSpecification.selectedUnits : [],
+        hasDimension: newSpecification.hasDimension,
         hasSubSpecification: false, // Subspecs cannot have their own subspecs
-        parentId: subSpecParent.id,
+        parentId: subSpecParent.id, // Ensure parentId is included
         specificationGroupId: subSpecParent.specificationGroupId || null,
       }
 
-      console.log("Sending subspecification data:", subSpecData)
+      console.log("Sending subspecification data with parentId:", subSpecData)
 
       const response = await fetch(`${API_BASE_URL}/specifications`, {
         method: "POST",
@@ -213,16 +266,37 @@ export default function SubSpecificationDialog({
         body: JSON.stringify(subSpecData),
       })
 
-      const responseData = await response.json()
-      console.log("API RESPONSE:", responseData)
-
       if (!response.ok) {
-        if (responseData.code === "P2002" || responseData.message?.includes("Unique constraint failed")) {
+        const errorData = await response.json()
+        console.error("Error response from server:", errorData)
+
+        // Handle unique constraint error specifically
+        if (response.status === 400 && errorData.code === "P2002") {
           throw new Error(
             `A specification with the name "${newSpecification.name}" already exists. Please use a different name.`,
           )
         }
-        throw new Error(responseData.message || `HTTP error! Status: ${response.status}`)
+
+        throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
+      }
+
+      const responseData = await response.json()
+      console.log("API RESPONSE:", responseData)
+
+      // Now update the parent to indicate it has subspecifications
+      // Only update the hasSubSpecification field, don't modify anything else
+      const updateParentResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecParent.id}`, {
+        method: "PATCH", // Use PATCH to only update specific fields
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          hasSubSpecification: true,
+        }),
+      })
+
+      if (!updateParentResponse.ok) {
+        console.error("Warning: Failed to update parent specification's hasSubSpecification field")
       }
 
       toast.success("New subspecification added successfully.")
@@ -337,7 +411,7 @@ export default function SubSpecificationDialog({
                     ) : (
                       <div className="space-y-2">
                         <div className="text-sm text-muted-foreground">
-                          No specifications found matching {searchParentTerm}.
+                          No specifications found matching "{searchParentTerm}".
                         </div>
                         <div className="flex space-x-2 mt-2">
                           <Button onClick={() => setSearchParentTerm("")} variant="outline" className="flex-1">
@@ -558,7 +632,9 @@ export default function SubSpecificationDialog({
               <Button variant="outline" onClick={() => onOpenChange(false)}>
                 Cancel
               </Button>
-              <Button onClick={handleAddSubSpecification}>Save Subspecification</Button>
+              <Button onClick={handleAddSubSpecification} disabled={isCheckingName}>
+                {isCheckingName ? "Checking..." : "Save Subspecification"}
+              </Button>
             </div>
           </div>
         )}
