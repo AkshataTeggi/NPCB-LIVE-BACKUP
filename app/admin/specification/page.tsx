@@ -1,4 +1,6 @@
 
+
+
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
@@ -41,12 +43,11 @@ interface Specification {
   children?: Specification[] // Add children for tree structure
 }
 
-
-
-
 const API_BASE_URL = "https://server.networkpcb.com"
 
 export default function PCBSpecifications() {
+  console.log("[PCBSpecifications] Component rendering")
+
   const [specifications, setSpecifications] = useState<Specification[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -67,6 +68,7 @@ export default function PCBSpecifications() {
 
   // Add this useEffect to fetch available units
   useEffect(() => {
+    console.log("[PCBSpecifications] Fetching available units")
     const fetchUnits = async () => {
       try {
         const response = await fetch(`${API_BASE_URL}/specifications/units`)
@@ -74,9 +76,10 @@ export default function PCBSpecifications() {
 
         const data = await response.json()
         const units = data.data || []
+        console.log("[PCBSpecifications] Fetched units:", units)
         setAvailableUnits(units)
       } catch (error) {
-        console.error("Error fetching units:", error)
+        console.error("[PCBSpecifications] Error fetching units:", error)
       }
     }
 
@@ -84,24 +87,26 @@ export default function PCBSpecifications() {
   }, [])
 
   useEffect(() => {
+    console.log("[PCBSpecifications] Fetching specification groups")
     const fetchSpecificationGroups = async () => {
       try {
         const response = await fetch(`${API_BASE_URL}/specifications/groups`)
         if (!response.ok) throw new Error("Failed to fetch specification groups")
 
         const data = await response.json()
-        console.log("Fetched Specification Groups:", data)
+        console.log("[PCBSpecifications] Fetched Specification Groups:", data)
         setSpecGroups(data.data || [])
       } catch (error) {
-        console.error("Error fetching specification groups:", error)
+        console.error("[PCBSpecifications] Error fetching specification groups:", error)
       }
     }
 
     fetchSpecificationGroups()
   }, [])
 
-  // Wrap fetchSpecifications in useCallback to stabilize its reference
+  // Update the fetchSpecifications function to sort specifications by updatedAt/createdAt
   const fetchSpecifications = useCallback(async () => {
+    console.log("[PCBSpecifications] Fetching specifications")
     try {
       setIsLoading(true)
       const timestamp = new Date().getTime()
@@ -111,7 +116,7 @@ export default function PCBSpecifications() {
       }
 
       const data = await response.json()
-      console.log("Fetched specifications:", data)
+      console.log("[PCBSpecifications] Fetched specifications:", data)
 
       // Check if data is empty
       if (
@@ -119,121 +124,74 @@ export default function PCBSpecifications() {
         (Array.isArray(data) && data.length === 0) ||
         (data.data && Array.isArray(data.data) && data.data.length === 0)
       ) {
-        console.log("No specifications found in API response")
+        console.log("[PCBSpecifications] No specifications found in API response")
         setSpecifications([])
         return
       }
 
       // Handle different response formats
       if (!Array.isArray(data) && !Array.isArray(data.data)) {
-        console.error("Unexpected API response format:", data)
+        console.error("[PCBSpecifications] Unexpected API response format:", data)
         throw new Error("Unexpected API response format")
       }
 
       const specificationsArray = Array.isArray(data) ? data : data.data
 
-      // Add hasDimension property and parse unit into selectedUnits array
-      const specificationsWithHasDimension = specificationsArray.map((spec: Specification) => {
-        const hasDimension = spec.hasDimension || false
-        let selectedUnits: string[] = []
+      // Process the specifications to create a flattened list with proper level information
+      const processedSpecs = processSpecificationsHierarchy(specificationsArray)
 
-        // Ensure unit selection is correctly parsed
-        if (Array.isArray(spec.units) && spec.units.length > 0) {
-          selectedUnits = spec.units
-        } else if (typeof spec.unit === "string" && spec.unit.trim() !== "") {
-          selectedUnits = [spec.unit]
-        }
-
-        return {
-          ...spec,
-          hasDimension,
-          selectedUnits:
-            selectedUnits.length > 0 ? selectedUnits : availableUnits.length > 0 ? [availableUnits[0]] : [],
-          level: 0, // Initialize level property for tree structure
-          children: [], // Initialize children array for tree structure
-        }
+      // Sort specifications by updatedAt or createdAt in descending order (newest first)
+      const sortedSpecs = processedSpecs.sort((a, b) => {
+        // Use updatedAt if available, otherwise use createdAt
+        const dateA = new Date(a.updatedAt || a.createdAt).getTime()
+        const dateB = new Date(b.updatedAt || b.createdAt).getTime()
+        return dateB - dateA // Descending order (newest first)
       })
 
-      // Organize specifications into a tree structure
-      const rootSpecs: Specification[] = []
-      const specMap = new Map<string, Specification>()
-
-      // First pass: create a map of all specifications by ID
-      specificationsWithHasDimension.forEach((spec: Specification) => {
-        specMap.set(spec.id, { ...spec, children: [] })
-      })
-
-      // Second pass: organize into parent-child relationships
-      specificationsWithHasDimension.forEach((spec: { id: string; parentId: string }) => {
-        const specWithChildren = specMap.get(spec.id)
-        if (!specWithChildren) return
-
-        if (spec.parentId && specMap.has(spec.parentId)) {
-          // This is a child specification
-          const parent = specMap.get(spec.parentId)
-          if (parent) {
-            // specWithChildren.level = 1 // Set level to 1 for all children
-            (parent.children ??= []).push(specWithChildren)
-          }
-        } else {
-          // This is a root specification
-          rootSpecs.push(specWithChildren)
-        }
-      })
-
-      // Flatten the tree for display, maintaining the hierarchy information
-      const flattenTree = (specs: Specification[], result: Specification[] = []) => {
-        specs.forEach((spec) => {
-          result.push(spec)
-          if (spec.children && spec.children.length > 0) {
-            flattenTree(spec.children, result)
-          }
-        })
-        return result
-      }
-
-      const flattenedSpecs = flattenTree(rootSpecs)
-
-      // Sort specifications: priorities 1-4 first (in ascending order), then others
-      // But maintain parent-child relationships
-      const sortedSpecifications = flattenedSpecs.sort((a, b) => {
-        // If they have different parents, maintain the tree structure
-        if (a.parentId !== b.parentId) {
-          return 0 // Keep the order from the tree flattening
-        }
-
-        // If they have the same parent, sort by priority
-        const priorityA = a.priority || 0
-        const priorityB = b.priority || 0
-
-        // If both priorities are between 1-4, sort them in ascending order
-        if (priorityA >= 1 && priorityA <= 4 && priorityB >= 1 && priorityB <= 4) {
-          return priorityA - priorityB
-        }
-        // If only A's priority is between 1-4, A comes first
-        else if (priorityA >= 1 && priorityA <= 4) {
-          return -1
-        }
-        // If only B's priority is between 1-4, B comes first
-        else if (priorityB >= 1 && priorityB <= 4) {
-          return 1
-        }
-        // For all other cases (like 0 or other values), sort by priority as usual
-        else {
-          return priorityA - priorityB
-        }
-      })
-
-      setSpecifications(sortedSpecifications)
-      console.log("Specifications set in state:", sortedSpecifications)
+      console.log("[PCBSpecifications] Processed and sorted specifications:", sortedSpecs)
+      setSpecifications(sortedSpecs)
     } catch (error) {
-      console.error("Error fetching specifications:", error)
+      console.error("[PCBSpecifications] Error fetching specifications:", error)
       setError(`Failed to fetch specifications: ${error instanceof Error ? error.message : "Unknown error"}`)
-      // Don't clear specifications on error to prevent UI flashing
     } finally {
       setIsLoading(false)
     }
-  }, [availableUnits])
+  }, [])
+
+  // Add a new function to process the specifications hierarchy
+  const processSpecificationsHierarchy = (specs: Specification[]): Specification[] => {
+    const result: Specification[] = []
+
+    // Process each top-level specification
+    specs.forEach((spec) => {
+      // Add the top-level specification
+      result.push(spec)
+
+      // Process subspecifications if they exist
+      if (spec.subSpecifications && Array.isArray(spec.subSpecifications) && spec.subSpecifications.length > 0) {
+        processSubSpecifications(spec.subSpecifications, result)
+      }
+    })
+
+    return result
+  }
+
+  // Add a helper function to recursively process subspecifications
+  const processSubSpecifications = (subSpecs: any[], result: Specification[]) => {
+    subSpecs.forEach((subSpec) => {
+      // Add the subspecification
+      result.push(subSpec)
+
+      // Process nested subspecifications if they exist
+      if (
+        subSpec.subSpecifications &&
+        Array.isArray(subSpec.subSpecifications) &&
+        subSpec.subSpecifications.length > 0
+      ) {
+        processSubSpecifications(subSpec.subSpecifications, result)
+      }
+    })
+  }
 
   useEffect(() => {
     fetchSpecifications()
@@ -241,7 +199,9 @@ export default function PCBSpecifications() {
 
   // Add event listener to handle opening the new specification dialog from the edit dialog
   useEffect(() => {
+    console.log("[PCBSpecifications] Setting up event listeners")
     const handleOpenNewSpecDialog = (event: CustomEvent) => {
+      console.log("[PCBSpecifications] openNewSpecDialog event received:", event.detail)
       // Close the edit dialog if it's open
       setIsEditDialogOpen(false)
 
@@ -250,7 +210,7 @@ export default function PCBSpecifications() {
 
       // You can also pass the initial name to the new dialog if needed
       // This would require modifying the TabsDialog component to accept an initialName prop
-      console.log("Opening new spec dialog with initial name:", event.detail?.initialName)
+      console.log("[PCBSpecifications] Opening new spec dialog with initial name:", event.detail?.initialName)
     }
 
     // Add event listener
@@ -265,6 +225,7 @@ export default function PCBSpecifications() {
   // Add this event handler to handle opening the subspecification tab directly if needed
   useEffect(() => {
     const handleOpenSubspecTab = (event: CustomEvent) => {
+      console.log("[PCBSpecifications] openSubspecTab event received")
       // Open the dialog
       setIsAddDialogOpen(true)
 
@@ -290,7 +251,7 @@ export default function PCBSpecifications() {
 
   // Handler for edit button
   const handleEdit = (spec: Specification) => {
-    console.log("Editing specification:", spec)
+    console.log("[PCBSpecifications] Editing specification:", spec)
     setEditingSpecification(spec)
     setIsEditDialogOpen(true)
   }
@@ -298,25 +259,25 @@ export default function PCBSpecifications() {
   // Handler for delete button
   const handleDelete = async (id: string) => {
     if (window.confirm("Are you sure you want to delete this specification?")) {
+      console.log("[PCBSpecifications] Deleting specification with ID:", id)
       try {
-        console.log("Deleting specification with ID:", id)
         const response = await fetch(`${API_BASE_URL}/specifications/${id}`, {
           method: "DELETE",
         })
 
         if (!response.ok) {
           const errorData = await response.json()
-          console.log("Error response from server:", errorData)
+          console.log("[PCBSpecifications] Error response from server:", errorData)
           throw new Error(`HTTP error! Status: ${response.status}`)
         }
 
-        console.log("Specification deleted successfully")
+        console.log("[PCBSpecifications] Specification deleted successfully")
         toast.success("Specification deleted successfully.")
 
         // Fetch specifications again to ensure we have the latest data
         await fetchSpecifications()
       } catch (error) {
-        console.log("Error deleting specification:", error)
+        console.log("[PCBSpecifications] Error deleting specification:", error)
         toast.error(`Failed to delete specification: ${error instanceof Error ? error.message : "Unknown error"}`)
       }
     }
@@ -348,6 +309,7 @@ export default function PCBSpecifications() {
   const totalPages = Math.ceil(specifications.length / itemsPerPage)
 
   const getPageNumbers = () => {
+    console.log("[PCBSpecifications] Calculating page numbers. Current page:", currentPage, "Total pages:", totalPages)
     const pagesPerGroup = 4 // Number of pages to show in a group
     const result = []
 
@@ -389,11 +351,13 @@ export default function PCBSpecifications() {
       }
     }
 
+    console.log("[PCBSpecifications] Page numbers:", result)
     return result
   }
 
   // Update the paginate function to ensure it updates the page correctly
   const paginate = (pageNumber: number) => {
+    console.log("[PCBSpecifications] Paginating to page:", pageNumber)
     if (pageNumber > 0 && pageNumber <= totalPages) {
       setCurrentPage(pageNumber)
     }
@@ -412,6 +376,7 @@ export default function PCBSpecifications() {
 
   // Update the onUpdate handler in the EditSpecificationDialog to ensure proper refresh
   const handleEditDialogClose = (updated: boolean) => {
+    console.log("[PCBSpecifications] Edit dialog closed, updated:", updated)
     setIsEditDialogOpen(false)
     if (updated) {
       // Add a small delay to ensure the server has processed the update
@@ -421,12 +386,14 @@ export default function PCBSpecifications() {
     }
   }
 
+  // Add a helper function to display the parent-child relationship in the specifications table
+
   return (
     <div className="container mx-auto py-10 overflow-hidden">
       {specifications.length === 0 && (
         <div className="text-center py-10">
           <p className="text-lg font-medium">No specifications found.</p>
-          <p className="text-sm text-muted-foreground">Click "New" to add your first specification.</p>
+          <p className="text-sm text-muted-foreground">Click <h2>New</h2> to add your first specification.</p>
         </div>
       )}
       <div className="flex justify-between items-center mb-5">
@@ -434,11 +401,21 @@ export default function PCBSpecifications() {
         <div className="flex items-center gap-4">
           <Button
             className="bg-primary text-white"
-            onClick={() => (window.location.href = "/admin/specification/group")}
+            onClick={() => {
+              console.log("[PCBSpecifications] Navigating to services page")
+              window.location.href = "/admin/specification/group"
+            }}
           >
             Services
           </Button>
-          <Button onClick={() => setIsAddDialogOpen(true)}>New</Button>
+          <Button
+            onClick={() => {
+              console.log("[PCBSpecifications] Opening add dialog")
+              setIsAddDialogOpen(true)
+            }}
+          >
+            New
+          </Button>
         </div>
       </div>
       <Table>
@@ -463,7 +440,13 @@ export default function PCBSpecifications() {
               <TableRow key={spec.id}>
                 <TableCell>{spec.priority}</TableCell>
                 <TableCell>
-                {spec.name}
+                  <div className="flex items-center">
+                    <span className="flex items-center">
+                      {spec.name}
+                      {/* {spec.parentId && <span className="ml-2 text-xs text-gray-500">(Subspecification)</span>} */}
+                      {/* {spec.hasSubSpecification && <span className="ml-2 text-xs text-blue-500">(Has subspecifications)</span>} */}
+                    </span>
+                  </div>
                 </TableCell>
                 <TableCell>{formatSpecificationType(spec.type)}</TableCell>
                 <TableCell>{spec.specificationGroupName} </TableCell>
@@ -571,7 +554,10 @@ export default function PCBSpecifications() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => paginate(currentPage - 1)}
+            onClick={() => {
+              console.log("[PCBSpecifications] Going to previous page")
+              paginate(currentPage - 1)
+            }}
             disabled={currentPage === 1}
             className="px-2"
           >
@@ -588,7 +574,10 @@ export default function PCBSpecifications() {
                 key={number}
                 variant={currentPage === number ? "default" : "outline"}
                 size="sm"
-                onClick={() => paginate(number as number)}
+                onClick={() => {
+                  console.log("[PCBSpecifications] Going to page:", number)
+                  paginate(number as number)
+                }}
                 className="px-3"
               >
                 {number}
@@ -599,7 +588,10 @@ export default function PCBSpecifications() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => paginate(currentPage + 1)}
+            onClick={() => {
+              console.log("[PCBSpecifications] Going to next page")
+              paginate(currentPage + 1)
+            }}
             disabled={currentPage === totalPages}
             className="px-2"
           >
@@ -612,6 +604,7 @@ export default function PCBSpecifications() {
       <TabsDialog
         isOpen={isAddDialogOpen}
         onOpenChange={(open) => {
+          console.log("[PCBSpecifications] Add dialog open state changed:", open)
           setIsAddDialogOpen(open)
           // Reset any state if needed when dialog closes
           if (!open) {
@@ -628,6 +621,7 @@ export default function PCBSpecifications() {
       <EditSpecificationDialog
         isOpen={isEditDialogOpen}
         onOpenChange={(open) => {
+          console.log("[PCBSpecifications] Edit dialog open state changed:", open)
           if (!open) handleEditDialogClose(false)
         }}
         specification={editingSpecification}
@@ -638,22 +632,4 @@ export default function PCBSpecifications() {
     </div>
   )
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
