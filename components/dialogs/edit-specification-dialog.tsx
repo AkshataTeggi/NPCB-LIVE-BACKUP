@@ -1,5 +1,3 @@
-
-
 // "use client"
 
 // import { useState, useEffect } from "react"
@@ -109,7 +107,7 @@
 //     // If turning off subspecs, confirm with user first
 //     if (!checked && editTempSubSpecNames.length > 0) {
 //       const confirmRemove = window.confirm(
-//         `Are you sure you want to remove all ${editTempSubSpecNames.length} subspecifications? This action cannot be undone once you save.`,
+//         `Are you sure you want to unlink ${editTempSubSpecNames.length} subspecification(s)?`,
 //       )
 
 //       if (!confirmRemove) {
@@ -119,6 +117,7 @@
 //       }
 
 //       // If user confirms, mark all current subspecs as removed
+//       // but don't actually delete them, just track them for later processing
 //       setRemovedSubSpecIds(originalSubSpecIds)
 //       setLinkedSubSpecIds([])
 //       setEditTempSubSpecNames([])
@@ -279,6 +278,15 @@
 //     // Get the name that's being removed
 //     const removedName = editTempSubSpecNames[index]
 
+//     // Confirm with user before removing
+//     const confirmRemove = window.confirm(
+//       `Are you sure you want to unlink "${removedName}"? It will still exist as an independent specification.`,
+//     )
+
+//     if (!confirmRemove) {
+//       return
+//     }
+
 //     // Update the list of names
 //     setEditTempSubSpecNames((prev) => prev.filter((_, i) => i !== index))
 
@@ -398,6 +406,12 @@
 //       setIsCheckingName(true)
 //       setNameError(null)
 
+//       if (!name.trim()) {
+//         setNameError("Specification name cannot be empty")
+//         return true
+//       }
+
+//       // First try the search endpoint
 //       const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(name)}`)
 //       if (!response.ok) throw new Error("Failed to check specification name")
 
@@ -412,12 +426,33 @@
 
 //       if (nameExists) {
 //         setNameError(`A specification with the name "${name}" already exists.`)
+//         return true
 //       }
 
-//       return nameExists
+//       // If no exact match was found in search results, try a more direct check
+//       // This is a fallback in case the search endpoint doesn't return exact matches
+//       try {
+//         const exactCheckResponse = await fetch(
+//           `${API_BASE_URL}/specifications/check-name?name=${encodeURIComponent(name)}`,
+//         )
+//         if (exactCheckResponse.ok) {
+//           const exactCheckData = await exactCheckResponse.json()
+//           if (exactCheckData.exists && exactCheckData.id !== editingSpecification?.id) {
+//             setNameError(`A specification with the name "${name}" already exists.`)
+//             return true
+//           }
+//         }
+//       } catch (exactCheckError) {
+//         console.error("Error checking exact name match:", exactCheckError)
+//         // Continue even if this check fails
+//       }
+
+//       return false
 //     } catch (error) {
 //       console.error("Error checking specification name:", error)
-//       return false
+//       // If we can't check, assume it might exist to be safe
+//       setNameError("Unable to verify name availability. Please try again.")
+//       return true
 //     } finally {
 //       setIsCheckingName(false)
 //     }
@@ -515,6 +550,9 @@
 //         return
 //       }
 
+//       // Normalize the name to prevent case-sensitivity issues
+//       const normalizedName = editingSpecification.name.trim()
+
 //       console.log("Updating specification:", editingSpecification)
 //       console.log("Current subspecification names:", editTempSubSpecNames)
 //       console.log("Linked subspecification IDs:", linkedSubSpecIds)
@@ -532,285 +570,285 @@
 //           }
 //           throw new Error(`Failed to verify specification: HTTP error ${checkResponse.status}`)
 //         }
+
+//         // Get the current specification to compare changes
+//         const currentSpec = await checkResponse.json()
+
+//         // Create an object with ONLY the specification ID
+//         const updateData: any = {
+//           id: editingSpecification.id,
+//         }
+
+//         // ONLY add name and slug if name has changed
+//         if (currentSpec.name !== normalizedName) {
+//           updateData.name = normalizedName
+//           updateData.slug = normalizedName.toLowerCase().replace(/\s+/g, "-")
+//           // No other fields should be included unless they've explicitly changed
+//         }
+
+//         // Now we'll ONLY add other fields if they've explicitly changed from what's on the server
+//         // We'll check each field individually and only add it if it's different
+
+//         // Check type field
+//         if (currentSpec.type !== editingSpecification.type) {
+//           updateData.type = editingSpecification.type
+//         }
+
+//         // Check isRequired field
+//         if (currentSpec.isRequired !== editingSpecification.isRequired) {
+//           updateData.isRequired = editingSpecification.isRequired
+//         }
+
+//         // Check isActive field
+//         if (currentSpec.isActive !== editingSpecification.isActive) {
+//           updateData.isActive = editingSpecification.isActive
+//         }
+
+//         // Check suggestions array (using deep comparison)
+//         const currentSuggestions = JSON.stringify(currentSpec.suggestions || [])
+//         const newSuggestions = JSON.stringify(editingSpecification.suggestions || [])
+//         if (currentSuggestions !== newSuggestions) {
+//           updateData.suggestions = editingSpecification.suggestions
+//         }
+
+//         // Check allowCustom field
+//         if (currentSpec.allowCustom !== editingSpecification.allowCustom) {
+//           updateData.allowCustom = editingSpecification.allowCustom
+//         }
+
+//         // Check priority field
+//         if ((currentSpec.priority || 0) !== (editingSpecification.priority || 0)) {
+//           updateData.priority = editingSpecification.priority || 0
+//         }
+
+//         // Check hasDimension field
+//         if (currentSpec.hasDimension !== editingSpecification.hasDimension) {
+//           updateData.hasDimension = editingSpecification.hasDimension
+
+//           // If dimensions were disabled, clear the units
+//           if (!editingSpecification.hasDimension && currentSpec.hasDimension) {
+//             updateData.allowedUnits = []
+//             updateData.defaultUnit = null
+//           }
+//         }
+
+//         // Check hasSubSpecification field
+//         if (currentSpec.hasSubSpecification !== hasSubSpecs) {
+//           updateData.hasSubSpecification = hasSubSpecs
+//         }
+
+//         // Handle units if dimension is enabled
+//         if (editingSpecification.hasDimension) {
+//           const currentUnits = JSON.stringify(currentSpec.allowedUnits || [])
+//           const newUnits = JSON.stringify(editingSpecification.selectedUnits || [])
+
+//           if (currentUnits !== newUnits) {
+//             updateData.allowedUnits = editingSpecification.selectedUnits || []
+
+//             // Update default unit if units changed
+//             const newDefaultUnit =
+//               (editingSpecification.selectedUnits || []).length > 0
+//                 ? (editingSpecification.selectedUnits || [])[0]
+//                 : null
+
+//             if (currentSpec.defaultUnit !== newDefaultUnit) {
+//               updateData.defaultUnit = newDefaultUnit
+//             }
+//           }
+//         }
+
+//         // Check specificationGroupId field
+//         if (currentSpec.specificationGroupId !== editingSpecification.specificationGroupId) {
+//           updateData.serviceId = editingSpecification.specificationGroupId
+//         }
+
+//         console.log("Sending update data (only changed fields):", updateData)
+
+//         // Only proceed with the update if there are changes to send
+//         if (Object.keys(updateData).length > 1) {
+//           // More than just the ID
+//           // Send the update request with only changed fields
+//           const response = await fetch(`${API_BASE_URL}/specifications/${editingSpecification.id}`, {
+//             method: "PUT",
+//             headers: {
+//               "Content-Type": "application/json",
+//             },
+//             body: JSON.stringify(updateData),
+//           })
+
+//           if (!response.ok) {
+//             const errorData = await response.json().catch(() => ({}))
+//             console.error("Error response from server:", errorData)
+
+//             // Handle 404 Not Found error specifically
+//             if (response.status === 404) {
+//               throw new Error(`Specification with ID ${editingSpecification.id} not found. It may have been deleted.`)
+//             }
+
+//             throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
+//           }
+
+//           const updatedSpec = await response.json()
+//           console.log("Update response from server:", updatedSpec)
+//         } else {
+//           console.log("No changes detected in main specification, skipping update request")
+//         }
+
+//         // Process subspecification changes even if the main specification didn't change
+//         let updateErrors = 0
+
+//         // Process removed subspecifications - convert them to parent specifications
+//         for (const removedId of removedSubSpecIds) {
+//           try {
+//             console.log(`Converting subspecification ${removedId} to parent specification`)
+
+//             // Only include the ID and parentId field for the update
+//             const updateSubSpecData = {
+//               id: removedId,
+//               parentId: null, // Remove parent reference
+//             }
+
+//             // Send the update
+//             const updateResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`, {
+//               method: "PUT",
+//               headers: {
+//                 "Content-Type": "application/json",
+//               },
+//               body: JSON.stringify(updateSubSpecData),
+//             })
+
+//             if (!updateResponse.ok) {
+//               console.error(`Failed to update subspecification ${removedId}:`, await updateResponse.text())
+//               updateErrors++
+//             }
+//           } catch (error) {
+//             console.error(`Error converting subspecification ${removedId} to parent:`, error)
+//             updateErrors++
+//             // Continue with other operations even if this one fails
+//           }
+//         }
+
+//         // Handle linking subspecifications by updating each one individually
+//         if (hasSubSpecs && linkedSubSpecIds.length > 0) {
+//           try {
+//             console.log("Linking subspecifications by updating each one individually:", linkedSubSpecIds)
+
+//             // Update each subspecification to set its parentId
+//             for (const subSpecId of linkedSubSpecIds) {
+//               try {
+//                 // Skip if this is already a child of the current specification
+//                 const existingSubSpec = originalSubSpecIds.includes(subSpecId)
+//                 if (existingSubSpec) {
+//                   console.log(`Subspecification ${subSpecId} is already linked, skipping`)
+//                   continue
+//                 }
+
+//                 console.log(`Setting parentId for subspecification ${subSpecId}`)
+
+//                 // Only send the ID and parentId fields
+//                 const updateSubSpecData = {
+//                   id: subSpecId,
+//                   parentId: editingSpecification.id, // Set parent reference
+//                 }
+
+//                 // Send the update
+//                 const updateResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`, {
+//                   method: "PUT",
+//                   headers: {
+//                     "Content-Type": "application/json",
+//                   },
+//                   body: JSON.stringify(updateSubSpecData),
+//                 })
+
+//                 if (!updateResponse.ok) {
+//                   console.error(`Failed to update subspecification ${subSpecId}:`, await updateResponse.text())
+//                   updateErrors++
+//                 }
+//               } catch (subSpecError) {
+//                 console.error(`Error updating subspecification ${subSpecId}:`, subSpecError)
+//                 updateErrors++
+//                 // Continue with other subspecifications even if one fails
+//               }
+//             }
+//           } catch (linkError) {
+//             console.error("Error linking subspecifications:", linkError)
+//             toast.warning("Some subspecifications may not have been linked properly.")
+//           }
+//         }
+
+//         // Create new sub specs (only for names that aren't linked)
+//         if (hasSubSpecs) {
+//           // First, fetch existing sub specs to compare
+//           const subSpecsResponse = await fetch(`${API_BASE_URL}/specifications?parentId=${editingSpecification.id}`)
+//           const subSpecsData = await subSpecsResponse.json()
+//           const existingSubSpecs = Array.isArray(subSpecsData) ? subSpecsData : subSpecsData.data || []
+
+//           // Get existing names
+//           const existingNames = existingSubSpecs.map((spec: Specification) => spec.name)
+
+//           // Find names to add (in editTempSubSpecNames but not in existingNames)
+//           const namesToAdd = editTempSubSpecNames.filter((name) => !existingNames.includes(name))
+
+//           // Get names of specs that are being linked
+//           const linkedSpecNames = searchSubSpecResults
+//             .filter((spec) => linkedSubSpecIds.includes(spec.id))
+//             .map((spec) => spec.name)
+
+//           // Filter out names that are already linked
+//           const newSubSpecNames = namesToAdd.filter((name) => !linkedSpecNames.includes(name))
+
+//           // Create new subspecifications
+//           for (const name of newSubSpecNames) {
+//             const subSpecData = {
+//               name,
+//               slug: name.toLowerCase().replace(/\s+/g, "-"),
+//               type: "TEXT",
+//               isRequired: false,
+//               isActive: true,
+//               suggestions: [],
+//               allowCustom: true,
+//               priority: 0,
+//               parentId: editingSpecification.id,
+//               hasSubSpecification: false,
+//               serviceId: editingSpecification.specificationGroupId || null, // Add serviceId
+//             }
+
+//             console.log(`Creating new subspec with name: ${name}`)
+//             try {
+//               const createResponse = await fetch(`${API_BASE_URL}/specifications`, {
+//                 method: "POST",
+//                 headers: {
+//                   "Content-Type": "application/json",
+//                 },
+//                 body: JSON.stringify(subSpecData),
+//               })
+
+//               if (!createResponse.ok) {
+//                 console.error(`Failed to create subspecification ${name}:`, await createResponse.text())
+//                 updateErrors++
+//               }
+//             } catch (createError) {
+//               console.error(`Error creating subspecification ${name}:`, createError)
+//               updateErrors++
+//             }
+//           }
+//         }
+
+//         if (updateErrors > 0) {
+//           toast.warning(
+//             `Specification updated but ${updateErrors} subspecification updates failed. Please check and try again.`,
+//           )
+//         } else {
+//           toast.success("Specification updated successfully.")
+//         }
+
+//         onOpenChange(false)
+//         onUpdate() // Refresh the list
 //       } catch (checkError) {
 //         console.error("Error verifying specification:", checkError)
 //         toast.error("Failed to verify if the specification still exists. Please try again.")
 //         return
 //       }
-
-//       // Generate slug from name
-//       const slug = editingSpecification.name.toLowerCase().replace(/\s+/g, "-")
-
-//       // Add this check to prevent accidental deletion of all subspecs
-//       if (hasSubSpecs && editTempSubSpecNames.length === 0) {
-//         const confirmRemoveAll = window.confirm(
-//           "You are about to remove all subspecifications. Are you sure you want to continue?",
-//         )
-//         if (!confirmRemoveAll) {
-//           toast.info("Update cancelled to preserve subspecifications")
-//           return
-//         }
-//       }
-
-//       // Prepare update data with ONLY the fields that are valid for the specification model
-//       const updateData: {
-//         name: string
-//         slug: string
-//         type: "TEXT" | "CHECKBOX" | "DROPDOWN"
-//         isRequired: boolean
-//         isActive: boolean
-//         suggestions: string[]
-//         allowCustom: boolean
-//         priority: number
-//         hasDimension: boolean | undefined
-//         hasSubSpecification: boolean
-//         allowedUnits: string[] | undefined
-//         defaultUnit: string | null
-//         serviceId?: string | null
-//       } = {
-//         name: editingSpecification.name,
-//         slug: slug,
-//         type: editingSpecification.type,
-//         isRequired: editingSpecification.isRequired,
-//         isActive: editingSpecification.isActive,
-//         suggestions: editingSpecification.suggestions,
-//         allowCustom: editingSpecification.allowCustom,
-//         priority: editingSpecification.priority || 0,
-//         hasDimension: editingSpecification.hasDimension,
-//         hasSubSpecification: hasSubSpecs,
-//         allowedUnits: editingSpecification.hasDimension ? editingSpecification.selectedUnits : [],
-//         defaultUnit:
-//           editingSpecification.hasDimension && (editingSpecification.selectedUnits?.length ?? 0) > 0
-//             ? editingSpecification.selectedUnits?.[0] ?? null
-//             : null,
-//       }
-
-//       // Add the service ID if it exists
-//       if (editingSpecification.specificationGroupId) {
-//         updateData.serviceId = editingSpecification.specificationGroupId
-//       }
-
-//       console.log("Sending update data:", updateData)
-
-//       // Send the update request
-//       const response = await fetch(`${API_BASE_URL}/specifications/${editingSpecification.id}`, {
-//         method: "PUT",
-//         headers: {
-//           "Content-Type": "application/json",
-//         },
-//         body: JSON.stringify(updateData),
-//       })
-
-//       if (!response.ok) {
-//         const errorData = await response.json()
-//         console.error("Error response from server:", errorData)
-
-//         // Handle 404 Not Found error specifically
-//         if (response.status === 404) {
-//           throw new Error(`Specification with ID ${editingSpecification.id} not found. It may have been deleted.`)
-//         }
-
-//         throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
-//       }
-
-//       const updatedSpec = await response.json()
-//       console.log("Update response from server:", updatedSpec)
-
-//       // Process removed subspecifications - convert them to parent specifications
-//       let updateErrors = 0
-//       for (const removedId of removedSubSpecIds) {
-//         try {
-//           console.log(`Converting subspecification ${removedId} to parent specification`)
-
-//           // First, fetch the current state of the subspecification
-//           const getResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`)
-//           if (!getResponse.ok) {
-//             console.error(`Failed to fetch subspecification ${removedId}`)
-//             updateErrors++
-//             continue
-//           }
-
-//           const subSpec = await getResponse.json()
-
-//           // Only include valid fields for the update
-//           const updateSubSpecData = {
-//             name: subSpec.name,
-//             slug: subSpec.slug,
-//             type: subSpec.type,
-//             isRequired: subSpec.isRequired,
-//             isActive: subSpec.isActive,
-//             suggestions: subSpec.suggestions || [],
-//             allowCustom: subSpec.allowCustom,
-//             priority: subSpec.priority || 0,
-//             hasDimension: subSpec.hasDimension || false,
-//             hasSubSpecification: false,
-//             allowedUnits: subSpec.allowedUnits || [],
-//             defaultUnit: subSpec.defaultUnit,
-//             parentId: null, // Remove parent reference
-//           }
-
-//           // Send the update
-//           const updateResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`, {
-//             method: "PUT",
-//             headers: {
-//               "Content-Type": "application/json",
-//             },
-//             body: JSON.stringify(updateSubSpecData),
-//           })
-
-//           if (!updateResponse.ok) {
-//             console.error(`Failed to update subspecification ${removedId}:`, await updateResponse.text())
-//             updateErrors++
-//           }
-//         } catch (error) {
-//           console.error(`Error converting subspecification ${removedId} to parent:`, error)
-//           updateErrors++
-//           // Continue with other operations even if this one fails
-//         }
-//       }
-
-//       // Handle linking subspecifications by updating each one individually
-//       if (hasSubSpecs && linkedSubSpecIds.length > 0) {
-//         try {
-//           console.log("Linking subspecifications by updating each one individually:", linkedSubSpecIds)
-
-//           // Update each subspecification to set its parentId
-//           for (const subSpecId of linkedSubSpecIds) {
-//             try {
-//               // Skip if this is already a child of the current specification
-//               const existingSubSpec = originalSubSpecIds.includes(subSpecId)
-//               if (existingSubSpec) {
-//                 console.log(`Subspecification ${subSpecId} is already linked, skipping`)
-//                 continue
-//               }
-
-//               console.log(`Setting parentId for subspecification ${subSpecId}`)
-
-//               // First, fetch the current state of the subspecification
-//               const getResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`)
-//               if (!getResponse.ok) {
-//                 console.error(`Failed to fetch subspecification ${subSpecId}`)
-//                 updateErrors++
-//                 continue
-//               }
-
-//               const subSpec = await getResponse.json()
-
-//               // Only include valid fields for the update
-//               const updateSubSpecData = {
-//                 name: subSpec.name,
-//                 slug: subSpec.slug,
-//                 type: subSpec.type,
-//                 isRequired: subSpec.isRequired,
-//                 isActive: subSpec.isActive,
-//                 suggestions: subSpec.suggestions || [],
-//                 allowCustom: subSpec.allowCustom,
-//                 priority: subSpec.priority || 0,
-//                 hasDimension: subSpec.hasDimension || false,
-//                 hasSubSpecification: false,
-//                 allowedUnits: subSpec.allowedUnits || [],
-//                 defaultUnit: subSpec.defaultUnit,
-//                 parentId: editingSpecification.id, // Set parent reference
-//               }
-
-//               // Send the update
-//               const updateResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`, {
-//                 method: "PUT",
-//                 headers: {
-//                   "Content-Type": "application/json",
-//                 },
-//                 body: JSON.stringify(updateSubSpecData),
-//               })
-
-//               if (!updateResponse.ok) {
-//                 console.error(`Failed to update subspecification ${subSpecId}:`, await updateResponse.text())
-//                 updateErrors++
-//               }
-//             } catch (subSpecError) {
-//               console.error(`Error updating subspecification ${subSpecId}:`, subSpecError)
-//               updateErrors++
-//               // Continue with other subspecifications even if one fails
-//             }
-//           }
-//         } catch (linkError) {
-//           console.error("Error linking subspecifications:", linkError)
-//           toast.error("Some subspecifications may not have been linked properly.")
-//         }
-//       }
-
-//       // Create new sub specs (only for names that aren't linked)
-//       if (hasSubSpecs) {
-//         // First, fetch existing sub specs to compare
-//         const subSpecsResponse = await fetch(`${API_BASE_URL}/specifications?parentId=${editingSpecification.id}`)
-//         const subSpecsData = await subSpecsResponse.json()
-//         const existingSubSpecs = Array.isArray(subSpecsData) ? subSpecsData : subSpecsData.data || []
-
-//         // Get existing names
-//         const existingNames = existingSubSpecs.map((spec: Specification) => spec.name)
-
-//         // Find names to add (in editTempSubSpecNames but not in existingNames)
-//         const namesToAdd = editTempSubSpecNames.filter((name) => !existingNames.includes(name))
-
-//         // Get names of specs that are being linked
-//         const linkedSpecNames = searchSubSpecResults
-//           .filter((spec) => linkedSubSpecIds.includes(spec.id))
-//           .map((spec) => spec.name)
-
-//         // Filter out names that are already linked
-//         const newSubSpecNames = namesToAdd.filter((name) => !linkedSpecNames.includes(name))
-
-//         // Create new subspecifications
-//         for (const name of newSubSpecNames) {
-//           const subSpecData = {
-//             name,
-//             slug: name.toLowerCase().replace(/\s+/g, "-"),
-//             type: "TEXT",
-//             isRequired: false,
-//             isActive: true,
-//             suggestions: [],
-//             allowCustom: true,
-//             priority: 0,
-//             parentId: editingSpecification.id,
-//             hasSubSpecification: false,
-//             serviceId: editingSpecification.specificationGroupId || null, // Add serviceId
-//           }
-
-//           // Add service ID if it exists
-//           if (editingSpecification.specificationGroupId) {
-//             subSpecData.serviceId = editingSpecification.specificationGroupId
-//           }
-
-//           console.log(`Creating new subspec with name: ${name}`)
-//           try {
-//             const createResponse = await fetch(`${API_BASE_URL}/specifications`, {
-//               method: "POST",
-//               headers: {
-//                 "Content-Type": "application/json",
-//               },
-//               body: JSON.stringify(subSpecData),
-//             })
-
-//             if (!createResponse.ok) {
-//               console.error(`Failed to create subspecification ${name}:`, await createResponse.text())
-//               updateErrors++
-//             }
-//           } catch (createError) {
-//             console.error(`Error creating subspecification ${name}:`, createError)
-//             updateErrors++
-//           }
-//         }
-//       }
-
-//       if (updateErrors > 0) {
-//         toast.warning(
-//           `Specification updated but ${updateErrors} subspecification updates failed. Please check and try again.`,
-//         )
-//       } else {
-//         toast.success("Specification updated successfully.")
-//       }
-
-//       onOpenChange(false)
-//       onUpdate() // Refresh the list
 //     } catch (error) {
 //       console.error("Error updating specification:", error)
 //       toast.error(`Failed to update specification: ${error instanceof Error ? error.message : "Unknown error"}`)
@@ -1258,6 +1296,15 @@
 
 
 
+
+
+
+
+
+
+
+
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -1666,6 +1713,12 @@ export default function EditSpecificationDialog({
       setIsCheckingName(true)
       setNameError(null)
 
+      if (!name.trim()) {
+        setNameError("Specification name cannot be empty")
+        return true
+      }
+
+      // First try the search endpoint with the exact name
       const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(name)}`)
       if (!response.ok) throw new Error("Failed to check specification name")
 
@@ -1680,12 +1733,15 @@ export default function EditSpecificationDialog({
 
       if (nameExists) {
         setNameError(`A specification with the name "${name}" already exists.`)
+        return true
       }
 
-      return nameExists
+      return false
     } catch (error) {
       console.error("Error checking specification name:", error)
-      return false
+      // If we can't check, assume it might exist to be safe
+      setNameError("Unable to verify name availability. Please try again.")
+      return true
     } finally {
       setIsCheckingName(false)
     }
@@ -1783,6 +1839,9 @@ export default function EditSpecificationDialog({
         return
       }
 
+      // Normalize the name to prevent case-sensitivity issues
+      const normalizedName = editingSpecification.name.trim()
+
       console.log("Updating specification:", editingSpecification)
       console.log("Current subspecification names:", editTempSubSpecNames)
       console.log("Linked subspecification IDs:", linkedSubSpecIds)
@@ -1800,285 +1859,140 @@ export default function EditSpecificationDialog({
           }
           throw new Error(`Failed to verify specification: HTTP error ${checkResponse.status}`)
         }
+
+        // Get the current specification to compare changes
+        const currentSpec = await checkResponse.json()
+
+        // Create an object with ONLY the fields that have changed
+        const updateData: any = {
+          id: editingSpecification.id,
+        }
+
+        // Only add fields that have changed
+        if (currentSpec.name !== normalizedName) {
+          updateData.name = normalizedName
+          // The backend will handle slug generation
+        }
+
+        if (currentSpec.type !== editingSpecification.type) {
+          updateData.type = editingSpecification.type
+        }
+
+        if (currentSpec.isRequired !== editingSpecification.isRequired) {
+          updateData.isRequired = editingSpecification.isRequired
+        }
+
+        if (currentSpec.isActive !== editingSpecification.isActive) {
+          updateData.isActive = editingSpecification.isActive
+        }
+
+        // Check suggestions array (using deep comparison)
+        const currentSuggestions = JSON.stringify(currentSpec.suggestions || [])
+        const newSuggestions = JSON.stringify(editingSpecification.suggestions || [])
+        if (currentSuggestions !== newSuggestions) {
+          updateData.suggestions = editingSpecification.suggestions
+        }
+
+        if (currentSpec.allowCustom !== editingSpecification.allowCustom) {
+          updateData.allowCustom = editingSpecification.allowCustom
+        }
+
+        if ((currentSpec.priority || 0) !== (editingSpecification.priority || 0)) {
+          updateData.priority = editingSpecification.priority || 0
+        }
+
+        if (currentSpec.hasDimension !== editingSpecification.hasDimension) {
+          updateData.hasDimension = editingSpecification.hasDimension
+        }
+
+        if (currentSpec.hasSubSpecification !== hasSubSpecs) {
+          updateData.hasSubSpecification = hasSubSpecs
+        }
+
+        // Handle units if dimension is enabled
+        if (editingSpecification.hasDimension) {
+          const currentUnits = JSON.stringify(currentSpec.allowedUnits || [])
+          const newUnits = JSON.stringify(editingSpecification.selectedUnits || [])
+
+          if (currentUnits !== newUnits) {
+            updateData.allowedUnits = editingSpecification.selectedUnits || []
+
+            // Update default unit if units changed
+            const newDefaultUnit =
+              (editingSpecification.selectedUnits || []).length > 0
+                ? (editingSpecification.selectedUnits || [])[0]
+                : null
+
+            if (currentSpec.defaultUnit !== newDefaultUnit) {
+              updateData.defaultUnit = newDefaultUnit
+            }
+          }
+        }
+
+        // Check specificationGroupId field
+        if (currentSpec.specificationGroupId !== editingSpecification.specificationGroupId) {
+          updateData.specificationGroupId = editingSpecification.specificationGroupId
+        }
+
+        // Handle subspecifications if they've changed
+        if (hasSubSpecs) {
+          // Get the current linked subspecs
+          const currentLinkedSubSpecs = originalSubSpecIds.filter((id) => !removedSubSpecIds.includes(id))
+
+          // Add newly linked subspecs
+          const allLinkedSubSpecs = [...new Set([...currentLinkedSubSpecs, ...linkedSubSpecIds])]
+
+          // Only include if there are changes
+          if (JSON.stringify(originalSubSpecIds.sort()) !== JSON.stringify(allLinkedSubSpecs.sort())) {
+            updateData.subSpecifications = allLinkedSubSpecs
+          }
+        } else if (originalSubSpecIds.length > 0) {
+          // If subspecs were disabled but there were original subspecs, send empty array
+          updateData.subSpecifications = []
+        }
+
+        console.log("Sending update data (only changed fields):", updateData)
+
+        // Only proceed with the update if there are changes to send
+        if (Object.keys(updateData).length > 1) {
+          // More than just the ID
+          // Send the update request with only changed fields
+          const response = await fetch(`${API_BASE_URL}/specifications/${editingSpecification.id}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(updateData),
+          })
+
+          if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}))
+            console.error("Error response from server:", errorData)
+
+            // Handle 404 Not Found error specifically
+            if (response.status === 404) {
+              throw new Error(`Specification with ID ${editingSpecification.id} not found. It may have been deleted.`)
+            }
+
+            throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
+          }
+
+          const updatedSpec = await response.json()
+          console.log("Update response from server:", updatedSpec)
+
+          toast.success("Specification updated successfully.")
+        } else {
+          console.log("No changes detected, skipping update request")
+          toast.info("No changes detected.")
+        }
+
+        onOpenChange(false)
+        onUpdate() // Refresh the list
       } catch (checkError) {
         console.error("Error verifying specification:", checkError)
         toast.error("Failed to verify if the specification still exists. Please try again.")
         return
       }
-
-      // Generate slug from name
-      const slug = editingSpecification.name.toLowerCase().replace(/\s+/g, "-")
-
-      // Add this check to prevent accidental deletion of all subspecs
-      if (hasSubSpecs && editTempSubSpecNames.length === 0) {
-        const confirmRemoveAll = window.confirm(
-          "You are about to unlink all subspecifications. They will still exist as independent specifications. Are you sure you want to continue?",
-        )
-        if (!confirmRemoveAll) {
-          toast.info("Update cancelled to preserve subspecification links")
-          return
-        }
-      }
-
-      // Prepare update data with ONLY the fields that are valid for the specification model
-      const updateData: {
-        name: string
-        slug: string
-        type: "TEXT" | "CHECKBOX" | "DROPDOWN"
-        isRequired: boolean
-        isActive: boolean
-        suggestions: string[]
-        allowCustom: boolean
-        priority: number
-        hasDimension: boolean | undefined
-        hasSubSpecification: boolean
-        allowedUnits: string[] | undefined
-        defaultUnit: string | null
-        serviceId?: string | null
-      } = {
-        name: editingSpecification.name,
-        slug: slug,
-        type: editingSpecification.type,
-        isRequired: editingSpecification.isRequired,
-        isActive: editingSpecification.isActive,
-        suggestions: editingSpecification.suggestions,
-        allowCustom: editingSpecification.allowCustom,
-        priority: editingSpecification.priority || 0,
-        hasDimension: editingSpecification.hasDimension,
-        hasSubSpecification: hasSubSpecs,
-        allowedUnits: editingSpecification.hasDimension ? editingSpecification.selectedUnits : [],
-        defaultUnit:
-          editingSpecification.hasDimension && (editingSpecification.selectedUnits?.length ?? 0) > 0
-            ? (editingSpecification.selectedUnits?.[0] ?? null)
-            : null,
-      }
-
-      // Add the service ID if it exists
-      if (editingSpecification.specificationGroupId) {
-        updateData.serviceId = editingSpecification.specificationGroupId
-      }
-
-      console.log("Sending update data:", updateData)
-
-      // Send the update request
-      const response = await fetch(`${API_BASE_URL}/specifications/${editingSpecification.id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(updateData),
-      })
-
-      if (!response.ok) {
-        const errorData = await response.json()
-        console.error("Error response from server:", errorData)
-
-        // Handle 404 Not Found error specifically
-        if (response.status === 404) {
-          throw new Error(`Specification with ID ${editingSpecification.id} not found. It may have been deleted.`)
-        }
-
-        throw new Error(errorData.message || `HTTP error! Status: ${response.status}`)
-      }
-
-      const updatedSpec = await response.json()
-      console.log("Update response from server:", updatedSpec)
-
-      // Process removed subspecifications - convert them to parent specifications
-      let updateErrors = 0
-      for (const removedId of removedSubSpecIds) {
-        try {
-          console.log(`Converting subspecification ${removedId} to parent specification`)
-
-          // First, fetch the current state of the subspecification
-          const getResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`)
-          if (!getResponse.ok) {
-            console.error(`Failed to fetch subspecification ${removedId}`)
-            updateErrors++
-            continue
-          }
-
-          const subSpec = await getResponse.json()
-
-          // Only include valid fields for the update
-          const updateSubSpecData = {
-            name: subSpec.name,
-            slug: subSpec.slug,
-            type: subSpec.type,
-            isRequired: subSpec.isRequired,
-            isActive: subSpec.isActive,
-            suggestions: subSpec.suggestions || [],
-            allowCustom: subSpec.allowCustom,
-            priority: subSpec.priority || 0,
-            hasDimension: subSpec.hasDimension || false,
-            hasSubSpecification: subSpec.hasSubSpecification || false,
-            allowedUnits: subSpec.allowedUnits || [],
-            defaultUnit: subSpec.defaultUnit,
-            parentId: null, // Remove parent reference
-          }
-
-          // Send the update
-          const updateResponse = await fetch(`${API_BASE_URL}/specifications/${removedId}`, {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(updateSubSpecData),
-          })
-
-          if (!updateResponse.ok) {
-            console.error(`Failed to update subspecification ${removedId}:`, await updateResponse.text())
-            updateErrors++
-          }
-        } catch (error) {
-          console.error(`Error converting subspecification ${removedId} to parent:`, error)
-          updateErrors++
-          // Continue with other operations even if this one fails
-        }
-      }
-
-      // Handle linking subspecifications by updating each one individually
-      if (hasSubSpecs && linkedSubSpecIds.length > 0) {
-        try {
-          console.log("Linking subspecifications by updating each one individually:", linkedSubSpecIds)
-
-          // Update each subspecification to set its parentId
-          for (const subSpecId of linkedSubSpecIds) {
-            try {
-              // Skip if this is already a child of the current specification
-              const existingSubSpec = originalSubSpecIds.includes(subSpecId)
-              if (existingSubSpec) {
-                console.log(`Subspecification ${subSpecId} is already linked, skipping`)
-                continue
-              }
-
-              console.log(`Setting parentId for subspecification ${subSpecId}`)
-
-              // First, fetch the current state of the subspecification
-              const getResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`)
-              if (!getResponse.ok) {
-                console.error(`Failed to fetch subspecification ${subSpecId}`)
-                updateErrors++
-                continue
-              }
-
-              const subSpec = await getResponse.json()
-
-              // Only include valid fields for the update
-              const updateSubSpecData = {
-                name: subSpec.name,
-                slug: subSpec.slug,
-                type: subSpec.type,
-                isRequired: subSpec.isRequired,
-                isActive: subSpec.isActive,
-                suggestions: subSpec.suggestions || [],
-                allowCustom: subSpec.allowCustom,
-                priority: subSpec.priority || 0,
-                hasDimension: subSpec.hasDimension || false,
-                hasSubSpecification: false,
-                allowedUnits: subSpec.allowedUnits || [],
-                defaultUnit: subSpec.defaultUnit,
-                parentId: editingSpecification.id, // Set parent reference
-              }
-
-              // Send the update
-              const updateResponse = await fetch(`${API_BASE_URL}/specifications/${subSpecId}`, {
-                method: "PUT",
-                headers: {
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify(updateSubSpecData),
-              })
-
-              if (!updateResponse.ok) {
-                console.error(`Failed to update subspecification ${subSpecId}:`, await updateResponse.text())
-                updateErrors++
-              }
-            } catch (subSpecError) {
-              console.error(`Error updating subspecification ${subSpecId}:`, subSpecError)
-              updateErrors++
-              // Continue with other subspecifications even if one fails
-            }
-          }
-        } catch (linkError) {
-          console.error("Error linking subspecifications:", linkError)
-          toast.error("Some subspecifications may not have been linked properly.")
-        }
-      }
-
-      // Create new sub specs (only for names that aren't linked)
-      if (hasSubSpecs) {
-        // First, fetch existing sub specs to compare
-        const subSpecsResponse = await fetch(`${API_BASE_URL}/specifications?parentId=${editingSpecification.id}`)
-        const subSpecsData = await subSpecsResponse.json()
-        const existingSubSpecs = Array.isArray(subSpecsData) ? subSpecsData : subSpecsData.data || []
-
-        // Get existing names
-        const existingNames = existingSubSpecs.map((spec: Specification) => spec.name)
-
-        // Find names to add (in editTempSubSpecNames but not in existingNames)
-        const namesToAdd = editTempSubSpecNames.filter((name) => !existingNames.includes(name))
-
-        // Get names of specs that are being linked
-        const linkedSpecNames = searchSubSpecResults
-          .filter((spec) => linkedSubSpecIds.includes(spec.id))
-          .map((spec) => spec.name)
-
-        // Filter out names that are already linked
-        const newSubSpecNames = namesToAdd.filter((name) => !linkedSpecNames.includes(name))
-
-        // Create new subspecifications
-        for (const name of newSubSpecNames) {
-          const subSpecData = {
-            name,
-            slug: name.toLowerCase().replace(/\s+/g, "-"),
-            type: "TEXT",
-            isRequired: false,
-            isActive: true,
-            suggestions: [],
-            allowCustom: true,
-            priority: 0,
-            parentId: editingSpecification.id,
-            hasSubSpecification: false,
-            serviceId: editingSpecification.specificationGroupId || null, // Add serviceId
-          }
-
-          // Add service ID if it exists
-          if (editingSpecification.specificationGroupId) {
-            subSpecData.serviceId = editingSpecification.specificationGroupId
-          }
-
-          console.log(`Creating new subspec with name: ${name}`)
-          try {
-            const createResponse = await fetch(`${API_BASE_URL}/specifications`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(subSpecData),
-            })
-
-            if (!createResponse.ok) {
-              console.error(`Failed to create subspecification ${name}:`, await createResponse.text())
-              updateErrors++
-            }
-          } catch (createError) {
-            console.error(`Error creating subspecification ${name}:`, createError)
-            updateErrors++
-          }
-        }
-      }
-
-      if (updateErrors > 0) {
-        toast.warning(
-          `Specification updated but ${updateErrors} subspecification updates failed. Please check and try again.`,
-        )
-      } else {
-        toast.success("Specification updated successfully.")
-      }
-
-      onOpenChange(false)
-      onUpdate() // Refresh the list
     } catch (error) {
       console.error("Error updating specification:", error)
       toast.error(`Failed to update specification: ${error instanceof Error ? error.message : "Unknown error"}`)
