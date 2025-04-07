@@ -31,3 +31,5 @@ Configuration added fruther
 added notifiaitons
 added few changes 
 added fe chaneges
+
+admin chagnes added
