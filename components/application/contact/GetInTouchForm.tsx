@@ -470,7 +470,7 @@ const [company, setCompany] = useState("")
 
   // ✅ Handle mobile number input
   const handleMobileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.slice(0, 10) // Limit to 10 digits
+    const value = e.target.value.slice() // Limit to 10 digits
 
     if (!/^\d*$/.test(value)) {
       setMobileError("Only numbers are allowed")
@@ -619,8 +619,6 @@ setCompany("")
               id="mobile"
               type="tel"
               inputMode="numeric"
-              pattern="[0-9]{10}"
-              maxLength={10}
               placeholder="Your contact number"
               value={mobile}
               onChange={handleMobileChange}
