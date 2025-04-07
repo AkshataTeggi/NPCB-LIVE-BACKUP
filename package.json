@@ -39,6 +39,7 @@
     "axios": "^1.7.9",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "convert-units": "^2.3.4",
     "date-fns": "^3.6.0",
     "dotenv": "^16.4.7",
     "framer-motion": "^11.18.2",
@@ -69,6 +70,7 @@
     "three": "^0.167.1"
   },
   "devDependencies": {
+    "@types/convert-units": "^2.3.11",
     "@types/node": "^20",
     "@types/pannellum": "^2.5.0",
     "@types/react": "^18",
