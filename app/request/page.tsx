@@ -4301,6 +4301,7 @@ export default function RFQForm() {
       "pcb",
       "pcbdoc",
       "dsn",
+      "svg",
       "prjpcb",
       "dxf",
       "dwg",
@@ -4935,33 +4936,8 @@ export default function RFQForm() {
                           </div>
 
                           <div className="space-y-2 ">
-                            <Label className="font-medium">Service Type</Label>
-                            <div className="mb-2">
-                              <div className="flex items-center space-x-2">
-                                <Checkbox
-                                  id="all-services"
-                                  checked={serviceTypes.length > 0 && rfq.services?.length === serviceTypes.length}
-                                  onCheckedChange={(checked) => {
-                                    if (checked) {
-                                      // Check all services
-                                      setRfq((prev) => ({
-                                        ...prev,
-                                        services: serviceTypes.map((type) => ({ id: type.id, name: type.name })),
-                                      }))
-                                    } else {
-                                      // Uncheck all services
-                                      setRfq((prev) => ({
-                                        ...prev,
-                                        services: [],
-                                      }))
-                                    }
-                                  }}
-                                />
-                                <Label htmlFor="all-services" className="font-medium">
-                                  All Services
-                                </Label>
-                              </div>
-                            </div>
+                            <Label className="font-medium">Service Type (Check all that apply)</Label>
+                          
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                               {serviceTypes && serviceTypes.length > 0 ? (
                                 [0, 1, 2].map((columnIndex) => (
@@ -5116,7 +5092,7 @@ export default function RFQForm() {
       "cam", "job",
       "lbr", "prt",
       "jpg", "jpeg", "png",
-      "hpgl", "asc"]`}
+      "hpgl", "asc" , "svg"]`}
                                   </p>
 
                                   <ul className="text-sm text-green-700 list-disc list-inside space-y-1">
