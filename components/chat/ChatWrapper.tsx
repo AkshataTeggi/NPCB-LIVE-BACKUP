@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useCallback } from 'react'
-// import Chatbot from './Chatbot'
-// import ChatButton from './Chatbutton'
+import Chatbot from './Chatbot'
+import ChatButton from './Chatbutton'
  
 
 export default function ChatWrapper({ children }: { children: React.ReactNode }) {
@@ -18,7 +18,7 @@ export default function ChatWrapper({ children }: { children: React.ReactNode })
       <div className={`transition-all duration-300 ${isChatOpen ? 'blur-sm' : ''}`}>
         {children}
       </div>
-      {/* {!isChatOpen && <ChatButton onClick={handleChatToggle} />}
+      {!isChatOpen && <ChatButton onClick={handleChatToggle} />}
       <Chatbot isOpen={isChatOpen} onClose={handleChatToggle} />
       {isChatOpen && (
         <div 
@@ -26,7 +26,7 @@ export default function ChatWrapper({ children }: { children: React.ReactNode })
           onClick={handleChatToggle}
           aria-hidden="true"
         />
-      )} */}
+      )}
     </>
   )
 }
