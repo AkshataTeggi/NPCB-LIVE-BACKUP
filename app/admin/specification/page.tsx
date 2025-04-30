@@ -1,6 +1,4 @@
 
-
-
 // "use client"
 
 // import { useState, useEffect, useCallback } from "react"
@@ -140,12 +138,22 @@
 //       // Process the specifications to create a flattened list with proper level information
 //       const processedSpecs = processSpecificationsHierarchy(specificationsArray)
 
-//       // Sort specifications by updatedAt or createdAt in descending order (newest first)
+//       // Sort specifications by priority in ascending order (lowest priority number first)
+//       // Put specifications with priority > 0 first, then those with priority = 0
 //       const sortedSpecs = processedSpecs.sort((a, b) => {
-//         // Use updatedAt if available, otherwise use createdAt
-//         const dateA = new Date(a.updatedAt || a.createdAt).getTime()
-//         const dateB = new Date(b.updatedAt || b.createdAt).getTime()
-//         return dateB - dateA // Descending order (newest first)
+//         // If both have priority 0 or both have priority > 0, sort normally
+//         if ((a.priority === 0 && b.priority === 0) || (a.priority > 0 && b.priority > 0)) {
+//           return a.priority - b.priority
+//         }
+//         // If a has priority 0 but b doesn't, b comes first
+//         if (a.priority === 0 && b.priority > 0) {
+//           return 1
+//         }
+//         // If b has priority 0 but a doesn't, a comes first
+//         if (a.priority > 0 && b.priority === 0) {
+//           return -1
+//         }
+//         return 0
 //       })
 
 //       console.log("[PCBSpecifications] Processed and sorted specifications:", sortedSpecs)
@@ -393,7 +401,9 @@
 //       {specifications.length === 0 && (
 //         <div className="text-center py-10">
 //           <p className="text-lg font-medium">No specifications found.</p>
-//           <p className="text-sm text-muted-foreground">Click <h2>New</h2> to add your first specification.</p>
+//           <p className="text-sm text-muted-foreground">
+//             Click <h2>New</h2> to add your first specification.
+//           </p>
 //         </div>
 //       )}
 //       <div className="flex justify-between items-center mb-5">
@@ -646,29 +656,17 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { toast } from "@/components/ui/toast"
-import { ChevronLeft, ChevronRight, MoreHorizontal, Pencil, Trash2 } from "lucide-react"
+import { useToast } from "@/app/hooks/use-toast"
+import { ChevronLeft, ChevronRight, MoreHorizontal, Pencil, Trash2, Plus } from "lucide-react"
+import { useRouter } from "next/navigation"
 
-// Import the dialog components
+// Import the dialog components from the correct paths
 import EditSpecificationDialog from "@/components/dialogs/edit-specification-dialog"
-import TabsDialog from "@/components/dialogs/tabs-dialog"
 
 // Define interfaces
 interface Specification {
@@ -698,25 +696,26 @@ interface Specification {
   allowedUnits?: string[]
   level?: number // Add level for tree indentation
   children?: Specification[] // Add children for tree structure
+  options?: Array<{ name: string; type: "TEXT" | "CHECKBOX" | "DROPDOWN"; required: boolean }>
 }
 
 const API_BASE_URL = "https://server.networkpcb.com"
 
 export default function PCBSpecifications() {
   console.log("[PCBSpecifications] Component rendering")
+  const { toast } = useToast()
+  const router = useRouter()
 
   const [specifications, setSpecifications] = useState<Specification[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   // Dialog state
-  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
-  const [isSubSpecDialogOpen, setIsSubSpecDialogOpen] = useState(false)
   const [editingSpecification, setEditingSpecification] = useState<Specification | null>(null)
 
   // Units and groups state
-  const [availableUnits, setAvailableUnits] = useState<string[]>([])
+  const [availableUnits, setAvailableUnits] = useState<string[]>(["MM", "CM", "INCH"])
   const [specGroups, setSpecGroups] = useState<{ id: string; name: string }[]>([])
 
   // Pagination state
@@ -873,11 +872,7 @@ export default function PCBSpecifications() {
       setIsEditDialogOpen(false)
 
       // Open the new dialog
-      setIsAddDialogOpen(true)
-
-      // You can also pass the initial name to the new dialog if needed
-      // This would require modifying the TabsDialog component to accept an initialName prop
-      console.log("[PCBSpecifications] Opening new spec dialog with initial name:", event.detail?.initialName)
+      //setIsAddDialogOpen(true)
     }
 
     // Add event listener
@@ -886,33 +881,6 @@ export default function PCBSpecifications() {
     // Clean up
     return () => {
       document.removeEventListener("openNewSpecDialog", handleOpenNewSpecDialog as EventListener)
-    }
-  }, [])
-
-  // Add this event handler to handle opening the subspecification tab directly if needed
-  useEffect(() => {
-    const handleOpenSubspecTab = (event: CustomEvent) => {
-      console.log("[PCBSpecifications] openSubspecTab event received")
-      // Open the dialog
-      setIsAddDialogOpen(true)
-
-      // We need to tell the TabsDialog to open the subspecification tab
-      // This can be done by passing a prop or using a ref
-      // For now, we'll use localStorage as a simple way to communicate
-      localStorage.setItem("openSubspecTab", "true")
-
-      // Clean up after a short delay
-      setTimeout(() => {
-        localStorage.removeItem("openSubspecTab")
-      }, 500)
-    }
-
-    // Add event listener
-    document.addEventListener("openSubspecTab", handleOpenSubspecTab as EventListener)
-
-    // Clean up
-    return () => {
-      document.removeEventListener("openSubspecTab", handleOpenSubspecTab as EventListener)
     }
   }, [])
 
@@ -939,13 +907,20 @@ export default function PCBSpecifications() {
         }
 
         console.log("[PCBSpecifications] Specification deleted successfully")
-        toast.success("Specification deleted successfully.")
+        toast({
+          title: "Success",
+          description: "Specification deleted successfully.",
+        })
 
         // Fetch specifications again to ensure we have the latest data
         await fetchSpecifications()
       } catch (error) {
         console.log("[PCBSpecifications] Error deleting specification:", error)
-        toast.error(`Failed to delete specification: ${error instanceof Error ? error.message : "Unknown error"}`)
+        toast({
+          title: "Error",
+          description: `Failed to delete specification: ${error instanceof Error ? error.message : "Unknown error"}`,
+          variant: "destructive",
+        })
       }
     }
   }
@@ -1053,15 +1028,13 @@ export default function PCBSpecifications() {
     }
   }
 
-  // Add a helper function to display the parent-child relationship in the specifications table
-
   return (
     <div className="container mx-auto py-10 overflow-hidden">
       {specifications.length === 0 && (
         <div className="text-center py-10">
           <p className="text-lg font-medium">No specifications found.</p>
           <p className="text-sm text-muted-foreground">
-            Click <h2>New</h2> to add your first specification.
+            Click <strong>New Specification</strong> to add your first specification.
           </p>
         </div>
       )}
@@ -1079,10 +1052,12 @@ export default function PCBSpecifications() {
           </Button>
           <Button
             onClick={() => {
-              console.log("[PCBSpecifications] Opening add dialog")
-              setIsAddDialogOpen(true)
+              console.log("[PCBSpecifications] Navigating to add specification page")
+              router.push("/admin/specification/add")
             }}
+            className="flex items-center"
           >
+           
             New
           </Button>
         </div>
@@ -1112,8 +1087,7 @@ export default function PCBSpecifications() {
                   <div className="flex items-center">
                     <span className="flex items-center">
                       {spec.name}
-                      {/* {spec.parentId && <span className="ml-2 text-xs text-gray-500">(Subspecification)</span>} */}
-                      {/* {spec.hasSubSpecification && <span className="ml-2 text-xs text-blue-500">(Has subspecifications)</span>} */}
+                      {spec.parentId && <span className="ml-2 text-xs text-gray-500">(Subspecification)</span>}
                     </span>
                   </div>
                 </TableCell>
@@ -1162,6 +1136,7 @@ export default function PCBSpecifications() {
                     "No"
                   )}
                 </TableCell>
+              
                 <TableCell>
                   {spec.type === "DROPDOWN" && (
                     <div
@@ -1270,23 +1245,6 @@ export default function PCBSpecifications() {
       )}
 
       {/* Dialog Components */}
-      <TabsDialog
-        isOpen={isAddDialogOpen}
-        onOpenChange={(open) => {
-          console.log("[PCBSpecifications] Add dialog open state changed:", open)
-          setIsAddDialogOpen(open)
-          // Reset any state if needed when dialog closes
-          if (!open) {
-            // Any cleanup needed
-          }
-        }}
-        specGroups={specGroups}
-        availableUnits={availableUnits}
-        hasSpecifications={hasSpecifications}
-        onAdd={fetchSpecifications}
-        initialName={""}
-      />
-
       <EditSpecificationDialog
         isOpen={isEditDialogOpen}
         onOpenChange={(open) => {
