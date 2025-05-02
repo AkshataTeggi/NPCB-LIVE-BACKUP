@@ -1,27 +1,109 @@
 
+
+
 "use client"
 
 import { useState, useEffect, useRef } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { AlertCircle, Download, Printer, ArrowLeft, Archive, Trash2 } from "lucide-react"
+import { AlertCircle, ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
-import { jsPDF } from "jspdf"
-import { toast } from "@/components/ui/toast"
+import { Archive, Download, Printer, Trash2 } from "lucide-react"
+import Image from "next/image"
 import {
   Dialog,
+  DialogTrigger,
   DialogContent,
-  DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
+  DialogDescription,
+  DialogFooter,
 } from "@/components/ui/dialog"
+import { toast } from "@/components/ui/toast"
+import { jsPDF } from "jspdf"
 import autoTable from "jspdf-autotable"
+
+// Update the printStyles variable to be more comprehensive and hide more UI elements
+const printStyles = `
+  @media print {
+    .no-print, 
+    header, 
+    nav, 
+    footer, 
+    button, 
+    .navbar, 
+    .header, 
+    .footer, 
+    .menu-bar,
+    [role="navigation"],
+    [role="banner"],
+    [role="complementary"],
+    .notification-icon,
+    .profile-icon,
+    .user-menu,
+    .action-buttons {
+      display: none !important;
+    }
+    .print-only {
+      display: block !important;
+    }
+    @page {
+      size: A4;
+      margin: 1cm;
+    }
+    body {
+      font-size: 12pt;
+      background-color: white !important;
+      color: black !important;
+    }
+    /* Ensure the content takes full width when printing */
+    .container {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    /* Remove shadows and borders that don't print well */
+    .card, .shadow, .border {
+      box-shadow: none !important;
+      border: 1px solid #ddd !important;
+    }
+    /* Hide URL, date and time from the printed page */
+    @page {
+      margin-left: 0.5cm;
+      margin-right: 0.5cm;
+      margin-top: 0.5cm;
+      margin-bottom: 0.5cm;
+    }
+    @page :first {
+      margin-top: 0.5cm;
+    }
+    @page :left {
+      margin-left: 0.5cm;
+      margin-right: 0.5cm;
+    }
+    @page :right {
+      margin-left: 0.5cm;
+      margin-right: 0.5cm;
+    }
+    html {
+      margin: 0;
+      padding: 0;
+    }
+    /* Hide browser-added headers and footers */
+    html {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+  .print-only {
+    display: none;
+  }
+`
 
 interface File {
   id: string
@@ -77,7 +159,6 @@ export default function RFQDetails() {
   const [error, setError] = useState<string | null>(null)
   const componentRef = useRef<HTMLDivElement>(null)
 
-  // Add state variables for dialog visibility
   const [archiveDialogOpen, setArchiveDialogOpen] = useState(false)
   const [trashDialogOpen, setTrashDialogOpen] = useState(false)
   const [isProcessing, setIsProcessing] = useState(false)
@@ -125,8 +206,7 @@ export default function RFQDetails() {
     fetchRFQDetails()
   }, [id])
 
-  // Modify the addField function to ensure field labels and values stay together
-
+  // Completely revised handleExportPDF function to optimize space usage and fix page breaks
   const handleExportPDF = async () => {
     if (rfq) {
       try {
@@ -137,60 +217,60 @@ export default function RFQDetails() {
           format: "a4",
         })
 
-        // Define constants for page layout
+        // Define constants for page layout - reduced margins for better space usage
         const pageWidth = 210 // A4 width in mm
         const pageHeight = 297 // A4 height in mm
-        const margin = 10 // Margin on each side
-        const footerMargin = 15 // Margin for footer
+        const margin = 8 // Reduced margin on each side
+        const footerMargin = 10 // Reduced footer margin
         const contentWidth = pageWidth - 2 * margin
         const leftColumnX = margin
-        const rightColumnX = pageWidth / 2 + 5
-        const columnWidth = contentWidth / 2 - 5
+        const rightColumnX = pageWidth / 2 + 2 // Slightly adjusted for better alignment
+        const columnWidth = contentWidth / 2 - 3 // Slightly reduced for better spacing
 
         // Set default font
         doc.setFont("helvetica")
 
-        // Function to check if we need a new page
+        // Improved function to check if we need a new page - more conservative with space
         const checkForNewPage = (currentY: number, requiredSpace: number) => {
-          // Reserve space for footer
+          // Reserve space for footer but be more conservative
           if (currentY + requiredSpace > pageHeight - footerMargin) {
             doc.addPage()
-            return margin + 10 // Reset Y position on new page with some padding
+            return margin + 5 // Reduced padding at top of new page
           }
           return currentY
         }
 
-        // Function to add a section header
+        // Optimized function to add a section header - reduced spacing
         const addSectionHeader = (text: string, y: number) => {
-          y = checkForNewPage(y, 15)
-          doc.setFontSize(14)
+          y = checkForNewPage(y, 12) // Reduced required space
+          doc.setFontSize(13) // Slightly smaller font
           doc.setTextColor(0, 0, 0)
           doc.text(text, leftColumnX, y)
-          return y + 8 // Return new Y position after header
+          return y + 6 // Reduced spacing after header
         }
 
-        // Function to add a field with label and value
+        // Optimized function to add a field with label and value - better space usage
         const addField = (x: number, y: number, label: string, value: string, maxWidth = columnWidth) => {
-          // First, calculate the height needed for this field
-          doc.setFontSize(11)
+          // Calculate the height needed more accurately
+          doc.setFontSize(10)
           const splitValue = doc.splitTextToSize(value || "N/A", maxWidth)
-          const fieldHeight = 5 + splitValue.length * 5 + 5 // Label + value + spacing
+          const fieldHeight = 4 + splitValue.length * 4 + 2 // Reduced spacing
 
-          // Check if we need a new page for the ENTIRE field (not just part of it)
+          // Check if we need a new page for the ENTIRE field
           if (y + fieldHeight > pageHeight - footerMargin) {
             doc.addPage()
-            y = margin + 10 // Reset Y position on new page with some padding
+            y = margin + 5 // Reduced padding at top of new page
           }
 
-          // Now add the label
-          doc.setFontSize(10)
-          doc.setTextColor(100, 100, 100)
+          // Add the label
+          doc.setFontSize(9) // Smaller font for label
+          doc.setTextColor(80, 80, 80)
           doc.text(label, x, y)
 
           // Add the value
-          doc.setFontSize(11)
+          doc.setFontSize(10)
           doc.setTextColor(0, 0, 0)
-          doc.text(splitValue, x, y + 5)
+          doc.text(splitValue, x, y + 4) // Reduced spacing
 
           // Return the new Y position after this field
           return y + fieldHeight
@@ -206,56 +286,77 @@ export default function RFQDetails() {
           const img = new Image()
           img.crossOrigin = "anonymous" // Handle CORS
 
-          // Wait for the image to load
+          // Wait for the image to load with retry logic
           await new Promise((resolve, reject) => {
-            img.onload = resolve
-            img.onerror = reject
-            img.src = logoUrl
+            let attempts = 0
+            const maxAttempts = 3
+
+            const tryLoadImage = () => {
+              attempts++
+              img.onload = resolve
+              img.onerror = () => {
+                if (attempts < maxAttempts) {
+                  console.log(`Attempt ${attempts} to load logo failed, retrying...`)
+                  setTimeout(tryLoadImage, 500) // Wait 500ms before retry
+                } else {
+                  console.error(`Failed to load logo after ${maxAttempts} attempts`)
+                  // Even if we fail, we'll still resolve the promise to continue
+                  resolve()
+                }
+              }
+              img.src = logoUrl
+            }
+
+            tryLoadImage()
           })
 
-          // Add the logo to the PDF
-          const canvas = document.createElement("canvas")
-          const ctx = canvas.getContext("2d")
-          canvas.width = img.width
-          canvas.height = img.height
-          ctx?.drawImage(img, 0, 0)
-          const imgData = canvas.toDataURL("image/png")
+          // If the image loaded successfully, add it to the PDF
+          if (img.complete && img.naturalWidth > 0) {
+            // Add the logo to the PDF
+            const canvas = document.createElement("canvas")
+            const ctx = canvas.getContext("2d")
+            canvas.width = img.width
+            canvas.height = img.height
+            ctx?.drawImage(img, 0, 0)
+            const imgData = canvas.toDataURL("image/png")
 
-          // Calculate dimensions to maintain aspect ratio
-          const maxHeight = 15 // mm
-          const aspectRatio = img.width / img.height
-          const height = Math.min(maxHeight, 15) // mm
-          const width = height * aspectRatio
+            // Calculate dimensions to maintain aspect ratio
+            const maxHeight = 12 // Reduced height
+            const aspectRatio = img.width / img.height
+            const height = Math.min(maxHeight, 12)
+            const width = height * aspectRatio
 
-          // Center the logo horizontally
-          const xPosition = (pageWidth - width) / 2
+            // Center the logo horizontally
+            const xPosition = (pageWidth - width) / 2
 
-          doc.addImage(imgData, "PNG", xPosition, currentY, width, height)
-          currentY += height + 10 // Update Y position after logo
+            doc.addImage(imgData, "PNG", xPosition, currentY, width, height)
+            currentY += height + 6 // Reduced spacing after logo
+          } else {
+            // If image failed to load, just add some space
+            // No colored rectangle or text
+            currentY += 6 // Just add a little space
+          }
         } catch (error) {
-          console.error("Error loading logo:", error)
-          // Fallback: just add text if logo fails to load
-          doc.setFontSize(20)
-          doc.setTextColor(0, 0, 0)
-          doc.text("Network PCB", pageWidth / 2, currentY + 10, { align: "center" })
-          currentY += 20
+          console.error("Error handling logo:", error)
+          // Just continue without adding any placeholder
+          currentY += 6 // Just add a little space
         }
 
-        // Add RFQ title and ID
-        doc.setFontSize(16)
+        // Add RFQ title and ID - more compact
+        doc.setFontSize(14) // Smaller font
         doc.text("Request For Quote (RFQ)", pageWidth / 2, currentY, { align: "center" })
-        currentY += 7
+        currentY += 5 // Reduced spacing
 
-        // Add status badge
-        doc.setFontSize(12)
-        doc.setTextColor(100, 100, 100)
+        // Add status badge - more compact
+        doc.setFontSize(10) // Smaller font
+        doc.setTextColor(80, 80, 80)
         doc.text(`Status: ${rfq.status}`, pageWidth / 2, currentY, { align: "center" })
-        currentY += 7
+        currentY += 5 // Reduced spacing
 
         // Add horizontal line
         doc.setDrawColor(200, 200, 200)
         doc.line(margin, currentY, pageWidth - margin, currentY)
-        currentY += 10
+        currentY += 6 // Reduced spacing after line
 
         // Basic information section
         currentY = addSectionHeader("Basic Information", currentY)
@@ -264,46 +365,43 @@ export default function RFQDetails() {
         let leftColumnY = currentY
         let rightColumnY = currentY
 
-        // Left column fields
+        // Left column fields - more compact
         leftColumnY = addField(leftColumnX, leftColumnY, "RFQ ID:", rfq.id)
-        leftColumnY = addField(leftColumnX, leftColumnY + 5, "Name:", rfq.name)
-        leftColumnY = addField(leftColumnX, leftColumnY + 5, "Project Name:", rfq.projectName)
-        leftColumnY = addField(leftColumnX, leftColumnY + 5, "Company:", rfq.company)
+        leftColumnY = addField(leftColumnX, leftColumnY + 2, "Name:", rfq.name) // Reduced spacing
+        leftColumnY = addField(leftColumnX, leftColumnY + 2, "Project Name:", rfq.projectName) // Reduced spacing
+        leftColumnY = addField(leftColumnX, leftColumnY + 2, "Company:", rfq.company) // Reduced spacing
 
-        // Right column fields
+        // Right column fields - more compact
         rightColumnY = addField(rightColumnX, rightColumnY, "Customer ID:", rfq.customerId || "N/A")
-        rightColumnY = addField(rightColumnX, rightColumnY + 5, "Mobile:", rfq.mobile)
-        rightColumnY = addField(rightColumnX, rightColumnY + 5, "Email:", rfq.email)
+        rightColumnY = addField(rightColumnX, rightColumnY + 2, "Mobile:", rfq.mobile) // Reduced spacing
+        rightColumnY = addField(rightColumnX, rightColumnY + 2, "Email:", rfq.email) // Reduced spacing
 
         // Use the higher of the two columns as the current Y
-        currentY = Math.max(leftColumnY, rightColumnY) + 5
+        currentY = Math.max(leftColumnY, rightColumnY) + 3 // Reduced spacing
 
-        // Check for new page before address and description
-        currentY = checkForNewPage(currentY, 30)
-
-        // Address and Description (full width)
+        // Address and Description (full width) - more compact
         currentY = addField(leftColumnX, currentY, "Address:", rfq.address, contentWidth)
-        currentY = addField(leftColumnX, currentY + 5, "Description:", rfq.description, contentWidth)
-        currentY += 5
-
-        // Check for new page before services and quantity
-        currentY = checkForNewPage(currentY, 30)
+        currentY = addField(leftColumnX, currentY + 2, "Description:", rfq.description, contentWidth) // Reduced spacing
+        currentY += 3 // Reduced spacing
 
         // Services and Quantity section
         currentY = addSectionHeader("Services and Quantity", currentY)
 
         // Calculate approximate height needed for the services table
-        const estimatedRowHeight = 10 // mm per row
+        const estimatedRowHeight = 8 // Reduced height per row
         const servicesText = rfq.services.map((service) => service.name).join(", ")
         const wrappedServicesText = doc.splitTextToSize(servicesText, contentWidth * 0.7)
         const estimatedServicesRows = Math.max(1, wrappedServicesText.length)
-        const estimatedServicesTableHeight = (estimatedServicesRows + 1) * estimatedRowHeight // +1 for header
+        const estimatedServicesTableHeight = (estimatedServicesRows + 1) * estimatedRowHeight
 
         // Check if we need a new page for the entire table
         if (currentY + estimatedServicesTableHeight > pageHeight - footerMargin) {
           doc.addPage()
-          currentY = margin + 10
+          currentY = margin + 5 // Reduced padding at top of new page
         }
+
+        // Fix for services and quantity table - ensure it fits within page width
+        const actualTableWidth = contentWidth - 0.5 // Slightly less than content width to avoid border issues
 
         autoTable(doc, {
           startY: currentY,
@@ -314,50 +412,47 @@ export default function RFQDetails() {
             fillColor: [240, 240, 240],
             textColor: [0, 0, 0],
             fontStyle: "bold",
+            fontSize: 9, // Smaller font
+            cellPadding: 3, // Reduced padding
           },
           styles: {
-            fontSize: 10,
-            cellPadding: 5,
+            fontSize: 9, // Smaller font
+            cellPadding: 3, // Reduced padding
             overflow: "linebreak",
             lineWidth: 0.1,
           },
           columnStyles: {
-            0: { cellWidth: contentWidth * 0.7 }, // 70% for services
-            1: { cellWidth: contentWidth * 0.3 }, // 30% for quantity
+            0: { cellWidth: actualTableWidth * 0.7 }, // 70% for services
+            1: { cellWidth: actualTableWidth * 0.3 }, // 30% for quantity
           },
           tableLineWidth: 0.5,
           tableLineColor: [200, 200, 200],
-          willDrawCell: (data) => {
-            // Keep header and content together
-            return true
+          margin: { left: margin, right: margin, bottom: 5 }, // Reduced bottom margin
+          tableWidth: actualTableWidth,
+          didDrawPage: (data) => {
+            data.settings.margin.top = margin
           },
-          // Ensure the table is not split across pages
-          margin: { bottom: 10 },
         })
 
         // Update currentY to after the table
-        currentY = (doc as any).lastAutoTable.finalY + 10
-
-        // Check for new page before specifications
-        currentY = checkForNewPage(currentY, 30)
+        currentY = (doc as any).lastAutoTable.finalY + 6 // Reduced spacing after table
 
         // Specifications section
         currentY = addSectionHeader("Specifications", currentY)
 
         // Also update the table handling for specifications to ensure they stay together
-        // Find the autoTable call for specifications and modify it:
         if (rfq.rfqSpecifications && rfq.rfqSpecifications.length > 0) {
           // Create a table for specifications
           const specTableData = rfq.rfqSpecifications.map((spec) => [spec.specification.name, spec.value])
 
           // Calculate approximate height needed for the specifications table
-          const estimatedRowHeight = 10 // mm per row
-          const estimatedSpecTableHeight = (specTableData.length + 1) * estimatedRowHeight + 5 // +1 for header, +5 for margin
+          const estimatedRowHeight = 8 // Reduced height per row
+          const estimatedSpecTableHeight = (specTableData.length + 1) * estimatedRowHeight + 3 // Reduced margin
 
           // Check if we need a new page for the entire table
           if (currentY + estimatedSpecTableHeight > pageHeight - footerMargin) {
             doc.addPage()
-            currentY = margin + 10
+            currentY = margin + 5 // Reduced padding at top of new page
           }
 
           autoTable(doc, {
@@ -369,39 +464,36 @@ export default function RFQDetails() {
               fillColor: [240, 240, 240],
               textColor: [0, 0, 0],
               fontStyle: "bold",
+              fontSize: 9, // Smaller font
+              cellPadding: 3, // Reduced padding
             },
             styles: {
-              fontSize: 10,
-              cellPadding: 5,
+              fontSize: 9, // Smaller font
+              cellPadding: 3, // Reduced padding
               overflow: "linebreak",
               lineWidth: 0.1,
             },
             columnStyles: {
-              0: { cellWidth: contentWidth * 0.4 }, // 40% for specification name
-              1: { cellWidth: contentWidth * 0.6 }, // 60% for value
+              0: { cellWidth: actualTableWidth * 0.4 }, // 40% for specification name
+              1: { cellWidth: actualTableWidth * 0.6 }, // 60% for value
             },
             tableLineWidth: 0.5,
             tableLineColor: [200, 200, 200],
-            // Ensure the table is not split across pages
-            tableWidth: "wrap",
+            margin: { left: margin, right: margin, bottom: 5 }, // Reduced bottom margin
+            tableWidth: actualTableWidth,
             showHead: "firstPage",
             didDrawPage: (data) => {
-              // Add header on new pages
               data.settings.margin.top = margin
             },
-            margin: { bottom: 10 },
           })
 
           // Update currentY to after the table
-          currentY = (doc as any).lastAutoTable.finalY + 10
+          currentY = (doc as any).lastAutoTable.finalY + 6 // Reduced spacing after table
         } else {
-          doc.setFontSize(10)
-          doc.text("No specifications available", leftColumnX, currentY + 5)
-          currentY += 15
+          doc.setFontSize(9) // Smaller font
+          doc.text("No specifications available", leftColumnX, currentY + 4)
+          currentY += 10 // Reduced spacing
         }
-
-        // Check for new page before files
-        currentY = checkForNewPage(currentY, 30)
 
         // Files section
         currentY = addSectionHeader("Uploaded Files", currentY)
@@ -416,13 +508,13 @@ export default function RFQDetails() {
           ])
 
           // Calculate approximate height needed for the files table
-          const estimatedRowHeight = 10 // mm per row
-          const estimatedTableHeight = (filesTableData.length + 1) * estimatedRowHeight + 5 // +1 for header, +5 for margin
+          const estimatedRowHeight = 8 // Reduced height per row
+          const estimatedTableHeight = (filesTableData.length + 1) * estimatedRowHeight + 3 // Reduced margin
 
           // Check if we need a new page for the entire table
           if (currentY + estimatedTableHeight > pageHeight - footerMargin) {
             doc.addPage()
-            currentY = margin + 10
+            currentY = margin + 5 // Reduced padding at top of new page
           }
 
           autoTable(doc, {
@@ -434,46 +526,49 @@ export default function RFQDetails() {
               fillColor: [240, 240, 240],
               textColor: [0, 0, 0],
               fontStyle: "bold",
+              fontSize: 9, // Smaller font
+              cellPadding: 3, // Reduced padding
             },
             styles: {
-              fontSize: 10,
-              cellPadding: 5,
+              fontSize: 9, // Smaller font
+              cellPadding: 3, // Reduced padding
               overflow: "linebreak",
               lineWidth: 0.1,
             },
             columnStyles: {
-              0: { cellWidth: contentWidth * 0.6 }, // 60% for filename
-              1: { cellWidth: contentWidth * 0.2 }, // 20% for size
-              2: { cellWidth: contentWidth * 0.2 }, // 20% for type
+              0: { cellWidth: actualTableWidth * 0.6 }, // 60% for filename
+              1: { cellWidth: actualTableWidth * 0.2 }, // 20% for size
+              2: { cellWidth: actualTableWidth * 0.2 }, // 20% for type
             },
             tableLineWidth: 0.5,
             tableLineColor: [200, 200, 200],
-            // Ensure the table is not split across pages
-            tableWidth: "wrap",
+            margin: { left: margin, right: margin, bottom: 5 }, // Reduced bottom margin
+            tableWidth: actualTableWidth,
             showHead: "firstPage",
             didDrawPage: (data) => {
-              // Add header on new pages
               data.settings.margin.top = margin
             },
-            margin: { bottom: 10 },
           })
 
           // Update currentY to after the table
-          currentY = (doc as any).lastAutoTable.finalY + 10
+          currentY = (doc as any).lastAutoTable.finalY + 6 // Reduced spacing after table
         } else {
-          doc.setFontSize(10)
-          doc.text("No files uploaded", leftColumnX, currentY + 5)
-          currentY += 15
+          doc.setFontSize(9) // Smaller font
+          doc.text("No files uploaded", leftColumnX, currentY + 4)
+          currentY += 10 // Reduced spacing
         }
 
-        // Check for new page before timestamps
-        currentY = checkForNewPage(currentY, 20)
+        // Check if we have enough space for timestamps
+        if (currentY + 15 > pageHeight - footerMargin) {
+          doc.addPage()
+          currentY = margin + 5 // Reduced padding at top of new page
+        }
 
-        // Add timestamps at the bottom
-        doc.setFontSize(9)
+        // Add timestamps at the bottom - more compact
+        doc.setFontSize(8) // Smaller font
         doc.setTextColor(100, 100, 100)
         doc.text(`Created: ${new Date(rfq.createdAt).toLocaleString()}`, leftColumnX, currentY)
-        currentY += 5
+        currentY += 4 // Reduced spacing
         doc.text(`Last Updated: ${new Date(rfq.updatedAt).toLocaleString()}`, leftColumnX, currentY)
 
         // Add page number at the bottom of each page with a footer line
@@ -483,22 +578,30 @@ export default function RFQDetails() {
 
           // Add a footer separator line
           doc.setDrawColor(200, 200, 200)
-          doc.line(margin, pageHeight - footerMargin + 5, pageWidth - margin, pageHeight - footerMargin + 5)
+          doc.line(margin, pageHeight - footerMargin + 3, pageWidth - margin, pageHeight - footerMargin + 3)
 
           // Add page number below the line
           doc.setFontSize(8)
           doc.setTextColor(100, 100, 100)
-          doc.text(`Page ${i} of ${pageCount}`, pageWidth / 2, pageHeight - 5, { align: "center" })
+          doc.text(`Page ${i} of ${pageCount}`, pageWidth / 2, pageHeight - 4, { align: "center" })
         }
 
         // Save the PDF with a meaningful filename
         doc.save(`RFQ_${rfq.id}_${rfq.projectName.replace(/\s+/g, "_")}.pdf`)
 
         // Show success message
-        toast.success("PDF exported successfully")
+        toast({
+          title: "Success",
+          description: "PDF exported successfully",
+          variant: "default",
+        })
       } catch (error) {
         console.error("Error exporting PDF:", error)
-        toast.error(`Failed to export PDF: ${error instanceof Error ? error.message : "Unknown error"}`)
+        toast({
+          title: "Error",
+          description: `Failed to export PDF: ${error instanceof Error ? error.message : "Unknown error"}`,
+          variant: "destructive",
+        })
       }
     }
   }
@@ -507,7 +610,6 @@ export default function RFQDetails() {
     window.print()
   }
 
-  // Add functions to handle archive and trash operations
   const handleArchiveRFQ = async () => {
     setIsProcessing(true)
     try {
@@ -522,13 +624,21 @@ export default function RFQDetails() {
         throw new Error(`Failed to archive RFQ: ${response.statusText}`)
       }
 
-      toast.success("RFQ archived successfully")
+      toast({
+        title: "Success",
+        description: "RFQ archived successfully",
+        variant: "default",
+      })
       setArchiveDialogOpen(false)
       // Redirect back to RFQ list
       router.push("/admin/rfq")
     } catch (error) {
       console.error("Error archiving RFQ:", error)
-      toast.error(`Failed to archive RFQ: ${error instanceof Error ? error.message : "Unknown error"}`)
+      toast({
+        title: "Error",
+        description: `Failed to archive RFQ: ${error instanceof Error ? error.message : "Unknown error"}`,
+        variant: "destructive",
+      })
     } finally {
       setIsProcessing(false)
     }
@@ -548,13 +658,21 @@ export default function RFQDetails() {
         throw new Error(`Failed to trash RFQ: ${response.statusText}`)
       }
 
-      toast.success("RFQ moved to trash successfully")
+      toast({
+        title: "Success",
+        description: "RFQ moved to trash successfully",
+        variant: "default",
+      })
       setTrashDialogOpen(false)
       // Redirect back to RFQ list
       router.push("/admin/rfq")
     } catch (error) {
       console.error("Error trashing RFQ:", error)
-      toast.error(`Failed to trash RFQ: ${error instanceof Error ? error.message : "Unknown error"}`)
+      toast({
+        title: "Error",
+        description: `Failed to trash RFQ: ${error instanceof Error ? error.message : "Unknown error"}`,
+        variant: "destructive",
+      })
     } finally {
       setIsProcessing(false)
     }
@@ -601,14 +719,17 @@ export default function RFQDetails() {
 
   return (
     <div className="container mx-auto py-6">
+      {/* Add print styles */}
+      <style>{printStyles}</style>
+
       {/* Navigation and action buttons above the card */}
-      <div className="flex justify-between items-center mb-4">
-        <Button variant="outline" onClick={() => router.back()} className="flex items-center gap-2 ml-48">
+      <div className="flex justify-between items-center mb-4 no-print">
+        <Button variant="outline" onClick={() => router.back()} className="flex items-center gap-2 ml-4 sm:ml-48">
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
         </Button>
 
-        <div className="flex gap-2 mr-48">
+        <div className="flex gap-2 mr-4 sm:mr-48">
           <Button size="sm" onClick={handlePrint} className="flex items-center gap-2">
             <Printer className="h-4 w-4" />
             <span>Print</span>
@@ -624,13 +745,19 @@ export default function RFQDetails() {
         <Card className="w-full max-w-4xl mx-auto">
           <CardHeader>
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-4 sm:pb-8 gap-4">
+              {/* Add logo for printing */}
+              <div className="print-only w-full text-center mb-4">
+                <img src="/npcb_logo.png" alt="Network PCB Logo" className="h-16 mx-auto" />
+              </div>
+
               <div className="flex flex-col sm:flex-row sm:items-center">
                 <CardTitle className="text-lg sm:text-xl">RFQ Details</CardTitle>
+
                 <Badge variant="outline" className="mt-2 sm:mt-0 sm:mx-8 self-start">
                   {rfq.status}
                 </Badge>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 no-print">
                 <Dialog open={archiveDialogOpen} onOpenChange={setArchiveDialogOpen}>
                   <DialogTrigger asChild>
                     <Button size="sm" className="sm:size-default" variant="outline">
@@ -641,17 +768,14 @@ export default function RFQDetails() {
                   <DialogContent>
                     <DialogHeader>
                       <DialogTitle>Archive RFQ</DialogTitle>
-                      <DialogDescription>
-                        Are you sure you want to archive this RFQ? Archived RFQs can be accessed from the archive
-                        section.
-                      </DialogDescription>
+                      <DialogDescription>Are you sure you want to archive this RFQ?</DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
-                      <Button variant="outline" onClick={() => setArchiveDialogOpen(false)} disabled={isProcessing}>
+                      <Button variant="secondary" onClick={() => setArchiveDialogOpen(false)}>
                         Cancel
                       </Button>
-                      <Button onClick={handleArchiveRFQ} disabled={isProcessing}>
-                        {isProcessing ? "Archiving..." : "Archive RFQ"}
+                      <Button variant="destructive" onClick={handleArchiveRFQ} disabled={isProcessing}>
+                        {isProcessing ? "Archiving..." : "Archive"}
                       </Button>
                     </DialogFooter>
                   </DialogContent>
@@ -666,18 +790,15 @@ export default function RFQDetails() {
                   </DialogTrigger>
                   <DialogContent>
                     <DialogHeader>
-                      <DialogTitle>Move to Trash</DialogTitle>
-                      <DialogDescription>
-                        Are you sure you want to move this RFQ to trash? You can restore it later from the trash
-                        section.
-                      </DialogDescription>
+                      <DialogTitle>Move RFQ to Trash</DialogTitle>
+                      <DialogDescription>Are you sure you want to move this RFQ to trash?</DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
-                      <Button variant="outline" onClick={() => setTrashDialogOpen(false)} disabled={isProcessing}>
+                      <Button variant="secondary" onClick={() => setTrashDialogOpen(false)}>
                         Cancel
                       </Button>
                       <Button variant="destructive" onClick={handleTrashRFQ} disabled={isProcessing}>
-                        {isProcessing ? "Moving to trash..." : "Move to Trash"}
+                        {isProcessing ? "Move to Trash" : "Move to Trash"}
                       </Button>
                     </DialogFooter>
                   </DialogContent>
