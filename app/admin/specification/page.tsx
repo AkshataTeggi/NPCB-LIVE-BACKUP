@@ -1,12 +1,14 @@
 
 
+
+
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/app/hooks/use-toast"
-import { ChevronLeft, ChevronRight, MoreHorizontal, Pencil, Trash2, Plus } from "lucide-react"
+import { ChevronLeft, ChevronRight, MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 // Import the dialog components from the correct paths
@@ -43,6 +45,8 @@ interface Specification {
   options?: Array<{ name: string; type: "TEXT" | "CHECKBOX" | "DROPDOWN"; required: boolean }>
 }
 
+// You can use an environment variable for the API base URL
+// Add NEXT_PUBLIC_API_BASE_URL to your environment variables
 const API_BASE_URL = "https://server.networkpcb.com"
 
 export default function PCBSpecifications() {
@@ -235,7 +239,7 @@ export default function PCBSpecifications() {
     setIsEditDialogOpen(true)
   }
 
-  // Handler for delete button
+  // Handler for delete button - UPDATED with improved error handling
   const handleDelete = async (id: string) => {
     if (window.confirm("Are you sure you want to delete this specification?")) {
       console.log("[PCBSpecifications] Deleting specification with ID:", id)
@@ -244,10 +248,35 @@ export default function PCBSpecifications() {
           method: "DELETE",
         })
 
+        // Get the response data even for error cases
+        let responseData
+        try {
+          responseData = await response.json()
+          console.log("[PCBSpecifications] Response from server:", responseData)
+        } catch (e) {
+          console.error("[PCBSpecifications] Error parsing response:", e)
+          responseData = { error: { message: "Unknown error" } }
+        }
+
         if (!response.ok) {
-          const errorData = await response.json()
-          console.log("[PCBSpecifications] Error response from server:", errorData)
-          throw new Error(`HTTP error! Status: ${response.status}`)
+          // Check for Prisma foreign key constraint violation (P2003)
+          if (
+            responseData?.error?.code === "P2003" ||
+            responseData?.error?.message?.includes("P2003") ||
+            responseData?.error?.message?.includes("Foreign key constraint violated") ||
+            responseData?.error?.message?.includes("RfqSpecification_specificationId_fkey")
+          ) {
+            toast({
+              title: "Cannot Delete Specification",
+              description:
+                "This specification is being used in one or more RFQs. Please deactivate it instead of deleting it.",
+              variant: "destructive",
+            })
+            return
+          }
+
+          // Handle other errors
+          throw new Error(responseData?.error?.message || `HTTP error! Status: ${response.status}`)
         }
 
         console.log("[PCBSpecifications] Specification deleted successfully")
@@ -259,12 +288,28 @@ export default function PCBSpecifications() {
         // Fetch specifications again to ensure we have the latest data
         await fetchSpecifications()
       } catch (error) {
-        console.log("[PCBSpecifications] Error deleting specification:", error)
-        toast({
-          title: "Error",
-          description: `Failed to delete specification: ${error instanceof Error ? error.message : "Unknown error"}`,
-          variant: "destructive",
-        })
+        console.error("[PCBSpecifications] Error deleting specification:", error)
+
+        // Check if the error message contains the foreign key constraint information
+        const errorMessage = error instanceof Error ? error.message : "Unknown error"
+        if (
+          errorMessage.includes("P2003") ||
+          errorMessage.includes("Foreign key constraint violated") ||
+          errorMessage.includes("RfqSpecification_specificationId_fkey")
+        ) {
+          toast({
+            title: "Cannot Delete Specification",
+            description:
+              "This specification is being used in one or more RFQs. Please deactivate it instead of deleting it.",
+            variant: "destructive",
+          })
+        } else {
+          toast({
+            title: "Error",
+            description: `Failed to delete specification: ${errorMessage}`,
+            variant: "destructive",
+          })
+        }
       }
     }
   }
@@ -401,7 +446,6 @@ export default function PCBSpecifications() {
             }}
             className="flex items-center"
           >
-           
             New
           </Button>
         </div>
@@ -480,7 +524,7 @@ export default function PCBSpecifications() {
                     "No"
                   )}
                 </TableCell>
-              
+
                 <TableCell>
                   {spec.type === "DROPDOWN" && (
                     <div

@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -7,27 +8,9 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/app/hooks/use-toast"
-import { Trash2, Plus, ArrowLeft } from "lucide-react"
+import { Trash2, Plus, ArrowLeft, AlertCircle, Loader2 } from "lucide-react"
 import { useRouter } from "next/navigation"
-
-interface Specification {
-  id: string
-  name: string
-  type: "TEXT" | "CHECKBOX" | "DROPDOWN"
-  isRequired: boolean
-  isActive: boolean
-  suggestions: string[]
-  allowCustom: boolean
-  unit?: string[] | string | null
-  priority?: number
-  hasDimension?: boolean
-  hasSubSpecification?: boolean
-  parentId?: string | null
-  subSpecifications?: string[] | Specification[]
-  selectedUnits?: string[]
-  specificationGroupId?: string
-  specificationGroupName?: string
-}
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 interface SpecificationGroup {
   id: string
@@ -41,56 +24,37 @@ export default function AddSpecificationPage() {
   const { toast } = useToast()
   const [specGroups, setSpecGroups] = useState<SpecificationGroup[]>([])
   const [availableUnits, setAvailableUnits] = useState<string[]>(["MM", "CM", "INCH"])
-  const [specType, setSpecType] = useState<"regular" | "subspecification">("regular")
-  const [newSpecification, setNewSpecification] = useState({
-    name: "",
-    type: "TEXT" as "TEXT" | "CHECKBOX" | "DROPDOWN",
-    isRequired: false,
-    isActive: true,
-    suggestions: [] as string[],
-    allowCustom: true,
-    unit: null as string[] | null,
-    priority: 0,
-    hasDimension: false,
-    selectedUnits: [] as string[],
-    groupId: "",
-    parentId: null as string | null,
-  })
-
-  // Subspecification parent state
-  const [subSpecParent, setSubSpecParent] = useState<Specification | null>(null)
-  const [searchParentTerm, setSearchParentTerm] = useState("")
-  const [searchParentResults, setSearchParentResults] = useState<Specification[]>([])
-  const [isSearchingParents, setIsSearchingParents] = useState(false)
-  const [parentSelectionStep, setParentSelectionStep] = useState(true)
-
-  const [newSuggestion, setNewSuggestion] = useState("")
-  const [isCheckingName, setIsCheckingName] = useState(false)
-  const [nameError, setNameError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formError, setFormError] = useState<string | null>(null)
 
-  // Add a new state for specification options
+  // Simplified specification state
+  const [name, setName] = useState("")
+  const [type, setType] = useState<"TEXT" | "CHECKBOX" | "DROPDOWN">("TEXT")
+  const [isRequired, setIsRequired] = useState(false)
+  const [isActive, setIsActive] = useState(true)
+  const [suggestions, setSuggestions] = useState<string[]>([])
+  const [newSuggestion, setNewSuggestion] = useState("")
+  const [allowCustom, setAllowCustom] = useState(true)
+  const [hasDimension, setHasDimension] = useState(false)
+  const [selectedUnits, setSelectedUnits] = useState<string[]>(["MM"])
+  const [priority, setPriority] = useState(0)
+  const [groupId, setGroupId] = useState("")
+
+  // Subspecification state
   const [specOptions, setSpecOptions] = useState<
     Array<{
       name: string
       type: "TEXT" | "CHECKBOX" | "DROPDOWN"
       required: boolean
-      parentId?: string
-      parentName?: string
       isActive: boolean
     }>
   >([])
   const [newSubSpecName, setNewSubSpecName] = useState("")
   const [newSubSpecType, setNewSubSpecType] = useState<"TEXT" | "CHECKBOX" | "DROPDOWN">("TEXT")
   const [newSubSpecRequired, setNewSubSpecRequired] = useState(false)
-  const [newSubSpecParentId, setNewSubSpecParentId] = useState<string | null>(null)
-  const [newSubSpecParentName, setNewSubSpecParentName] = useState<string>("")
-
-  // Add state for the new active field
   const [newSubSpecActive, setNewSubSpecActive] = useState(true)
-
-  // Add state to control visibility of subspecification form
   const [showSubSpecForm, setShowSubSpecForm] = useState(false)
+  const [subSpecNameError, setSubSpecNameError] = useState<string | null>(null)
 
   // Fetch available units and specification groups on component mount
   useEffect(() => {
@@ -102,12 +66,7 @@ export default function AddSpecificationPage() {
         const data = await response.json()
         const units = data.data || []
         setAvailableUnits(units.length > 0 ? units : ["MM", "CM", "INCH"])
-
-        // Initialize selectedUnits with the first available unit
-        setNewSpecification((prev) => ({
-          ...prev,
-          selectedUnits: units.length > 0 ? [units[0]] : ["MM"],
-        }))
+        setSelectedUnits(units.length > 0 ? [units[0]] : ["MM"])
       } catch (error) {
         console.error("Error fetching units:", error)
       }
@@ -129,116 +88,31 @@ export default function AddSpecificationPage() {
     fetchSpecGroups()
   }, [])
 
-  // Add a function to check if a subspecification name already exists
-  const checkSubSpecNameExists = async (name: string): Promise<boolean> => {
-    try {
-      if (!name.trim()) {
-        return true
-      }
-
-      const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(name)}`)
-      if (!response.ok) throw new Error("Failed to check specification name")
-
-      const data = await response.json()
-      const results = Array.isArray(data) ? data : data.data || []
-
-      // Check for exact name match (case insensitive)
-      const nameExists = results.some((spec: any) => spec.name.toLowerCase() === name.toLowerCase())
-      return nameExists
-    } catch (error) {
-      console.error("Error checking subspecification name:", error)
-      // If there's an error checking, assume it might exist to be safe
-      return true
-    }
-  }
-
-  // Update the handleAddSubSpecField function to check for name uniqueness
-  const handleAddSubSpecField = async () => {
-    // Validate that name is not empty
-    if (!newSubSpecName.trim()) {
-      toast({
-        title: "Error",
-        description: "Subspecification name cannot be empty",
-        variant: "destructive",
-      })
-      return
-    }
-
-    // Check if a subspecification with this name already exists
-    const nameExists = await checkSubSpecNameExists(newSubSpecName)
-    if (nameExists) {
-      toast({
-        title: "Error",
-        description: `A specification with the name "${newSubSpecName}" already exists. Please use a different name.`,
-        variant: "destructive",
-      })
-      return
-    }
-
-    // Add the new subspecification
-    setSpecOptions([
-      ...specOptions,
-      {
-        name: newSubSpecName,
-        type: newSubSpecType,
-        required: newSubSpecRequired,
-        parentId: newSubSpecParentId || undefined,
-        parentName: newSubSpecParentName || undefined,
-        isActive: newSubSpecActive,
-      },
-    ])
-
-    // Reset form
-    setNewSubSpecName("")
-    setNewSubSpecType("TEXT")
-    setNewSubSpecRequired(false)
-    setNewSubSpecParentId(null)
-    setNewSubSpecParentName("")
-    setNewSubSpecActive(true)
-
-    // Hide the form after adding
-    setShowSubSpecForm(false)
-  }
-
-  // Function to remove an option
-  const handleRemoveSubSpecField = (index: number) => {
-    setSpecOptions(specOptions.filter((_, i) => i !== index))
-  }
-
   // Function to toggle a unit selection
   const toggleUnitSelection = (unit: string) => {
-    setNewSpecification((prev) => {
-      const currentUnits = prev.selectedUnits || []
-      let updatedUnits: string[]
+    const currentUnits = [...selectedUnits]
+    let updatedUnits: string[]
 
-      if (currentUnits.includes(unit)) {
-        // Remove the unit if it's already selected
-        updatedUnits = currentUnits.filter((u) => u !== unit)
-      } else {
-        // Add the unit if it's not already selected
-        updatedUnits = [...currentUnits, unit]
-      }
+    if (currentUnits.includes(unit)) {
+      // Remove the unit if it's already selected
+      updatedUnits = currentUnits.filter((u) => u !== unit)
+    } else {
+      // Add the unit if it's not already selected
+      updatedUnits = [...currentUnits, unit]
+    }
 
-      // Ensure at least one unit is selected
-      if (updatedUnits.length === 0 && availableUnits.length > 0) {
-        updatedUnits = [availableUnits[0]] // Default to first available unit if no units are selected
-      }
+    // Ensure at least one unit is selected
+    if (updatedUnits.length === 0 && availableUnits.length > 0) {
+      updatedUnits = [availableUnits[0]] // Default to first available unit if no units are selected
+    }
 
-      return {
-        ...prev,
-        selectedUnits: updatedUnits,
-        unit: updatedUnits, // Store as array directly
-      }
-    })
+    setSelectedUnits(updatedUnits)
   }
 
   // Handle adding a suggestion
   const handleAddSuggestion = () => {
     if (newSuggestion.trim() !== "") {
-      setNewSpecification((prev) => ({
-        ...prev,
-        suggestions: [...new Set([...prev.suggestions, newSuggestion.trim()])],
-      }))
+      setSuggestions([...new Set([...suggestions, newSuggestion.trim()])])
       setNewSuggestion("")
     }
   }
@@ -262,172 +136,160 @@ export default function AddSpecificationPage() {
     return type.charAt(0).toUpperCase() + type.slice(1).toLowerCase()
   }
 
-  // Check if a specification name already exists
-  const checkNameExists = async (name: string): Promise<boolean> => {
-    try {
-      setIsCheckingName(true)
-      setNameError(null)
+  // Handle adding a subspecification
+  const handleAddSubSpecField = () => {
+    // Reset error state
+    setSubSpecNameError(null)
 
-      if (!name.trim()) {
-        setNameError("Specification name cannot be empty")
-        return true
-      }
-
-      const response = await fetch(`${API_BASE_URL}/specifications/search?query=${encodeURIComponent(name)}`)
-      if (!response.ok) throw new Error("Failed to check specification name")
-
-      const data = await response.json()
-      const results = Array.isArray(data) ? data : data.data || []
-
-      // Check for exact name match (case insensitive)
-      const nameExists = results.some((spec: any) => spec.name.toLowerCase() === name.toLowerCase())
-
-      if (nameExists) {
-        setNameError(`A specification with the name "${name}" already exists.`)
-        return true
-      }
-
-      return false
-    } catch (error) {
-      console.error("Error checking specification name:", error)
-      // If there's an error checking, assume it might exist to be safe
-      return true
-    } finally {
-      setIsCheckingName(false)
+    // Validate name is not empty
+    if (!newSubSpecName.trim()) {
+      setSubSpecNameError("Name cannot be empty")
+      return
     }
+
+    // Check if this name is already used in the current form
+    const isDuplicate = specOptions.some(
+      (option) => option.name.toLowerCase().trim() === newSubSpecName.toLowerCase().trim(),
+    )
+
+    if (isDuplicate) {
+      setSubSpecNameError("This name is already used in another subspecification")
+      return
+    }
+
+    // Add the subspecification
+    setSpecOptions([
+      ...specOptions,
+      {
+        name: newSubSpecName.trim(),
+        type: newSubSpecType,
+        required: newSubSpecRequired,
+        isActive: newSubSpecActive,
+      },
+    ])
+
+    // Reset form
+    setNewSubSpecName("")
+    setNewSubSpecType("TEXT")
+    setNewSubSpecRequired(false)
+    setNewSubSpecActive(true)
+
+    // Hide form
+    setShowSubSpecForm(false)
   }
 
-  // Update the handleAddSpecification function to handle subspecification errors better
+  // Function to remove a subspecification
+  const handleRemoveSubSpecField = (index: number) => {
+    setSpecOptions(specOptions.filter((_, i) => i !== index))
+  }
+
+  // Handle form submission
   const handleAddSpecification = async () => {
     try {
+      // Reset error state
+      setFormError(null)
       setIsSubmitting(true)
 
-      // Check if the name is empty
-      if (!newSpecification.name.trim()) {
-        toast({
-          title: "Error",
-          description: "Specification name cannot be empty",
-          variant: "destructive",
-        })
+      // Basic validation
+      if (!name.trim()) {
+        setFormError("Specification name cannot be empty")
+        setIsSubmitting(false)
         return
       }
 
-      // For subspecifications, ensure a parent is selected
-      if (specType === "subspecification" && !subSpecParent) {
-        toast({
-          title: "Error",
-          description: "Please select a parent specification",
-          variant: "destructive",
-        })
+      if (type === "DROPDOWN" && suggestions.length === 0) {
+        setFormError("Dropdown specifications must have at least one suggestion")
+        setIsSubmitting(false)
         return
       }
 
-      // Check if a specification with this name already exists
-      const nameExists = await checkNameExists(newSpecification.name)
-      if (nameExists) {
-        toast({
-          title: "Error",
-          description: `A specification with the name "${newSpecification.name}" already exists.`,
-          variant: "destructive",
-        })
-        return
+      // Create a minimal payload with only required fields
+      const payload: any = {
+        name: name.trim(),
+        type,
+        isRequired,
+        isActive,
       }
 
-      // Check if any subspecification names already exist
-      for (const option of specOptions) {
-        const subSpecNameExists = await checkSubSpecNameExists(option.name)
-        if (subSpecNameExists) {
-          toast({
-            title: "Error",
-            description: `A specification with the name "${option.name}" already exists. Please change the subspecification name.`,
-            variant: "destructive",
-          })
-          return
-        }
+      // Only add optional fields if they have values
+      if (type === "DROPDOWN") {
+        payload.suggestions = suggestions
+        payload.allowCustom = allowCustom
       }
 
-      // Prepare the specification data
-      const specData = {
-        name: newSpecification.name,
-        type: newSpecification.type,
-        isRequired: newSpecification.isRequired,
-        isActive: newSpecification.isActive,
-        suggestions: newSpecification.suggestions,
-        allowCustom: newSpecification.allowCustom,
-        priority: newSpecification.priority || 0,
-        allowedUnits: newSpecification.hasDimension ? newSpecification.selectedUnits || [] : [],
-        hasDimension: newSpecification.hasDimension,
-        hasSubSpecification: specOptions.length > 0,
-        // Convert options to subSpecifications format
-        subSpecifications: specOptions.map((option) => ({
-          name: option.name,
+      if (priority !== 0) {
+        payload.priority = priority
+      }
+
+      if (hasDimension) {
+        payload.hasDimension = true
+        payload.allowedUnits = selectedUnits
+      }
+
+      if (groupId) {
+        payload.serviceId = groupId
+      }
+
+      // Only add subspecifications if there are any
+      if (specOptions.length > 0) {
+        payload.hasSubSpecification = true
+        payload.subSpecifications = specOptions.map((option) => ({
+          name: option.name.trim(),
           type: option.type,
           isRequired: option.required,
           isActive: option.isActive,
-          suggestions: [],
-          allowCustom: true,
-          priority: 0,
-          hasDimension: false,
-        })),
+        }))
+      } else {
+        // Explicitly set hasSubSpecification to false
+        payload.hasSubSpecification = false
       }
 
-      // Add parent ID if it's a subspecification
-      if (specType === "subspecification" && subSpecParent) {
-        specData.parentId = subSpecParent.id
-      }
+      console.log("Sending payload:", JSON.stringify(payload, null, 2))
 
-      // Add service ID if it exists
-      if (newSpecification.groupId) {
-        specData.serviceId = newSpecification.groupId
-      }
-
-      console.log("Sending specification data:", specData)
-
+      // Make the API request
       const response = await fetch(`${API_BASE_URL}/specifications`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(specData),
+        body: JSON.stringify(payload),
+        cache: "no-store",
       })
 
-      const responseData = await response.json()
-      console.log("API RESPONSE:", responseData)
-
-      if (!response.ok) {
-        // Check if it's a unique constraint error
-        if (
-          responseData.code === "P2002" ||
-          responseData.message?.includes("Unique constraint failed") ||
-          responseData.meta?.target?.includes("name")
-        ) {
-          // Try to extract the specific name that caused the error
-          const errorMessage = responseData.message || ""
-          const nameMatch = errorMessage.match(/name: "(.*?)"/)
-          const duplicateName = nameMatch ? nameMatch[1] : "A specification"
-
-          throw new Error(
-            `${duplicateName} with this name already exists. Please use different names for all specifications and subspecifications.`,
-          )
-        }
-        throw new Error(responseData.message || `HTTP error! Status: ${response.status}`)
+      // Get the response data
+      let responseData
+      try {
+        responseData = await response.json()
+        console.log("API Response:", JSON.stringify(responseData, null, 2))
+      } catch (e) {
+        console.error("Error parsing response:", e)
+        responseData = { message: "Could not parse response" }
       }
 
+      // Handle errors
+      if (!response.ok) {
+        // Check for unique constraint error
+        if (responseData.error?.message?.includes("Unique constraint failed")) {
+          setFormError(`A specification with the name "${name.trim()}" already exists.`)
+        } else {
+          setFormError(responseData.error?.message || `Server error: ${response.status}`)
+        }
+        return
+      }
+
+      // Success!
       toast({
         title: "Success",
-        description:
-          specType === "regular" ? "New specification added successfully." : "New subspecification added successfully.",
+        description: "Specification created successfully!",
       })
 
-      // Redirect back to the specifications list page
-      router.push("/admin/specification")
+      // Redirect to specifications page after a short delay
+      setTimeout(() => {
+        router.push("/admin/specification")
+      }, 500)
     } catch (error) {
       console.error("Error adding specification:", error)
-      toast({
-        title: "Error",
-        description: `Failed to add new specification: ${error instanceof Error ? error.message : "Unknown error"}`,
-        variant: "destructive",
-      })
+      setFormError(error instanceof Error ? error.message : "Failed to create specification")
     } finally {
       setIsSubmitting(false)
     }
@@ -437,45 +299,46 @@ export default function AddSpecificationPage() {
     <div className="container mx-auto py-10">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold">Add New Specification</h1>
-        <Button variant="ghost" onClick={() => router.push("/admin/specification")}>
+        <Button onClick={() => router.push("/admin/specification")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back
         </Button>
       </div>
 
+      {formError && (
+        <Alert variant="destructive" className="mb-6">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Error</AlertTitle>
+          <AlertDescription>{formError}</AlertDescription>
+        </Alert>
+      )}
+
       <div className="space-y-6 bg-white p-6 rounded-lg shadow-sm border">
         {/* Specification Details */}
         <div className="space-y-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="name" className="text-right">
+          <div className="grid grid-cols-4 items-start gap-4">
+            <Label htmlFor="name" className="text-right pt-2">
               Name
             </Label>
-            <Input
-              id="name"
-              value={newSpecification.name}
-              onChange={(e) => {
-                setNewSpecification({ ...newSpecification, name: e.target.value })
-                if (nameError) setNameError(null)
-              }}
-              onBlur={() => checkNameExists(newSpecification.name)}
-              className={`col-span-3 ${nameError ? "border-red-500" : ""}`}
-            />
-            {nameError && <div className="col-span-3 col-start-2 text-red-500 text-sm">{nameError}</div>}
-            {isCheckingName && (
-              <div className="col-span-3 col-start-2 text-gray-500 text-sm">Checking name availability...</div>
-            )}
+            <div className="col-span-3">
+              <Input
+                id="name"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value)
+                  // Clear any previous errors when the user types
+                  if (formError) setFormError(null)
+                }}
+                placeholder="Enter specification name"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="type" className="text-right">
               Type
             </Label>
-            <Select
-              value={newSpecification.type}
-              onValueChange={(value: "TEXT" | "CHECKBOX" | "DROPDOWN") =>
-                setNewSpecification({ ...newSpecification, type: value })
-              }
-            >
+            <Select value={type} onValueChange={(value: "TEXT" | "CHECKBOX" | "DROPDOWN") => setType(value)}>
               <SelectTrigger className="col-span-3">
                 <SelectValue placeholder="Select type" />
               </SelectTrigger>
@@ -487,7 +350,7 @@ export default function AddSpecificationPage() {
             </Select>
           </div>
 
-          {newSpecification.type === "DROPDOWN" && (
+          {type === "DROPDOWN" && (
             <>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="suggestions" className="text-right">
@@ -512,23 +375,20 @@ export default function AddSpecificationPage() {
                 </div>
               </div>
 
-              {newSpecification.suggestions.length > 0 && (
+              {suggestions.length > 0 && (
                 <div className="grid grid-cols-4 items-start gap-4">
                   <div className="text-right">
                     <Label>Current Suggestions</Label>
                   </div>
                   <div className="col-span-3 border rounded-md overflow-y-auto">
-                    {newSpecification.suggestions.length === 1 ? (
+                    {suggestions.length === 1 ? (
                       <div className="flex justify-between items-center px-3 h-10">
-                        <span className="truncate flex-grow">{newSpecification.suggestions[0]}</span>
+                        <span className="truncate flex-grow">{suggestions[0]}</span>
                         <Button
                           variant="ghost"
                           size="icon"
                           onClick={() => {
-                            setNewSpecification({
-                              ...newSpecification,
-                              suggestions: [],
-                            })
+                            setSuggestions([])
                           }}
                           className="h-8 w-8 p-0 text-gray-500 hover:text-red-600"
                         >
@@ -538,7 +398,7 @@ export default function AddSpecificationPage() {
                       </div>
                     ) : (
                       <div className="max-h-[150px] py-1 px-2">
-                        {newSpecification.suggestions.map((suggestion, index) => (
+                        {suggestions.map((suggestion, index) => (
                           <div
                             key={index}
                             className="flex justify-between items-center py-1 px-3 border-b last:border-b-0 hover:bg-gray-50"
@@ -548,10 +408,7 @@ export default function AddSpecificationPage() {
                               variant="ghost"
                               size="icon"
                               onClick={() => {
-                                setNewSpecification({
-                                  ...newSpecification,
-                                  suggestions: newSpecification.suggestions.filter((_, i) => i !== index),
-                                })
+                                setSuggestions(suggestions.filter((_, i) => i !== index))
                               }}
                               className="h-8 w-8 p-0 text-gray-500 hover:text-red-600 hover:bg-gray-100"
                             >
@@ -573,10 +430,8 @@ export default function AddSpecificationPage() {
                 <div className="col-span-3 flex items-center gap-2">
                   <Checkbox
                     id="new-allow-custom"
-                    checked={newSpecification.allowCustom || false}
-                    onCheckedChange={(checked) =>
-                      setNewSpecification({ ...newSpecification, allowCustom: checked as boolean })
-                    }
+                    checked={allowCustom}
+                    onCheckedChange={(checked) => setAllowCustom(checked as boolean)}
                   />
                   <span className="text-sm text-muted-foreground">
                     Allow users to enter custom values not in the suggestions list
@@ -590,10 +445,7 @@ export default function AddSpecificationPage() {
             <Label htmlFor="group" className="text-right">
               Specification service
             </Label>
-            <Select
-              value={newSpecification.groupId || ""}
-              onValueChange={(value) => setNewSpecification({ ...newSpecification, groupId: value })}
-            >
+            <Select value={groupId} onValueChange={(value) => setGroupId(value)}>
               <SelectTrigger className="col-span-3">
                 <SelectValue placeholder="Select a service" />
               </SelectTrigger>
@@ -618,10 +470,8 @@ export default function AddSpecificationPage() {
             <Input
               id="priority"
               type="number"
-              value={newSpecification.priority || 0}
-              onChange={(e) =>
-                setNewSpecification({ ...newSpecification, priority: Number.parseInt(e.target.value) || 0 })
-              }
+              value={priority}
+              onChange={(e) => setPriority(Number.parseInt(e.target.value) || 0)}
               className="col-span-3"
               min="0"
             />
@@ -633,19 +483,12 @@ export default function AddSpecificationPage() {
             </Label>
             <Checkbox
               id="has-dimension"
-              checked={newSpecification.hasDimension || false}
-              onCheckedChange={(checked) =>
-                setNewSpecification({
-                  ...newSpecification,
-                  hasDimension: checked as boolean,
-                  // If hasDimension is unchecked, clear the unit
-                  unit: checked ? newSpecification.unit : null,
-                })
-              }
+              checked={hasDimension}
+              onCheckedChange={(checked) => setHasDimension(checked as boolean)}
             />
           </div>
 
-          {newSpecification.hasDimension && (
+          {hasDimension && (
             <div className="grid grid-cols-4 items-start gap-4">
               <Label className="text-right pt-2">Units</Label>
               <div className="col-span-3">
@@ -655,7 +498,7 @@ export default function AddSpecificationPage() {
                       <div key={unit} className="flex items-center space-x-2">
                         <Checkbox
                           id={`unit-${unit}`}
-                          checked={(newSpecification.selectedUnits || []).includes(unit)}
+                          checked={selectedUnits.includes(unit)}
                           onCheckedChange={() => toggleUnitSelection(unit)}
                         />
                         <Label htmlFor={`unit-${unit}`}>{getUnitDisplayName(unit)}</Label>
@@ -664,7 +507,7 @@ export default function AddSpecificationPage() {
                   </div>
                 </div>
                 <div className="mt-2 text-sm text-muted-foreground">
-                  Selected units: {(newSpecification.selectedUnits || []).join(", ") || "None"}
+                  Selected units: {selectedUnits.join(", ") || "None"}
                 </div>
               </div>
             </div>
@@ -676,10 +519,8 @@ export default function AddSpecificationPage() {
             </Label>
             <Checkbox
               id="isRequired"
-              checked={newSpecification.isRequired}
-              onCheckedChange={(checked) =>
-                setNewSpecification({ ...newSpecification, isRequired: checked as boolean })
-              }
+              checked={isRequired}
+              onCheckedChange={(checked) => setIsRequired(checked as boolean)}
             />
           </div>
 
@@ -687,11 +528,7 @@ export default function AddSpecificationPage() {
             <Label htmlFor="isActive" className="text-right">
               Active
             </Label>
-            <Checkbox
-              id="isActive"
-              checked={newSpecification.isActive}
-              onCheckedChange={(checked) => setNewSpecification({ ...newSpecification, isActive: checked as boolean })}
-            />
+            <Checkbox id="isActive" checked={isActive} onCheckedChange={(checked) => setIsActive(checked as boolean)} />
           </div>
         </div>
 
@@ -713,21 +550,26 @@ export default function AddSpecificationPage() {
             </Button>
           </div>
 
-
           {/* Conditionally render the subspecification form */}
           {showSubSpecForm && (
             <div className="border rounded-md p-4 space-y-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="subspec-name" className="text-right">
+              <div className="grid grid-cols-4 items-start gap-4">
+                <Label htmlFor="subspec-name" className="text-right pt-2">
                   Name
                 </Label>
-                <Input
-                  id="subspec-name"
-                  value={newSubSpecName}
-                  onChange={(e) => setNewSubSpecName(e.target.value)}
-                  placeholder="e.g., Tolerance"
-                  className="col-span-3"
-                />
+                <div className="col-span-3 space-y-2">
+                  <Input
+                    id="subspec-name"
+                    value={newSubSpecName}
+                    onChange={(e) => {
+                      setNewSubSpecName(e.target.value)
+                      if (subSpecNameError) setSubSpecNameError(null)
+                    }}
+                    placeholder="e.g., Tolerance"
+                    className={`${subSpecNameError ? "border-red-500 ring-1 ring-red-500" : ""}`}
+                  />
+                  {subSpecNameError && <div className="text-red-500 text-sm font-medium">{subSpecNameError}</div>}
+                </div>
               </div>
 
               <div className="grid grid-cols-4 items-center gap-4">
@@ -825,14 +667,22 @@ export default function AddSpecificationPage() {
         </div>
 
         <div className="flex justify-end space-x-2 pt-4">
-          <Button variant="outline" onClick={() => router.push("/admin/specification")}>
+          <Button variant="outline" onClick={() => router.push("/admin/specification")} disabled={isSubmitting}>
             Cancel
           </Button>
           <Button
             onClick={handleAddSpecification}
-            disabled={isCheckingName || !!nameError || isSubmitting || !newSpecification.name.trim()}
+            disabled={isSubmitting || !name.trim() || (type === "DROPDOWN" && suggestions.length === 0)}
+            className="min-w-[120px]"
           >
-            {isSubmitting ? "Saving..." : "Save Specification"}
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Saving...
+              </>
+            ) : (
+              "Save Specification"
+            )}
           </Button>
         </div>
       </div>
