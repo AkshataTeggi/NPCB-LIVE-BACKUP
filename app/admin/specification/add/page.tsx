@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -8,9 +9,17 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/app/hooks/use-toast"
-import { Trash2, Plus, ArrowLeft, AlertCircle, Loader2 } from "lucide-react"
+import { Trash2, Plus, ArrowLeft, AlertCircle, Loader2, Info } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
 interface SpecificationGroup {
   id: string
@@ -26,6 +35,10 @@ export default function AddSpecificationPage() {
   const [availableUnits, setAvailableUnits] = useState<string[]>(["MM", "CM", "INCH"])
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
+
+  // Modal state
+  const [showDuplicateModal, setShowDuplicateModal] = useState(false)
+  const [duplicateSpecName, setDuplicateSpecName] = useState("")
 
   // Simplified specification state
   const [name, setName] = useState("")
@@ -183,6 +196,19 @@ export default function AddSpecificationPage() {
     setSpecOptions(specOptions.filter((_, i) => i !== index))
   }
 
+  // Function to check if an error is related to duplicate specification
+  const isDuplicateSpecError = (errorMsg: string) => {
+    if (!errorMsg) return false
+
+    const lowerCaseError = errorMsg.toLowerCase()
+    return (
+      lowerCaseError.includes("unique constraint") ||
+      lowerCaseError.includes("already exists") ||
+      lowerCaseError.includes("duplicate") ||
+      (lowerCaseError.includes("specification") && lowerCaseError.includes("exists"))
+    )
+  }
+
   // Handle form submission
   const handleAddSpecification = async () => {
     try {
@@ -266,15 +292,23 @@ export default function AddSpecificationPage() {
         responseData = { message: "Could not parse response" }
       }
 
-      // Handle errors
+      // Check if the response contains an error message about duplicate specification
+      const errorMessage = responseData.error?.message || responseData.message || ""
+
       if (!response.ok) {
-        // Check for unique constraint error
-        if (responseData.error?.message?.includes("Unique constraint failed")) {
-          setFormError(`A specification with the name "${name.trim()}" already exists.`)
+        // Check for duplicate specification error
+        if (isDuplicateSpecError(errorMessage) || errorMessage.includes(name.trim())) {
+          // Show modal instead of error message
+          setDuplicateSpecName(name.trim())
+          setShowDuplicateModal(true)
+          setIsSubmitting(false)
+          return
         } else {
-          setFormError(responseData.error?.message || `Server error: ${response.status}`)
+          // For other errors, show the error message
+          setFormError(errorMessage || `Server error: ${response.status}`)
+          setIsSubmitting(false)
+          return
         }
-        return
       }
 
       // Success!
@@ -304,6 +338,31 @@ export default function AddSpecificationPage() {
           Back
         </Button>
       </div>
+
+      {/* Duplicate Specification Modal */}
+      <Dialog open={showDuplicateModal} onOpenChange={setShowDuplicateModal}>
+        <DialogContent className="sm:max-w-md border-gray-200">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-gray-700">
+              <Info className="h-5 w-5 text-blue-500" />
+              Specification Already Exists
+            </DialogTitle>
+            <DialogDescription className="text-base text-gray-600 pt-2">
+              A specification with the name <span className="font-medium">{duplicateSpecName}</span> already exists.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="sm:justify-start">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setShowDuplicateModal(false)}
+              className="mt-2 sm:mt-0"
+            >
+              Close
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {formError && (
         <Alert variant="destructive" className="mb-6">
