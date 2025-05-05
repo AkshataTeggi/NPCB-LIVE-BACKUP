@@ -3096,10 +3096,8 @@ export default function RFQForm() {
                   </div>
 
                   {/* Render subspecifications */}
-                  <div className="mt-4 space-y-3 pl-4 border-l-2 border-gray-200">
-                    <h4 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">
-                      Subspecifications
-                    </h4>
+                  <div className="mt-4 space-y-3  ">
+                   
                     {spec.subSpecifications.map((subSpec) => (
                       <div key={subSpec.id} className="bg-gray-50 p-3 rounded-md">
                         <Label htmlFor={`spec-${subSpec.id}`} className="font-medium text-sm mb-2 block">
