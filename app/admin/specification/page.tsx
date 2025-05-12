@@ -1,6 +1,4 @@
 
-
-
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
@@ -9,6 +7,23 @@ import { Button } from "@/components/ui/button"
 import { useToast } from "@/app/hooks/use-toast"
 import { ChevronLeft, ChevronRight, MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core"
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
 
 // Import the dialog components from the correct paths
 import EditSpecificationDialog from "@/components/dialogs/edit-specification-dialog"
@@ -45,6 +60,182 @@ interface Specification {
   defaultUnit?: string
 }
 
+// Sortable table row component
+function SortableTableRow({
+  specification,
+  onEdit,
+  onDelete,
+  formatSpecificationType,
+  getUnitSymbol,
+  availableUnits,
+}: {
+  specification: Specification
+  onEdit: () => void
+  onDelete: () => void
+  formatSpecificationType: (type: string) => string
+  getUnitSymbol: (unit: string) => string
+  availableUnits: string[]
+}) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: specification.id,
+  })
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+    zIndex: isDragging ? 1000 : 1,
+    position: isDragging ? "relative" : "static",
+    backgroundColor: isDragging ? "#f3f4f6" : "transparent",
+  }
+
+  return (
+    <TableRow
+      ref={setNodeRef}
+      style={style}
+      {...attributes}
+      {...listeners}
+      className={`cursor-grab active:cursor-grabbing ${isDragging ? "border border-primary shadow-md" : ""}`}
+    >
+      <TableCell>{specification.priority}</TableCell>
+      <TableCell>
+        <div className="flex items-center">
+          <span>{specification.name}</span>
+        </div>
+      </TableCell>
+      <TableCell>{formatSpecificationType(specification.type)}</TableCell>
+      <TableCell>{specification.specificationGroupName} </TableCell>
+      <TableCell>{specification.isRequired ? "Yes" : "No"}</TableCell>
+      <TableCell>{specification.isActive ? "Yes" : "No"}</TableCell>
+      <TableCell>
+        {specification.hasDimension || (specification.allowedUnits && specification.allowedUnits.length > 0) ? (
+          <div className="text-sm">
+            {specification.allowedUnits && specification.allowedUnits.length > 0 ? (
+              <div>
+                {specification.allowedUnits.map((unit, index) => (
+                  <span key={unit} className="inline-flex items-center mr-1 last:mr-0">
+                    {getUnitSymbol(unit)}
+                    {index < specification.allowedUnits.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+              </div>
+            ) : specification.selectedUnits && specification.selectedUnits.length > 0 ? (
+              <div>
+                {specification.selectedUnits.map((unit, index) => (
+                  <span key={unit} className="inline-flex items-center mr-1 last:mr-0">
+                    {getUnitSymbol(unit)}
+                    {index < specification.selectedUnits.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+              </div>
+            ) : Array.isArray(specification.unit) ? (
+              <div>
+                {specification.unit.map((unit, index) => (
+                  <span key={unit} className="inline-flex items-center mr-1 last:mr-0">
+                    {getUnitSymbol(unit)}
+                    {index < specification.unit.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+              </div>
+            ) : specification.unit ? (
+              <div>{getUnitSymbol(specification.unit)}</div>
+            ) : specification.defaultUnit ? (
+              <div>{getUnitSymbol(specification.defaultUnit)}</div>
+            ) : (
+              <div>{availableUnits.length > 0 ? getUnitSymbol(availableUnits[0]) : "None"}</div>
+            )}
+          </div>
+        ) : (
+          <span className="text-gray-500">N/A</span>
+        )}
+      </TableCell>
+      <TableCell>
+        {specification.hasSubSpecification ||
+        (specification.children && specification.children.length > 0) ||
+        (specification.subSpecifications && specification.subSpecifications.length > 0) ? (
+          <div className="max-w-[200px] overflow-x-auto whitespace-nowrap" style={{ scrollbarWidth: "thin" }}>
+            <span className="">
+              {specification.children && specification.children.length > 0
+                ? specification.children.map((child) => child.name).join(", ")
+                : specification.subSpecifications && Array.isArray(specification.subSpecifications)
+                  ? specification.subSpecifications
+                      .map((subSpec) => {
+                        if (typeof subSpec === "string") return subSpec
+                        if (typeof subSpec === "object" && subSpec !== null) {
+                          const subSpecName = subSpec.name
+                          const subSpecUnits =
+                            subSpec.allowedUnits && subSpec.allowedUnits.length > 0
+                              ? ` (${subSpec.allowedUnits.join(", ")})`
+                              : ""
+                          return subSpecName + subSpecUnits
+                        }
+                        return ""
+                      })
+                      .filter((name) => name) // Filter out empty names
+                      .join(", ")
+                  : "Has sub specifications"}
+            </span>
+          </div>
+        ) : (
+          "No"
+        )}
+      </TableCell>
+
+      <TableCell>
+        {specification.type === "DROPDOWN" && (
+          <div className={`max-w-[200px] overflow-x-auto whitespace-nowrap`} style={{ scrollbarWidth: "thin" }}>
+            {Array.isArray(specification.suggestions) && specification.suggestions.length > 0 ? (
+              <span className="text-sm text-gray-600">{specification.suggestions.join(", ")}</span>
+            ) : specification.parentId ? (
+              // For subspecifications, try to show a message that suggestions might be available in the edit view
+              <span className="text-sm text-gray-400">Edit to view/add suggestions</span>
+            ) : (
+              <span className="text-sm text-gray-400">No suggestions</span>
+            )}
+          </div>
+        )}
+      </TableCell>
+      <TableCell>
+        {specification.type === "DROPDOWN" && (
+          <p className="text-sm">
+            {specification.allowCustom ? (
+              <span className="text-green-600 font-medium">Allowed</span>
+            ) : (
+              <span className="text-red-600 font-medium">Not allowed</span>
+            )}
+          </p>
+        )}
+      </TableCell>
+      <TableCell>
+        <div className="flex space-x-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={(e) => {
+              e.stopPropagation()
+              onEdit()
+            }}
+          >
+            <Pencil className="h-4 w-4" />
+            <span className="sr-only">Edit</span>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={(e) => {
+              e.stopPropagation()
+              onDelete()
+            }}
+          >
+            <Trash2 className="h-4 w-4" />
+            <span className="sr-only">Delete</span>
+          </Button>
+        </div>
+      </TableCell>
+    </TableRow>
+  )
+}
+
 // You can use an environment variable for the API base URL
 // Add NEXT_PUBLIC_API_BASE_URL to your environment variables
 const API_BASE_URL = "https://server.networkpcb.com"
@@ -57,6 +248,7 @@ export default function PCBSpecifications() {
   const [specifications, setSpecifications] = useState<Specification[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [isUpdatingPriorities, setIsUpdatingPriorities] = useState(false)
 
   // Dialog state
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
@@ -69,6 +261,18 @@ export default function PCBSpecifications() {
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 10 // Fixed at 10 items per page
+
+  // Set up sensors for drag and drop
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 5, // 5px movement required before drag starts
+      },
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  )
 
   // Add this useEffect to fetch available units
   useEffect(() => {
@@ -178,6 +382,11 @@ export default function PCBSpecifications() {
 
     // Process each top-level specification
     specs.forEach((spec) => {
+      // Ensure hasDimension is set correctly based on allowedUnits
+      if (!spec.hasDimension && spec.allowedUnits && spec.allowedUnits.length > 0) {
+        spec.hasDimension = true
+      }
+
       // Add the top-level specification
       result.push(spec)
 
@@ -193,6 +402,11 @@ export default function PCBSpecifications() {
   // Add a helper function to recursively process subspecifications
   const processSubSpecifications = (subSpecs: any[], result: Specification[]) => {
     subSpecs.forEach((subSpec) => {
+      // Ensure hasDimension is set correctly for subspecifications too
+      if (!subSpec.hasDimension && subSpec.allowedUnits && subSpec.allowedUnits.length > 0) {
+        subSpec.hasDimension = true
+      }
+
       // Add the subspecification
       result.push(subSpec)
 
@@ -231,6 +445,74 @@ export default function PCBSpecifications() {
       document.removeEventListener("openNewSpecDialog", handleOpenNewSpecDialog as EventListener)
     }
   }, [])
+
+  // Handler for drag end to update priorities
+  const handleDragEnd = async (event: DragEndEvent) => {
+    const { active, over } = event
+
+    if (over && active.id !== over.id) {
+      setIsUpdatingPriorities(true)
+
+      // Find the dragged item and the target item
+      const activeSpec = specifications.find((spec) => spec.id === active.id)
+      const overSpec = specifications.find((spec) => spec.id === over.id)
+
+      if (!activeSpec || !overSpec) {
+        setIsUpdatingPriorities(false)
+        return
+      }
+
+      // Create a new array with the updated order
+      const oldIndex = specifications.findIndex((spec) => spec.id === active.id)
+      const newIndex = specifications.findIndex((spec) => spec.id === over.id)
+
+      const newSpecifications = arrayMove(specifications, oldIndex, newIndex)
+
+      // Update the UI immediately for better user experience
+      setSpecifications(newSpecifications)
+
+      try {
+        // Update priorities based on new positions
+        const updatedPriorities = newSpecifications.map((spec, index) => ({
+          id: spec.id,
+          priority: index + 1, // Start from 1 for better readability
+        }))
+
+        // Update priorities in the backend
+        const updatePromises = updatedPriorities.map((item) =>
+          fetch(`${API_BASE_URL}/specifications/${item.id}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ priority: item.priority }),
+          }),
+        )
+
+        await Promise.all(updatePromises)
+
+        toast({
+          title: "Success",
+          description: "Specification priorities updated successfully.",
+        })
+
+        // Refresh the specifications to get the updated priorities
+        await fetchSpecifications()
+      } catch (error) {
+        console.error("[PCBSpecifications] Error updating priorities:", error)
+        toast({
+          title: "Error",
+          description: `Failed to update priorities: ${error instanceof Error ? error.message : "Unknown error"}`,
+          variant: "destructive",
+        })
+
+        // Revert to original order if there was an error
+        await fetchSpecifications()
+      } finally {
+        setIsUpdatingPriorities(false)
+      }
+    }
+  }
 
   // Handler for edit button
   const handleEdit = (spec: Specification) => {
@@ -441,157 +723,55 @@ export default function PCBSpecifications() {
           </Button>
         </div>
       </div>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Priority</TableHead>
-            <TableHead>Name</TableHead>
-            <TableHead>Type</TableHead>
-            <TableHead>Services</TableHead>
-            <TableHead>Required</TableHead>
-            <TableHead>Active</TableHead>
-            <TableHead>Unit</TableHead>
-            <TableHead>Sub Specs</TableHead>
-            <TableHead>Suggestions</TableHead>
-            <TableHead>Custom Input</TableHead>
-            <TableHead>Actions</TableHead>
-          </TableRow>
-        </TableHeader>
-        {Array.isArray(currentItems) && currentItems.length > 0 ? (
-          <TableBody>
-            {currentItems.map((spec) => (
-              <TableRow key={spec.id}>
-                <TableCell>{spec.priority}</TableCell>
-                <TableCell>
-                  <div className="flex items-center">
-                    <span className="flex items-center">
-                      {spec.name}
-                      {spec.parentId && <span className="ml-2 text-xs text-gray-500">(Subspecification)</span>}
-                    </span>
-                  </div>
-                </TableCell>
-                <TableCell>{formatSpecificationType(spec.type)}</TableCell>
-                <TableCell>{spec.specificationGroupName} </TableCell>
-                <TableCell>{spec.isRequired ? "Yes" : "No"}</TableCell>
-                <TableCell>{spec.isActive ? "Yes" : "No"}</TableCell>
-                <TableCell>
-                  {spec.hasDimension ? (
-                    <div className="text-sm">
-                      {spec.allowedUnits && spec.allowedUnits.length > 0 ? (
-                        <div>
-                          {spec.allowedUnits.map((unit, index) => (
-                            <span key={unit} className="inline-flex items-center mr-1 last:mr-0">
-                              {getUnitSymbol(unit)}
-                              {index < spec.allowedUnits.length - 1 ? ", " : ""}
-                            </span>
-                          ))}
-                        </div>
-                      ) : spec.selectedUnits && spec.selectedUnits.length > 0 ? (
-                        <div>
-                          {spec.selectedUnits.map((unit, index) => (
-                            <span key={unit} className="inline-flex items-center mr-1 last:mr-0">
-                              {getUnitSymbol(unit)}
-                              {index < spec.selectedUnits.length - 1 ? ", " : ""}
-                            </span>
-                          ))}
-                        </div>
-                      ) : Array.isArray(spec.unit) ? (
-                        <div>
-                          {spec.unit.map((unit, index) => (
-                            <span key={unit} className="inline-flex items-center mr-1 last:mr-0">
-                              {getUnitSymbol(unit)}
-                              {index < spec.unit.length - 1 ? ", " : ""}
-                            </span>
-                          ))}
-                        </div>
-                      ) : spec.unit ? (
-                        <div>{getUnitSymbol(spec.unit)}</div>
-                      ) : (
-                        <div>{availableUnits.length > 0 ? getUnitSymbol(availableUnits[0]) : "None"}</div>
-                      )}
-                    </div>
-                  ) : (
-                    <span className="text-gray-500">N/A</span>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {spec.hasSubSpecification ||
-                  (spec.children && spec.children.length > 0) ||
-                  (spec.subSpecifications && spec.subSpecifications.length > 0) ? (
-                    <div className="max-w-[200px] overflow-x-auto whitespace-nowrap" style={{ scrollbarWidth: "thin" }}>
-                      <span className="">
-                        {spec.children && spec.children.length > 0
-                          ? spec.children.map((child) => child.name).join(", ")
-                          : spec.subSpecifications && Array.isArray(spec.subSpecifications)
-                            ? spec.subSpecifications
-                                .map((subSpec) => {
-                                  if (typeof subSpec === "string") return subSpec
-                                  if (typeof subSpec === "object" && subSpec !== null) {
-                                    const subSpecName = subSpec.name
-                                    const subSpecUnits =
-                                      subSpec.allowedUnits && subSpec.allowedUnits.length > 0
-                                        ? ` (${subSpec.allowedUnits.join(", ")})`
-                                        : ""
-                                    return subSpecName + subSpecUnits
-                                  }
-                                  return ""
-                                })
-                                .filter((name) => name) // Filter out empty names
-                                .join(", ")
-                            : "Has sub specifications"}
-                      </span>
-                    </div>
-                  ) : (
-                    "No"
-                  )}
-                </TableCell>
 
-                <TableCell>
-                  {spec.type === "DROPDOWN" && (
-                    <div
-                      className={`${spec.suggestions.length > 2 ? "max-w-[200px] overflow-x-auto whitespace-nowrap" : ""}`}
-                      style={{ scrollbarWidth: "thin" }}
-                    >
-                      <span className="text-sm text-gray-600">{spec.suggestions.join(", ")}</span>
-                    </div>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {spec.type === "DROPDOWN" && (
-                    <p className="text-sm">
-                      {spec.allowCustom ? (
-                        <span className="text-green-600 font-medium">Allowed</span>
-                      ) : (
-                        <span className="text-red-600 font-medium">Not allowed</span>
-                      )}
-                    </p>
-                  )}
-                </TableCell>
-                <TableCell>
-                  <div className="flex space-x-2">
-                    <Button variant="ghost" size="icon" onClick={() => handleEdit(spec)}>
-                      <Pencil className="h-4 w-4" />
-                      <span className="sr-only">Edit</span>
-                    </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDelete(spec.id)}>
-                      <Trash2 className="h-4 w-4" />
-                      <span className="sr-only">Delete</span>
-                    </Button>
-                  </div>
+      {isUpdatingPriorities && (
+        <div className="text-center py-2 text-sm text-blue-600 font-medium">Updating priorities...</div>
+      )}
+
+      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Priority</TableHead>
+              <TableHead>Name</TableHead>
+              <TableHead>Type</TableHead>
+              <TableHead>Services</TableHead>
+              <TableHead>Required</TableHead>
+              <TableHead>Active</TableHead>
+              <TableHead>Unit</TableHead>
+              <TableHead>Sub Specs</TableHead>
+              <TableHead>Suggestions</TableHead>
+              <TableHead>Custom Input</TableHead>
+              <TableHead>Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          {Array.isArray(currentItems) && currentItems.length > 0 ? (
+            <TableBody>
+              <SortableContext items={currentItems.map((spec) => spec.id)} strategy={verticalListSortingStrategy}>
+                {currentItems.map((spec) => (
+                  <SortableTableRow
+                    key={spec.id}
+                    specification={spec}
+                    onEdit={() => handleEdit(spec)}
+                    onDelete={() => handleDelete(spec.id)}
+                    formatSpecificationType={formatSpecificationType}
+                    getUnitSymbol={getUnitSymbol}
+                    availableUnits={availableUnits}
+                  />
+                ))}
+              </SortableContext>
+            </TableBody>
+          ) : (
+            <TableBody>
+              <TableRow>
+                <TableCell colSpan={11} className="text-center">
+                  No specifications found.
                 </TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        ) : (
-          <TableBody>
-            <TableRow>
-              <TableCell colSpan={11} className="text-center">
-                No specifications found.
-              </TableCell>
-            </TableRow>
-          </TableBody>
-        )}
-      </Table>
+            </TableBody>
+          )}
+        </Table>
+      </DndContext>
 
       {/* Pagination info */}
       {specifications.length > 0 && (

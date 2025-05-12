@@ -13,7 +13,7 @@ export default   function PublicLayout({
 }>) {
 
     return (
-        <html lang="en">
+        <>
 
             <ChatWrapper>
                 <LayoutHeader />
@@ -24,6 +24,6 @@ export default   function PublicLayout({
                 {/*    <FloatingButtons /> */}
             </ChatWrapper>
 
-        </html>
+        </>
     );
 }

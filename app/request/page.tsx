@@ -1,4 +1,3 @@
-
 "use client"
 
 import type React from "react"
@@ -317,6 +316,19 @@ export default function RFQForm() {
         </ul>
       )
     }
+  }
+
+  // Add this function to validate if a value is a valid number or dimension
+  const isValidNumberOrDimension = (value: string): boolean => {
+    if (!value || value.trim() === "") return false
+
+    // Check if it's a valid dimension (e.g., "10 x 10")
+    const dimensionMatch = value.match(/^\s*(\d+(?:\.\d+)?)\s*(?:x|×|\*)\s*(\d+(?:\.\d+)?)\s*$/i)
+    if (dimensionMatch) return true
+
+    // Check if it's a valid number
+    const numValue = Number(value)
+    return !isNaN(numValue)
   }
 
   const router = useRouter()
@@ -729,19 +741,28 @@ export default function RFQForm() {
         let result: any[] = []
 
         specs.forEach((spec) => {
-          if (spec.value !== "" && spec.value !== false) {
-            const specData: any = {
-              specId: spec.id,
-              value: spec.value,
-            }
-
-            // If this specification has a unit and a custom unit was selected, include it
-            if (spec.unit && customInputStates[spec.id]?.selectedUnit) {
-              specData.unit = customInputStates[spec.id].selectedUnit
-            }
-
-            result.push(specData)
+          // Skip empty values and unchecked checkboxes
+          if (spec.value === "" || spec.value === false) {
+            return
           }
+
+          // For custom values, use the custom input value instead
+          let finalValue = spec.value
+          if (spec.value === "custom" && customInputStates[spec.id]?.customValue) {
+            finalValue = customInputStates[spec.id].customValue
+          }
+
+          const specData: any = {
+            specId: spec.id,
+            value: finalValue,
+          }
+
+          // If this specification has a unit and a custom unit was selected, include it
+          if (spec.unit && customInputStates[spec.id]?.selectedUnit) {
+            specData.unit = customInputStates[spec.id].selectedUnit
+          }
+
+          result.push(specData)
 
           // Recursively collect subspecifications
           if (spec.subSpecifications && spec.subSpecifications.length > 0) {
@@ -965,6 +986,7 @@ export default function RFQForm() {
     })
   }
 
+  // Replace the entire renderSpecificationInput function with this updated version that fixes the "other specify" issue
   function renderSpecificationInput(spec: RFQSpecification): React.ReactNode {
     // Get the state for this specification from the component-level state
     const specState = customInputStates[spec.id] || {
@@ -1035,24 +1057,6 @@ export default function RFQForm() {
       })
     }
 
-    // Handler for toggling custom input visibility
-    const handleToggleCustomInput = (show: boolean, value?: string) => {
-      setCustomInputStates((prev) => ({
-        ...prev,
-        [spec.id]: {
-          ...(prev[spec.id] || {
-            selectedUnit: spec.selectedUnits && spec.selectedUnits.length > 0 ? spec.selectedUnits[0] : "MM",
-          }),
-          showCustomInput: show,
-          customValue: show ? prev[spec.id]?.customValue || "" : "",
-        },
-      }))
-
-      if (!show && value) {
-        handleRFQSpecificationChange(spec.id, value)
-      }
-    }
-
     // Get available units for this specification
     const getSpecUnits = () => {
       // Always return all available units from the global state
@@ -1098,7 +1102,7 @@ export default function RFQForm() {
                     </SelectContent>
                   </Select>
                 </div>
-                {spec.value && spec.value !== "" && (
+                {spec.value && spec.value !== "" && isValidNumberOrDimension(String(spec.value)) && (
                   <div className="mt-1 text-xs text-gray-500 bg-gray-50 p-2 rounded-md">
                     <p className="font-medium mb-1">Conversion:</p>
                     {generateConversionText(String(spec.value), specState.selectedUnit || "MM")}
@@ -1135,7 +1139,7 @@ export default function RFQForm() {
                     </SelectContent>
                   </Select>
                 </div>
-                {spec.value && spec.value !== "" && (
+                {spec.value && spec.value !== "" && isValidNumberOrDimension(String(spec.value)) && (
                   <div className="mt-1 text-xs text-gray-500 bg-gray-50 p-2 rounded-md">
                     <p className="font-medium mb-1">Conversion:</p>
                     {generateConversionText(String(spec.value), specState.selectedUnit || "MM")}
@@ -1178,6 +1182,17 @@ export default function RFQForm() {
         // Check if this specification allows custom input
         const allowCustom = spec.allowCustom !== undefined ? spec.allowCustom : true
 
+        // Determine if we should show the custom input field - simplified logic
+        const isCustomSelected = spec.value === "custom"
+
+        // Debug logging
+        console.log(`Rendering dropdown for spec ${spec.id}:`, {
+          value: spec.value,
+          isCustomSelected,
+          showCustomInput: customInputStates[spec.id]?.showCustomInput,
+          customValue: customInputStates[spec.id]?.customValue,
+        })
+
         // If the specification has a unit, display it next to the dropdown with a unit dropdown
         if (hasDimension) {
           return (
@@ -1185,13 +1200,34 @@ export default function RFQForm() {
               <div className="flex items-center space-x-2">
                 <div className="flex-1">
                   <Select
-                    value={spec.value as string}
+                    value={isCustomSelected ? "custom" : (spec.value as string) || "default"}
                     onValueChange={(value) => {
+                      console.log(`Dropdown value changed to: ${value} for spec ${spec.id}`)
+
                       if (value === "custom") {
-                        handleToggleCustomInput(true)
-                        // Don't update the spec value yet, wait for custom input
+                        // For custom option
+                        console.log("Custom option selected")
+                        setCustomInputStates((prev) => ({
+                          ...prev,
+                          [spec.id]: {
+                            ...(prev[spec.id] || {}),
+                            showCustomInput: true,
+                            customValue: "",
+                          },
+                        }))
+                        handleRFQSpecificationChange(spec.id, "custom")
                       } else {
-                        handleToggleCustomInput(false, value)
+                        // For regular options
+                        console.log("Regular option selected:", value)
+                        setCustomInputStates((prev) => ({
+                          ...prev,
+                          [spec.id]: {
+                            ...(prev[spec.id] || {}),
+                            showCustomInput: false,
+                            customValue: "",
+                          },
+                        }))
+                        handleRFQSpecificationChange(spec.id, value)
                       }
                     }}
                   >
@@ -1225,20 +1261,28 @@ export default function RFQForm() {
                   </SelectContent>
                 </Select>
               </div>
+
               {spec.value && spec.value !== "" && spec.value !== "default" && spec.value !== "custom" && (
                 <div className="mt-1 text-xs text-gray-500 bg-gray-50 p-2 rounded-md">
                   <p className="font-medium mb-1">Conversion:</p>
                   {generateConversionText(String(spec.value), specState.selectedUnit || "MM")}
                 </div>
               )}
-              {allowCustom && specState.showCustomInput && (
+
+              {isCustomSelected && (
                 <div className="mt-2 flex items-center space-x-2">
                   <Input
                     placeholder="Enter custom value"
-                    value={specState.customValue}
+                    value={specState.customValue || ""}
                     onChange={(e) => {
                       const newValue = e.target.value
-                      handleCustomValueChange(newValue)
+                      console.log(`Custom input changed to: ${newValue} for spec ${spec.id}`)
+                      setCustomInputStates((prev) => ({
+                        ...prev,
+                        [spec.id]: { ...(prev[spec.id] || specState), customValue: newValue },
+                      }))
+                      // Keep the spec.value as "custom" but store the actual value in customValue
+                      // This ensures the dropdown continues to show "Other (specify)"
                     }}
                     className="border-green-300 focus:border-green-500 flex-1"
                   />
@@ -1259,12 +1303,14 @@ export default function RFQForm() {
                   </Select>
                 </div>
               )}
-              {allowCustom && specState.showCustomInput && specState.customValue && (
+
+              {isCustomSelected && specState.customValue && isValidNumberOrDimension(specState.customValue) && (
                 <div className="mt-1 text-xs text-gray-500 bg-gray-50 p-2 rounded-md">
                   <p className="font-medium mb-1">Conversion:</p>
                   {generateConversionText(specState.customValue, specState.selectedUnit || "MM")}
                 </div>
               )}
+
               {formErrors[spec.id] && <p className="text-red-500 text-xs">{formErrors[spec.id]}</p>}
             </div>
           )
@@ -1273,13 +1319,34 @@ export default function RFQForm() {
         return (
           <div className="space-y-2">
             <Select
-              value={spec.value as string}
+              value={isCustomSelected ? "custom" : (spec.value as string) || "default"}
               onValueChange={(value) => {
+                console.log(`Dropdown value changed to: ${value} for spec ${spec.id}`)
+
                 if (value === "custom") {
-                  handleToggleCustomInput(true)
-                  // Don't update the spec value yet, wait for custom input
+                  // For custom option
+                  console.log("Custom option selected")
+                  setCustomInputStates((prev) => ({
+                    ...prev,
+                    [spec.id]: {
+                      ...(prev[spec.id] || {}),
+                      showCustomInput: true,
+                      customValue: "",
+                    },
+                  }))
+                  handleRFQSpecificationChange(spec.id, "custom")
                 } else {
-                  handleToggleCustomInput(false, value)
+                  // For regular options
+                  console.log("Regular option selected:", value)
+                  setCustomInputStates((prev) => ({
+                    ...prev,
+                    [spec.id]: {
+                      ...(prev[spec.id] || {}),
+                      showCustomInput: false,
+                      customValue: "",
+                    },
+                  }))
+                  handleRFQSpecificationChange(spec.id, value)
                 }
               }}
             >
@@ -1296,20 +1363,26 @@ export default function RFQForm() {
                 {allowCustom && <SelectItem value="custom">Other (specify)</SelectItem>}
               </SelectContent>
             </Select>
-            {allowCustom && specState.showCustomInput && (
+            {isCustomSelected && (
               <div className="mt-2">
                 <Input
                   placeholder="Enter custom value"
-                  value={specState.customValue}
+                  value={specState.customValue || ""}
                   onChange={(e) => {
                     const newValue = e.target.value
-                    handleCustomValueChange(newValue)
+                    console.log(`Custom input changed to: ${newValue} for spec ${spec.id}`)
+                    setCustomInputStates((prev) => ({
+                      ...prev,
+                      [spec.id]: { ...(prev[spec.id] || specState), customValue: newValue },
+                    }))
+                    // Keep the spec.value as "custom" but store the actual value in customValue
+                    // This ensures the dropdown continues to show "Other (specify)"
                   }}
                   className="border-green-300 focus:border-green-500"
                 />
               </div>
             )}
-            {allowCustom && specState.showCustomInput && specState.customValue && (
+            {isCustomSelected && specState.customValue && isValidNumberOrDimension(specState.customValue) && (
               <div className="mt-1 text-xs text-gray-500 bg-gray-50 p-2 rounded-md">
                 <p className="font-medium mb-1">Conversion:</p>
                 {generateConversionText(specState.customValue, specState.selectedUnit || "MM")}
@@ -1906,3 +1979,8 @@ export default function RFQForm() {
     </PublicLayout>
   )
 }
+
+
+
+
+
