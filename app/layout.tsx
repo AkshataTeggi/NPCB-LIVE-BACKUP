@@ -52,6 +52,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Network PCB",
   description: "powered by Goalsr",
+  icons: {
+    icon: "/favicon.ico", 
+  },
 };
 
 export default function RootLayout({
@@ -61,6 +64,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+  <link rel="icon" href="/favicon.png"  type="image/png" />
+  <link rel="icon" href="/favicon.ico"  type="image/ico" />
+</head>
+
       <body className={inter.className}>
         <SessionProvider>{children}</SessionProvider>
       </body>
