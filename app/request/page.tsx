@@ -1,6 +1,4 @@
 
-
-
 // "use client"
 
 // import type React from "react"
@@ -2212,43 +2210,43 @@
 //                           </div>
 
 //                           {isUploading && (
-//                             <div className="mt-4 bg-blue-50 p-4 rounded-md border border-blue-100">
+//                             <div className="mt-4 bg-green-50 p-4 rounded-md border border-green-100">
 //                               <div className="flex items-center justify-between mb-2">
 //                                 <div className="flex items-center space-x-3">
 //                                   {/* Animated loading dots */}
 //                                   <div className="flex space-x-1">
 //                                     <div
-//                                       className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
+//                                       className="w-2 h-2 bg-green-600 rounded-full animate-bounce"
 //                                       style={{ animationDelay: "0ms" }}
 //                                     ></div>
 //                                     <div
-//                                       className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
+//                                       className="w-2 h-2 bg-green-600 rounded-full animate-bounce"
 //                                       style={{ animationDelay: "150ms" }}
 //                                     ></div>
 //                                     <div
-//                                       className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
+//                                       className="w-2 h-2 bg-green-600 rounded-full animate-bounce"
 //                                       style={{ animationDelay: "300ms" }}
 //                                     ></div>
 //                                   </div>
 
-//                                   <span className="text-sm font-medium text-blue-700 animate-pulse">
+//                                   <span className="text-sm font-medium text-green-700 animate-pulse">
 //                                     {currentlyUploadingFile
 //                                       ? `Uploading: ${currentlyUploadingFile}`
 //                                       : "Uploading Files..."}
 //                                   </span>
 
-//                                   <Loader2 className="h-5 w-5 text-blue-600 animate-spin" />
+//                                   <Loader2 className="h-5 w-5 text-green-600 animate-spin" />
 //                                 </div>
 
-//                                 <span className="text-xs font-medium text-blue-700 bg-blue-100 px-2 py-1 rounded-full">
+//                                 <span className="text-xs font-medium text-green-700 bg-green-100 px-2 py-1 rounded-full">
 //                                   {completedCount} of {uploadingFiles.length} completed ({overallProgress}%)
 //                                 </span>
 //                               </div>
 
 //                               {/* Progress bar */}
-//                               <div className="w-full bg-blue-100 rounded-full h-2 mb-3 overflow-hidden">
+//                               <div className="w-full bg-green-100 rounded-full h-2 mb-3 overflow-hidden">
 //                                 <div
-//                                   className="h-full bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500 ease-out"
+//                                   className="h-full bg-gradient-to-r from-green-400 to-green-600 rounded-full transition-all duration-500 ease-out"
 //                                   style={{ width: `${overallProgress}%` }}
 //                                 ></div>
 //                               </div>
@@ -2260,7 +2258,7 @@
 //                                   </span>
 //                                 )}
 //                                 {uploadingCount > 0 && (
-//                                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 animate-bounce">
+//                                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 animate-bounce">
 //                                     <Loader2 className="h-3 w-3 mr-1 animate-spin" />
 //                                     {uploadingCount} uploading
 //                                   </span>
@@ -2425,13 +2423,10 @@
 //                                   <div className="text-xs text-green-700 mb-3">
 //                                     <p className="font-medium mb-1">Supported formats:</p>
 //                                     <p className="break-words">
-//                                       [zip, rar, xls, xlsx, doc, docx, csv, pdf, txt, sch, schdoc,
-//                                       brd, pcb, pcbdoc, dsn, svg, prjpcb, dxf, dwg, step, stp,
-//                                       iges, igs, gbr, ger, gbl, gtl, gbs, gts, gbo, gto, gm1,
-//                                       gko, drl, xln, ncl, pos, bom, fab, asm, tgz, tar.gz, xmlz,
-//                                       sim, net, specctra, cam, job, lbr, prt, jpg, jpeg, png,
-//                                       hpgl, asc]
-
+//                                       [zip, rar, xls, xlsx, doc, docx, csv, pdf, txt, sch, schdoc, brd, pcb, pcbdoc,
+//                                       dsn, svg, prjpcb, dxf, dwg, step, stp, iges, igs, gbr, ger, gbl, gtl, gbs, gts,
+//                                       gbo, gto, gm1, gko, drl, xln, ncl, pos, bom, fab, asm, tgz, tar.gz, xmlz, sim,
+//                                       net, specctra, cam, job, lbr, prt, jpg, jpeg, png, hpgl, asc]
 //                                     </p>
 //                                   </div>
 
@@ -2441,7 +2436,6 @@
 //                                     <li>BOM and P&P files must be included within zip or rar archives</li>
 //                                     <li>For development mode, file uploads are simulated</li>
 //                                     <li>Maximum file size: 5GB per file</li>
-                                    
 //                                   </ul>
 //                                 </div>
 //                               </AccordionContent>
@@ -2551,6 +2545,23 @@
 //     </PublicLayout>
 //   )
 // }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2704,6 +2715,7 @@ export default function RFQForm() {
   const [uploadProgress, setUploadProgress] = useState<number>(0)
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [activeUploads, setActiveUploads] = useState<Map<string, XMLHttpRequest>>(new Map())
 
   const [terms, setTerms] = useState(false)
   const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([])
@@ -2890,6 +2902,7 @@ export default function RFQForm() {
     setCurrentlyUploadingFile(null)
     setFileInfoOpen(false)
     setSuccessMessage(null)
+    setActiveUploads(new Map())
   }
 
   // Initialize state for specifications
@@ -3393,6 +3406,24 @@ export default function RFQForm() {
       // Create XMLHttpRequest for progress tracking
       const xhr = new XMLHttpRequest()
 
+      // Store the xhr for potential cancellation
+      setActiveUploads((prev) => new Map(prev).set(id, xhr))
+
+      // Add event listener for abort
+      xhr.addEventListener("abort", () => {
+        console.log(`🚫 Upload cancelled for: ${file.name}`)
+        setCurrentlyUploadingFile(null)
+
+        // We'll handle the removal of the file from uploadingFiles in the removeFile function
+        // to ensure the UI updates immediately
+
+        setActiveUploads((prev) => {
+          const newMap = new Map(prev)
+          newMap.delete(id)
+          return newMap
+        })
+      })
+
       console.log(`🚀 Starting upload for: ${file.name} (${file.size} bytes)`)
       setCurrentlyUploadingFile(file.name)
 
@@ -3478,6 +3509,12 @@ export default function RFQForm() {
               return updatedFiles
             })
 
+            setActiveUploads((prev) => {
+              const newMap = new Map(prev)
+              newMap.delete(id)
+              return newMap
+            })
+
             resolve({
               id: fileData?.id || id,
               filename: fileData?.filename || file.name,
@@ -3517,6 +3554,11 @@ export default function RFQForm() {
           setUploadingFiles((prev) =>
             prev.map((f) => (f.id === id ? { ...f, status: "error", error: errorMessage } : f)),
           )
+          setActiveUploads((prev) => {
+            const newMap = new Map(prev)
+            newMap.delete(id)
+            return newMap
+          })
           reject(new Error(errorMessage))
         }
       })
@@ -3527,6 +3569,11 @@ export default function RFQForm() {
         console.error(`❌ Network error for ${file.name}`)
         setCurrentlyUploadingFile(null)
         setUploadingFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: "error", error: errorMessage } : f)))
+        setActiveUploads((prev) => {
+          const newMap = new Map(prev)
+          newMap.delete(id)
+          return newMap
+        })
         reject(new Error(errorMessage))
       })
 
@@ -3536,6 +3583,11 @@ export default function RFQForm() {
         console.error(`⏰ Timeout for ${file.name}`)
         setCurrentlyUploadingFile(null)
         setUploadingFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: "error", error: errorMessage } : f)))
+        setActiveUploads((prev) => {
+          const newMap = new Map(prev)
+          newMap.delete(id)
+          return newMap
+        })
         reject(new Error(errorMessage))
       })
 
@@ -3596,9 +3648,10 @@ export default function RFQForm() {
         }
       }
 
+      // Change the success message format in handleUpload function to remove "Success:" prefix
       if (successfulUploads.length > 0) {
         handleFilesUploaded(successfulUploads)
-        setSuccessMessage(`Successfully uploaded ${successfulUploads.length} file(s)`)
+        const fileText = successfulUploads.length === 1 ? "file" : "files"
         setUserFriendlyError(null)
       }
 
@@ -3620,9 +3673,41 @@ export default function RFQForm() {
   const removeFile = (fileId: string) => {
     const uploadingFile = uploadingFiles.find((f) => f.id === fileId)
     if (uploadingFile) {
-      // Remove from both arrays
-      setUploadingFiles((prev) => prev.filter((f) => f.id !== fileId))
-      setSelectedFiles((prev) => prev.filter((f) => f.name !== uploadingFile.file.name))
+      // If file is currently uploading, cancel the upload
+      if (uploadingFile.status === "uploading") {
+        const xhr = activeUploads.get(fileId)
+        if (xhr) {
+          // Update UI immediately before aborting
+          setUploadingFiles((prev) => prev.filter((f) => f.id !== fileId))
+          setSelectedFiles((prev) => prev.filter((f) => f.name !== uploadingFile.file.name))
+
+          // If this is the currently displayed uploading file, clear that state
+          if (currentlyUploadingFile && currentlyUploadingFile.includes(uploadingFile.file.name)) {
+            setCurrentlyUploadingFile(null)
+          }
+
+          // Now abort the request
+          xhr.abort() // This will trigger the abort event listener
+          console.log(`🚫 Cancelled upload for: ${uploadingFile.file.name}`)
+
+          // Remove from active uploads map
+          setActiveUploads((prev) => {
+            const newMap = new Map(prev)
+            newMap.delete(fileId)
+            return newMap
+          })
+        }
+      } else {
+        // For non-uploading files, just remove them
+        setUploadingFiles((prev) => prev.filter((f) => f.id !== fileId))
+        setSelectedFiles((prev) => prev.filter((f) => f.name !== uploadingFile.file.name))
+      }
+
+      // Recalculate overall progress after removing a file
+      setTimeout(() => {
+        const newProgress = calculateOverallProgress()
+        setUploadProgress(newProgress)
+      }, 50)
     }
   }
 
@@ -3636,11 +3721,15 @@ export default function RFQForm() {
     URL.revokeObjectURL(url)
   }
 
-  // Retry failed upload
+  // Update the retryUpload function to clear error messages
   const retryUpload = async (fileId: string) => {
     const uploadingFile = uploadingFiles.find((f) => f.id === fileId)
     if (uploadingFile && uploadingFile.status === "error") {
       try {
+        // Clear error messages
+        setFileUploadError(null)
+        setUserFriendlyError(null)
+
         // Reset to pending state first
         setUploadingFiles((prev) =>
           prev.map((f) =>
@@ -3650,7 +3739,6 @@ export default function RFQForm() {
 
         const result = await uploadSingleFile(uploadingFile)
         handleFilesUploaded([result])
-        setSuccessMessage(`Successfully uploaded ${uploadingFile.file.name}`)
         setUserFriendlyError(null)
       } catch (error) {
         console.error("Retry failed:", error)
@@ -3659,11 +3747,14 @@ export default function RFQForm() {
     }
   }
 
-  // Enhanced retry for large files
+  // Update the retryUploadWithBackoff function to clear error messages
   const retryUploadWithBackoff = async (fileId: string, retryCount = 0) => {
     const uploadingFile = uploadingFiles.find((f) => f.id === fileId)
     if (uploadingFile && uploadingFile.status === "error" && retryCount < 3) {
       try {
+        // Clear error messages
+        setFileUploadError(null)
+
         // Exponential backoff: wait 2^retryCount seconds
         const waitTime = Math.pow(2, retryCount) * 1000
         if (waitTime > 1000) {
@@ -3688,7 +3779,7 @@ export default function RFQForm() {
 
         const result = await uploadSingleFile(uploadingFile)
         handleFilesUploaded([result])
-        setSuccessMessage(`Successfully uploaded ${uploadingFile.file.name} after ${retryCount + 1} attempt(s)`)
+        const attemptText = retryCount + 1 === 1 ? "attempt" : "attempts"
         setUserFriendlyError(null)
       } catch (error) {
         console.error(`Retry ${retryCount + 1} failed for ${uploadingFile.file.name}:`, error)
@@ -3720,6 +3811,8 @@ export default function RFQForm() {
             )}
           </div>
         )
+      case "pending":
+        return <div className="h-4 w-4 border-2 border-gray-400 rounded-full bg-gray-100" />
       default:
         return <div className="h-4 w-4 border-2 border-gray-300 rounded-full" />
     }
@@ -3836,7 +3929,6 @@ export default function RFQForm() {
 
       if (pendingFiles.length > 0) {
         try {
-          setSuccessMessage(null)
           setUserFriendlyError("Uploading remaining files. This may take a few moments...")
           setIsUploading(true)
           setUploadProgress(0)
@@ -4518,13 +4610,14 @@ export default function RFQForm() {
 
   // Calculate overall upload progress for the status message
   const calculateOverallProgress = () => {
-    if (uploadingFiles.length === 0) return 0
+    const activeFiles = uploadingFiles.filter((f) => f.status === "uploading")
+    if (activeFiles.length === 0) return 0
 
-    const totalProgress = uploadingFiles.reduce((sum, file) => {
+    const totalProgress = activeFiles.reduce((sum, file) => {
       return sum + file.progress
     }, 0)
 
-    return Math.round(totalProgress / uploadingFiles.length)
+    return Math.round(totalProgress / activeFiles.length)
   }
 
   const overallProgress = calculateOverallProgress()
@@ -4533,6 +4626,14 @@ export default function RFQForm() {
   const getUploadedFileIds = () => {
     return uploadingFiles.filter((f) => f.status === "completed" && f.serverData).map((f) => ({ id: f.serverData!.id }))
   }
+
+  // Update the isUploading state when there are no more uploading files
+  useEffect(() => {
+    const hasUploadingFiles = uploadingFiles.some((file) => file.status === "uploading")
+    if (!hasUploadingFiles && isUploading) {
+      setIsUploading(false)
+    }
+  }, [uploadingFiles, isUploading])
 
   return (
     <PublicLayout>
@@ -4768,7 +4869,7 @@ export default function RFQForm() {
                                   onClick={handleUpload}
                                   className="px-6 py-2 bg-green-600 text-white hover:bg-green-700"
                                 >
-                                  Start Upload ({pendingCount} files)
+                                  Upload ({pendingCount} files)
                                 </Button>
                               </div>
                             )}
@@ -4849,68 +4950,78 @@ export default function RFQForm() {
                             </div>
                           )}
 
-                          {uploadingFiles.filter((file) => file.status === "completed" || file.status === "error")
-                            .length > 0 && (
+                          {/* Show all files (pending, uploading, completed, error) */}
+                          {uploadingFiles.length > 0 && (
                             <div className="mt-4">
-                              <h4 className="text-sm font-medium mb-2">
-                                Files (
-                                {
-                                  uploadingFiles.filter(
-                                    (file) => file.status === "completed" || file.status === "error",
-                                  ).length
-                                }
-                                ):
-                              </h4>
+                              <h4 className="text-sm font-medium mb-2">Selected Files ({uploadingFiles.length}):</h4>
                               <ul className="space-y-3 max-h-80 overflow-y-auto">
-                                {uploadingFiles
-                                  .filter((file) => file.status === "completed" || file.status === "error")
-                                  .map((uploadingFile) => (
-                                    <li
-                                      key={uploadingFile.id}
-                                      className={`flex items-center justify-between text-sm p-3 rounded border ${
-                                        uploadingFile.status === "completed"
-                                          ? "bg-green-50 border-green-200"
-                                          : "bg-red-50 border-red-200"
-                                      }`}
-                                    >
-                                      <div className="flex items-center space-x-3 flex-grow">
-                                        {uploadingFile.status === "completed" ? (
-                                          <CheckCircle className="h-4 w-4 text-green-500" />
-                                        ) : (
-                                          <AlertCircle className="h-4 w-4 text-red-500" />
-                                        )}
-                                        <div className="flex-grow">
-                                          <div className="flex items-center justify-between">
-                                            <span className="truncate font-medium">
-                                              {uploadingFile.serverData?.filename || uploadingFile.file.name}
-                                            </span>
-                                            <span className="text-xs text-gray-500 ml-2">
-                                              {(uploadingFile.serverData?.size || uploadingFile.file.size) >=
-                                              1024 * 1024 * 1024
-                                                ? `${((uploadingFile.serverData?.size || uploadingFile.file.size) / (1024 * 1024 * 1024)).toFixed(2)} GB`
-                                                : `${((uploadingFile.serverData?.size || uploadingFile.file.size) / (1024 * 1024)).toFixed(2)} MB`}
+                                {uploadingFiles.map((uploadingFile) => (
+                                  <li
+                                    key={uploadingFile.id}
+                                    className={`flex items-center justify-between text-sm p-3 rounded border ${
+                                      uploadingFile.status === "completed"
+                                        ? "bg-green-50 border-green-200"
+                                        : uploadingFile.status === "error"
+                                          ? "bg-red-50 border-red-200"
+                                          : uploadingFile.status === "uploading"
+                                            ? "bg-blue-50 border-blue-200"
+                                            : "bg-gray-50 border-gray-200"
+                                    }`}
+                                  >
+                                    <div className="flex items-center space-x-3 flex-grow">
+                                      {getStatusIcon(uploadingFile.status, uploadingFile.file.name)}
+                                      <div className="flex-grow">
+                                        <div className="flex items-center justify-between">
+                                          <span className="truncate font-medium">{uploadingFile.file.name}</span>
+                                          <span className="text-xs text-gray-500 ml-2">
+                                            {uploadingFile.file.size >= 1024 * 1024 * 1024
+                                              ? `${(uploadingFile.file.size / (1024 * 1024 * 1024)).toFixed(2)} GB`
+                                              : `${(uploadingFile.file.size / (1024 * 1024)).toFixed(2)} MB`}
+                                          </span>
+                                        </div>
+
+                                        {uploadingFile.status === "uploading" && (
+                                          <div className="mt-1">
+                                            <div className="w-full bg-gray-200 rounded-full h-1">
+                                              <div
+                                                className="bg-blue-600 h-1 rounded-full transition-all duration-300"
+                                                style={{ width: `${uploadingFile.progress}%` }}
+                                              ></div>
+                                            </div>
+                                            <span className="text-xs text-blue-600 mt-1">
+                                              {uploadingFile.progress}% uploaded
                                             </span>
                                           </div>
-
-                                          {uploadingFile.status === "error" && uploadingFile.error && (
-                                            <div className="mt-1 text-xs text-red-500">{uploadingFile.error}</div>
-                                          )}
-                                        </div>
-                                      </div>
-
-                                      <div className="flex items-center space-x-2 ml-4">
-                                        {uploadingFile.status === "error" && (
-                                          <Button
-                                            type="button"
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => retryUploadWithBackoff(uploadingFile.id)}
-                                            className="text-blue-600 hover:text-blue-800"
-                                          >
-                                            Retry
-                                          </Button>
                                         )}
 
+                                        {uploadingFile.status === "error" && uploadingFile.error && (
+                                          <div className="mt-1 text-xs text-red-500">{uploadingFile.error}</div>
+                                        )}
+
+                                        {uploadingFile.status === "pending" && (
+                                          <div className="mt-1 text-xs text-gray-500">Ready to upload</div>
+                                        )}
+
+                                        {uploadingFile.status === "completed" && (
+                                          <div className="mt-1 text-xs text-green-500">Upload completed</div>
+                                        )}
+                                      </div>
+                                    </div>
+
+                                    <div className="flex items-center space-x-2 ml-4">
+                                      {uploadingFile.status === "error" && (
+                                        <Button
+                                          type="button"
+                                          variant="ghost"
+                                          size="sm"
+                                          onClick={() => retryUploadWithBackoff(uploadingFile.id)}
+                                          className="text-blue-600 hover:text-blue-800"
+                                        >
+                                          Retry
+                                        </Button>
+                                      )}
+
+                                      {(uploadingFile.status === "completed" || uploadingFile.status === "pending") && (
                                         <Button
                                           type="button"
                                           variant="ghost"
@@ -4921,20 +5032,24 @@ export default function RFQForm() {
                                           <FaDownload size={14} />
                                           <span className="sr-only">Download</span>
                                         </Button>
+                                      )}
 
-                                        <Button
-                                          type="button"
-                                          variant="ghost"
-                                          size="icon"
-                                          onClick={() => removeFile(uploadingFile.id)}
-                                          className="h-8 w-8 text-red-500 hover:text-red-700"
-                                        >
-                                          <X className="h-4 w-4" />
-                                          <span className="sr-only">Remove</span>
-                                        </Button>
-                                      </div>
-                                    </li>
-                                  ))}
+                                      <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon"
+                                        onClick={() => removeFile(uploadingFile.id)}
+                                        className="h-8 w-8 text-red-500 hover:text-red-700"
+                                        title={uploadingFile.status === "uploading" ? "Cancel upload" : "Remove file"}
+                                      >
+                                        <X className="h-4 w-4" />
+                                        <span className="sr-only">
+                                          {uploadingFile.status === "uploading" ? "Cancel upload" : "Remove file"}
+                                        </span>
+                                      </Button>
+                                    </div>
+                                  </li>
+                                ))}
                               </ul>
                             </div>
                           )}
@@ -4946,16 +5061,6 @@ export default function RFQForm() {
                             >
                               <strong className="font-bold">Error: </strong>
                               <span className="block sm:inline">{fileUploadError}</span>
-                            </div>
-                          )}
-
-                          {successMessage && (
-                            <div
-                              className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative"
-                              role="alert"
-                            >
-                              <strong className="font-bold">Success: </strong>
-                              <span className="block sm:inline">{successMessage}</span>
                             </div>
                           )}
 
@@ -5059,7 +5164,9 @@ export default function RFQForm() {
                           <Button
                             type="submit"
                             className="w-full sm:w-auto px-8 bg-black text-white"
-                            disabled={isSubmitting || isUploading}
+                            disabled={
+                              isSubmitting || isUploading || uploadingFiles.some((file) => file.status === "uploading")
+                            }
                           >
                             {isSubmitting ? "Submitting..." : isUploading ? "Uploading..." : "Submit RFQ"}
                           </Button>
