@@ -1,29 +1,87 @@
 "use server"
 
+import { BASE_URL } from "@/lib/constants"
 import { revalidatePath } from "next/cache"
 
 type EmailSettings = {
-  rfqEmailRecipient: string
-  quoteEmailRecipient: string
-  messageEmailRecipient: string
+  rfqEmail: string
+  quoteEmail: string
+  messageEmail: string
+}
+
+
+export async function getEmailSettings(): Promise<EmailSettings | null> {
+  try {
+    // In a real application, you would fetch this from your API
+    // This is a placeholder implementation
+    const response = await fetch(`${BASE_URL}/email/recipients`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch email settings: ${response.statusText}`)
+    }
+
+    return await response.json()
+  } catch (error) {
+    console.error("Error fetching email settings:", error)
+    return null
+  }
 }
 
 export async function saveEmailSettings(data: EmailSettings) {
-  // In a real application, you would save this data to your database
-  // For example, using Prisma:
-  // await prisma.settings.upsert({
-  //   where: { key: 'emailSettings' },
-  //   update: { value: data },
-  //   create: { key: 'emailSettings', value: data },
-  // })
+  try {
+    const response = await fetch(`${BASE_URL}/email/recipients`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    })
 
-  // Simulate a delay to show loading state
-  await new Promise((resolve) => setTimeout(resolve, 1000))
+    if (!response.ok) {
+      throw new Error(`Failed to save email settings: ${response.statusText}`)
+    }
 
-  console.log("Saving email settings:", data)
+    // Revalidate the configuration page to reflect the new settings
+    revalidatePath("/admin/configuration")
 
-  // Revalidate the configuration page to reflect the new settings
-  revalidatePath("/admin/configuration")
+    return await response.json()
+  } catch (error) {
+    console.error("Error saving email settings:", error)
+    throw error
+  }
+}
 
-  return { success: true }
+export async function sendTestEmail(to: string) {
+  try {
+    const response = await fetch(`${BASE_URL}/email/send`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        to,
+        subject: "Test Email from Admin Dashboard",
+        template: "test-email", // Assuming you have a test-email template
+        data: {
+          message: "This is a test email from your admin dashboard.",
+          timestamp: new Date().toISOString(),
+        },
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to send test email: ${response.statusText}`)
+    }
+
+    return await response.json()
+  } catch (error) {
+    console.error("Error sending test email:", error)
+    throw error
+  }
 }

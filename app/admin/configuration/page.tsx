@@ -3,37 +3,63 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { useState, useEffect } from "react"
+import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
+import { saveEmailSettings, getEmailSettings } from "./actions"
+import { Loader2 } from "lucide-react"
 import { useToast } from "@/app/hooks/use-toast"
-import { saveEmailSettings } from "./actions"
 
 const emailSettingsSchema = z.object({
-  rfqEmailRecipient: z.string().email({ message: "Please enter a valid email address" }),
-  quoteEmailRecipient: z.string().email({ message: "Please enter a valid email address" }),
-  messageEmailRecipient: z.string().email({ message: "Please enter a valid email address" }),
+  rfqEmail: z
+    .string()
+    .optional()
+    .or(z.string().email({ message: "Please enter a valid email address" })),
+  messageEmail: z
+    .string()
+    .optional()
+    .or(z.string().email({ message: "Please enter a valid email address" })),
 })
 
 type EmailSettingsFormValues = z.infer<typeof emailSettingsSchema>
 
-// This would be populated from your database in a real application
-const defaultValues: Partial<EmailSettingsFormValues> = {
-  rfqEmailRecipient: "",
-  quoteEmailRecipient: "",
-  messageEmailRecipient: "",
-}
-
 export default function ConfigurationSettings() {
   const [isLoading, setIsLoading] = useState(false)
+  const [isFetching, setIsFetching] = useState(true)
   const { toast } = useToast()
 
   const form = useForm<EmailSettingsFormValues>({
     resolver: zodResolver(emailSettingsSchema),
-    defaultValues,
+    defaultValues: {
+      rfqEmail: "",
+      messageEmail: "",
+    },
   })
+
+  // Fetch existing settings
+  useEffect(() => {
+    async function fetchSettings() {
+      try {
+        const settings = await getEmailSettings()
+        if (settings) {
+          form.reset(settings)
+        }
+      } catch (error) {
+        toast({
+          title: "Error",
+          description: "Failed to load email settings",
+          variant: "destructive",
+        })
+        console.error("Failed to load settings:", error)
+      } finally {
+        setIsFetching(false)
+      }
+    }
+
+    fetchSettings()
+  }, [form, toast])
 
   async function onSubmit(data: EmailSettingsFormValues) {
     setIsLoading(true)
@@ -55,19 +81,26 @@ export default function ConfigurationSettings() {
     }
   }
 
+  if (isFetching) {
+    return (
+      <div className="container mx-auto p-4 flex justify-center items-center h-64">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    )
+  }
+
   return (
     <div className="container mx-auto p-4">
-      <div className="flex flex-col items-center max-w-2xl mx-auto">
-        <h1 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100">Email Settings</h1>
+      <div className="flex flex-col items-center max-w-2xl mx-auto mt-32">
+        <h1 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100">Email Configuration Settings</h1>
 
-        <Card className="w-full">
-          
+        <Card className="w-full mb-6">
           <CardContent className="mt-5">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
                   control={form.control}
-                  name="rfqEmailRecipient"
+                  name="rfqEmail"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>RFQ Email Recipient</FormLabel>
@@ -81,21 +114,7 @@ export default function ConfigurationSettings() {
 
                 <FormField
                   control={form.control}
-                  name="quoteEmailRecipient"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Quote Email Recipient</FormLabel>
-                      <FormControl>
-                        <Input placeholder="email@example.com" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="messageEmailRecipient"
+                  name="messageEmail"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Message Email Recipient</FormLabel>
@@ -108,7 +127,14 @@ export default function ConfigurationSettings() {
                 />
 
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Saving..." : "Save Settings"}
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Saving...
+                    </>
+                  ) : (
+                    "Save Settings"
+                  )}
                 </Button>
               </form>
             </Form>
