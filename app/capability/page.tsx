@@ -227,8 +227,8 @@ export default function PCBManufacturingCapabilities() {
               </div>
 
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex justify-start px-4 sm:px-6 md:px-10 pb-4" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 -ml-5 mt-2 md:ml-[450px] md:mt-4">
+              <nav className="relative z-10 flex justify-start px-4 mt-16" aria-label="Breadcrumb">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 -ml-5 mt-2  md:mt-4">
                   <li className="inline-flex items-center">
                     <Link
                       href="/"

@@ -60,8 +60,8 @@ export default function Component() {
                 </p>
             </div>
             {/* Breadcrumb */}
-            <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-[32px] mt-3 sm:mt-5 md:ml-[520px]">
+            <nav className="relative z-10 flex mt-2 sm:mt-10" aria-label="Breadcrumb">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3 ml-[32px] mt-3 sm:mt-5 ">
                 <li className="inline-flex items-center">
                   <a
                     href="/"

@@ -198,8 +198,9 @@ export default function Component() {
                 PCB Assembly Solutions
               </h1>
               <p className="text-sm sm:text-base md:text-lg lg:text-xl mb-4 sm:mb-6 md:mb-8 max-w-2xl mx-auto px-4">
-                Specializing in efficient and high-quality PCB assembly services to bring your designs to life. Fast,
-                reliable, and scalable assembly solutions tailored to your needs.
+               Dedicated to providing efficient, high-quality PCB assembly services that transform your designs
+into reality. Delivering fast, dependable, and scalable assembly solutions customized to fit your
+unique requirements.
               </p>
               <div className="mb-4 sm:mb-6">
                 <Link href="/request">
@@ -209,7 +210,7 @@ export default function Component() {
                 </Link>
               </div>
               {/* Breadcrumb */}
-              <nav className="relative z-10 w-full flex justify-center mt-2 sm:mt-4 md:mt-6" aria-label="Breadcrumb">
+              <nav className="relative z-10 w-full flex justify-start mt-2 sm:mt-4 md:mt-6" aria-label="Breadcrumb">
                 <ol className="inline-flex items-center space-x-1 sm:space-x-2 md:space-x-3">
                   <li className="inline-flex items-center">
                     <Link
@@ -252,7 +253,7 @@ export default function Component() {
         <section className="w-full py-10 sm:py-16 md:py-20 bg-gray-100 dark:bg-gray-800 shadow-xl">
           <div className="container px-4 sm:px-6 mx-auto">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tighter text-center mb-6 sm:mb-10 md:mb-12">
-              Why Choose Us for PCB Assembly?
+              Choose Us for PCB Assembly Services
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               <FeatureCard

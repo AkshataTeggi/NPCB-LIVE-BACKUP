@@ -317,8 +317,8 @@ export default function Component() {
               </p>
             </div>
             {/* Breadcrumb */}
-            <nav className="relative z-10 flex mt-2 sm:mt-4" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 sm:space-x-3  mt-10 mb-5  -ml-3 sm:ml-[500px]">
+            <nav className="relative z-10 flex mt-2 sm:mt-10" aria-label="Breadcrumb">
+              <ol className="inline-flex items-center space-x-1 sm:space-x-3  mt-10 mb-5  -ml-3 ">
                 <li className="inline-flex items-center">
                   <a
                     href="/"

@@ -192,11 +192,13 @@ export default function Component() {
         >
           <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white p-4 sm:p-6">
             <h1 className="text-xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-4 md:mt-28 mt-24">
-              High-Volume PCB Manufacturing Solutions
+              High-Volume PCB Solutions
             </h1>
             <p className="text-sm sm:text-base md:text-lg mb-4 sm:mb-6 max-w-lg mx-auto px-4">
-              Specialized in large-scale PCB production to meet the demands of industries worldwide. Reliable,
-              cost-effective, and efficient services tailored to your needs.
+              Capable of handling large-scale PCB production to support the growing demands of industries
+worldwide. Providing reliable, cost-effective, and efficient solutions tailored to your specific
+requirements.
+
             </p>
             <div className="mb-4 sm:mb-6">
               <Link href="/request">
@@ -206,7 +208,7 @@ export default function Component() {
               </Link>
             </div>
             {/* Breadcrumb */}
-            <nav className="relative z-10 w-full flex justify-center mt-2 sm:mt-4" aria-label="Breadcrumb">
+            <nav className="relative z-10 w-full flex justify-start ml-[300px] mt-2 sm:mt-4" aria-label="Breadcrumb">
               <ol className="inline-flex items-center space-x-1 md:space-x-3">
                 <li className="inline-flex items-center">
                   <Link
@@ -247,7 +249,8 @@ export default function Component() {
         <section className="w-full py-10 sm:py-16 md:py-20 bg-gray-100 dark:bg-gray-800 shadow-xl">
           <div className="container px-4 sm:px-6 mx-auto">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tighter text-center mb-6 sm:mb-10 md:mb-12">
-              Why Choose Us for High-Volume Production
+              Choose Us for High-Volume Production
+
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               <FeatureCard

@@ -256,7 +256,7 @@ export default function ManufacturingPage() {
                 </p>
               </div>
               {/* Breadcrumb */}
-              <nav className="flex justify-center mt-4 sm:mt-6" aria-label="Breadcrumb">
+              <nav className="flex justify-start mt-4 sm:mt-16" aria-label="Breadcrumb">
                 <ol className="inline-flex items-center space-x-1 md:space-x-3">
                   <li className="inline-flex items-center">
                     <Link

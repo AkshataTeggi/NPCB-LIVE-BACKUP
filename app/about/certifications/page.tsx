@@ -148,6 +148,7 @@ import { useInView } from "react-intersection-observer"
 import { Card, CardContent } from "@/components/ui/card"
 import Image from "next/image"
 import PublicLayout from "@/components/layout/PublicLayout"
+import { Home, ChevronRight } from "lucide-react"
 
 export default function CertificationsPage() {
   const controls = useAnimation()
@@ -227,6 +228,43 @@ export default function CertificationsPage() {
                   Learn more about the industry certifications that ensure our products meet the highest standards.
                 </p>
               </div>
+
+              {/* Breadcrumb */}
+              <nav className="relative z-10 flex justify-start px-2 sm:px-4 pb-2 sm:pb-4 mt-9" aria-label="Breadcrumb">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 md:ml-10 ml-16">
+                  <li className="inline-flex items-center">
+                    <a
+                      href="/"
+                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                    >
+                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <div className="flex items-center">
+                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      <a
+                        href="/about"
+                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        About
+                      </a>
+                    </div>
+                  </li>
+                  <li>
+                    <div className="flex items-center">
+                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      <a
+                        href="/about/certifications"
+                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        Our Certifications
+                      </a>
+                    </div>
+                  </li>
+                </ol>
+              </nav>
             </motion.header>
           </div>
         </section>

@@ -144,10 +144,10 @@ export default function BlogPage() {
 
               {/* Breadcrumb */}
               <nav
-                className="relative z-10 flex justify-start px-2 sm:px-4 pb-2 sm:pb-4 overflow-x-auto whitespace-nowrap hide-scrollbar"
+                className="relative z-10 flex justify-start ml-24 mb-4 "
                 aria-label="Breadcrumb"
               >
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-20 sm:ml-[620px]">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3  ">
                   <li className="inline-flex items-center">
                     <a
                       href="/"

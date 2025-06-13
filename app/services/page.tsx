@@ -143,12 +143,17 @@ export default function Component() {
             className="text-center mb-8 sm:mb-12"
           >
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4">
-              Comprehensive PCB Manufacturing Solutions
+              Comprehensive PCB Solutions
             </h2>
             <p className="text-sm sm:text-base text-gray-600 max-w-3xl mx-auto">
-              Our state-of-the-art facilities and expert team deliver high-quality PCB manufacturing services tailored
+              {/* Our state-of-the-art facilities and expert team deliver high-quality PCB manufacturing services tailored
               to your specific needs. From prototypes to high-volume production, we ensure precision, reliability, and
-              timely delivery for all your PCB projects.
+              timely delivery for all your PCB projects. */}
+              Equipped with cutting-edge facilities and a highly skilled team, we provide top-tier PCB
+assembly and production solutions customized to your exact requirements. Whether it’s a
+prototype or high-volume order, we guarantee precision, reliability, and on-time delivery at every
+stage.
+
             </p>
           </motion.div>
         </section>

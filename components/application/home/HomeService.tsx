@@ -133,8 +133,9 @@ export default function ServicesPage() {
               Our Comprehensive PCB Services
             </h2>
             <p className="text-muted-foreground mb-4 max-w-4xl mx-auto text-xs sm:text-sm leading-relaxed">
-              From design to delivery, we offer a full spectrum of PCB services tailored to meet your specific needs.
-              Our expertise ensures high-quality, reliable circuit boards for every application.
+             From initial design to final delivery, we provide end-to-end PCB solutions customized to your
+unique requirements. With deep industry expertise, we ensure every board meets the highest
+standards of quality, performance, and reliability—no matter the application
             </p>
             <Link href="/services" passHref>
               <Button className="inline-flex items-center text-xs sm:text-sm">

@@ -358,9 +358,11 @@ export default function AboutPage() {
             
             {/* First paragraph - visible on all devices */}
             <p className="text-sm sm:text-base md:text-lg text-gray-700 mb-3 sm:mb-4 text-justify sm:text-left">
-              Started in 1994, Network PCB is a Printed Circuit Board manufacturing and assembly company based in San Jose, California.
-              We specialize in prototyping, assembly, engineering excellence, innovation, and advanced manufacturing technologies
-              to deliver a diverse range of high-quality printed circuit boards.
+              Our journey began in 1994 in San Jose, California, when our team set out to become a trusted
+name in printed circuit board solutions. Today, we specialize in prototyping, assembly, and
+engineering excellence—driven by innovation and advanced technologies to deliver a wide
+range of high-quality PCBs.
+
             </p>
             
             {/* Image - visible on mobile between paragraphs, hidden on md+ screens */}
@@ -377,17 +379,17 @@ export default function AboutPage() {
             <div className="hidden md:grid md:grid-cols-2 md:gap-12 md:items-center">
               <div>
                 <p className="text-lg text-gray-700 mb-4 text-left">
-                  Our expertise extends beyond manufacturing—we offer technical guidance and services on PCB design, components,
-                  software, and mechanical engineering, ensuring value-driven solutions with a fast time-to-market approach.
-                  With a strong commitment to continuous improvement, we invest in employee training, cutting-edge tools,
-                  and best industry practices.
+                  Our expertise extends far beyond production. We provide end-to-end support in PCB design,
+component sourcing, software integration, and mechanical engineering. With a value-driven
+mindset and a focus on speed and precision, we help customers bring their products to market
+faster.
                 </p>
                 <p className="text-lg text-gray-700 mb-6 text-left">
-                  Over the past few decades, we have built strong partnerships with top PCB manufacturers and established a loyal
-                  customer base across North America, Europe, Australia, Canada, and Asia. We prioritize customer satisfaction through
-                  quality products, on-time delivery, and competitive pricing. Our collaborative approach, rapid prototyping,
-                  inventory management, and system-level manufacturing make us a trusted partner for all your PCB and electronic
-                  manufacturing needs.
+                 Through continuous investment in employee training, modern tools, and best practices, we’ve
+built strong partnerships with leading PCB manufacturers and earned the loyalty of clients
+across the world. With our collaborative approach, rapid prototyping, and system-level support,
+Network PCB is your one-stop partner for reliable, high-performance electronic manufacturing
+solutions.
                 </p>
                 <Link href="/about/certifications">
                   <Button className="bg-primary text-primary-foreground hover:bg-primary/90 text-base px-6 py-2">

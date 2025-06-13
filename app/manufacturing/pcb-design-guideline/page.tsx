@@ -276,8 +276,8 @@ export default function PCBDesignGuidelines() {
               </div>
 
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex justify-start px-4 sm:px-6 md:px-10 pb-4" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 md:ml-[500px] md:mt-4 ">
+               <nav className="flex justify-start mt-4 sm:mt-10 " aria-label="Breadcrumb">
+                <ol className="inline-flex items-center space-x-1 md:space-x-3  md:mt-4 ">
                   <li className="inline-flex items-center">
                     <Link
                       href="/"
