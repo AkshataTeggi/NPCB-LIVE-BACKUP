@@ -1,5 +1,3 @@
-
-
 // "use client"
 // import PublicLayout from "@/components/layout/PublicLayout"
 // import { Sidebar } from "@/components/Sidebar"
@@ -237,21 +235,30 @@
 
 
 
-
-
-
-
-"use client"
-import PublicLayout from "@/components/layout/PublicLayout"
-import { Sidebar } from "@/components/Sidebar"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { motion } from "framer-motion"
-import { ChevronRight, CheckCircle, Home } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
+"use client";
+import PublicLayout from "@/components/layout/PublicLayout";
+import { Sidebar } from "@/components/Sidebar";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { motion } from "framer-motion";
+import { ChevronRight, CheckCircle, Home } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function ProbeCardPage() {
   return (
@@ -259,7 +266,14 @@ export default function ProbeCardPage() {
       <div className="min-h-screen pt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
         <section className="relative h-[40vh] sm:h-[45vh] md:h-[40vh] lg:h-[50vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="PCB Manufacturing" fill className="object-cover" priority quality={100} />
+          <Image
+            src="/about/banner.jpg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
               className="container bg-primary text-primary-foreground py-4 sm:py-6 md:py-8 px-4"
@@ -268,7 +282,7 @@ export default function ProbeCardPage() {
               transition={{ duration: 0.5 }}
             >
               <div className="container mx-auto text-center py-2">
-                <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-4xl font-bold py-2 lg:mt-20 mt-20">
+                <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-4xl font-bold py-2 lg:mt-20 mt-28 md:mt-28 lg:mt-32">
                   PCB PROBE CARD
                 </h1>
                 <p className="text-sm sm:text-base md:text-xl max-w-md mx-auto">
@@ -276,8 +290,11 @@ export default function ProbeCardPage() {
                 </p>
               </div>
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex justify-start mt-4 sm:mt-20" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3">
+              <nav
+                className="relative z-10 flex justify-start mt-4 sm:mt-20"
+                aria-label="Breadcrumb"
+              >
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 mb-2 -mt-5">
                   <li className="inline-flex items-center">
                     <Link
                       href="/"
@@ -318,8 +335,12 @@ export default function ProbeCardPage() {
         {/* Mobile layout - Sidebar hidden */}
         <div className="lg:hidden container px-4 py-6">
           <div className="mt-8">
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">PCB PROBE CARD</h1>
-            <p className="text-sm sm:text-base mb-6">High-performance interface for semiconductor wafer testing</p>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">
+              PCB PROBE CARD
+            </h1>
+            <p className="text-sm sm:text-base mb-6">
+              High-performance interface for semiconductor wafer testing
+            </p>
 
             <Card className="mb-6">
               <CardContent className="p-4">
@@ -335,8 +356,12 @@ export default function ProbeCardPage() {
 
             <Card className="mb-6">
               <CardHeader className="p-4 pb-2">
-                <CardTitle className="text-lg sm:text-xl">Product Highlights</CardTitle>
-                <CardDescription>Key features of our PCB Probe Card</CardDescription>
+                <CardTitle className="text-lg sm:text-xl">
+                  Product Highlights
+                </CardTitle>
+                <CardDescription>
+                  Key features of our PCB Probe Card
+                </CardDescription>
               </CardHeader>
               <CardContent className="p-4 pt-2">
                 <ul className="space-y-2">
@@ -360,7 +385,9 @@ export default function ProbeCardPage() {
 
             <div className="mb-8">
               <Link href="/request">
-                <Button className="w-full py-2 sm:py-3 text-sm sm:text-base">Request a Quote</Button>
+                <Button className="w-full py-2 sm:py-3 text-sm sm:text-base">
+                  Request a Quote
+                </Button>
               </Link>
             </div>
 
@@ -369,22 +396,50 @@ export default function ProbeCardPage() {
                 <TabsTrigger value="overview" className="text-xs sm:text-sm">
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm">
+                <TabsTrigger
+                  value="specifications"
+                  className="text-xs sm:text-sm"
+                >
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm">
+                <TabsTrigger
+                  value="applications"
+                  className="text-xs sm:text-sm"
+                >
                   Applications
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-4">
                 <Card>
-                  <CardContent className="p-4">
-                    <p className="leading-relaxed text-sm sm:text-base">
-                      Our PCB Probe Cards are designed to provide an electrical path between the test system and the
-                      circuits on the wafer, enabling testing and validation at the wafer level before dicing and
-                      packaging. We offer a range of high-performance probe cards to help lower production costs and
-                      improve productivity, including both standard and custom designs for special applications.
+                  <CardContent className="p-6 space-y-4">
+                    <p className="leading-relaxed text-lg">
+                      Probe cards are specialized printed circuit boards used to
+                      test semiconductor wafers during manufacturing. They
+                      connect the test system to the circuits on the wafer,
+                      allowing electrical testing and validation before the
+                      chips are separated and packaged. Probe cards feature
+                      contact elements that physically touch the wafer’s pads to
+                      ensure accurate signal transmission during testing. They
+                      are essential for quality control and optimizing
+                      production yield in the semiconductor industry.
                     </p>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Features</h3>
+                      <ul className="space-y-2">
+                        {[
+                          "Provide interface for Logic device FT testing",
+                          "Provide interface for Mixed Signal device FT testing",
+                          "Provide interface for RF IC FT testing",
+                          "Provide interface for other device FT testing",
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1 shrink-0" />
+                            <span className="leading-snug">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -393,51 +448,132 @@ export default function ProbeCardPage() {
                   <CardContent className="p-4">
                     <div className="overflow-x-auto -mx-4">
                       <div className="inline-block min-w-full align-middle px-4">
-                        <Table>
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead>Parameter</TableHead>
-                              <TableHead>mm</TableHead>
-                              <TableHead>inches</TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            <TableRow>
-                              <TableCell>Layer Count</TableCell>
-                              <TableCell>14 to 52</TableCell>
-                              <TableCell>0.55 to 2.05</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Base Materials</TableCell>
-                              <TableCell colSpan={2}>FR-4, FR-4 High Tg</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Thickness Range</TableCell>
-                              <TableCell>4.8 to 6.5</TableCell>
-                              <TableCell>0.19 to 0.26</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Conductor Width</TableCell>
-                              <TableCell>≥ 0.075</TableCell>
-                              <TableCell>≥ 0.003</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Conductor Space</TableCell>
-                              <TableCell>0.1</TableCell>
-                              <TableCell>0.004</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Hole Diameter</TableCell>
-                              <TableCell>ø 0.30</TableCell>
-                              <TableCell>ø 0.012</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Surface Treatment</TableCell>
-                              <TableCell>1.3 μm</TableCell>
-                              <TableCell>50 μm</TableCell>
-                            </TableRow>
-                          </TableBody>
-                        </Table>
+
+
+                           <Table className="w-full border border-gray-300">
+                        <thead>
+                          <tr className="bg-gray-100">
+                            <th
+                              className="border border-gray-300 text-left px-4 py-2 text-center"
+                              rowSpan={2}
+                            >
+                              Parameter
+                            </th>
+                            <th
+                              className="border border-gray-300 text-center px-4 py-2"
+                              colSpan={2}
+                            >
+                              Units
+                            </th>
+                          </tr>
+                          <tr className="bg-gray-100">
+                            <th className="border border-gray-300 text-left px-4 py-2 text-center">
+                              mm
+                            </th>
+                            <th className="border border-gray-300 text-left px-4 py-2 text-center">
+                              inches
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="text-center">
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Layer Count
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              14 to 52
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.55 to 2.05
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Base Materials
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                             FR-4, FR-4 High Tg
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                               FR-4, FR-4 High Tg
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td
+                              className="border border-gray-300 px-4 py-2"
+                             
+                            >
+                              Thickness Range
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              4.8 to 6.5
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.19 to 0.26
+                            </td>
+                          </tr>
+                        
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Conductor Width
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.075
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.003
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Conductor Space
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.1
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.004
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Hole Diameter
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              ø 0.30
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              ø 0.012
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Surface Treatment
+                              <p>(Hard Gold and Electroless Gold Plating)</p>
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              1.3 μm
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              50 μm
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Etc
+                            </td>
+                            <td
+                              className="border border-gray-300 px-4 py-2"
+                              colSpan={2}
+                            >
+                              HPL
+                            </td>
+                          </tr>
+                        </tbody>
+                      </Table>
+
+
                       </div>
                     </div>
                   </CardContent>
@@ -446,7 +582,9 @@ export default function ProbeCardPage() {
               <TabsContent value="applications" className="mt-4">
                 <Card>
                   <CardContent className="p-4">
-                    <h3 className="text-lg sm:text-xl font-semibold mb-3">Applications</h3>
+                    <h3 className="text-lg sm:text-xl font-semibold mb-3">
+                      Applications
+                    </h3>
                     <ul className="space-y-2">
                       {[
                         "Multiple die testing",
@@ -458,7 +596,9 @@ export default function ProbeCardPage() {
                       ].map((application, index) => (
                         <li key={index} className="flex items-start">
                           <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-primary mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm sm:text-base">{application}</span>
+                          <span className="text-sm sm:text-base">
+                            {application}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -474,8 +614,12 @@ export default function ProbeCardPage() {
           <Sidebar />
           <div className="flex-1 ml-8">
             <div className="mb-8 sm:mb-12">
-              <h1 className="text-3xl md:text-4xl font-bold mb-2 sm:mb-3 md:mb-4">PCB PROBE CARD</h1>
-              <p className="text-base md:text-lg">High-performance interface for semiconductor wafer testing</p>
+              <h1 className="text-3xl md:text-4xl font-bold mb-2 sm:mb-3 md:mb-4">
+                PCB PROBE CARD
+              </h1>
+              <p className="text-base md:text-lg">
+                High-performance interface for semiconductor wafer testing
+              </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
               <Card>
@@ -493,7 +637,9 @@ export default function ProbeCardPage() {
                 <Card>
                   <CardHeader>
                     <CardTitle>Product Highlights</CardTitle>
-                    <CardDescription>Key features of our PCB Probe Card</CardDescription>
+                    <CardDescription>
+                      Key features of our PCB Probe Card
+                    </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-3">
@@ -522,25 +668,56 @@ export default function ProbeCardPage() {
 
             <Tabs defaultValue="overview" className="mt-12">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="overview"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="specifications"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="applications"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Applications
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-6">
                 <Card>
-                  <CardContent className="p-6">
-                    <p className="text-lg leading-relaxed">
-                      Our PCB Probe Cards are designed to provide an electrical path between the test system and the
-                      circuits on the wafer, enabling testing and validation at the wafer level before dicing and
-                      packaging. We offer a range of high-performance probe cards to help lower production costs and
-                      improve productivity, including both standard and custom designs for special applications.
+                   <CardContent className="p-6 space-y-4">
+                    <p className="leading-relaxed text-lg">
+                      Probe cards are specialized printed circuit boards used to
+                      test semiconductor wafers during manufacturing. They
+                      connect the test system to the circuits on the wafer,
+                      allowing electrical testing and validation before the
+                      chips are separated and packaged. Probe cards feature
+                      contact elements that physically touch the wafer’s pads to
+                      ensure accurate signal transmission during testing. They
+                      are essential for quality control and optimizing
+                      production yield in the semiconductor industry.
                     </p>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Features</h3>
+                      <ul className="space-y-2">
+                        {[
+                          "Provide interface for Logic device FT testing",
+                          "Provide interface for Mixed Signal device FT testing",
+                          "Provide interface for RF IC FT testing",
+                          "Provide interface for other device FT testing",
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1 shrink-0" />
+                            <span className="leading-snug">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -548,50 +725,127 @@ export default function ProbeCardPage() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="overflow-x-auto">
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead>Parameter</TableHead>
-                            <TableHead>mm</TableHead>
-                            <TableHead>inches</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          <TableRow>
-                            <TableCell>Layer Count</TableCell>
-                            <TableCell>14 to 52</TableCell>
-                            <TableCell>0.55 to 2.05</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Base Materials</TableCell>
-                            <TableCell colSpan={2}>FR-4, FR-4 High Tg</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Thickness Range</TableCell>
-                            <TableCell>4.8 to 6.5</TableCell>
-                            <TableCell>0.19 to 0.26</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Conductor Width</TableCell>
-                            <TableCell>≥ 0.075</TableCell>
-                            <TableCell>≥ 0.003</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Conductor Space</TableCell>
-                            <TableCell>0.1</TableCell>
-                            <TableCell>0.004</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Hole Diameter</TableCell>
-                            <TableCell>ø 0.30</TableCell>
-                            <TableCell>ø 0.012</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Surface Treatment</TableCell>
-                            <TableCell>1.3 μm</TableCell>
-                            <TableCell>50 μm</TableCell>
-                          </TableRow>
-                        </TableBody>
+                      <Table className="w-full border border-gray-300">
+                        <thead>
+                          <tr className="bg-gray-100">
+                            <th
+                              className="border border-gray-300 text-left px-4 py-2 text-center"
+                              rowSpan={2}
+                            >
+                              Parameter
+                            </th>
+                            <th
+                              className="border border-gray-300 text-center px-4 py-2"
+                              colSpan={2}
+                            >
+                              Units
+                            </th>
+                          </tr>
+                          <tr className="bg-gray-100">
+                            <th className="border border-gray-300 text-left px-4 py-2 text-center">
+                              mm
+                            </th>
+                            <th className="border border-gray-300 text-left px-4 py-2 text-center">
+                              inches
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="text-center">
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Layer Count
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              14 to 52
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.55 to 2.05
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Base Materials
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                             FR-4, FR-4 High Tg
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                               FR-4, FR-4 High Tg
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td
+                              className="border border-gray-300 px-4 py-2"
+                             
+                            >
+                              Thickness Range
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              4.8 to 6.5
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.19 to 0.26
+                            </td>
+                          </tr>
+                        
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Conductor Width
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.075
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.003
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Conductor Space
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.1
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.004
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Hole Diameter
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              ø 0.30
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              ø 0.012
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Surface Treatment
+                              <p>(Hard Gold and Electroless Gold Plating)</p>
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              1.3 μm
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              50 μm
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Etc
+                            </td>
+                            <td
+                              className="border border-gray-300 px-4 py-2"
+                              colSpan={2}
+                            >
+                              HPL
+                            </td>
+                          </tr>
+                        </tbody>
                       </Table>
                     </div>
                   </CardContent>
@@ -600,7 +854,9 @@ export default function ProbeCardPage() {
               <TabsContent value="applications" className="mt-6">
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="text-2xl font-semibold mb-4">Applications</h3>
+                    <h3 className="text-2xl font-semibold mb-4">
+                      Applications
+                    </h3>
                     <ul className="space-y-3">
                       {[
                         "Multiple die testing",
@@ -624,6 +880,5 @@ export default function ProbeCardPage() {
         </div>
       </div>
     </PublicLayout>
-  )
+  );
 }
-

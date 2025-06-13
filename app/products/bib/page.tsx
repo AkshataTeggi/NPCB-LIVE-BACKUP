@@ -1,4 +1,3 @@
-
 // "use client"
 // import PublicLayout from "@/components/layout/PublicLayout"
 // import { Sidebar } from "@/components/Sidebar"
@@ -240,25 +239,30 @@
 //   )
 // }
 
-
-
-
-
-
-
-
-
-"use client"
-import PublicLayout from "@/components/layout/PublicLayout"
-import { Sidebar } from "@/components/Sidebar"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { motion } from "framer-motion"
-import { ChevronRight, CheckCircle, Home } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
+"use client";
+import PublicLayout from "@/components/layout/PublicLayout";
+import { Sidebar } from "@/components/Sidebar";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { motion } from "framer-motion";
+import { ChevronRight, CheckCircle, Home } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function BibProductPage() {
   return (
@@ -266,7 +270,14 @@ export default function BibProductPage() {
       <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
         <section className="relative h-[250px] md:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="PCB Manufacturing" fill className="object-cover" priority quality={100} />
+          <Image
+            src="/about/banner.jpg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
               className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
@@ -275,13 +286,19 @@ export default function BibProductPage() {
               transition={{ duration: 0.5 }}
             >
               <div className="container mx-auto text-center py-2">
-                <h1 className="text-xl md:text-4xl font-bold py-2 mt-10 md:mt-20">BIB (BURN IN BOARD)</h1>
+                <h1 className="text-xl md:text-4xl font-bold py-2 mt-10 md:mt-20">
+                  BIB (BURN IN BOARD)
+                </h1>
                 <p className="text-[10px] md:text-xl max-w-md mx-auto">
-                  Advanced Printed Circuit Board for reliability testing of ASICs
+                  Advanced Printed Circuit Board for reliability testing of
+                  ASICs
                 </p>
               </div>
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex mt-2 md:mt-4" aria-label="Breadcrumb">
+              <nav
+                className="relative z-10 flex mt-2 md:mt-4"
+                aria-label="Breadcrumb"
+              >
                 <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
                   <li className="inline-flex items-center">
                     <Link
@@ -325,8 +342,12 @@ export default function BibProductPage() {
           <div></div>
 
           <div className="mt-8">
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">BIB (BURN IN BOARD)</h1>
-            <p className="text-sm sm:text-base mb-6">Advanced Printed Circuit Board for reliability testing of ASICs</p>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">
+              BIB (BURN IN BOARD)
+            </h1>
+            <p className="text-sm sm:text-base mb-6">
+              Advanced Printed Circuit Board for reliability testing of ASICs
+            </p>
 
             <Card className="mb-6">
               <CardContent className="p-4">
@@ -342,7 +363,9 @@ export default function BibProductPage() {
 
             <Card className="mb-6">
               <CardHeader className="p-4 pb-2">
-                <CardTitle className="text-lg sm:text-xl">Product Highlights</CardTitle>
+                <CardTitle className="text-lg sm:text-xl">
+                  Product Highlights
+                </CardTitle>
                 <CardDescription>Key features of our BIB</CardDescription>
               </CardHeader>
               <CardContent className="p-4 pt-2">
@@ -365,7 +388,9 @@ export default function BibProductPage() {
 
             <div className="mb-8">
               <Link href="/request">
-                <Button className="w-full py-2 sm:py-3 text-sm sm:text-base">Request a Quote</Button>
+                <Button className="w-full py-2 sm:py-3 text-sm sm:text-base">
+                  Request a Quote
+                </Button>
               </Link>
             </div>
 
@@ -374,23 +399,75 @@ export default function BibProductPage() {
                 <TabsTrigger value="overview" className="text-xs sm:text-sm">
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm">
+                <TabsTrigger
+                  value="specifications"
+                  className="text-xs sm:text-sm"
+                >
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm">
+                <TabsTrigger
+                  value="applications"
+                  className="text-xs sm:text-sm"
+                >
                   Applications
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-4">
                 <Card>
-                  <CardContent className="p-4">
-                    <p className="leading-relaxed text-sm sm:text-base">
-                      Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to
-                      function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered
-                      to withstand high temperatures during rigorous testing procedures. Our expert team ensures all
-                      components meet stringent high-temperature and oven ageing requirements, providing you with a
-                      reliable and efficient testing solution.
+                   <CardContent className="p-6 space-y-4">
+                    <p className="leading-relaxed text-lg">
+                      Burn-in boards (BIBs) are specialized printed circuit
+                      boards used to stress-test semiconductor devices under
+                      high temperature and voltage conditions. They hold chips
+                      or components during burn-in testing, a process designed
+                      to detect early failures and ensure long-term reliability.
+                      These boards are built to withstand extreme thermal
+                      environments—typically up to 125°C to 250°C—and are used
+                      in HTOL, HAST, PTC, and similar reliability tests. Burn-in
+                      boards often include high-temp sockets and materials like
+                      High-Tg FR4 or polyimide to meet rigorous testing
+                      standards.
                     </p>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Services</h3>
+                      <ul className="space-y-2">
+                        {[
+                          "Design, layout, and testing for all types, sizes, and complexities",
+                          "Engineering support for designs of all complexities",
+                          "Prototype to Production quantities",
+                          "Mechanical design for custom heatsinks",
+                          "Vector development available",
+                        ].map((service, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1" />
+                            <span>{service}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Features</h3>
+                      <ul className="space-y-2">
+                        {[
+                          "Dedicated and Universal board designs",
+                          "Expertise across Product Development (Design, Fabrication, Assembly and Testing)",
+                          "200°C maximum service temperature",
+                          "Gold-plated connectors and socket lands",
+                          "Range of burn-in board styles available",
+                          "BGA, LGA, PGA, QFP, TSOP, micro-BGA, SOJ, PLCC, DIP, or custom-designed sockets",
+                          "-55°C to +150°C temperature range (up to 250°C with special board materials)",
+                          "Tin-lead or tin-silver wave soldering",
+                          "Loader/unloader compatibility",
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -399,59 +476,144 @@ export default function BibProductPage() {
                   <CardContent className="p-4">
                     <div className="overflow-x-auto -mx-4">
                       <div className="inline-block min-w-full align-middle px-4">
-                        <Table>
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead className="w-1/3">Parameter</TableHead>
-                              <TableHead className="w-1/3">mm</TableHead>
-                              <TableHead className="w-1/3">inches</TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            <TableRow>
-                              <TableCell>Layer Count</TableCell>
-                              <TableCell>02 to 14</TableCell>
-                              <TableCell>0.078 to 0.55</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Base Materials</TableCell>
-                              <TableCell colSpan={2}>FR-4 High Tg, Polyimide, Nelco</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell rowSpan={3}>Thickness Range</TableCell>
-                              <TableCell>1.57</TableCell>
-                              <TableCell>0.062&quot;</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>2.36</TableCell>
-                              <TableCell>0.093&quot;</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>3.2</TableCell>
-                              <TableCell>0.125&quot;</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Conductor Width</TableCell>
-                              <TableCell>0.08</TableCell>
-                              <TableCell>0.003&quot;</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Conductor Space</TableCell>
-                              <TableCell>0.08</TableCell>
-                              <TableCell>0.003&quot;</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Hole Diameter</TableCell>
-                              <TableCell>ø 0.15</TableCell>
-                              <TableCell>ø 0.006</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Surface Treatment</TableCell>
-                              <TableCell>1.3 μm</TableCell>
-                              <TableCell>50 μm</TableCell>
-                            </TableRow>
-                          </TableBody>
-                        </Table>
+
+                        <Table className="w-full border border-gray-300">
+                        <thead>
+                          <tr className="bg-gray-100">
+                            <th
+                              className="border border-gray-300 text-left px-4 py-2 text-center"
+                              rowSpan={2}
+                            >
+                              Parameter
+                            </th>
+                            <th
+                              className="border border-gray-300 text-center px-4 py-2"
+                              colSpan={2}
+                            >
+                              Units
+                            </th>
+                          </tr>
+                          <tr className="bg-gray-100">
+                            <th className="border border-gray-300 text-left px-4 py-2 text-center">
+                              mm
+                            </th>
+                            <th className="border border-gray-300 text-left px-4 py-2 text-center">
+                              inches
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="text-center">
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Layer Count
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              02 to 14
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.078 to 0.55
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Base Materials
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              FR-4 High Tg, Polyimide, Nelco
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              FR-4 High Tg, Polyimide, Nelco
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td
+                              className="border border-gray-300 px-4 py-2"
+                              rowSpan={3}
+                            >
+                              Thickness Range
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              1.57
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.062&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              2.36
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.093&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              3.2
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.125&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Conductor Width
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.08
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.003&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Conductor Space
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.08
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.003&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Hole Diameter
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              ø 0.15
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              ø 0.006
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Surface Treatment
+                              <p>(Hard Gold and Electroless Gold Plating)</p>
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              1.3 μm
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              50 μm
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Etc
+                            </td>
+                            <td
+                              className="border border-gray-300 px-4 py-2"
+                              colSpan={2}
+                            >
+                              HPL
+                            </td>
+                          </tr>
+                        </tbody>
+                      </Table>
                       </div>
                     </div>
                   </CardContent>
@@ -460,7 +622,9 @@ export default function BibProductPage() {
               <TabsContent value="applications" className="mt-4">
                 <Card>
                   <CardContent className="p-4">
-                    <h3 className="text-lg sm:text-xl font-semibold mb-3">Applications</h3>
+                    <h3 className="text-lg sm:text-xl font-semibold mb-3">
+                      Applications
+                    </h3>
                     <ul className="space-y-2">
                       {[
                         "Semiconductor reliability testing",
@@ -471,7 +635,9 @@ export default function BibProductPage() {
                       ].map((application, index) => (
                         <li key={index} className="flex items-start">
                           <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-primary mr-2 mt-0.5" />
-                          <span className="text-sm sm:text-base">{application}</span>
+                          <span className="text-sm sm:text-base">
+                            {application}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -487,7 +653,9 @@ export default function BibProductPage() {
           <Sidebar />
           <div className="flex-1 ml-8">
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-4">BIB (BURN IN BOARD)</h1>
+              <h1 className="text-3xl md:text-4xl font-bold mb-4">
+                BIB (BURN IN BOARD)
+              </h1>
               <p className="text-base md:text-lg mb-6">
                 Advanced Printed Circuit Board for reliability testing of ASICs
               </p>
@@ -539,26 +707,82 @@ export default function BibProductPage() {
 
             <Tabs defaultValue="overview" className="mt-12">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="overview"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="specifications"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="applications"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Applications
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-6">
                 <Card>
-                  <CardContent className="p-6">
+                  
+                  <CardContent className="p-6 space-y-4">
                     <p className="leading-relaxed text-lg">
-                      Our Burn-in Boards (BIB) are market-leading solutions for ASIC reliability testing. Designed to
-                      function as a jig in the Burn-in process, these boards accommodate tested ASICs and are engineered
-                      to withstand high temperatures during rigorous testing procedures. Our expert team ensures all
-                      components meet stringent high-temperature and oven ageing requirements, providing you with a
-                      reliable and efficient testing solution.
+                      Burn-in boards (BIBs) are specialized printed circuit
+                      boards used to stress-test semiconductor devices under
+                      high temperature and voltage conditions. They hold chips
+                      or components during burn-in testing, a process designed
+                      to detect early failures and ensure long-term reliability.
+                      These boards are built to withstand extreme thermal
+                      environments—typically up to 125°C to 250°C—and are used
+                      in HTOL, HAST, PTC, and similar reliability tests. Burn-in
+                      boards often include high-temp sockets and materials like
+                      High-Tg FR4 or polyimide to meet rigorous testing
+                      standards.
                     </p>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Services</h3>
+                      <ul className="space-y-2">
+                        {[
+                          "Design, layout, and testing for all types, sizes, and complexities",
+                          "Engineering support for designs of all complexities",
+                          "Prototype to Production quantities",
+                          "Mechanical design for custom heatsinks",
+                          "Vector development available",
+                        ].map((service, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1" />
+                            <span>{service}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Features</h3>
+                      <ul className="space-y-2">
+                        {[
+                          "Dedicated and Universal board designs",
+                          "Expertise across Product Development (Design, Fabrication, Assembly and Testing)",
+                          "200°C maximum service temperature",
+                          "Gold-plated connectors and socket lands",
+                          "Range of burn-in board styles available",
+                          "BGA, LGA, PGA, QFP, TSOP, micro-BGA, SOJ, PLCC, DIP, or custom-designed sockets",
+                          "-55°C to +150°C temperature range (up to 250°C with special board materials)",
+                          "Tin-lead or tin-silver wave soldering",
+                          "Loader/unloader compatibility",
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -566,58 +790,142 @@ export default function BibProductPage() {
                 <Card>
                   <CardContent className="p-6 ">
                     <div className="overflow-x-auto">
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead className="w-1/3">Parameter</TableHead>
-                            <TableHead className="w-1/3">mm</TableHead>
-                            <TableHead className="w-1/3">inches</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          <TableRow>
-                            <TableCell>Layer Count</TableCell>
-                            <TableCell>02 to 14</TableCell>
-                            <TableCell>0.078 to 0.55</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Base Materials</TableCell>
-                            <TableCell colSpan={2}>FR-4 High Tg, Polyimide, Nelco</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell rowSpan={3}>Thickness Range</TableCell>
-                            <TableCell>1.57</TableCell>
-                            <TableCell>0.062&quot;</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>2.36</TableCell>
-                            <TableCell>0.093&quot;</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>3.2</TableCell>
-                            <TableCell>0.125&quot;</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Conductor Width</TableCell>
-                            <TableCell>0.08</TableCell>
-                            <TableCell>0.003&quot;</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Conductor Space</TableCell>
-                            <TableCell>0.08</TableCell>
-                            <TableCell>0.003&quot;</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Hole Diameter</TableCell>
-                            <TableCell>ø 0.15</TableCell>
-                            <TableCell>ø 0.006</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Surface Treatment</TableCell>
-                            <TableCell>1.3 μm</TableCell>
-                            <TableCell>50 μm</TableCell>
-                          </TableRow>
-                        </TableBody>
+                      <Table className="w-full border border-gray-300">
+                        <thead>
+                          <tr className="bg-gray-100">
+                            <th
+                              className="border border-gray-300 text-left px-4 py-2 text-center"
+                              rowSpan={2}
+                            >
+                              Parameter
+                            </th>
+                            <th
+                              className="border border-gray-300 text-center px-4 py-2"
+                              colSpan={2}
+                            >
+                              Units
+                            </th>
+                          </tr>
+                          <tr className="bg-gray-100">
+                            <th className="border border-gray-300 text-left px-4 py-2 text-center">
+                              mm
+                            </th>
+                            <th className="border border-gray-300 text-left px-4 py-2 text-center">
+                              inches
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="text-center">
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Layer Count
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              02 to 14
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.078 to 0.55
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Base Materials
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              FR-4 High Tg, Polyimide, Nelco
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              FR-4 High Tg, Polyimide, Nelco
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td
+                              className="border border-gray-300 px-4 py-2"
+                              rowSpan={3}
+                            >
+                              Thickness Range
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              1.57
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.062&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              2.36
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.093&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              3.2
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.125&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Conductor Width
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.08
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.003&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Conductor Space
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.08
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.003&quot;
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Hole Diameter
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              ø 0.15
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              ø 0.006
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Surface Treatment
+                              <p>(Hard Gold and Electroless Gold Plating)</p>
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              1.3 μm
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              50 μm
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Etc
+                            </td>
+                            <td
+                              className="border border-gray-300 px-4 py-2"
+                              colSpan={2}
+                            >
+                              HPL
+                            </td>
+                          </tr>
+                        </tbody>
                       </Table>
                     </div>
                   </CardContent>
@@ -626,7 +934,9 @@ export default function BibProductPage() {
               <TabsContent value="applications" className="mt-6">
                 <Card>
                   <CardContent className="p-6 ">
-                    <h3 className="text-2xl font-semibold mb-4">Applications</h3>
+                    <h3 className="text-2xl font-semibold mb-4">
+                      Applications
+                    </h3>
                     <ul className="space-y-3 md:space-y-2">
                       {[
                         "Semiconductor reliability testing",
@@ -649,6 +959,5 @@ export default function BibProductPage() {
         </div>
       </div>
     </PublicLayout>
-  )
+  );
 }
-

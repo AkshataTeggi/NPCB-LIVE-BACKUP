@@ -1,5 +1,3 @@
-
-
 // "use client"
 // import PublicLayout from "@/components/layout/PublicLayout"
 // import { Sidebar } from "@/components/Sidebar"
@@ -255,28 +253,30 @@
 //   )
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-"use client"
-import PublicLayout from "@/components/layout/PublicLayout"
-import { Sidebar } from "@/components/Sidebar"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { motion } from "framer-motion"
-import { ChevronRight, CheckCircle, Home } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
+"use client";
+import PublicLayout from "@/components/layout/PublicLayout";
+import { Sidebar } from "@/components/Sidebar";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { motion } from "framer-motion";
+import { ChevronRight, CheckCircle, Home } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function RFMicrowavePCBBoardsPage() {
   return (
@@ -284,7 +284,14 @@ export default function RFMicrowavePCBBoardsPage() {
       <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
         <section className="relative h-[40vh] sm:h-[40vh] md:h-[50vh] lg:h-[60vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="PCB Manufacturing" fill className="object-cover" priority quality={100} />
+          <Image
+            src="/about/banner.jpg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
 
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
@@ -294,15 +301,19 @@ export default function RFMicrowavePCBBoardsPage() {
               transition={{ duration: 0.5 }}
             >
               <div className="container mx-auto text-center py-2">
-                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold py-2 mt-10 sm:mt-20 md:mt-24 ">
-                  RF & MICROWAVE PCB BOARDS
+                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold py-2 mt-20 sm:mt-12 md:mt-16 lg:mt-20 xl:mt-[120px]">
+                  RF (Radio Frequency) & Microwave PCB
                 </h1>
                 <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl max-w-md mx-auto lg:mt-2">
-                  High-frequency circuit solutions for advanced communication systems
+                  High-frequency circuit solutions for advanced communication
+                  systems
                 </p>
               </div>
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex justify-start mt-2 md:mt-20" aria-label="Breadcrumb">
+              <nav
+                className="relative z-10 flex justify-start mt-2 md:mt-20"
+                aria-label="Breadcrumb"
+              >
                 <ol className="inline-flex items-center space-x-1 md:space-x-3">
                   <li className="inline-flex items-center">
                     <Link
@@ -331,7 +342,7 @@ export default function RFMicrowavePCBBoardsPage() {
                         href="/products/rf-microwave-pcb-boards"
                         className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
-                        RF & Microwave PCB
+                        RF (Radio Frequency) & Microwave PCB
                       </Link>
                     </div>
                   </li>
@@ -344,9 +355,13 @@ export default function RFMicrowavePCBBoardsPage() {
         {/* Mobile layout - Sidebar hidden */}
         <div className="lg:hidden container px-4 py-6">
           <div className="mt-8">
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">RF & MICROWAVE PCB BOARDS</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">
+              {" "}
+              RF (Radio Frequency) & Microwave PCB
+            </h1>
             <p className="text-sm sm:text-base mb-6">
-              High-frequency circuit solutions for advanced communication systems
+              High-frequency circuit solutions for advanced communication
+              systems
             </p>
 
             <Card className="mb-6">
@@ -363,8 +378,12 @@ export default function RFMicrowavePCBBoardsPage() {
 
             <Card className="mb-6">
               <CardHeader className="p-4 pb-2">
-                <CardTitle className="text-lg sm:text-xl">Product Highlights</CardTitle>
-                <CardDescription>Key features of our RF & Microwave PCB Boards</CardDescription>
+                <CardTitle className="text-lg sm:text-xl">
+                  Product Highlights
+                </CardTitle>
+                <CardDescription>
+                  Key features of our RF & Microwave PCB Boards
+                </CardDescription>
               </CardHeader>
               <CardContent className="p-4 pt-2">
                 <ul className="space-y-2">
@@ -388,7 +407,9 @@ export default function RFMicrowavePCBBoardsPage() {
 
             <div className="mb-8">
               <Link href="/request">
-                <Button className="w-full py-2 sm:py-3 text-sm sm:text-base">Request a Quote</Button>
+                <Button className="w-full py-2 sm:py-3 text-sm sm:text-base">
+                  Request a Quote
+                </Button>
               </Link>
             </div>
 
@@ -397,23 +418,79 @@ export default function RFMicrowavePCBBoardsPage() {
                 <TabsTrigger value="overview" className="text-xs sm:text-sm">
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm">
+                <TabsTrigger
+                  value="specifications"
+                  className="text-xs sm:text-sm"
+                >
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm">
+                <TabsTrigger
+                  value="applications"
+                  className="text-xs sm:text-sm"
+                >
                   Applications
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-4">
                 <Card>
-                  <CardContent className="p-4">
-                    <p className="leading-relaxed text-sm sm:text-base">
-                      Our RF & Microwave PCB Boards are designed for high-frequency applications, offering superior
-                      performance in advanced communication systems. These boards are engineered to minimize signal
-                      loss, control impedance, and manage thermal issues effectively. With our expertise in
-                      high-frequency circuit design and manufacturing, we provide customized solutions that meet the
-                      exacting demands of RF and microwave applications across various industries.
+                  <CardContent className="p-6">
+                    <p className="text-lg leading-relaxed">
+                      RF (Radio Frequency) and Microwave PCBs are specially
+                      designed to operate at high frequencies, typically ranging
+                      from 100 MHz to 30 GHz and beyond. These boards are
+                      critical in applications such as wireless communication
+                      systems, radar, aerospace, satellite, and medical devices,
+                      where signal integrity, low loss, and minimal interference
+                      are essential.
                     </p>
+                    <p className="text-lg leading-relaxed">
+                      They are built using specialized high-frequency laminates
+                      like PTFE (Teflon), Rogers, Isola, or Taconic, which offer
+                      low dielectric loss and consistent electrical performance.
+                      The design and fabrication of RF/microwave PCBs require
+                      tight control over trace dimensions, impedance, and
+                      material properties to ensure stable and reliable signal
+                      transmission.
+                    </p>
+                    <p className="text-lg leading-relaxed">
+                      At Network PCB, we support complex RF designs, including
+                      multi-layer, hybrid stack-ups, and mixed-material builds,
+                      tailored to meet stringent electrical and mechanical
+                      requirements.
+                    </p>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2 mt-5">
+                        Features
+                      </h3>
+                      <ul className="space-y-2">
+                        {[
+                          " Close etch tolerances on critical RF features ",
+                          "Back drill for precision stub removal ",
+                          "Conductive, nonconductive, and partial hole fill options ",
+                          "Surface finishes include ENIG, ENEPIG, Hard and soft wire bondable gold, Immersion Silver ",
+                          "Assembly & Testing capabilities for the boards that includes 6 Network analyzers with combined frequency sweep coverage of 50 MHz to 40 GHz & custom anechoic boxes for antenna measurements",
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1 shrink-0" />
+                            <span className="leading-snug">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2 mt-5">
+                        Capabilities
+                      </h3>
+                      <p className="text-lg leading-relaxed">
+                        Our Printed Circuit Board services follow all relevant
+                        certifications, industry standards, and
+                        customer-specific requirements. We are equipped to
+                        service a wide variety of board types, including those
+                        with tight tolerances and unique specifications. Let’s
+                        connect to discuss your project needs.
+                      </p>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -422,41 +499,73 @@ export default function RFMicrowavePCBBoardsPage() {
                   <CardContent className="p-4">
                     <div className="overflow-x-auto -mx-4">
                       <div className="inline-block min-w-full align-middle px-4">
-                        <Table>
+                        <Table className="w-full border border-gray-300">
                           <TableHeader>
-                            <TableRow>
-                              <TableHead>Parameter</TableHead>
-                              <TableHead>Specification</TableHead>
+                            <TableRow className="bg-gray-100">
+                              <TableHead className="border border-gray-300 text-center">
+                                Parameter
+                              </TableHead>
+                              <TableHead className="border border-gray-300 text-center">
+                                Specification
+                              </TableHead>
                             </TableRow>
                           </TableHeader>
-                          <TableBody>
+                          <TableBody className="text-center">
                             <TableRow>
-                              <TableCell>Frequency Range</TableCell>
-                              <TableCell>Up to 77 GHz</TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Frequency Range
+                              </TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Up to 77 GHz
+                              </TableCell>
                             </TableRow>
                             <TableRow>
-                              <TableCell>Substrate Materials</TableCell>
-                              <TableCell>Rogers, Taconic, Arlon, PTFE, and more</TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Substrate Materials
+                              </TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Rogers, Taconic, Arlon, PTFE, and more
+                              </TableCell>
                             </TableRow>
                             <TableRow>
-                              <TableCell>Dielectric Constant (Dk)</TableCell>
-                              <TableCell>2.2 to 10.2</TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Dielectric Constant (Dk)
+                              </TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                2.2 to 10.2
+                              </TableCell>
                             </TableRow>
                             <TableRow>
-                              <TableCell>Loss Tangent (Df)</TableCell>
-                              <TableCell>As low as 0.0009</TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Loss Tangent (Df)
+                              </TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                As low as 0.0009
+                              </TableCell>
                             </TableRow>
                             <TableRow>
-                              <TableCell>Copper Thickness</TableCell>
-                              <TableCell>0.5 oz to 2 oz</TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Copper Thickness
+                              </TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                0.5 oz to 2 oz
+                              </TableCell>
                             </TableRow>
                             <TableRow>
-                              <TableCell>Minimum Line Width/Spacing</TableCell>
-                              <TableCell>3 mil / 3 mil</TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Minimum Line Width/Spacing
+                              </TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                3 mil / 3 mil
+                              </TableCell>
                             </TableRow>
                             <TableRow>
-                              <TableCell>Impedance Control</TableCell>
-                              <TableCell>±5% to ±10%</TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                Impedance Control
+                              </TableCell>
+                              <TableCell className="border border-gray-300 px-4 py-2">
+                                ±5% to ±10%
+                              </TableCell>
                             </TableRow>
                           </TableBody>
                         </Table>
@@ -468,7 +577,9 @@ export default function RFMicrowavePCBBoardsPage() {
               <TabsContent value="applications" className="mt-4">
                 <Card>
                   <CardContent className="p-4">
-                    <h3 className="text-lg sm:text-xl font-semibold mb-3">Key Applications</h3>
+                    <h3 className="text-lg sm:text-xl font-semibold mb-3">
+                      Key Applications
+                    </h3>
                     <ul className="space-y-2">
                       {[
                         "5G and 6G communication systems",
@@ -483,7 +594,9 @@ export default function RFMicrowavePCBBoardsPage() {
                       ].map((application, index) => (
                         <li key={index} className="flex items-start">
                           <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-primary mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm sm:text-base">{application}</span>
+                          <span className="text-sm sm:text-base">
+                            {application}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -500,10 +613,11 @@ export default function RFMicrowavePCBBoardsPage() {
           <div className="flex-1 ml-8">
             <div>
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 lg:mb-5">
-                RF & MICROWAVE PCB BOARDS
+                RF (Radio Frequency) & Microwave PCB
               </h1>
               <p className="text-base md:text-lg lg:text-xl mb-6 md:mb-8">
-                High-frequency circuit solutions for advanced communication systems
+                High-frequency circuit solutions for advanced communication
+                systems
               </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -524,7 +638,9 @@ export default function RFMicrowavePCBBoardsPage() {
                 <Card>
                   <CardHeader>
                     <CardTitle>Product Highlights</CardTitle>
-                    <CardDescription>Key features of our RF & Microwave PCB Boards</CardDescription>
+                    <CardDescription>
+                      Key features of our RF & Microwave PCB Boards
+                    </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-3">
@@ -555,13 +671,22 @@ export default function RFMicrowavePCBBoardsPage() {
 
             <Tabs defaultValue="overview" className="mt-12">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="overview"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="specifications"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="applications"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Applications
                 </TabsTrigger>
               </TabsList>
@@ -569,12 +694,62 @@ export default function RFMicrowavePCBBoardsPage() {
                 <Card>
                   <CardContent className="p-6">
                     <p className="text-lg leading-relaxed">
-                      Our RF & Microwave PCB Boards are designed for high-frequency applications, offering superior
-                      performance in advanced communication systems. These boards are engineered to minimize signal
-                      loss, control impedance, and manage thermal issues effectively. With our expertise in
-                      high-frequency circuit design and manufacturing, we provide customized solutions that meet the
-                      exacting demands of RF and microwave applications across various industries.
+                      RF (Radio Frequency) and Microwave PCBs are specially
+                      designed to operate at high frequencies, typically ranging
+                      from 100 MHz to 30 GHz and beyond. These boards are
+                      critical in applications such as wireless communication
+                      systems, radar, aerospace, satellite, and medical devices,
+                      where signal integrity, low loss, and minimal interference
+                      are essential.
                     </p>
+                    <p className="text-lg leading-relaxed">
+                      They are built using specialized high-frequency laminates
+                      like PTFE (Teflon), Rogers, Isola, or Taconic, which offer
+                      low dielectric loss and consistent electrical performance.
+                      The design and fabrication of RF/microwave PCBs require
+                      tight control over trace dimensions, impedance, and
+                      material properties to ensure stable and reliable signal
+                      transmission.
+                    </p>
+                    <p className="text-lg leading-relaxed">
+                      At Network PCB, we support complex RF designs, including
+                      multi-layer, hybrid stack-ups, and mixed-material builds,
+                      tailored to meet stringent electrical and mechanical
+                      requirements.
+                    </p>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2 mt-5">
+                        Features
+                      </h3>
+                      <ul className="space-y-2">
+                        {[
+                          " Close etch tolerances on critical RF features ",
+                          "Back drill for precision stub removal ",
+                          "Conductive, nonconductive, and partial hole fill options ",
+                          "Surface finishes include ENIG, ENEPIG, Hard and soft wire bondable gold, Immersion Silver ",
+                          "Assembly & Testing capabilities for the boards that includes 6 Network analyzers with combined frequency sweep coverage of 50 MHz to 40 GHz & custom anechoic boxes for antenna measurements",
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1 shrink-0" />
+                            <span className="leading-snug">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2 mt-5">
+                        Capabilities
+                      </h3>
+                      <p className="text-lg leading-relaxed">
+                        Our Printed Circuit Board services follow all relevant
+                        certifications, industry standards, and
+                        customer-specific requirements. We are equipped to
+                        service a wide variety of board types, including those
+                        with tight tolerances and unique specifications. Let’s
+                        connect to discuss your project needs.
+                      </p>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -582,41 +757,73 @@ export default function RFMicrowavePCBBoardsPage() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="overflow-x-auto">
-                      <Table>
+                      <Table className="w-full border border-gray-300">
                         <TableHeader>
-                          <TableRow>
-                            <TableHead>Parameter</TableHead>
-                            <TableHead>Specification</TableHead>
+                          <TableRow className="bg-gray-100">
+                            <TableHead className="border border-gray-300 text-center">
+                              Parameter
+                            </TableHead>
+                            <TableHead className="border border-gray-300 text-center">
+                              Specification
+                            </TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody>
+                        <TableBody className="text-center">
                           <TableRow>
-                            <TableCell>Frequency Range</TableCell>
-                            <TableCell>Up to 77 GHz</TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Frequency Range
+                            </TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Up to 77 GHz
+                            </TableCell>
                           </TableRow>
                           <TableRow>
-                            <TableCell>Substrate Materials</TableCell>
-                            <TableCell>Rogers, Taconic, Arlon, PTFE, and more</TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Substrate Materials
+                            </TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Rogers, Taconic, Arlon, PTFE, and more
+                            </TableCell>
                           </TableRow>
                           <TableRow>
-                            <TableCell>Dielectric Constant (Dk)</TableCell>
-                            <TableCell>2.2 to 10.2</TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Dielectric Constant (Dk)
+                            </TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              2.2 to 10.2
+                            </TableCell>
                           </TableRow>
                           <TableRow>
-                            <TableCell>Loss Tangent (Df)</TableCell>
-                            <TableCell>As low as 0.0009</TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Loss Tangent (Df)
+                            </TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              As low as 0.0009
+                            </TableCell>
                           </TableRow>
                           <TableRow>
-                            <TableCell>Copper Thickness</TableCell>
-                            <TableCell>0.5 oz to 2 oz</TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Copper Thickness
+                            </TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              0.5 oz to 2 oz
+                            </TableCell>
                           </TableRow>
                           <TableRow>
-                            <TableCell>Minimum Line Width/Spacing</TableCell>
-                            <TableCell>3 mil / 3 mil</TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Minimum Line Width/Spacing
+                            </TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              3 mil / 3 mil
+                            </TableCell>
                           </TableRow>
                           <TableRow>
-                            <TableCell>Impedance Control</TableCell>
-                            <TableCell>±5% to ±10%</TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              Impedance Control
+                            </TableCell>
+                            <TableCell className="border border-gray-300 px-4 py-2">
+                              ±5% to ±10%
+                            </TableCell>
                           </TableRow>
                         </TableBody>
                       </Table>
@@ -627,7 +834,9 @@ export default function RFMicrowavePCBBoardsPage() {
               <TabsContent value="applications" className="mt-6">
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="text-2xl font-semibold mb-4">Key Applications</h3>
+                    <h3 className="text-2xl font-semibold mb-4">
+                      Key Applications
+                    </h3>
                     <ul className="space-y-3">
                       {[
                         "5G and 6G communication systems",
@@ -654,6 +863,5 @@ export default function RFMicrowavePCBBoardsPage() {
         </div>
       </div>
     </PublicLayout>
-  )
+  );
 }
-

@@ -1,5 +1,3 @@
-
-
 // "use client"
 // import PublicLayout from "@/components/layout/PublicLayout"
 // import { Sidebar } from "@/components/Sidebar"
@@ -226,40 +224,30 @@
 //   )
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-"use client"
-import PublicLayout from "@/components/layout/PublicLayout"
-import { Sidebar } from "@/components/Sidebar"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { motion } from "framer-motion"
-import { ChevronRight, CheckCircle, Home } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
+"use client";
+import PublicLayout from "@/components/layout/PublicLayout";
+import { Sidebar } from "@/components/Sidebar";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { motion } from "framer-motion";
+import { ChevronRight, CheckCircle, Home } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function HDIBoardsPage() {
   return (
@@ -267,7 +255,14 @@ export default function HDIBoardsPage() {
       <div className="min-h-screen pt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
         <section className="relative h-[40vh] sm:h-[50vh] md:h-[55vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="PCB Manufacturing" fill className="object-cover" priority quality={100} />
+          <Image
+            src="/about/banner.jpg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
               className="container bg-primary text-primary-foreground py-4 sm:py-6 md:py-8 px-4"
@@ -276,15 +271,19 @@ export default function HDIBoardsPage() {
               transition={{ duration: 0.5 }}
             >
               <div className="container mx-auto text-center py-2">
-                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold py-2 lg:mt-24 mt-8">
-                  HIGH DENSITY INTERCONNECT (HDI) BOARDS
+                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold py-2 mt-10 sm:mt-10 md:mt-20 lg:mt-20 xl:mt-[140px]">
+                  (HDI) HIGH DENSITY INTERCONNECT BOARDS
                 </h1>
                 <p className="text-sm sm:text-base md:text-xl max-w-md mx-auto">
-                  Advanced PCB technology for compact, high-performance electronics
+                  Advanced PCB technology for compact, high-performance
+                  electronics
                 </p>
               </div>
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex justify-start  mt-4 sm:mt-20" aria-label="Breadcrumb">
+              <nav
+                className="relative z-10 flex justify-start  mt-4 sm:mt-20"
+                aria-label="Breadcrumb"
+              >
                 <ol className="inline-flex items-center space-x-1 md:space-x-3">
                   <li className="inline-flex items-center">
                     <Link
@@ -326,7 +325,9 @@ export default function HDIBoardsPage() {
         {/* Mobile layout - Sidebar hidden */}
         <div className="lg:hidden container px-4 py-6">
           <div className="mt-8">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">HIGH DENSITY INTERCONNECT (HDI) BOARDS</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">
+              HIGH DENSITY INTERCONNECT (HDI) BOARDS
+            </h2>
             <p className="text-sm sm:text-base mb-6">
               Advanced PCB technology for compact, high-performance electronics
             </p>
@@ -345,8 +346,12 @@ export default function HDIBoardsPage() {
 
             <Card className="mb-6">
               <CardHeader className="p-4 pb-2">
-                <CardTitle className="text-lg sm:text-xl">Product Highlights</CardTitle>
-                <CardDescription>Key features of our HDI Boards</CardDescription>
+                <CardTitle className="text-lg sm:text-xl">
+                  Product Highlights
+                </CardTitle>
+                <CardDescription>
+                  Key features of our HDI Boards
+                </CardDescription>
               </CardHeader>
               <CardContent className="p-4 pt-2">
                 <ul className="space-y-2">
@@ -370,7 +375,9 @@ export default function HDIBoardsPage() {
 
             <div className="mb-8">
               <Link href="/request">
-                <Button className="w-full py-2 sm:py-3 text-sm sm:text-base">Request a Quote</Button>
+                <Button className="w-full py-2 sm:py-3 text-sm sm:text-base">
+                  Request a Quote
+                </Button>
               </Link>
             </div>
 
@@ -379,22 +386,81 @@ export default function HDIBoardsPage() {
                 <TabsTrigger value="overview" className="text-xs sm:text-sm">
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm">
+                <TabsTrigger
+                  value="specifications"
+                  className="text-xs sm:text-sm"
+                >
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm">
+                <TabsTrigger
+                  value="applications"
+                  className="text-xs sm:text-sm"
+                >
                   Applications
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-4">
                 <Card>
-                  <CardContent className="p-4">
-                    <p className="leading-relaxed text-sm sm:text-base">
-                      Our HIGH DENSITY INTERCONNECT (HDI) BOARDS are designed to provide high-performance interconnect
-                      solutions for complex systems. They are customizable to meet specific system requirements and
-                      offer features such as high-speed signal integrity, optimized power distribution, and EMI/EMC
-                      compliance.
+                  <CardContent className="p-6 space-y-4">
+                    <p className="text-lg leading-relaxed">
+                      HDI (High-Density Interconnect) boards are advanced
+                      printed circuit boards characterized by high wiring
+                      density, smaller vias, finer lines and spaces, and higher
+                      pad density compared to traditional PCBs. They often
+                      feature microvias, blind and buried vias, and via-in-pad
+                      technology, allowing for more compact and lightweight
+                      designs without sacrificing performance.
                     </p>
+                    <p className="text-lg leading-relaxed">
+                      HDI boards are ideal for applications requiring
+                      miniaturization, high-speed signal transmission, and
+                      improved electrical performance, such as in smartphones,
+                      medical devices, automotive electronics, aerospace, and
+                      advanced computing systems. Their multilayer construction
+                      supports increased functionality in smaller form factors,
+                      making them essential in today’s complex electronic
+                      designs.
+                    </p>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">
+                        Product Variants
+                      </h3>
+                      <ul className="space-y-2">
+                        {[
+                          "Through vias from surface to surface",
+                          "Buried vias and through vias ",
+                          "Two or more HDI layer with through vias",
+                          "Passive substrate with no electrical connection",
+                          "Coreless construction using layer pairs ",
+                          "Alternate constructions of coreless constructions using layer pairs",
+                        ].map((service, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1" />
+                            <span>{service}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Features</h3>
+                      <ul className="space-y-2">
+                        {[
+                          "High level of Reliability",
+                          "With increase of the wiring density, PCB layer count and footprint is reduced",
+                          "Increase in design efficiency, resulting in better signal integrity",
+                          "Enhanced thermal properties",
+                          "Supports the use of advanced packaging technology",
+                          "Minimal radio frequency interference, electromagnetic interference and electrostatic discharge",
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -403,35 +469,157 @@ export default function HDIBoardsPage() {
                   <CardContent className="p-4">
                     <div className="overflow-x-auto -mx-4">
                       <div className="inline-block min-w-full align-middle px-4">
-                        <Table>
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead>Parameter</TableHead>
-                              <TableHead>Specification</TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            <TableRow>
-                              <TableCell>Layer Count</TableCell>
-                              <TableCell>Up to 42+ layers</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Base Materials</TableCell>
-                              <TableCell>Various, including high Tg materials</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Thickness Range</TableCell>
-                              <TableCell>Variable, depending on layer count and materials</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Conductor Width/Spacing</TableCell>
-                              <TableCell>Customizable to meet design requirements</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Surface Finish</TableCell>
-                              <TableCell>Various options available</TableCell>
-                            </TableRow>
-                          </TableBody>
+                        <Table className="w-full border border-gray-300 border-collapse">
+                          <thead>
+                            <tr className="bg-gray-100">
+                              <th className="border border-gray-300 px-4 py-2 text-center">
+                                Parameter
+                              </th>
+                              <th className="border border-gray-300 px-4 py-2 text-center">
+                                Typical Value
+                              </th>
+
+                              <th className="border border-gray-300 px-4 py-2 text-center">
+                                Advanced Production
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="text-center">
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Layer Count
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                4 - 16 Layers
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                4 - 20 Layers
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                PCB Thickness
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                0.6 - 1.0 mm
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                0.6 - 3.0 mm
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Build up Technology
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                i+N+i (i ≥ 2) HDI PCB
+                              </td>
+
+                              <td className="border border-gray-300 px-4 py-2">
+                                Any Layer Microvias Copper filled
+                              </td>
+                            </tr>
+
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Min. Laser Drill Diameter
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                4 mil
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                3 mil
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Laser Technology
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                CO2 Laser Drilling
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                CO2 Laser Drilling
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Materials
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                FR4
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                FR4(HF)
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Glass Transition(TG)
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                140°C / 150°C / 170°C
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                140°C / 150°C / 170°C
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Copper Plating Holes
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                12 μm / 18 μm
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                12 μm / 18 μm
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Inner Layer Registration
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                +/-3 mil
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                +/-2 mil
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Min.Line/Spacing
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                3/3 mil
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                2.5/2.5 mil(BGA area)
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Min.Annular Ring
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                2.5 mil
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                2.5 mil
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-gray-300 px-4 py-2">
+                                Smallest Drill
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                0.20 mm
+                              </td>
+                              <td className="border border-gray-300 px-4 py-2">
+                                0.15 mm
+                              </td>
+                            </tr>
+                          </tbody>
                         </Table>
                       </div>
                     </div>
@@ -441,7 +629,9 @@ export default function HDIBoardsPage() {
               <TabsContent value="applications" className="mt-4">
                 <Card>
                   <CardContent className="p-4">
-                    <h3 className="text-lg sm:text-xl font-semibold mb-3">Applications</h3>
+                    <h3 className="text-lg sm:text-xl font-semibold mb-3">
+                      Applications
+                    </h3>
                     <ul className="space-y-2">
                       {[
                         "Smartphones and tablets",
@@ -454,7 +644,9 @@ export default function HDIBoardsPage() {
                       ].map((application, index) => (
                         <li key={index} className="flex items-start">
                           <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-primary mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm sm:text-base">{application}</span>
+                          <span className="text-sm sm:text-base">
+                            {application}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -470,8 +662,13 @@ export default function HDIBoardsPage() {
           <Sidebar />
           <div className="flex-1 ml-8">
             <div className="mb-8 sm:mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-3 md:mb-4">HIGH DENSITY INTERCONNECT (HDI) BOARDS</h2>
-              <p className="text-base md:text-lg">Advanced PCB technology for compact, high-performance electronics</p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-3 md:mb-4">
+                HIGH DENSITY INTERCONNECT (HDI) BOARDS
+              </h2>
+              <p className="text-base md:text-lg">
+                Advanced PCB technology for compact, high-performance
+                electronics
+              </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
               <Card>
@@ -489,7 +686,9 @@ export default function HDIBoardsPage() {
                 <Card>
                   <CardHeader>
                     <CardTitle>Product Highlights</CardTitle>
-                    <CardDescription>Key features of our HDI Boards</CardDescription>
+                    <CardDescription>
+                      Key features of our HDI Boards
+                    </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-3">
@@ -518,25 +717,87 @@ export default function HDIBoardsPage() {
 
             <Tabs defaultValue="overview" className="mt-12">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="overview" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="overview"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Overview
                 </TabsTrigger>
-                <TabsTrigger value="specifications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="specifications"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Specifications
                 </TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm md:text-base lg:text-lg">
+                <TabsTrigger
+                  value="applications"
+                  className="text-xs sm:text-sm md:text-base lg:text-lg"
+                >
                   Applications
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="mt-6">
                 <Card>
-                  <CardContent className="p-6">
+                  <CardContent className="p-6 space-y-4">
                     <p className="text-lg leading-relaxed">
-                      Our HIGH DENSITY INTERCONNECT (HDI) BOARDS are designed to provide high-performance interconnect
-                      solutions for complex systems. They are customizable to meet specific system requirements and
-                      offer features such as high-speed signal integrity, optimized power distribution, and EMI/EMC
-                      compliance.
+                      HDI (High-Density Interconnect) boards are advanced
+                      printed circuit boards characterized by high wiring
+                      density, smaller vias, finer lines and spaces, and higher
+                      pad density compared to traditional PCBs. They often
+                      feature microvias, blind and buried vias, and via-in-pad
+                      technology, allowing for more compact and lightweight
+                      designs without sacrificing performance.
                     </p>
+                    <p className="text-lg leading-relaxed">
+                      HDI boards are ideal for applications requiring
+                      miniaturization, high-speed signal transmission, and
+                      improved electrical performance, such as in smartphones,
+                      medical devices, automotive electronics, aerospace, and
+                      advanced computing systems. Their multilayer construction
+                      supports increased functionality in smaller form factors,
+                      making them essential in today’s complex electronic
+                      designs.
+                    </p>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">
+                        Product Variants
+                      </h3>
+                      <ul className="space-y-2">
+                        {[
+                          "Through vias from surface to surface",
+                          "Buried vias and through vias ",
+                          "Two or more HDI layer with through vias",
+                          "Passive substrate with no electrical connection",
+                          "Coreless construction using layer pairs ",
+                          "Alternate constructions of coreless constructions using layer pairs",
+                        ].map((service, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1" />
+                            <span>{service}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Features</h3>
+                      <ul className="space-y-2">
+                        {[
+                          "High level of Reliability",
+                          "With increase of the wiring density, PCB layer count and footprint is reduced",
+                          "Increase in design efficiency, resulting in better signal integrity",
+                          "Enhanced thermal properties",
+                          "Supports the use of advanced packaging technology",
+                          "Minimal radio frequency interference, electromagnetic interference and electrostatic discharge",
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-600 w-5 h-5 mt-1" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -544,35 +805,157 @@ export default function HDIBoardsPage() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="overflow-x-auto">
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead>Parameter</TableHead>
-                            <TableHead>Specification</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          <TableRow>
-                            <TableCell>Layer Count</TableCell>
-                            <TableCell>Up to 42+ layers</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Base Materials</TableCell>
-                            <TableCell>Various, including high Tg materials</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Thickness Range</TableCell>
-                            <TableCell>Variable, depending on layer count and materials</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Conductor Width/Spacing</TableCell>
-                            <TableCell>Customizable to meet design requirements</TableCell>
-                          </TableRow>
-                          <TableRow>
-                            <TableCell>Surface Finish</TableCell>
-                            <TableCell>Various options available</TableCell>
-                          </TableRow>
-                        </TableBody>
+                      <Table className="w-full border border-gray-300 border-collapse">
+                        <thead>
+                          <tr className="bg-gray-100">
+                            <th className="border border-gray-300 px-4 py-2 text-center">
+                              Parameter
+                            </th>
+                            <th className="border border-gray-300 px-4 py-2 text-center">
+                              Typical Value
+                            </th>
+
+                            <th className="border border-gray-300 px-4 py-2 text-center">
+                              Advanced Production
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="text-center">
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Layer Count
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              4 - 16 Layers
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              4 - 20 Layers
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              PCB Thickness
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.6 - 1.0 mm
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.6 - 3.0 mm
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Build up Technology
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              i+N+i (i ≥ 2) HDI PCB
+                            </td>
+
+                            <td className="border border-gray-300 px-4 py-2">
+                              Any Layer Microvias Copper filled
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Min. Laser Drill Diameter
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              4 mil
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              3 mil
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Laser Technology
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              CO2 Laser Drilling
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              CO2 Laser Drilling
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Materials
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              FR4
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              FR4(HF)
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Glass Transition(TG)
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              140°C / 150°C / 170°C
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              140°C / 150°C / 170°C
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Copper Plating Holes
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              12 μm / 18 μm
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              12 μm / 18 μm
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Inner Layer Registration
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              +/-3 mil
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              +/-2 mil
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Min.Line/Spacing
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              3/3 mil
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              2.5/2.5 mil(BGA area)
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Min.Annular Ring
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              2.5 mil
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              2.5 mil
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="border border-gray-300 px-4 py-2">
+                              Smallest Drill
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.20 mm
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              0.15 mm
+                            </td>
+                          </tr>
+                        </tbody>
                       </Table>
                     </div>
                   </CardContent>
@@ -581,7 +964,9 @@ export default function HDIBoardsPage() {
               <TabsContent value="applications" className="mt-6">
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="text-2xl font-semibold mb-4">Applications</h3>
+                    <h3 className="text-2xl font-semibold mb-4">
+                      Applications
+                    </h3>
                     <ul className="space-y-3">
                       {[
                         "Smartphones and tablets",
@@ -606,6 +991,5 @@ export default function HDIBoardsPage() {
         </div>
       </div>
     </PublicLayout>
-  )
+  );
 }
-
