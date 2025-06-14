@@ -159,7 +159,7 @@ export default function AdminSettings() {
 
   return (
     <div className="container mx-auto p-4 min-h-screen">
-      <h1 className="text-2xl font-bold mb-8 text-center text-gray-800 dark:text-gray-100">
+      <h1 className="text-2xl font-bold mb-8  text-gray-800 dark:text-gray-100">
         Admin Settings
       </h1>
 

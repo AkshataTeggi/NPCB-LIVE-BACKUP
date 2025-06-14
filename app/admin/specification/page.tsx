@@ -115,7 +115,7 @@ function SortableTableRow({
                 {specification.allowedUnits.map((unit, index) => (
                   <span key={unit} className="inline-flex items-center mr-1 last:mr-0">
                     {getUnitSymbol(unit)}
-                    {index < specification.allowedUnits.length - 1 ? ", " : ""}
+                    {specification.allowedUnits && index < specification.allowedUnits.length - 1 ? ", " : ""}
                   </span>
                 ))}
               </div>
@@ -124,7 +124,7 @@ function SortableTableRow({
                 {specification.selectedUnits.map((unit, index) => (
                   <span key={unit} className="inline-flex items-center mr-1 last:mr-0">
                     {getUnitSymbol(unit)}
-                    {index < specification.selectedUnits.length - 1 ? ", " : ""}
+                    {specification.selectedUnits && index < specification.selectedUnits.length - 1 ? ", " : ""}
                   </span>
                 ))}
               </div>
@@ -700,29 +700,33 @@ export default function PCBSpecifications() {
           </p>
         </div>
       )}
-      <div className="flex justify-between items-center mb-5">
-        <h1 className="md:text-2xl text-lg font-bold">Specifications</h1>
-        <div className="flex items-center gap-4">
-          <Button
-            className="bg-primary text-white"
-            onClick={() => {
-              console.log("[PCBSpecifications] Navigating to services page")
-              window.location.href = "/admin/specification/group"
-            }}
-          >
-            Services
-          </Button>
-          <Button
-            onClick={() => {
-              console.log("[PCBSpecifications] Navigating to add specification page")
-              router.push("/admin/specification/add")
-            }}
-            className="flex items-center"
-          >
-            New
-          </Button>
-        </div>
-      </div>
+
+      
+     <div className="flex justify-between items-center mb-5 w-full overflow-x-auto">
+  <h1 className="text-base font-bold whitespace-nowrap">Specifications</h1>
+  <div className="flex gap-2 flex-shrink-0 whitespace-nowrap">
+    <Button
+      className="bg-primary text-white text-xs sm:text-sm px-2 py-1 sm:px-3 sm:py-1.5"
+      onClick={() => {
+        console.log("[PCBSpecifications] Navigating to services page")
+        window.location.href = "/admin/specification/group"
+      }}
+    >
+      Services
+    </Button>
+    <Button
+      onClick={() => {
+        console.log("[PCBSpecifications] Navigating to add specification page")
+        router.push("/admin/specification/add")
+      }}
+      className="text-xs sm:text-sm px-2 py-1 sm:px-3 sm:py-1.5"
+    >
+      New
+    </Button>
+  </div>
+</div>
+
+
 
       {isUpdatingPriorities && (
         <div className="text-center py-2 text-sm text-blue-600 font-medium">Updating priorities...</div>
@@ -848,3 +852,6 @@ export default function PCBSpecifications() {
     </div>
   )
 }
+
+
+
