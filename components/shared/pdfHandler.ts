@@ -34,7 +34,7 @@ export const handleOpenPDF = async () => {
       const blobUrl = window.URL.createObjectURL(blob)
       const link = document.createElement("a")
       link.href = blobUrl
-      link.download = "NPCB-Brochure.pdf"
+      link.download = "NPCB_Brochure.pdf"
       link.style.display = "none"
       document.body.appendChild(link)
       link.click()
