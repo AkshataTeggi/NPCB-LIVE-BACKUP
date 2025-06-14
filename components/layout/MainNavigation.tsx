@@ -499,13 +499,13 @@ export default function MainNavigation() {
               <Edit className="mr-2 h-5 w-5" aria-hidden="true" />
               <span className="text-sm font-medium">Request Quote</span>
             </Link>
-            <button
-              onClick={handleOpenPDF}
-              className="flex items-center hover:text-accent text-sm ipad-air:hidden asus-zenbook-fold:hidden surface-pro-7:hidden"
+              <Link
+              href="/download/NetworkPCB_Brochure.pdf"
+              className="flex items-center hover:text-accent transition-colors duration-200 text-sm ipad-air:hidden asus-zenbook-fold:hidden"
             >
               <Download className="h-4 w-4 mr-2" />
               <span>Brochure</span>
-            </button>
+            </Link>
             <Link
               href="/tour"
               className="flex items-center hover:text-accent transition-colors duration-200 text-sm ipad-air:hidden asus-zenbook-fold:hidden"
