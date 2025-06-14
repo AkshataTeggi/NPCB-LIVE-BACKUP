@@ -241,7 +241,7 @@
 
 
 
-
+"use client"
 
 
 import type React from "react"
@@ -249,76 +249,84 @@ import PublicLayout from "@/components/layout/PublicLayout"
 import { Button } from "@/components/ui/button"
 import { Layers, Clock, Shield, ChevronRight, Home, PenTool } from "lucide-react"
 import Link from "next/link"
+import { motion } from "framer-motion"
 
 export default function Component() {
   return (
     <PublicLayout>
       <div className="flex flex-col min-h-screen">
         {/* Hero Banner */}
-        <section
-          className="relative w-full h-[50vh] sm:h-[55vh] md:h-[65vh] lg:h-[70vh] bg-cover bg-center"
-          style={{
+       
+
+         <section
+                  className="relative h-[350px] sm:h-[450px] md:h-[500px] lg:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl"
+                   style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1505424297051-c3ad50b055ae?w=1200&auto=format&fit=crop&q=80&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGNifGVufDB8fDB8fHww')",
           }}
         >
-          <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white p-4 sm:p-6">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-3 md:mb-4 lg:mb-6 md:mt-28 mt-24">
-                Multilayer PCB  Solutions
-              </h1>
-              <p className="text-sm sm:text-base md:text-lg lg:text-xl mb-4 sm:mb-5 md:mb-6 lg:mb-8 max-w-2xl mx-auto px-4">
-                Specializing in high-precision multilayer PCB fabrication designed for complex electronic
-systems. Delivering dependable, cost-efficient, and scalable solutions tailored to advance your
-projects.
-
-              </p>
-              <div className="mb-4 sm:mb-6">
-                <Link href="/request">
-                  <Button className="bg-primary text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base md:text-lg">
-                    Request a Quote
-                  </Button>
-                </Link>
-              </div>
-              {/* Breadcrumb */}
-              <nav className="relative z-10 w-full flex justify-start ml-[150px] mt-2 sm:mt-10" aria-label="Breadcrumb">
-              <ol className="inline-flex items-center space-x-1 md:space-x-3">
-                  <li className="inline-flex items-center">
-                    <Link
-                      href="/"
-                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                  <div className="absolute inset-0 bg-primary opacity-70">
+                    <motion.header
+                      className="container bg-primary text-primary-foreground py-4 sm:py-6 md:py-8 px-4 h-full flex flex-col justify-between"
+                      initial={{ opacity: 0, y: -50 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5 }}
                     >
-                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-                      Home
-                    </Link>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <Link
-                        href="/services"
-                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        Services
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <Link
-                        href="/services/multilayer-pcbs"
-                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        Multilayer PCB
-                      </Link>
-                    </div>
-                  </li>
-                </ol>
-              </nav>
-            </div>
-          </div>
-        </section>
+                      <div className="container mx-auto text-center py-2 flex flex-col justify-center min-h-full">
+                        <h1 className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold py-2 mt-8 sm:mt-12 md:mt-16 lg:mt-20">
+                          Multilayer PCB  Solutions
+                        </h1>
+                        <p className="text-xs sm:text-sm md:text-base lg:text-xl max-w-xs sm:max-w-md mx-auto px-2">
+                          Specializing in high-precision multilayer PCB fabrication designed for complex electronic systems. Delivering dependable, cost-efficient, and scalable solutions tailored to advance your projects.
+                        </p>
+                        <div className="mb-4 sm:mb-6 flex justify-center mt-4 sm:mt-6">
+                          <Link href="/request">
+                            <Button className="bg-black text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm md:text-base">
+                              Request a Quote
+                            </Button>
+                          </Link>
+                        </div>
+                      </div>
+        
+                      {/* Breadcrumb */}
+                      <nav className="relative z-10 flex justify-start -mt-10 ml-10 mb-20 md:-mt-6" aria-label="Breadcrumb">
+                        <ol className="inline-flex items-center space-x-1 md:space-x-3 mb-2">
+                          <li className="inline-flex items-center">
+                            <Link
+                              href="/"
+                              className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                            >
+                              <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                              Home
+                            </Link>
+                          </li>
+                          <li>
+                            <div className="flex items-center">
+                              <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                              <Link
+                                href="/services"
+                                className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                              >
+                                Services
+                              </Link>
+                            </div>
+                          </li>
+                          <li>
+                            <div className="flex items-center">
+                              <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                              <Link
+                                  href="/services/multilayer-pcbs"
+                                className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                              >
+                               Multilayer PCB
+                              </Link>
+                            </div>
+                          </li>
+                        </ol>
+                      </nav>
+                    </motion.header>
+                  </div>
+                </section>
 
         <section className="w-full py-10 sm:py-16 md:py-20 bg-gray-100 dark:bg-gray-800 shadow-xl">
           <div className="container px-4 sm:px-6 mx-auto">

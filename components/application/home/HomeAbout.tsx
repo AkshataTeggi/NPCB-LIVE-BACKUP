@@ -1,21 +1,26 @@
+"use client";
 
-
-"use client"
-
-import { useEffect, useRef } from "react"
-import { motion, useAnimation, useInView } from "framer-motion"
-import { Award, CircuitBoard, Globe, HeartHandshake, Truck, Zap } from "lucide-react"
+import { useEffect, useRef } from "react";
+import { motion, useAnimation, useInView } from "framer-motion";
+import {
+  Award,
+  CircuitBoard,
+  Globe,
+  HeartHandshake,
+  Truck,
+  Zap,
+} from "lucide-react";
 
 export default function AboutUsPage() {
-  const controls = useAnimation()
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true })
+  const controls = useAnimation();
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
     if (isInView) {
-      controls.start("visible")
+      controls.start("visible");
     }
-  }, [controls, isInView])
+  }, [controls, isInView]);
 
   const containerVariants = {
     hidden: {},
@@ -24,7 +29,7 @@ export default function AboutUsPage() {
         staggerChildren: 0.1,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -37,24 +42,52 @@ export default function AboutUsPage() {
         damping: 10,
       },
     },
-  }
+  };
 
   const stats = [
-    { value: "3+",icon: <Award className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "Decades of Experience" },
-    { value: "100%", icon: <HeartHandshake className="w-6 h-6 mb-2 mx-auto text-primary/70" />,label: "Customer Satisfaction" },
-    { value: "99.9%",icon: <Truck className="w-6 h-6 mb-2 mx-auto text-primary/70" />, label: "On-Time Delivery" },
-    
-  ]
+    {
+      value: "3+",
+      icon: <Award className="w-6 h-6 mb-2 mx-auto text-primary/70" />,
+      label: "Decades of Experience",
+    },
+    {
+      value: "100%",
+      icon: <HeartHandshake className="w-6 h-6 mb-2 mx-auto text-primary/70" />,
+      label: "Customer Satisfaction",
+    },
+    {
+      value: "99.9%",
+      icon: <Truck className="w-6 h-6 mb-2 mx-auto text-primary/70" />,
+      label: "On-Time Delivery",
+    },
+  ];
 
   return (
     <section ref={ref} className="py-4 sm:py-6 md:py-16 overflow-hidden">
       <div className="mx-auto px-4">
-        <motion.div initial="hidden" animate={controls} variants={containerVariants} className="relative">
+        <motion.div
+          initial="hidden"
+          animate={controls}
+          variants={containerVariants}
+          className="relative"
+        >
           {/* PCB-inspired background */}
           <div className="absolute inset-0 opacity-5">
             <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <pattern id="circuit-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-                <path d="M 0 50 L 100 50 M 50 0 L 50 100" stroke="currentColor" strokeWidth="2" fill="none" />
+              <pattern
+                id="circuit-pattern"
+                x="0"
+                y="0"
+                width="100"
+                height="100"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M 0 50 L 100 50 M 50 0 L 50 100"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  fill="none"
+                />
                 <circle cx="50" cy="50" r="8" fill="currentColor" />
               </pattern>
               <rect width="100%" height="100%" fill="url(#circuit-pattern)" />
@@ -69,15 +102,17 @@ export default function AboutUsPage() {
                 Pioneering PCB Excellence
               </h2>
               <p className="text-black mb-3 sm:mb-4 max-w-4xl mx-auto text-xs sm:text-sm leading-relaxed">
-                At Network PCB, we’re more than just a PCB provider—we’re pioneers in innovation. With over
-3 decades of expertise, we continually advance the limits of PCB technology, supplying
-forward-thinking solutions to industries across the globe.
+                At Network PCB, we’re more than just a PCB provider—we’re
+                pioneers in innovation. With over 3+ decades of expertise, we
+                continually advance the limits of PCB technology, supplying
+                forward-thinking solutions to industries across the globe.
               </p>
               <p className="text-black mb-6 sm:mb-8 max-w-4xl mx-auto text-xs sm:text-sm leading-relaxed mt-4">
-                Backed by modern facilities and a skilled engineering team, we produce high-performance,
-dependable PCBs for everything from everyday electronics to aerospace systems. Our
-unwavering focus on quality, innovation, and customer satisfaction sets us apart as a trusted
-partner in every project.
+                Backed by modern facilities and a skilled engineering team, we
+                produce high-performance, dependable PCBs for everything from
+                everyday electronics to aerospace systems. Our unwavering focus
+                on quality, innovation, and customer satisfaction sets us apart
+                as a trusted partner in every project.
               </p>
             </motion.div>
 
@@ -97,7 +132,10 @@ partner in every project.
                     repeat: Number.POSITIVE_INFINITY,
                   }}
                 >
-                  <CircuitBoard size={80} className="sm:w-[120px] sm:h-[120px]" />
+                  <CircuitBoard
+                    size={80}
+                    className="sm:w-[120px] sm:h-[120px]"
+                  />
                 </motion.div>
 
                 {/* Stats grid */}
@@ -108,7 +146,9 @@ partner in every project.
                       <div className="text-xl sm:text-2xl md:text-3xl font-bold text-primary mb-1 sm:mb-2">
                         {stat.value}
                       </div>
-                      <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
+                      <div className="text-xs sm:text-sm text-muted-foreground">
+                        {stat.label}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -118,6 +158,5 @@ partner in every project.
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
-

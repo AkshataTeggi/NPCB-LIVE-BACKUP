@@ -10148,9 +10148,13 @@ export default function RFQForm() {
                         <div className="space-y-2">
                           <Accordion type="single" collapsible className="w-full">
                             <AccordionItem value="specifications">
-                              <AccordionTrigger className="font-medium">
+                              {/* <AccordionTrigger className="font-medium">
                                 Add Board Specifications (optional)
-                              </AccordionTrigger>
+                              </AccordionTrigger> */}
+                              <AccordionTrigger className="font-semibold text-blue-600 underline hover:text-blue-700 transition">
+  + Add Board Specifications (optional)
+</AccordionTrigger>
+
                               <AccordionContent>
                                 {rfq.rfqSpecifications.length > 0 ? (
                                   <div className="space-y-6">

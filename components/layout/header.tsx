@@ -1,5 +1,6 @@
 'use client'
-import { MainNavigation } from "./MainNavigation"
+
+import MainNavigation from "./MainNavigation"
 import { TopBar } from "./Topbar"
 
 export function LayoutHeader() {
@@ -10,4 +11,6 @@ export function LayoutHeader() {
     </header>
   )
 }
+
+
 

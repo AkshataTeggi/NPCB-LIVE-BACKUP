@@ -82,57 +82,61 @@ export default function Component() {
     <PublicLayout>
       <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16 sm:pt-20">
         {/* Hero Section with Breadcrumb */}
-        <section className="relative h-[40vh] sm:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="PCB Manufacturing" layout="fill" objectFit="cover" quality={100} />
-          <div className="absolute inset-0 bg-primary/70">
-            <motion.header
-              className="container text-primary-foreground py-4 sm:py-8 px-4"
-              initial={{ opacity: 0, y: -50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="text-center">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-20 sm:mt-20">Our Services</h1>
-                <p className="text-sm sm:text-base md:text-lg max-w-md mx-auto">
-                  We collaborate with industry leaders to deliver cutting-edge PCB solutions and drive innovation in
-                  electronics manufacturing.
-                </p>
-              </div>
-              {/* Breadcrumb */}
-              <nav className="flex mt-4 sm:mt-6" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-16">
-                  <li className="inline-flex items-center">
-                    <a
-                      href="/"
-                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
-                    >
-                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-                      Home
-                    </a>
-                  </li>
-                  <li className="inline-flex items-center">
-                    <a
-                      href="/services"
-                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
-                    >
-                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      Services
-                    </a>
-                  </li>
-                  <li className="inline-flex items-center">
-                    <a
-                      href="/services"
-                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
-                    >
-                       <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      Our Services
-                    </a>
-                  </li>
-                </ol>
-              </nav>
-            </motion.header>
-          </div>
-        </section>
+          <section className="relative h-[250px] md:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+                          <Image src="/about/banner.jpg" alt="PCB Manufacturing" fill className="object-cover" priority quality={100} />
+                          <div className="absolute inset-0 bg-primary opacity-70">
+                            <motion.header
+                              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
+                              initial={{ opacity: 0, y: -50 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.5 }}
+                            >
+                              <div className="container mx-auto text-center py-2">
+                                <h1 className="text-xl md:text-4xl font-bold py-2 mt-10 md:mt-20"> Our Services</h1>
+                                <p className="text-[10px] md:text-xl max-w-md mx-auto">
+                                     We collaborate with industry leaders to deliver cutting-edge PCB solutions and drive innovation in electronics manufacturing.
+                       
+                                </p>
+                              </div>
+                              {/* Breadcrumb */}
+                              <nav className="relative z-10 flex mt-2 md:mt-4 -ml-8" aria-label="Breadcrumb">
+                                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
+                                  <li className="inline-flex items-center">
+                                    <Link
+                                      href="/"
+                                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                                    >
+                                      <Home className="w-4 h-4 mr-2" />
+                                      Home
+                                    </Link>
+                                  </li>
+                                  <li>
+                                    <div className="flex items-center">
+                                      <ChevronRight className="w-4 h-4 text-white" />
+                                      <Link
+                                         href="/services"
+                                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                                      >
+                                       services
+                                      </Link>
+                                    </div>
+                                  </li>
+                                  <li>
+                                    <div className="flex items-center">
+                                      <ChevronRight className="w-4 h-4 text-white" />
+                                      <Link
+                                        href="/services"
+                                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                                      >
+                                        Our Services
+                                      </Link>
+                                    </div>
+                                  </li>
+                                </ol>
+                              </nav>
+                            </motion.header>
+                          </div>
+                        </section>
 
         {/* Service Offerings Introduction */}
         <section className="container mx-auto px-4 pt-8 sm:pt-12">
@@ -146,9 +150,7 @@ export default function Component() {
               Comprehensive PCB Solutions
             </h2>
             <p className="text-sm sm:text-base text-gray-600 max-w-3xl mx-auto">
-              {/* Our state-of-the-art facilities and expert team deliver high-quality PCB manufacturing services tailored
-              to your specific needs. From prototypes to high-volume production, we ensure precision, reliability, and
-              timely delivery for all your PCB projects. */}
+             
               Equipped with cutting-edge facilities and a highly skilled team, we provide top-tier PCB
 assembly and production solutions customized to your exact requirements. Whether it’s a
 prototype or high-volume order, we guarantee precision, reliability, and on-time delivery at every

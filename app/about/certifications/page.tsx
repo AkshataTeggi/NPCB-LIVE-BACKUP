@@ -1,5 +1,3 @@
-
-
 // "use client"
 // import { useEffect } from 'react'
 // import { motion, useAnimation } from 'framer-motion'
@@ -60,9 +58,7 @@
 //       image: '/certificates/rohs_logo.png' // Image for RoHS certification
 //     }
 
-
 //   ]
-
 
 //       return (<PublicLayout>
 //         <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
@@ -124,41 +120,31 @@
 //               ))}
 //             </motion.section>
 
-
 //           </div>
 //         </div></PublicLayout>
 //   )
 // }
 
+"use client";
 
-
-
-
-
-
-
-
-
-
-"use client"
-
-import { useEffect } from "react"
-import { motion, useAnimation } from "framer-motion"
-import { useInView } from "react-intersection-observer"
-import { Card, CardContent } from "@/components/ui/card"
-import Image from "next/image"
-import PublicLayout from "@/components/layout/PublicLayout"
-import { Home, ChevronRight } from "lucide-react"
+import { useEffect } from "react";
+import { motion, useAnimation } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+import { Card, CardContent } from "@/components/ui/card";
+import Image from "next/image";
+import PublicLayout from "@/components/layout/PublicLayout";
+import { Home, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 export default function CertificationsPage() {
-  const controls = useAnimation()
-  const [ref, inView] = useInView()
+  const controls = useAnimation();
+  const [ref, inView] = useInView();
 
   useEffect(() => {
     if (inView) {
-      controls.start("visible")
+      controls.start("visible");
     }
-  }, [controls, inView])
+  }, [controls, inView]);
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -167,17 +153,19 @@ export default function CertificationsPage() {
       y: 0,
       transition: { duration: 0.6 },
     },
-  }
+  };
 
   const certifications = [
     {
       name: "ISO 9001:2015",
-      description: "Global standard for quality management systems, focusing on consistent product quality.",
+      description:
+        "Global standard for quality management systems, focusing on consistent product quality.",
       image: "/certificates/iso9001-logo.png",
     },
     {
       name: "ISO 13485",
-      description: "It is a standard that specifies quality management systems (QMS) for medical devices.",
+      description:
+        "It is a standard that specifies quality management systems (QMS) for medical devices.",
       image: "/certificates/iso 13485.png",
     },
     {
@@ -188,7 +176,8 @@ export default function CertificationsPage() {
     },
     {
       name: "UL Certified",
-      description: "Certification from Underwriters Laboratories for product safety and reliability.",
+      description:
+        "Certification from Underwriters Laboratories for product safety and reliability.",
       image: "/certificates/ul_logo.png",
     },
     {
@@ -199,68 +188,88 @@ export default function CertificationsPage() {
     },
     {
       name: "RoHS Compliant",
-      description: "Restriction of Hazardous Substances, ensuring products are free of hazardous materials.",
+      description:
+        "Restriction of Hazardous Substances, ensuring products are free of hazardous materials.",
       image: "/certificates/rohs_logo.png",
     },
     {
       name: "ITAR",
-      description: "The International Traffic in Arms Regulations (ITAR) is the United States regulation that controls the manufacture, sale, and distribution of defense .",
+      description:
+        "The International Traffic in Arms Regulations (ITAR) is the United States regulation that controls the manufacture, sale, and distribution of defense .",
       image: "/certificates/itar_logo.png",
     },
-  ]
+    {
+      name: "ISO 27001:2022",
+      description:
+        "International standard for managing information security, providing a systematic approach to protecting sensitive company and customer data through risk management, policies, and controls. It helps organizations establish, implement, maintain, and continually improve an Information Security Management System (ISMS).",
+      image: "/certificates/ISO27001_logo.png",
+    },
+  ];
 
   return (
     <PublicLayout>
       <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
-        <section className="relative h-[40vh] sm:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="Certifications Banner" layout="fill" objectFit="cover" quality={100} />
+        <section className="relative h-[250px] md:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          <Image
+            src="/about/banner.jpg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
-              className="container bg-primary text-primary-foreground py-6 px-4"
+              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
               initial={{ opacity: 0, y: -50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
               <div className="container mx-auto text-center py-2">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 mt-20 sm:mt-20">Our Certifications</h1>
-                <p className="text-sm sm:text-base md:text-lg max-w-md mx-auto">
-                  Learn more about the industry certifications that ensure our products meet the highest standards.
+                <h1 className="text-xl md:text-4xl font-bold py-2 mt-10 md:mt-20">
+                  Our Certifications
+                </h1>
+                <p className="text-[10px] md:text-xl max-w-md mx-auto">
+                  Learn more about the industry certifications that ensure our
+                  products meet the highest standards.
                 </p>
               </div>
-
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex justify-start px-2 sm:px-4 pb-2 sm:pb-4 mt-9" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 md:ml-10 ml-16">
+              <nav
+                className="relative z-10 flex mt-2 md:mt-4 -ml-10 text-sm"
+                aria-label="Breadcrumb"
+              >
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
                   <li className="inline-flex items-center">
-                    <a
+                    <Link
                       href="/"
-                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
                     >
-                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                      <Home className="w-4 h-4 mr-2" />
                       Home
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <a
+                      <ChevronRight className="w-4 h-4 text-white" />
+                      <Link
                         href="/about"
-                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
                         About
-                      </a>
+                      </Link>
                     </div>
                   </li>
                   <li>
                     <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <a
+                      <ChevronRight className="w-4 h-4 text-white" />
+                      <Link
                         href="/about/certifications"
-                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
                         Our Certifications
-                      </a>
+                      </Link>
                     </div>
                   </li>
                 </ol>
@@ -293,8 +302,12 @@ export default function CertificationsPage() {
                       objectFit="contain"
                     />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-primary mb-2 sm:mb-3 text-center">{cert.name}</h3>
-                  <p className="text-sm sm:text-base text-gray-700 text-center">{cert.description}</p>
+                  <h3 className="text-lg sm:text-xl font-bold text-primary mb-2 sm:mb-3 text-center">
+                    {cert.name}
+                  </h3>
+                  <p className="text-sm sm:text-base text-gray-700 text-center">
+                    {cert.description}
+                  </p>
                 </CardContent>
               </Card>
             ))}
@@ -302,6 +315,5 @@ export default function CertificationsPage() {
         </div>
       </div>
     </PublicLayout>
-  )
+  );
 }
-

@@ -919,10 +919,10 @@ export default function GetInTouchForm() {
         </form>
       </CardContent>
       <CardFooter className="flex flex-col space-y-4">
-        <p className="text-sm text-muted-foreground text-center">
+        <p className="text-sm text-center">
           If you are looking for a quotation, please fill the request form by clicking the button below.
         </p>
-        <Button variant="outline" className="w-full" onClick={handleAddRequest}>
+        <Button className="w-full" onClick={handleAddRequest}>
           Request Quotation
         </Button>
       </CardFooter>

@@ -1,4 +1,3 @@
-
 // "use client"
 // import { useState } from "react"
 // import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
@@ -286,101 +285,35 @@
 //   )
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-"use client"
-import { useState } from "react"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { motion } from "framer-motion"
-import { Card } from "@/components/ui/card"
-import Image from "next/image"
-import { ChevronRight, Home } from "lucide-react"
-import Link from "next/link"
-import PublicLayout from "@/components/layout/PublicLayout"
+"use client";
+import { useState } from "react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import Image from "next/image";
+import { ChevronRight, Home } from "lucide-react";
+import Link from "next/link";
+import PublicLayout from "@/components/layout/PublicLayout";
 
 type Specification = {
-  name: string
-  standard: string
-  advanced: string
-}
+  name: string;
+  standard: string;
+  advanced: string;
+};
 
 type Category = {
-  name: string
-  description: string
-  specifications: Specification[]
-}
+  name: string;
+  description: string;
+  specifications: Specification[];
+};
 
 const categories: Category[] = [
   {
@@ -391,22 +324,66 @@ const categories: Category[] = [
       { name: "Maximum Layer Count", standard: "16", advanced: "32" },
       { name: "Trace/Space", standard: "0.005″", advanced: "0.003″" },
       { name: "Controlled Impedance", standard: "+/- 10%", advanced: "+/- 5%" },
-      { name: "Annular Ring", standard: "0.005″", advanced: "0.003″ Mechanical, 0.001″ Laser" },
-      { name: "Outer Layers Finished Copper", standard: "1 oz to 2 oz", advanced: "1 oz to 4 oz" },
-      { name: "Inner Layers Finished Copper", standard: "0.5 oz to 2 oz", advanced: "0.3 oz to 3 oz" },
-      { name: "Filled Vias", standard: "N/A", advanced: "Non-Conductive Fill or Conductive Fill" },
-      { name: "Smallest Mechanical Drill Diameter", standard: "0.006″", advanced: "0.004″" },
-      { name: "Smallest Laser Drill Diameter", standard: "0.004″", advanced: "N/A" },
+      {
+        name: "Annular Ring",
+        standard: "0.005″",
+        advanced: "0.003″ Mechanical, 0.001″ Laser",
+      },
+      {
+        name: "Outer Layers Finished Copper",
+        standard: "1 oz to 2 oz",
+        advanced: "1 oz to 4 oz",
+      },
+      {
+        name: "Inner Layers Finished Copper",
+        standard: "0.5 oz to 2 oz",
+        advanced: "0.3 oz to 3 oz",
+      },
+      {
+        name: "Filled Vias",
+        standard: "N/A",
+        advanced: "Non-Conductive Fill or Conductive Fill",
+      },
+      {
+        name: "Smallest Mechanical Drill Diameter",
+        standard: "0.006″",
+        advanced: "0.004″",
+      },
+      {
+        name: "Smallest Laser Drill Diameter",
+        standard: "0.004″",
+        advanced: "N/A",
+      },
       { name: "Blind Vias", standard: "No", advanced: "Yes" },
       { name: "Buried Vias", standard: "No", advanced: "Yes" },
       { name: "Aspect Ratio", standard: "10:01", advanced: "15:01" },
       { name: "Plated Hole to Copper", standard: "0.008″", advanced: "0.005″" },
-      { name: "Clearance – Copper to Edge of Board (Outer Layer)", standard: "0.010″", advanced: "0.005″" },
-      { name: "Clearance – Copper to Edge of Board (Inner Layer)", standard: "0.015″", advanced: "0.005″" },
+      {
+        name: "Clearance – Copper to Edge of Board (Outer Layer)",
+        standard: "0.010″",
+        advanced: "0.005″",
+      },
+      {
+        name: "Clearance – Copper to Edge of Board (Inner Layer)",
+        standard: "0.015″",
+        advanced: "0.005″",
+      },
       { name: "Minimum Panel Size", standard: "9″ x 12″", advanced: "8″ x 8″" },
-      { name: "Maximum Panel Size", standard: "18″ x 24″", advanced: "24″ x 36″" },
-      { name: "Plated Slots", standard: "Routed", advanced: "Routed or Nibbled" },
-      { name: "Non-Plated Slots", standard: "Routed", advanced: "Routed or Nibbled" },
+      {
+        name: "Maximum Panel Size",
+        standard: "18″ x 24″",
+        advanced: "24″ x 36″",
+      },
+      {
+        name: "Plated Slots",
+        standard: "Routed",
+        advanced: "Routed or Nibbled",
+      },
+      {
+        name: "Non-Plated Slots",
+        standard: "Routed",
+        advanced: "Routed or Nibbled",
+      },
       { name: "Plating in Holes", standard: "0.0008″", advanced: "0.0015″" },
       { name: "Web Soldermask (DAM)", standard: "0.004″", advanced: "0.004″" },
       { name: "Soldermask Clearance", standard: "0.003″", advanced: "0.001″" },
@@ -430,7 +407,11 @@ const categories: Category[] = [
     name: "Drilling Characteristics",
     description: "Specifications for drilling characteristics",
     specifications: [
-      { name: "Min drilled diameter, final board thickness 0.031″ or lesser", standard: "0.006″", advanced: "0.004″" },
+      {
+        name: "Min drilled diameter, final board thickness 0.031″ or lesser",
+        standard: "0.006″",
+        advanced: "0.004″",
+      },
       {
         name: "Min drilled diameter, final board thickness between 0.031″ and 0.062″",
         standard: "0.008″",
@@ -451,15 +432,35 @@ const categories: Category[] = [
         standard: "0.004″",
         advanced: "0.003″",
       },
-      { name: "Controlled depth blind vias", standard: "No", advanced: "Yes, max 0.75:1 aspect ratio" },
+      {
+        name: "Controlled depth blind vias",
+        standard: "No",
+        advanced: "Yes, max 0.75:1 aspect ratio",
+      },
       { name: "Pre-drilled core blind vias", standard: "No", advanced: "Yes" },
       { name: "Sublamination blind vias", standard: "No", advanced: "Yes" },
-      { name: "Build-up technology", standard: "No", advanced: "Upto 4-N-4, Any layer" },
+      {
+        name: "Build-up technology",
+        standard: "No",
+        advanced: "Upto 4-N-4, Any layer",
+      },
       { name: "Buried vias", standard: "No", advanced: "Yes" },
-      { name: "Filled vias", standard: "Non-Conductive filling", advanced: "Non-Conductive or Conductive filling" },
+      {
+        name: "Filled vias",
+        standard: "Non-Conductive filling",
+        advanced: "Non-Conductive or Conductive filling",
+      },
       { name: "Nibbling", standard: "No", advanced: "Yes" },
-      { name: "Largest hole", standard: "0.247″ plated, 0.250″ non-plated", advanced: "Design Specific" },
-      { name: "Slots", standard: "Plated or non-plated, routed", advanced: "Plated or non-plated, routed or nibbled" },
+      {
+        name: "Largest hole",
+        standard: "0.247″ plated, 0.250″ non-plated",
+        advanced: "Design Specific",
+      },
+      {
+        name: "Slots",
+        standard: "Plated or non-plated, routed",
+        advanced: "Plated or non-plated, routed or nibbled",
+      },
       { name: "Plating in holes", standard: "0.0008″", advanced: "0.0015″" },
       { name: "Plated hole to copper", standard: "0.008″", advanced: "0.005″" },
     ],
@@ -468,14 +469,38 @@ const categories: Category[] = [
     name: "Soldermask Characteristics",
     description: "Specifications for soldermask characteristics",
     specifications: [
-      { name: "Colors", standard: "Green, Black, Blue, Red, White, Clear, Yellow", advanced: "Custom Coloring" },
-      { name: "Finish/Texture", standard: "Semi-gloss, Matte", advanced: "Semi-gloss, Matte" },
+      {
+        name: "Colors",
+        standard: "Green, Black, Blue, Red, White, Clear, Yellow",
+        advanced: "Custom Coloring",
+      },
+      {
+        name: "Finish/Texture",
+        standard: "Semi-gloss, Matte",
+        advanced: "Semi-gloss, Matte",
+      },
       { name: "Tented Vias", standard: "Yes", advanced: "Yes" },
       { name: "Soldermask Plugged Vias", standard: "Yes", advanced: "Yes" },
-      { name: "Soldermask Thickness over Copper", standard: '0.0007"', advanced: "1.0 to 1.2 mil (double coat)" },
-      { name: "Soldermask Web", standard: '0.005" (5 mil)', advanced: '0.003" (3 mil)' },
-      { name: "Soldermask Gap to Pad", standard: '0.004" (4 mil)', advanced: '0.002" (2 mil)' },
-      { name: "Copper Ring Under Mask-Defined Pad", standard: '0.003" (3 mil)', advanced: "0.001 (1 mil)" },
+      {
+        name: "Soldermask Thickness over Copper",
+        standard: '0.0007"',
+        advanced: "1.0 to 1.2 mil (double coat)",
+      },
+      {
+        name: "Soldermask Web",
+        standard: '0.005" (5 mil)',
+        advanced: '0.003" (3 mil)',
+      },
+      {
+        name: "Soldermask Gap to Pad",
+        standard: '0.004" (4 mil)',
+        advanced: '0.002" (2 mil)',
+      },
+      {
+        name: "Copper Ring Under Mask-Defined Pad",
+        standard: '0.003" (3 mil)',
+        advanced: "0.001 (1 mil)",
+      },
       { name: "LPI Soldermask", standard: "Yes", advanced: "Yes" },
       { name: "Dry Film Soldermask", standard: "No", advanced: "Yes" },
     ],
@@ -485,80 +510,146 @@ const categories: Category[] = [
     description: "Specifications for controlled impedance",
     specifications: [
       { name: "Layers", standard: "0 - 32 Layers", advanced: "0 - 32 Layers" },
-      { name: "Impedance Tolerance (Single-ended)", standard: "+/- 10%", advanced: "+/- 5%" },
-      { name: "Impedance Tolerance (Differential Pairs)", standard: "+/- 10%", advanced: "+/- 5%" },
-      { name: "Time-Domain Reflectometer (TDR) Testing", standard: "Yes", advanced: "Yes" },
+      {
+        name: "Impedance Tolerance (Single-ended)",
+        standard: "+/- 10%",
+        advanced: "+/- 5%",
+      },
+      {
+        name: "Impedance Tolerance (Differential Pairs)",
+        standard: "+/- 10%",
+        advanced: "+/- 5%",
+      },
+      {
+        name: "Time-Domain Reflectometer (TDR) Testing",
+        standard: "Yes",
+        advanced: "Yes",
+      },
     ],
   },
   {
     name: "Board Thickness",
     description: "Specifications for board thickness",
     specifications: [
-      { name: "1-Layer", standard: "Min 0.015″ | Max 0.200″", advanced: "Min 0.010″ | Max 0.250″" },
-      { name: "2-Layer", standard: "Min 0.015″ | Max 0.200″", advanced: "Min 0.010″ | Max 0.250″" },
-      { name: "4-Layer", standard: "Min 0.020″ | Max 0.200″", advanced: "Min 0.016″ | Max 0.250″" },
-      { name: "6-Layer", standard: "Min 0.031″ | Max 0.200″", advanced: "Min 0.025″ | Max 0.250″" },
-      { name: "8-Layer", standard: "Min 0.047″ | Max 0.200″", advanced: "Min 0.031″ | Max 0.250″" },
-      { name: "10-Layer", standard: "Min 0.062″ | Max 0.200″", advanced: "Min 0.040″ | Max 0.250″" },
-      { name: "12-Layer", standard: "Min 0.062″ | Max 0.200″", advanced: "Min 0.050″ | Max 0.250″" },
-      { name: "14-Layer", standard: "Min 0.075″ | Max 0.200″", advanced: "Min 0.062″ | Max 0.250″" },
+      {
+        name: "1-Layer",
+        standard: "Min 0.015″ | Max 0.200″",
+        advanced: "Min 0.010″ | Max 0.250″",
+      },
+      {
+        name: "2-Layer",
+        standard: "Min 0.015″ | Max 0.200″",
+        advanced: "Min 0.010″ | Max 0.250″",
+      },
+      {
+        name: "4-Layer",
+        standard: "Min 0.020″ | Max 0.200″",
+        advanced: "Min 0.016″ | Max 0.250″",
+      },
+      {
+        name: "6-Layer",
+        standard: "Min 0.031″ | Max 0.200″",
+        advanced: "Min 0.025″ | Max 0.250″",
+      },
+      {
+        name: "8-Layer",
+        standard: "Min 0.047″ | Max 0.200″",
+        advanced: "Min 0.031″ | Max 0.250″",
+      },
+      {
+        name: "10-Layer",
+        standard: "Min 0.062″ | Max 0.200″",
+        advanced: "Min 0.040″ | Max 0.250″",
+      },
+      {
+        name: "12-Layer",
+        standard: "Min 0.062″ | Max 0.200″",
+        advanced: "Min 0.050″ | Max 0.250″",
+      },
+      {
+        name: "14-Layer",
+        standard: "Min 0.075″ | Max 0.200″",
+        advanced: "Min 0.062″ | Max 0.250″",
+      },
     ],
   },
   {
     name: "Silkscreen",
     description: "Specifications for silkscreen",
     specifications: [
-      { name: "Colors", standard: "Green, Black, Blue, Red, White, Clear, Yellow", advanced: "Custom Colors" },
-      { name: "Minimum Legend Width", standard: '0.004" (4 mil)', advanced: '0.004" (4 mil)' },
-      { name: "Spacing between Silkscreen and Pad", standard: '0.005" (5 mil)', advanced: '0.004" (4 mil)' },
+      {
+        name: "Colors",
+        standard: "Green, Black, Blue, Red, White, Clear, Yellow",
+        advanced: "Custom Colors",
+      },
+      {
+        name: "Minimum Legend Width",
+        standard: '0.004" (4 mil)',
+        advanced: '0.004" (4 mil)',
+      },
+      {
+        name: "Spacing between Silkscreen and Pad",
+        standard: '0.005" (5 mil)',
+        advanced: '0.004" (4 mil)',
+      },
     ],
   },
-]
+];
 
 export default function SpecificationsAndTolerance() {
-  const [activeTab, setActiveTab] = useState(categories[0].name)
+  const [activeTab, setActiveTab] = useState(categories[0].name);
 
   return (
     <PublicLayout>
       <div className="min-h-screen pt-16 sm:pt-18 md:pt-20 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
-        <section className="relative h-[40vh] sm:h-[45vh] md:h-[50vh] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image src="/about/banner.jpg" alt="PCB Manufacturing" fill className="object-cover" priority quality={100} />
+        <section className="relative h-[250px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          <Image
+            src="/about/banner.jpg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
-              className="container text-primary-foreground py-4 sm:py-6 md:py-8 px-4"
+              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
               initial={{ opacity: 0, y: -50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
               <div className="container mx-auto text-center py-2">
-                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold py-2 sm:mt-18 md:mt-20 -mt-10">
+                <h1 className="text-xl md:text-4xl font-bold py-2 mt-6 md:mt-20">
                   Specifications and Tolerance
                 </h1>
-                <p className="text-xs sm:text-sm md:text-base lg:text-lg max-w-md sm:max-w-lg md:max-w-2xl mx-auto">
-                  Complete range of PCB manufacturing & assembly services with precise specifications and tolerances to
-                  suit your requirements
+                <p className="text-[10px] md:text-xl max-w-md mx-auto">
+                  Complete range of PCB manufacturing & assembly services with
+                  precise specifications and tolerances to suit your
+                  requirements
                 </p>
               </div>
-
               {/* Breadcrumb */}
-              <nav className="relative z-10 flex justify-start px-4 sm:px-6 md:px-10 pb-4 mt-16" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 -ml-3 mt-3  md:mt-4">
+              <nav
+                className="relative z-10 flex mt-2 md:mt-4 -ml-[40px] md:mt-10"
+                aria-label="Breadcrumb"
+              >
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
                   <li className="inline-flex items-center">
                     <Link
                       href="/"
-                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
+                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
                     >
-                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                      <Home className="w-4 h-4 mr-1" />
                       Home
                     </Link>
                   </li>
                   <li>
                     <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      <ChevronRight className="w-4 h-4 text-white" />
                       <Link
                         href="/capability"
-                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                        className="text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
                         Capabilities
                       </Link>
@@ -566,10 +657,10 @@ export default function SpecificationsAndTolerance() {
                   </li>
                   <li>
                     <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                      <ChevronRight className="w-4 h-4 text-white" />
                       <Link
                         href="/capability/specifications-tolerance"
-                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                        className="text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
                         Specifications & Tolerance
                       </Link>
@@ -582,7 +673,11 @@ export default function SpecificationsAndTolerance() {
         </section>
 
         <div className="container mx-auto px-4 py-6 sm:py-8 md:py-10">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="w-full"
+          >
             <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 md:gap-8">
               {/* Mobile dropdown for categories */}
               <div className="lg:hidden w-full mb-4">
@@ -618,7 +713,11 @@ export default function SpecificationsAndTolerance() {
               <div className="w-full lg:w-3/4">
                 <Card className="border rounded-lg shadow-sm">
                   {categories.map((category) => (
-                    <TabsContent key={category.name} value={category.name} className="p-4 sm:p-6 mt-0">
+                    <TabsContent
+                      key={category.name}
+                      value={category.name}
+                      className="p-4 sm:p-6 mt-0"
+                    >
                       <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-2 sm:mb-3 md:mb-4 text-primary">
                         {category.name}
                       </h2>
@@ -629,18 +728,28 @@ export default function SpecificationsAndTolerance() {
                         <Table className="w-full border-collapse">
                           <TableHeader className="bg-gray-50">
                             <TableRow>
-                              <TableHead className="w-1/2 text-xs sm:text-sm md:text-base">Specification</TableHead>
-                              <TableHead className="w-1/4 text-xs sm:text-sm md:text-base">Standard</TableHead>
-                              <TableHead className="w-1/4 text-xs sm:text-sm md:text-base">Advanced</TableHead>
+                              <TableHead className="w-1/2 text-xs sm:text-sm md:text-base">
+                                Specification
+                              </TableHead>
+                              <TableHead className="w-1/4 text-xs sm:text-sm md:text-base">
+                                Standard
+                              </TableHead>
+                              <TableHead className="w-1/4 text-xs sm:text-sm md:text-base">
+                                Advanced
+                              </TableHead>
                             </TableRow>
                           </TableHeader>
                           <TableBody>
                             {category.specifications.map((spec, index) => (
                               <TableRow
                                 key={index}
-                                className={`text-xs sm:text-sm md:text-base ${index % 2 === 0 ? "bg-white" : "bg-gray-50"} hover:bg-gray-100 transition-colors`}
+                                className={`text-xs sm:text-sm md:text-base ${
+                                  index % 2 === 0 ? "bg-white" : "bg-gray-50"
+                                } hover:bg-gray-100 transition-colors`}
                               >
-                                <TableCell className="font-medium">{spec.name}</TableCell>
+                                <TableCell className="font-medium">
+                                  {spec.name}
+                                </TableCell>
                                 <TableCell>{spec.standard}</TableCell>
                                 <TableCell>{spec.advanced}</TableCell>
                               </TableRow>
@@ -657,6 +766,5 @@ export default function SpecificationsAndTolerance() {
         </div>
       </div>
     </PublicLayout>
-  )
+  );
 }
-

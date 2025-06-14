@@ -173,6 +173,11 @@ export function LayoutFooter() {
     { name: "About Us", href: "/about" },
     { name: "Services", href: "/services" },
     { name: "Products", href: "/products" },
+    { name: "Manufacturing", href: "/manufacturing" },
+    { name: "Capabilities", href: "/capability" },
+    { name: "Contact Us", href: "/contact" },
+    { name: "Blog", href: "/blog" },
+    { name: "Request for Quote", href: "/request" },
   ]
 
   const legalLinks = [
@@ -189,6 +194,7 @@ export function LayoutFooter() {
     "IPC-A-600",
     "RoHS Compliant",
     "ITAR",
+    "ISO  27001:2022"
   ]
 
   return (
@@ -198,7 +204,7 @@ export function LayoutFooter() {
           {/* Quick Links */}
           <div className="mb-6 sm:mb-0">
             <h3 className="text-white font-semibold text-lg mb-4">Quick Links</h3>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link
@@ -248,9 +254,9 @@ export function LayoutFooter() {
               <li className="flex items-start text-gray-300">
                 <MapPin size={16} className="mr-2 flex-shrink-0 mt-1" />
                 <span>
-                  1371 Oakland Rd
+                  1371 Oakland Rd,
                   <br />
-                  San Jose, CA, 95112
+                  San Jose, CA 95112
                 </span>
               </li>
             </ul>

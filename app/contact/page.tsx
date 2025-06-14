@@ -123,8 +123,8 @@ export default function DynamicContactPage() {
               </div>
               <div>
                 <h2 className="text-xl font-semibold mb-2">Address</h2>
-                <p>1371 Old Oakland Rd</p>
-                <p>San Jose, CA, 95112</p>
+                <p>1371 Old Oakland Rd,</p>
+                <p>San Jose, CA 95112,</p>
                 <p>United States</p>
               </div>
             </div>

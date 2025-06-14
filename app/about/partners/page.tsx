@@ -94,12 +94,12 @@ export default function Component() {
                       </p>
                     </div>
                   </div>
-                  <Button
+                  {/* <Button
                     variant="outline"
                     className="mt-4 sm:mt-0 text-xs sm:text-sm cursor-default bg-gray-200 hover:border-gray-200"
                   >
                     <Globe className="mr-2 h-3 w-3 sm:h-4 sm:w-4 " /> Global Customer Base
-                  </Button>
+                  </Button> */}
                 </div>
                 <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">
                   Flashline EMS is a premier producer and supplier of bespoke PCB fabrication and prototype services.
