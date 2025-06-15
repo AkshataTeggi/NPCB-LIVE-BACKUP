@@ -326,7 +326,7 @@ const AboutOverview = () => {
         {/* Hero Section */}
         <section className="relative h-[50vh] sm:h-[50vh] md:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
           <Image
-            src="/placeholder.svg?height=400&width=800"
+            src="/about/banner.jpg"
             alt="About Us"
             fill
             className="object-cover"
