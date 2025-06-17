@@ -209,7 +209,10 @@ export default function Component() {
                                   PCB Assembly Solutions
                                 </h1>
                                 <p className="text-xs sm:text-sm md:text-base lg:text-xl max-w-xs sm:max-w-md mx-auto px-2">
-                               Dedicated to providing efficient, high-quality PCB assembly services that transform your designs into reality. Delivering fast, dependable, and scalable assembly solutions customized to fit your unique requirements.  </p>
+                              Dedicated to providing efficient, high-quality PCB assembly
+                               services that transform your design into reality. We deliver fast, 
+                               quality, and scalable assembly solutions customized to fit your project needs.
+                                 </p>
                                 <div className="mb-4 sm:mb-6 flex justify-center mt-4 sm:mt-6">
                                   <Link href="/request">
                                     <Button className="bg-black text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm md:text-base">

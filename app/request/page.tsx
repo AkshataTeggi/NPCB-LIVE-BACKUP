@@ -8718,6 +8718,10 @@ export default function RFQForm() {
         valid = false
       }
     }
+     if (!rfq.description || rfq.description.trim() === "") {
+    newFormErrors.description = "Description is required."
+    valid = false
+  }
     if (!terms) {
       newFormErrors.terms = "You must accept the Terms & Conditions to submit."
       valid = false
@@ -10192,15 +10196,20 @@ export default function RFQForm() {
                         </div>
 
                         <div className="space-y-2">
-                          <Label htmlFor="description">Description</Label>
+                          <Label htmlFor="description">Description
+                            <span className="text-red-600 ml-1 text-base">*</span>
+                          </Label>
                           <Textarea
                             id="description"
                             name="description"
                             placeholder="Enter description "
                             rows={4}
                             onChange={handleInputChange}
+                             required
                           />
+                           {formErrors.description && <p className="text-red-500 text-xs">{formErrors.description}</p>}
                         </div>
+
 
                         {/* File Upload Section */}
                         <div className="space-y-4">
@@ -10393,13 +10402,14 @@ export default function RFQForm() {
                                     </p>
                                   </div>
 
-                                  <ul className="text-sm text-green-700 list-disc list-inside space-y-1">
-                                    <li>Zip files within Zip files are not accepted and will be rejected</li>
-                                    <li>Nested archives are limited to one level deep</li>
-                                    <li>BOM and P&P files must be included within zip or rar archives</li>
-                                    <li>For development mode, file uploads are simulated</li>
-                                    <li>Maximum file size: 5GB per file</li>
-                                  </ul>
+                                 <ol className="text-sm text-green-700 list-inside list-[lower-roman] space-y-1">
+  <li>Zip files within Zip files are not accepted and will be rejected</li>
+  <li>Nested archives are limited to one level deep</li>
+  <li>BOM and P&P files must be included within zip or rar archives</li>
+  <li>For development mode, file uploads are simulated</li>
+  <li>Maximum file size: 5GB per file</li>
+</ol>
+
                                 </div>
                               </AccordionContent>
                             </AccordionItem>

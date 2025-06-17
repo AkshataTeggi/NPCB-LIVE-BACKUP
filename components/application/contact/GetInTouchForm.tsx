@@ -816,21 +816,23 @@ export default function GetInTouchForm() {
     setServerResponse(null)
   }
 
-  if (serverResponse) {
-    return (
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader>
-          <CardTitle>Submission Successful</CardTitle>
-          <CardDescription>Thank you for contacting us. We&apos;ll get back to you soon.</CardDescription>
-        </CardHeader>
-        <CardFooter>
-          <Button onClick={handleReset} className="w-full">
-            Send Another Message
-          </Button>
-        </CardFooter>
-      </Card>
-    )
-  }
+ if (serverResponse) {
+  return (
+    <Card className="w-full max-w-md mx-auto min-h-[400px] flex flex-col justify-center">
+      <div className="flex flex-col items-center text-center px-6 gap-6">
+        <div>
+          <CardTitle className="text-2xl">Submission Successful</CardTitle>
+          <CardDescription className="text-gray-600 mt-2">
+             Thank you for contacting us. We&apos;ll get back to you soon.
+          </CardDescription>
+        </div>
+        <Button onClick={handleReset}>Send Another Message</Button>
+      </div>
+    </Card>
+  )
+}
+
+
 
   return (
     <Card className="w-full max-w-md mx-auto">

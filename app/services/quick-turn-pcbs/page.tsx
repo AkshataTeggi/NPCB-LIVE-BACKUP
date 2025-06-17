@@ -194,10 +194,9 @@ export default function Component() {
                   Quick-Turn PCB Solutions
                 </h1>
                 <p className="text-[10px] md:text-xl max-w-md mx-auto">
-                  Specializing in fast-track PCB production designed to address
-                  the critical demands of industries. Delivering swift,
-                  dependable, and budget-friendly solutions precisely aligned
-                  with your schedule.
+                 We specialize in fast-track PCB production designed to address the critical demands of different 
+                 industries. Our goal is to deliver swift, dependable, and budget-friendly solutions for your projects.
+
                 </p>
               </div>
                <div className="mb-4 sm:mb-6 flex justify-center">
