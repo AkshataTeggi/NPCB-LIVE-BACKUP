@@ -214,11 +214,11 @@ export default function PCBManufacturingCapabilities() {
                                       animate={{ opacity: 1, y: 0 }}
                                       transition={{ duration: 0.5 }}
                                     >
-                                      <div className="container mx-auto text-center py-2">
+                                        <div className="flex-1 flex flex-col justify-center items-center text-center py-4 px-4 md:px-6">
                                         <h1 className="text-xl md:text-4xl font-bold py-2 mt-10 md:mt-20">
                                      PCB Manufacturing Capabilities
                                         </h1>
-                                        <p className="text-[10px] md:text-xl max-w-md mx-auto">
+                                        <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed ">
                                        Discover our advanced PCB manufacturing capabilities and industry-leading standards that ensure quality, precision, and reliability in every project. </p>
                                       </div>
                                       {/* Breadcrumb */}
