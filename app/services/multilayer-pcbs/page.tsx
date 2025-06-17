@@ -1,4 +1,3 @@
-
 // import PublicLayout from "@/components/layout/PublicLayout"
 // import { Button } from "@/components/ui/button"
 // import { Input } from "@/components/ui/input"
@@ -71,9 +70,6 @@
 //           </div>
 //         </section>
 
-
-
-
 //         <section className="w-full py-12 sm:py-16 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800 shadow-xl">
 //           <div className="container px-4 md:px-6">
 //             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter text-center mb-8 sm:mb-12">
@@ -103,7 +99,6 @@
 //             </div>
 //           </div>
 //         </section>
-
 
 //          {/* Call to Action Section */}
 //          <section className="w-full py-12 sm:py-16 md:py-24 lg:py-32">
@@ -147,7 +142,6 @@
 //   )
 // }
 
-
 // interface FeatureCardProps {
 //   icon: React.ReactNode
 //   title: string
@@ -163,194 +157,136 @@
 //     </div>
 //   )
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-"use client"
-
-
-import type React from "react"
-import PublicLayout from "@/components/layout/PublicLayout"
-import { Button } from "@/components/ui/button"
-import { Layers, Clock, Shield, ChevronRight, Home, PenTool } from "lucide-react"
-import Link from "next/link"
-import { motion } from "framer-motion"
+"use client";
+
+import type React from "react";
+import PublicLayout from "@/components/layout/PublicLayout";
+import { Button } from "@/components/ui/button";
+import {
+  Layers,
+  Clock,
+  Shield,
+  ChevronRight,
+  Home,
+  PenTool,
+} from "lucide-react";
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function Component() {
   return (
     <PublicLayout>
       <div className="flex flex-col min-h-screen">
         {/* Hero Banner */}
-       
 
-         <section
-                  className="relative h-[350px] sm:h-[450px] md:h-[500px] lg:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl"
-                   style={{
+
+        <section
+          className="relative h-[350px] md:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl"
+           style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1505424297051-c3ad50b055ae?w=1200&auto=format&fit=crop&q=80&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGNifGVufDB8fDB8fHww')",
           }}
         >
-                  <div className="absolute inset-0 bg-primary opacity-70">
-                    <motion.header
-                      className="container bg-primary text-primary-foreground py-4 sm:py-6 md:py-8 px-4 h-full flex flex-col justify-between"
-                      initial={{ opacity: 0, y: -50 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5 }}
+          <div className="absolute inset-0 bg-primary opacity-70">
+            <motion.header
+              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
+              initial={{ opacity: 0, y: -50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
+                <h1 className="text-xl md:text-4xl font-bold py-2 mt-24 md:mt-32">
+                  Multilayer PCB Solutions
+                </h1>
+                <p className="text-sm sm:text-base md:text-lg leading-relaxed text-white text-center max-w-2xl w-full px-4 mt-4">
+                  We specialize in high-precision multilayer PCB fabrication
+                  designed for complex electronic systems. We strive to deliver
+                  dependable and scalable solutions to satisfy your
+                  requirements.
+                </p>
+              </div>
+              <div className="mb-4 sm:mb-6 flex justify-center">
+                <Link href="/request">
+                  <Button className="bg-black mt-2 text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base">
+                    Request a Quote
+                  </Button>
+                </Link>
+              </div>
+
+              {/* Breadcrumb */}
+              <nav
+                className="relative z-10 flex mt-2 md:mt-4 -ml-10"
+                aria-label="Breadcrumb"
+              >
+                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
+                  <li className="inline-flex items-center">
+                    <Link
+                      href="/"
+                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
                     >
-                      <div className="container mx-auto text-center py-2 flex flex-col justify-center min-h-full">
-                        <h1 className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold py-2 mt-8 sm:mt-12 md:mt-16 lg:mt-20">
-                          Multilayer PCB  Solutions
-                        </h1>
-                        <p className="text-xs sm:text-sm md:text-base lg:text-xl max-w-xs sm:max-w-md mx-auto px-2">
-                          Specializing in high-precision multilayer PCB fabrication designed for complex electronic systems. Delivering dependable, cost-efficient, and scalable solutions tailored to advance your projects.
-                        </p>
-                        <div className="mb-4 sm:mb-6 flex justify-center mt-4 sm:mt-6">
-                          <Link href="/request">
-                            <Button className="bg-black text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm md:text-base">
-                              Request a Quote
-                            </Button>
-                          </Link>
-                        </div>
-                      </div>
-        
-                      {/* Breadcrumb */}
-                      <nav className="relative z-10 flex justify-start -mt-10 ml-10 mb-20 md:-mt-6" aria-label="Breadcrumb">
-                        <ol className="inline-flex items-center space-x-1 md:space-x-3 mb-2">
-                          <li className="inline-flex items-center">
-                            <Link
-                              href="/"
-                              className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
-                            >
-                              <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-                              Home
-                            </Link>
-                          </li>
-                          <li>
-                            <div className="flex items-center">
-                              <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                              <Link
-                                href="/services"
-                                className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                              >
-                                Services
-                              </Link>
-                            </div>
-                          </li>
-                          <li>
-                            <div className="flex items-center">
-                              <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                              <Link
-                                  href="/services/multilayer-pcbs"
-                                className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                              >
-                               Multilayer PCB
-                              </Link>
-                            </div>
-                          </li>
-                        </ol>
-                      </nav>
-                    </motion.header>
-                  </div>
-                </section>
+                      <Home className="w-4 h-4 mr-2" />
+                      Home
+                    </Link>
+                  </li>
+                  <li>
+                    <div className="flex items-center">
+                      <ChevronRight className="w-4 h-4 text-white" />
+                      <Link
+                        href="/services"
+                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        services
+                      </Link>
+                    </div>
+                  </li>
+                  <li>
+                    <div className="flex items-center">
+                      <ChevronRight className="w-4 h-4 text-white" />
+                      <Link
+                        href="/services/multilayer-pcbs"
+                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                      >
+                        Multilayer PCB
+                      </Link>
+                    </div>
+                  </li>
+                </ol>
+              </nav>
+            </motion.header>
+          </div>
+        </section>
 
         <section className="w-full py-10 sm:py-16 md:py-20 bg-gray-100 dark:bg-gray-800 shadow-xl">
           <div className="container px-4 sm:px-6 mx-auto">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tighter text-center mb-6 sm:mb-10 md:mb-12">
-               Choose Us for Multilayer PCB Production
+              Choose Us for Multilayer PCB Production
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               <FeatureCard
-                icon={<Layers className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />}
+                icon={
+                  <Layers className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />
+                }
                 title="High Layer Count Support"
                 description="Expertise in fabricating multilayer PCBs with high layer counts for complex electronic systems."
               />
               <FeatureCard
-                icon={<Shield className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />}
+                icon={
+                  <Shield className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />
+                }
                 title="Robust Performance"
                 description="Ensuring durability and reliable performance with advanced manufacturing techniques."
               />
               <FeatureCard
-                icon={<PenTool className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />}
+                icon={
+                  <PenTool className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />
+                }
                 title="Tailored Designs"
                 description="Custom-designed multilayer PCBs tailored to meet the unique requirements of your projects."
               />
               <FeatureCard
-                icon={<Clock className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />}
+                icon={
+                  <Clock className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 mb-3 sm:mb-4 text-primary" />
+                }
                 title="Timely Delivery"
                 description="Fast turnaround times and on-time delivery, even for intricate multilayer PCB designs."
               />
@@ -367,19 +303,26 @@ export default function Component() {
                   Ready to Scale Your PCB Assembly Needs?
                 </h2>
                 <p className="text-sm sm:text-base md:text-lg text-gray-500 dark:text-gray-400 px-4">
-                  Partner with us for high-quality PCB assembly services. Let us handle your assembly needs with
-                  precision, efficiency, and scalability.
+                  Partner with us for high-quality PCB assembly services. Let us
+                  handle your assembly needs with precision, efficiency, and
+                  scalability.
                 </p>
               </div>
               <div className="w-full max-w-sm space-y-2">
                 <div className="flex justify-center mt-4 sm:mt-6">
                   <Link href="/contact">
-                    <Button className="w-full sm:w-auto px-6 py-2 sm:py-3">Contact Us</Button>
+                    <Button className="w-full sm:w-auto px-6 py-2 sm:py-3">
+                      Contact Us
+                    </Button>
                   </Link>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-2 px-4">
-                  Contact us to receive updates on our PCB assembly services and capabilities.
-                  <Link className="underline underline-offset-2 ml-1" href="/terms-conditions">
+                  Contact us to receive updates on our PCB assembly services and
+                  capabilities.
+                  <Link
+                    className="underline underline-offset-2 ml-1"
+                    href="/terms-conditions"
+                  >
                     Terms & Conditions
                   </Link>
                 </p>
@@ -389,13 +332,13 @@ export default function Component() {
         </section>
       </div>
     </PublicLayout>
-  )
+  );
 }
 
 interface FeatureCardProps {
-  icon: React.ReactNode
-  title: string
-  description: string
+  icon: React.ReactNode;
+  title: string;
+  description: string;
 }
 
 function FeatureCard({ icon, title, description }: FeatureCardProps) {
@@ -403,8 +346,9 @@ function FeatureCard({ icon, title, description }: FeatureCardProps) {
     <div className="flex flex-col items-center text-center p-4 sm:p-6 bg-white dark:bg-gray-700 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
       {icon}
       <h3 className="text-lg sm:text-xl font-bold mb-2">{title}</h3>
-      <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400">{description}</p>
+      <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400">
+        {description}
+      </p>
     </div>
-  )
+  );
 }
-

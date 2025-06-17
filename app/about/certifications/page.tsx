@@ -226,11 +226,11 @@ export default function CertificationsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="container mx-auto text-center py-2">
+             <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
                 <h1 className="text-xl md:text-4xl font-bold py-2 mt-10 md:mt-20">
                   Our Certifications
                 </h1>
-                <p className="text-[10px] md:text-xl max-w-md mx-auto">
+                <p className="text-sm sm:text-base md:text-lg max-w-xl text-center px-2 sm:px-4 md:mt-4">
                   Learn more about the industry certifications that ensure our
                   products meet the highest standards.
                 </p>

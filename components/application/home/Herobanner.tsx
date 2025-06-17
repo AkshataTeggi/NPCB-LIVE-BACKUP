@@ -92,6 +92,7 @@
 //             Network PCB Manufacturing
 //           </h1>
 //           <p className="text-xs sm:text-sm md:text-2xl text-white mb-4 sm:mb-8">
+//             Cutting-edge PCB solutions for your innovative designs
 //           </p>
 //           <Link href="/services">
 //             <Button className="bg-primary text-white hover:bg-primary/90 text-xs sm:text-sm px-4 sm:px-8 py-2 sm:py-3">
@@ -116,6 +117,10 @@
 //     </section>
 //   )
 // }
+
+
+
+
 
 
 
@@ -210,7 +215,9 @@ export function Herobanner() {
           <h1 className="text-xl sm:text-2xl md:text-5xl mb-2 sm:mb-4 tracking-tight text-white">
             Network PCB Manufacturing
           </h1>
-          <p className="text-xs sm:text-sm md:text-2xl text-white mb-4 sm:mb-8"></p>
+          <p className="text-xs sm:text-sm md:text-2xl text-white mb-4 sm:mb-8">
+             Cutting-edge PCB solutions for your innovative designs
+          </p>
           <Link href="/services">
             <Button className="bg-primary text-white hover:bg-primary/90 text-xs sm:text-sm px-4 sm:px-8 py-2 sm:py-3">
               Explore Our Services

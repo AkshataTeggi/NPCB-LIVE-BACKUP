@@ -376,9 +376,9 @@ export default function Component() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
+             <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 md:mt-24 mt-20">Our Products</h1>
-                <p className="text-sm sm:text-base md:text-lg max-w-md mx-auto px-4">
+               <p className="text-sm sm:text-base md:text-lg max-w-xl text-center px-2 sm:px-4 md:mt-4">
                   Explore our cutting-edge PCB products for various applications in electronics manufacturing
                 </p>
               </div>
