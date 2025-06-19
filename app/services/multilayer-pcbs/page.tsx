@@ -173,6 +173,8 @@ import {
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+import Image from "next/image";
+
 export default function Component() {
   return (
     <PublicLayout>
@@ -180,81 +182,83 @@ export default function Component() {
         {/* Hero Banner */}
 
 
-        <section
-          className="relative h-[350px] md:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl"
-           style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1505424297051-c3ad50b055ae?w=1200&auto=format&fit=crop&q=80&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGNifGVufDB8fDB8fHww')",
-          }}
-        >
-          <div className="absolute inset-0 bg-primary opacity-70">
-            <motion.header
-              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
-              initial={{ opacity: 0, y: -50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
-                <h1 className="text-xl md:text-4xl font-bold py-2 mt-24 md:mt-32">
-                  Multilayer PCB Solutions
-                </h1>
-                <p className="text-sm sm:text-base md:text-lg leading-relaxed text-white text-center max-w-2xl w-full px-4 mt-4">
-                  We specialize in high-precision multilayer PCB fabrication
+         <section className="relative h-[450px] md:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+                          <Image
+                            src="/services/multilayer-pcb.jpeg"
+                            alt="PCB Manufacturing"
+                            fill
+                            className="object-cover"
+                            priority
+                            quality={100}
+                          />
+                          <div className="absolute inset-0 bg-primary opacity-70">
+                            <motion.header
+                              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
+                              initial={{ opacity: 0, y: -50 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.5 }}
+                            >
+                               <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
+                                <h1 className="text-xl md:text-4xl font-bold py-2 mt-24 md:mt-32">
+                                   Multilayer PCB Solutions
+                                </h1>
+                                 <p className="text-sm sm:text-base md:text-lg leading-relaxed text-white text-center max-w-2xl w-full px-4 mt-4">
+                                  We specialize in high-precision multilayer PCB fabrication
                   designed for complex electronic systems. We strive to deliver
                   dependable and scalable solutions to satisfy your
                   requirements.
-                </p>
-              </div>
-              <div className="mb-4 sm:mb-6 flex justify-center">
-                <Link href="/request">
-                  <Button className="bg-black mt-2 text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base">
-                    Request a Quote
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Breadcrumb */}
-              <nav
-                className="relative z-10 flex mt-2 md:mt-4 -ml-10"
-                aria-label="Breadcrumb"
-              >
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
-                  <li className="inline-flex items-center">
-                    <Link
-                      href="/"
-                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                    >
-                      <Home className="w-4 h-4 mr-2" />
-                      Home
-                    </Link>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                      <Link
-                        href="/services"
-                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        services
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                      <Link
-                        href="/services/multilayer-pcbs"
-                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        Multilayer PCB
-                      </Link>
-                    </div>
-                  </li>
-                </ol>
-              </nav>
-            </motion.header>
-          </div>
-        </section>
+                                </p>
+                              </div>
+                               <div className="mb-4 sm:mb-6 flex justify-center">
+                              <Link href="/request">
+                                <Button className="bg-black mt-2 text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base">
+                                  Request a Quote
+                                </Button>
+                              </Link>
+                            </div>
+                
+                              {/* Breadcrumb */}
+                              <nav
+                                className="relative z-10 flex mt-2 md:mt-4 -ml-10"
+                                aria-label="Breadcrumb"
+                              >
+                                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
+                                  <li className="inline-flex items-center">
+                                    <Link
+                                      href="/"
+                                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
+                                    >
+                                      <Home className="w-4 h-4 mr-2" />
+                                      Home
+                                    </Link>
+                                  </li>
+                                  <li>
+                                    <div className="flex items-center">
+                                      <ChevronRight className="w-4 h-4 text-white" />
+                                      <Link
+                                        href="/services"
+                                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                                      >
+                                        services
+                                      </Link>
+                                    </div>
+                                  </li>
+                                  <li>
+                                    <div className="flex items-center">
+                                      <ChevronRight className="w-4 h-4 text-white" />
+                                      <Link
+                                         href="/services/multilayer-pcbs"
+                                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
+                                      >
+                                         Multilayer PCB
+                                      </Link>
+                                    </div>
+                                  </li>
+                                </ol>
+                              </nav>
+                            </motion.header>
+                          </div>
+                        </section>
 
         <section className="w-full py-10 sm:py-16 md:py-20 bg-gray-100 dark:bg-gray-800 shadow-xl">
           <div className="container px-4 sm:px-6 mx-auto">

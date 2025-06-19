@@ -173,9 +173,9 @@ export default function Component() {
     <PublicLayout>
       <div className="flex flex-col min-h-screen">
         {/* Hero Section with Breadcrumb */}
-        <section className="relative h-[350px] md:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+        <section className="relative h-[450px] md:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
           <Image
-            src="/image/certi/quick-turn.jpg"
+            src="/services/quick-turn-pcb.jpeg"
             alt="PCB Manufacturing"
             fill
             className="object-cover"

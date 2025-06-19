@@ -323,19 +323,23 @@ import PublicLayout from "@/components/layout/PublicLayout";
 import type React from "react";
 import { motion } from "framer-motion";
 
+import Image from "next/image";
+
 export default function Component() {
   return (
     <PublicLayout>
       <div className="flex flex-col min-h-screen">
         {/* Hero Banner */}
-  
 
-        <section className="relative h-[350px] md:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl"
-          style={{
-            backgroundImage:
-              "url('https://plus.unsplash.com/premium_photo-1681426694953-4d78658193dc?w=1200&auto=format&fit=crop&q=80&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cGNifGVufDB8fDB8fHww')",
-          }}
-        >
+        <section className="relative h-[450px] md:h-[550px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          <Image
+            src="/services/high-volume-production.jpeg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
           <div className="absolute inset-0 bg-primary opacity-70">
             <motion.header
               className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
@@ -344,12 +348,10 @@ export default function Component() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
-                <h1 className="text-xl md:text-4xl font-bold py-2 mt-24 md:mt-32">
-                 High-Volume PCB Solutions
+                <h1 className="text-xl md:text-4xl font-bold py-2 mt-24 md:mt-40">
+                  High-Volume PCB Solutions
                 </h1>
-             <p className="text-sm sm:text-base md:text-lg leading-relaxed text-white text-center max-w-2xl w-full px-4 mt-4">
-
- 
+                <p className="text-sm sm:text-base md:text-lg leading-relaxed text-white text-center max-w-2xl w-full px-4 mt-4">
                   We are capable of handling large-scale PCB production to
                   support the growing demands of industries worldwide. We
                   provide reliable and quality services tailored to your needs.
@@ -393,10 +395,10 @@ export default function Component() {
                     <div className="flex items-center">
                       <ChevronRight className="w-4 h-4 text-white" />
                       <Link
-                         href="/services/high-volume-production"
+                        href="/services/high-volume-production"
                         className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
                       >
-                      High-volume PCB
+                        High-volume PCB
                       </Link>
                     </div>
                   </li>

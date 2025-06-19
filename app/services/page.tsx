@@ -25,7 +25,7 @@ const services = [
     title: "Quick Turn PCBs",
     description:
       "Integrated one-stop solution for PCB manufacturing from 01 to 36 layers. Accelerated production times to speed up market entry.",
-    image: "/services/quick-turn-pcb.jpg",
+    image: "/services/quick-turn-pcb.jpeg",
     href: "/services/quick-turn-pcbs",
     featured: true,
   },
@@ -34,7 +34,7 @@ const services = [
     title: "High Volume Production",
     description:
       "Turnkey electronic PCB manufacturing and assembly services with complete Supply Chain Management.",
-    image: "/services/highvolume-production.jpg",
+    image: "/services/high-volume-production.jpeg",
     href: "../services/high-volume-production",
   },
   {
@@ -42,7 +42,7 @@ const services = [
     title: "Multilayer PCBs",
     description:
       "Capacity to manufacture up to 36 layer PCBs from prototypes to mass production.",
-    image: "/services/Multi-layer-PCB.jpg",
+    image: "/services/multilayer-pcb.jpeg",
     href: "../services/multilayer-pcbs",
   },
   {
