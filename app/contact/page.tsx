@@ -32,59 +32,75 @@ export default function DynamicContactPage() {
   return (<PublicLayout>
     <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
     {/* Hero Section with Breadcrumb */}
-    <section className=" relative h-[300px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-      <Image
-        src="/about/banner.jpg"
-        alt="PCB Manufacturing"
-        layout="fill"
-        objectFit="cover"
-        quality={100}
-      />
-      <div className=" absolute inset-0 bg-primary opacity-70">
-        <motion.header
-          className="container bg-primary text-primary-foreground py-8 px-4"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="container mx-auto text-center py-2">
-            <h1 className="text-4xl md:text-3xl font-bold py-2 mt-20">
-           Get in touch with us
-            </h1>
-            
-            <p className="text-sm md:text-md max-w-md mx-auto">
-            
-            </p>
-          </div>
-          {/* Breadcrumb */}
-          <nav className="relative z-10 flex mt-4" aria-label="Breadcrumb">
-            <ol className="inline-flex items-center space-x-1 md:space-x-3 ml-20">
-              <li className="inline-flex items-center">
-                <a
-                  href="/about"
-                  className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                >
-                  <Home className="w-4 h-4 mr-2" />
-                  Home
-                </a>
-              </li>
-              <li>
-                <div className="flex items-center">
-                  <ChevronRight className="w-4 h-4 text-white" />
-                  <a
-                    href="#"
-                    className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                  >
-                  
-                    Contact us
-                  </a>
-                </div>
-              </li>
-            </ol>
-          </nav>{" "}
-        </motion.header>
-      </div>
-    </section>
+      <section className="relative h-[250px] md:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+                    {/* Background Image */}
+                    <Image
+                      src="/about/banner.jpg"
+                      alt="PCB Manufacturing"
+                      fill
+                      className="object-cover"
+                      priority
+                      quality={100}
+                    />
+          
+                    {/* Overlay */}
+                    <div className="absolute inset-0 bg-primary opacity-70" />
+          
+                    {/* Content */}
+                    <motion.header
+                      className="container relative z-10 text-primary-foreground px-4 py-4 md:py-8"
+                      initial={{ opacity: 0, y: -50 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
+                        <h1 className="text-xl md:text-4xl font-bold mt-10 md:mt-20 mb-2">
+                         Get in touch with us
+                        </h1>
+                       
+                      </div>
+                    
+                    </motion.header>
+                  </section>
+          
+                  {/* BREADCRUMB - OUTSIDE HERO SECTION & INSIDE CONTAINER */}
+                  <nav className="w-full bg-white py-3">
+                    <div className="container  md:px-8 text-gray-700 mt-1 md:mt-5">
+                      <ol className="inline-flex items-center space-x-1 md:space-x-3">
+                        <li className="inline-flex items-center">
+                          <a
+                            href="/"
+                            className="inline-flex items-center text-sm font-medium hover:text-primary"
+                          >
+                            <Home className="w-4 h-4 mr-1" />
+                            Home
+                          </a>
+                        </li>
+                        <li>
+                          <div className="flex items-center">
+                            <ChevronRight className="w-4 h-4 text-gray-500" />
+                            <a
+                               href="/contact"
+                              className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
+                            >
+                              Contact
+                            </a>
+                          </div>
+                        </li>
+                        <li>
+                          <div className="flex items-center">
+                            <ChevronRight className="w-4 h-4 text-gray-500" />
+                            <a
+                               href="/contact"
+                              className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
+                            >
+                              Contact us
+                            </a>
+                          </div>
+                        </li>
+                      </ol>
+                    </div>
+                  </nav>
  
 
       <div >

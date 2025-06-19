@@ -1,4 +1,6 @@
 
+
+
 // import Link from "next/link"
 // import Image from "next/image"
 // import { notFound } from "next/navigation"
@@ -260,7 +262,7 @@
 //               key reasons why Network PCB stands out in the industry, from our technical expertise to our commitment to
 //               quality and customer satisfaction.
 //             </p>
-            
+
 //             <p className="text-gray-600 leading-relaxed">
 //               We maintain ISO 9001, ISO 14001, and IPC-A-600 certifications, ensuring adherence to the highest quality
 //               and environmental standards. Our engineering team provides expert design for manufacturability (DFM)
@@ -278,8 +280,8 @@
 //     <PublicLayout>
 //       <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white w-full">
 //         {/* Blog Post Content */}
-//         <article className="container mx-auto px-4 py-12">
-//           <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-sm overflow-hidden">
+//         <article className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+//           <div className="max-w-4xl mx-auto bg-white rounded-lg sm:rounded-xl shadow-sm overflow-hidden">
 //             {/* Breadcrumb */}
 //             <div className="px-6 pt-6">
 //               <nav className="flex" aria-label="Breadcrumb">
@@ -310,13 +312,15 @@
 
 //             <div className="p-6">
 //               {/* Title */}
-//               <h1 className="text-2xl sm:text-3xl font-bold mb-4 text-gray-900 mt-10">{post.title}</h1>
+//               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-gray-900 mt-6 sm:mt-10">
+//                 {post.title}
+//               </h1>
 
 //               {/* Image and content in a two-column layout on larger screens */}
-//               <div className="md:flex md:gap-6 mb-8">
+//               <div className="md:flex md:gap-6 mb-6 sm:mb-8">
 //                 {/* Image - smaller and floated */}
-//                 <div className="md:w-2/5 mb-6 md:mb-0">
-//                   <div className="rounded-lg overflow-hidden shadow-md">
+//                 <div className="md:w-2/5 mb-4 sm:mb-6 md:mb-0">
+//                   <div className="rounded-lg overflow-hidden shadow-md max-w-sm mx-auto md:mx-0">
 //                     <Image
 //                       src={post.image || "/placeholder.svg?height=300&width=400"}
 //                       alt={post.title}
@@ -329,24 +333,21 @@
 //                 </div>
 
 //                 {/* Initial content preview */}
-//                 <div className="md:w-3/5">
-//                   <div className="prose prose-sm sm:prose max-w-none">
-//                     {renderPostIntro()}
-
-//                   </div>
+//                 <div className="md:w-3/5 mt-4 md:mt-0">
+//                   <div className="prose prose-sm sm:prose lg:prose-lg max-w-none">{renderPostIntro()}</div>
 //                 </div>
 //               </div>
 
 //               {/* Main content */}
-//               <div className="prose prose-sm sm:prose max-w-none">{renderPostContent()}</div>
+//               <div className="prose prose-sm sm:prose lg:prose-lg max-w-none">{renderPostContent()}</div>
 
 //               {/* Share and navigation section */}
 //               <div className="mt-10 pt-6 border-t border-gray-200">
 //                 <div className="flex flex-wrap justify-between items-center">
 //                   {/* Back to Blog Button */}
 //                   <Link
-//                     href="/about/blog"
-//                     className="inline-flex items-center px-4 py-2 bg-black text-white text-sm font-medium rounded-lg shadow hover:bg-gray-800 transition-colors"
+//                     href="/blog"
+//                     className="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-black text-white text-xs sm:text-sm font-medium rounded-lg shadow hover:bg-gray-800 transition-colors"
 //                   >
 //                     <ChevronRight className="w-4 h-4 mr-2 rotate-180" />
 //                     Back to Blog
@@ -360,6 +361,15 @@
 //     </PublicLayout>
 //   )
 // }
+
+
+
+
+
+
+
+
+
 
 
 
@@ -653,89 +663,73 @@ export default function BlogPost({ params }: { params: { id: string } }) {
     }
   }
 
-  return (
+   return (
     <PublicLayout>
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white w-full">
-        {/* Blog Post Content */}
-        <article className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          <div className="max-w-4xl mx-auto bg-white rounded-lg sm:rounded-xl shadow-sm overflow-hidden">
+      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white w-full ">
+        <article className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 ">
+          <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-md overflow-hidden">
             {/* Breadcrumb */}
-            <div className="px-6 pt-6">
-              <nav className="flex" aria-label="Breadcrumb">
-                {/* <ol className="inline-flex items-center space-x-1 md:space-x-2">
-                  <li className="inline-flex items-center">
-                    <Link href="/" className="inline-flex items-center text-sm text-gray-500 hover:text-gray-700">
-                      <Home className="w-4 h-4 mr-2" />
-                      Home
+            {/* <div className="px-4 pt-4 sm:px-6 sm:pt-6">
+              <nav className="flex text-sm sm:text-base" aria-label="Breadcrumb">
+                <ol className="flex flex-wrap items-center space-x-2 sm:space-x-3">
+                  <li className="flex items-center">
+                    <Link href="/" className="text-gray-500 hover:text-gray-700 inline-flex items-center">
+                      <Home className="w-4 h-4 mr-1" /> Home
                     </Link>
                   </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-gray-400" />
-                      <Link href="/about/blog" className="ml-1 text-sm text-gray-500 hover:text-gray-700 md:ml-2">
-                        Blog
-                      </Link>
-                    </div>
+                  <li className="flex items-center text-gray-400">
+                    <ChevronRight className="w-4 h-4" />
+                    <Link href="/about/blog" className="ml-1 text-gray-500 hover:text-gray-700">Blog</Link>
                   </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-gray-400" />
-                      <span className="ml-1 text-sm text-gray-500 md:ml-2 truncate max-w-[200px]">{post.title}</span>
-                    </div>
+                  <li className="flex items-center text-gray-400">
+                    <ChevronRight className="w-4 h-4" />
+                    <span className="ml-1 truncate max-w-[150px] text-gray-500">{post.title}</span>
                   </li>
-                </ol> */}
+                </ol>
               </nav>
+            </div> */}
+
+            {/* Title */}
+            <div className="px-4 sm:px-6 mt-6 sm:mt-10">
+              <h1 className="text-xl sm:text-3xl md:text-3xl font-bold text-gray-900 mt-20 md:mt-32 sm:mt-32">{post.title}</h1>
             </div>
 
-            <div className="p-6">
-              {/* Title */}
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-gray-900 mt-6 sm:mt-10">
-                {post.title}
-              </h1>
-
-              {/* Image and content in a two-column layout on larger screens */}
-              <div className="md:flex md:gap-6 mb-6 sm:mb-8">
-                {/* Image - smaller and floated */}
-                <div className="md:w-2/5 mb-4 sm:mb-6 md:mb-0">
-                  <div className="rounded-lg overflow-hidden shadow-md max-w-sm mx-auto md:mx-0">
-                    <Image
-                      src={post.image || "/placeholder.svg?height=300&width=400"}
-                      alt={post.title}
-                      width={400}
-                      height={300}
-                      className="w-full h-auto object-cover"
-                      priority
-                    />
-                  </div>
-                </div>
-
-                {/* Initial content preview */}
-                <div className="md:w-3/5 mt-4 md:mt-0">
-                  <div className="prose prose-sm sm:prose lg:prose-lg max-w-none">{renderPostIntro()}</div>
-                </div>
+            {/* Image and Intro */}
+            <div className="flex flex-col md:flex-row gap-6 px-4 sm:px-6 py-6">
+              <div className="md:w-2/5">
+                <Image
+                  src={post.image || "/placeholder.svg"}
+                  alt={post.title}
+                  width={400}
+                  height={300}
+                  className="w-full h-auto object-cover rounded-md shadow-sm"
+                  priority
+                />
               </div>
-
-              {/* Main content */}
-              <div className="prose prose-sm sm:prose lg:prose-lg max-w-none">{renderPostContent()}</div>
-
-              {/* Share and navigation section */}
-              <div className="mt-10 pt-6 border-t border-gray-200">
-                <div className="flex flex-wrap justify-between items-center">
-                  {/* Back to Blog Button */}
-                  <Link
-                    href="/blog"
-                    className="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-black text-white text-xs sm:text-sm font-medium rounded-lg shadow hover:bg-gray-800 transition-colors"
-                  >
-                    <ChevronRight className="w-4 h-4 mr-2 rotate-180" />
-                    Back to Blog
-                  </Link>
-                </div>
+              <div className="md:w-3/5 mt-4 md:mt-0 text-sm sm:text-base">
+                {renderPostIntro()}
               </div>
+            </div>
+
+            {/* Main Content */}
+            <div className="px-4 sm:px-6 pb-8 text-sm sm:text-base">
+              {renderPostContent()}
+            </div>
+
+            {/* Footer Action */}
+            <div className="px-4 sm:px-6 py-4 border-t border-gray-200 flex justify-start">
+              <Link
+                href="/blog"
+                className="inline-flex items-center px-4 py-2 bg-black text-white text-sm font-medium rounded-md hover:bg-gray-800"
+              >
+                <ChevronRight className="w-4 h-4 mr-2 rotate-180" />
+                Back to Blog
+              </Link>
             </div>
           </div>
         </article>
       </div>
     </PublicLayout>
-  )
+  );
 }
 

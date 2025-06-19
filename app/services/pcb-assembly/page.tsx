@@ -168,6 +168,8 @@ import { ChevronRight, Home, Award, Cpu, Sliders, Clock } from "lucide-react";
 import Link from "next/link";
 import type React from "react";
 
+import Image from "next/image";
+
 export default function Component() {
   return (
     <PublicLayout>
@@ -175,81 +177,82 @@ export default function Component() {
         {/* Hero Banner */}
 
 
-        <section
-          className="relative h-[350px] md:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl"
-           style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1505424297051-c3ad50b055ae?w=1200&auto=format&fit=crop&q=80&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGNifGVufDB8fDB8fHww')",
-          }}
-        >
-          <div className="absolute inset-0 bg-primary opacity-70">
-            <motion.header
-              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
-              initial={{ opacity: 0, y: -50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
-                <h1 className="text-xl md:text-4xl font-bold py-2 mt-24 md:mt-32">
-                   PCB Assembly Solutions
-                </h1>
-                <p className="text-sm sm:text-base md:text-lg leading-relaxed text-white text-center max-w-2xl w-full px-4 mt-4">
-                  Dedicated to providing efficient, high-quality PCB assembly
-                  services that transform your design into reality. We deliver
-                  fast, quality, and scalable assembly solutions customized to
-                  fit your project needs.
-                </p>
-              </div>
-              <div className="mb-4 sm:mb-6 flex justify-center">
-                <Link href="/request">
-                  <Button className="bg-black mt-2 text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base">
-                    Request a Quote
-                  </Button>
-                </Link>
-              </div>
+        <section className="relative h-[400px] md:h-[500px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          {/* Background Image */}
+          <Image
+            src="/services/pcbassembly.jpg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
 
-              {/* Breadcrumb */}
-              <nav
-                className="relative z-10 flex mt-2 md:mt-4 -ml-10"
-                aria-label="Breadcrumb"
-              >
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
-                  <li className="inline-flex items-center">
-                    <Link
-                      href="/"
-                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                    >
-                      <Home className="w-4 h-4 mr-2" />
-                      Home
-                    </Link>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                      <Link
-                        href="/services"
-                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        services
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                      <Link
-                        href="/services/pcb-assembly"
-                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        PCB Assembly Solutions
-                      </Link>
-                    </div>
-                  </li>
-                </ol>
-              </nav>
-            </motion.header>
-          </div>
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-primary opacity-70" />
+
+          {/* Content */}
+          <motion.header
+            className="container relative z-10 text-primary-foreground px-4 py-4 md:py-8"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
+              <h1 className="text-xl md:text-4xl font-bold mt-20 md:mt-32 mb-2">
+                PCB Assembly Solutions
+              </h1>
+              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+                Dedicated to providing efficient, high-quality PCB assembly
+                services that transform your design into reality. We deliver
+                fast, quality, and scalable assembly solutions customized to fit
+                your project needs.
+              </p>
+            </div>
+            <div className="mb-4 sm:mb-6 flex justify-center">
+              <Link href="/request">
+                <Button className="bg-black mt-5 md:mt-6 text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base">
+                  Request a Quote
+                </Button>
+              </Link>
+            </div>
+          </motion.header>
         </section>
+
+        {/* BREADCRUMB - OUTSIDE HERO SECTION & INSIDE CONTAINER */}
+           <nav className="w-full bg-white py-3">
+          <div className="container md:px-8 text-gray-700 mt-1 md:mt-5">
+            <ol className="flex items-center space-x-1 md:space-x-3 overflow-x-auto whitespace-nowrap scrollbar-hide">
+              <li className="flex items-center shrink-0">
+                <a
+                  href="/"
+                  className="inline-flex items-center text-sm font-medium hover:text-primary"
+                >
+                  <Home className="w-4 h-4 mr-1 shrink-0" />
+                  Home
+                </a>
+              </li>
+              <li className="flex items-center shrink-0">
+                <ChevronRight className="w-4 h-4 text-gray-500 mx-1" />
+                <a
+                  href="/services"
+                  className="text-sm font-medium hover:text-primary"
+                >
+                 Services
+                </a>
+              </li>
+              <li className="flex items-center shrink-0">
+                <ChevronRight className="w-4 h-4 text-gray-500 mx-1" />
+                <a
+                   href="/services/pcb-assembly"
+                  className="text-sm font-medium hover:text-primary"
+                >
+                  PCB Assembly Solutions
+                </a>
+              </li>
+            </ol>
+          </div>
+        </nav>
 
         {/* Why Choose Us Section */}
         <section className="w-full py-10 sm:py-16 md:py-20 bg-gray-100 dark:bg-gray-800 shadow-xl">

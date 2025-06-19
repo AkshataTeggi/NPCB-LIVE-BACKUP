@@ -267,6 +267,7 @@ export default function PCBDesignGuidelines() {
         {/* Hero Section with Breadcrumb */}
 
         <section className="relative h-[250px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          {/* Background Image */}
           <Image
             src="/about/banner.jpg"
             alt="PCB Manufacturing"
@@ -275,67 +276,69 @@ export default function PCBDesignGuidelines() {
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-primary opacity-70">
-            <motion.header
-              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
-              initial={{ opacity: 0, y: -50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="flex-1 flex flex-col justify-center items-center text-center py-4 px-4 md:px-6">
-                <h1 className="text-2xl md:text-4xl font-bold mt-10 md:mt-20 mb-2">
-                  PCB Design Guidelines
-                </h1>
-                <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed ">
-                  Printed circuit board design is one of the most critical
+
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-primary opacity-70" />
+
+          {/* Content */}
+          <motion.header
+            className="container relative z-10 text-primary-foreground px-4 py-4 md:py-8"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
+              <h1 className="text-2xl md:text-4xl font-bold mt-10 md:mt-10 mb-2">
+                 PCB Design Guidelines
+              </h1>
+              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed">
+                Printed circuit board design is one of the most critical
                   aspects for the success of any electronic assembly within a
                   product. It requires specialist skills, knowledge of PCB
                   design software, and various standards and techniques.
-                </p>
-              </div>
-
-              {/* Breadcrumb */}
-              <nav
-                className="relative z-10 flex mt-2 md:mt-4 -ml-[70px]"
-                aria-label="Breadcrumb"
-              >
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
-                  <li className="inline-flex items-center">
-                    <Link
-                      href="/"
-                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                    >
-                      <Home className="w-4 h-4 mr-1" />
-                      Home
-                    </Link>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                      <Link
-                        href="/manufacturing"
-                        className="text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        Manufacturing
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                      <Link
-                        href="/manufacturing/pcb-design-guideline"
-                        className="text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        Design Guidelines
-                      </Link>
-                    </div>
-                  </li>
-                </ol>
-              </nav>
-            </motion.header>
-          </div>
+              </p>
+            </div>
+          </motion.header>
         </section>
+
+        {/* BREADCRUMB - OUTSIDE HERO SECTION & INSIDE CONTAINER */}
+        <nav className="w-full bg-white py-3">
+          <div className="container px-4 md:px-8 text-gray-700 mt-5">
+            <ol className="inline-flex items-center space-x-1 md:space-x-3">
+              <li className="inline-flex items-center">
+                <Link
+                  href="/"
+                  className="inline-flex items-center text-sm font-medium hover:text-primary"
+                >
+                  <Home className="w-4 h-4 mr-1" />
+                  Home
+                </Link>
+              </li>
+              <li>
+                <div className="flex items-center">
+                  <ChevronRight className="w-4 h-4 text-gray-500" />
+                  <Link
+                    href="/manufacturing"
+                    className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
+                  >
+                    Manufacturing
+                  </Link>
+                </div>
+              </li>
+              <li>
+                <div className="flex items-center">
+                  <ChevronRight className="w-4 h-4 text-gray-500" />
+                  <Link
+                    href="/manufacturing/pcb-design-guideline"
+                    className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
+                  >
+                    Design Guidelines
+                  </Link>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </nav>
 
         <div className="container mx-auto px-4 py-8 sm:py-10 md:py-12">
           <Accordion

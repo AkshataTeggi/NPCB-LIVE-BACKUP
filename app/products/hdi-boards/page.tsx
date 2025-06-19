@@ -1067,72 +1067,73 @@ export default function HDIBoardsPage() {
     <PublicLayout>
       <div className="min-h-screen pt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
-         <section className="relative h-[250px] md:h-[350px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-                  <Image
-                    src="/about/banner.jpg"
-                    alt="PCB Manufacturing"
-                    fill
-                    className="object-cover"
-                    priority
-                    quality={100}
-                  />
-                  <div className="absolute inset-0 bg-primary opacity-70">
-                    <motion.header
-                      className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
-                      initial={{ opacity: 0, y: -50 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5 }}
-                    >
-                      <div className="container mx-auto text-center py-2">
-                        <h1 className="text-xl md:text-4xl font-bold py-2 mt-10 md:mt-20">
-                           (HDI) HIGH DENSITY INTERCONNECT BOARDS
-                        </h1>
-                        <p className="text-[10px] md:text-xl max-w-md mx-auto">
-                          Advanced PCB technology for compact, high-performance electronics
-                        </p>
-                      </div>
-                      {/* Breadcrumb */}
-                      <nav
-                        className="relative z-10 flex mt-2 md:mt-4 -ml-10 text-sm text-sm text-sm"
-                        aria-label="Breadcrumb"
-                      >
-                        <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
-                          <li className="inline-flex items-center">
-                            <Link
-                              href="/"
-                              className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                            >
-                              <Home className="w-4 h-4 mr-2" />
-                              Home
-                            </Link>
-                          </li>
-                          <li>
-                            <div className="flex items-center">
-                              <ChevronRight className="w-4 h-4 text-white" />
-                              <Link
-                                href="/products"
-                                className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                              >
-                                Products
-                              </Link>
-                            </div>
-                          </li>
-                          <li>
-                            <div className="flex items-center">
-                              <ChevronRight className="w-4 h-4 text-white" />
-                              <Link
-                               href="/products/hdi-boards"
-                                className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                              >
-                                HDI BOARDS
-                              </Link>
-                            </div>
-                          </li>
-                        </ol>
-                      </nav>
-                    </motion.header>
-                  </div>
-                </section>
+        <section className="relative h-[300px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          {/* Background Image */}
+          <Image
+            src="/about/banner.jpg"
+            alt="PCB Manufacturing"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
+
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-primary opacity-70" />
+
+          {/* Content */}
+          <motion.header
+            className="container relative z-10 text-primary-foreground px-4 py-4 md:py-8"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
+              <h1 className="text-xl md:text-4xl font-bold mt-10 md:mt-10 mb-2">
+                (HDI) HIGH DENSITY INTERCONNECT BOARDS
+              </h1>
+              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+                Advanced PCB technology for compact, high-performance
+                electronics
+              </p>
+            </div>
+          </motion.header>
+        </section>
+
+        {/* BREADCRUMB - OUTSIDE HERO SECTION & INSIDE CONTAINER */}
+        <nav className="w-full bg-white py-3">
+          <div className="container md:px-8 text-gray-700 mt-1 md:mt-5">
+            <ol className="flex items-center space-x-1 md:space-x-3 overflow-x-auto whitespace-nowrap scrollbar-hide">
+              <li className="flex items-center shrink-0">
+                <a
+                  href="/"
+                  className="inline-flex items-center text-sm font-medium hover:text-primary"
+                >
+                  <Home className="w-4 h-4 mr-1 shrink-0" />
+                  Home
+                </a>
+              </li>
+              <li className="flex items-center shrink-0">
+                <ChevronRight className="w-4 h-4 text-gray-500 mx-1" />
+                <a
+                  href="/products"
+                  className="text-sm font-medium hover:text-primary"
+                >
+                  Products
+                </a>
+              </li>
+              <li className="flex items-center shrink-0">
+                <ChevronRight className="w-4 h-4 text-gray-500 mx-1" />
+                <a
+                  href="/products/hdi-boards"
+                  className="text-sm font-medium hover:text-primary"
+                >
+                  (HDI) HIGH DENSITY INTERCONNECT BOARDS
+                </a>
+              </li>
+            </ol>
+          </div>
+        </nav>
 
         {/* Mobile layout - Now with visible sidebar */}
         <div className="lg:hidden">
@@ -1232,8 +1233,8 @@ export default function HDIBoardsPage() {
                         medical devices, automotive electronics, aerospace, and
                         advanced computing systems. Their multilayer
                         construction supports increased functionality in smaller
-                        form factors, making them essential in today&rsquo;s complex
-                        electronic designs.
+                        form factors, making them essential in today&rsquo;s
+                        complex electronic designs.
                       </p>
                       <p className="text-sm sm:text-base md:text-lg leading-relaxed">
                         We offer High-Density Interconnect (HDI) printed circuit

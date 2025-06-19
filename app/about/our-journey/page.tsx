@@ -273,74 +273,81 @@ export default function AboutPage() {
     <PublicLayout>
       <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
-        <section className="relative h-[40vh] sm:h-[300px] md:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
-          <Image
-            src="/about/banner.jpg"
-            alt="PCB Manufacturing"
-            fill
-            className="object-cover"
-            priority
-            quality={100}
-          />
-          <div className="absolute inset-0 bg-primary opacity-70">
-            <motion.header
-              className="h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-6"
-              initial={{ opacity: 0, y: -50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold py-2 md:mt-28 mt-20">
-                  Our Journey
-                </h1>
-               <p className="text-sm sm:text-base md:text-lg max-w-xl text-center px-2 sm:px-4 md:mt-4">
-                  Explore our cutting-edge PCB products for various applications
-                  in electronics manufacturing
-                </p>
-              </div>
+    
 
-              {/* Breadcrumb */}
-              <nav
-                className="relative z-10 flex justify-start px-2 sm:px-4 pb-2 sm:pb-4"
-                aria-label="Breadcrumb"
-              >
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 md:ml-10 ml-16">
-                  <li className="inline-flex items-center">
-                    <a
-                      href="/"
-                      className="inline-flex items-center text-xs sm:text-sm font-medium text-white hover:text-gray-200"
-                    >
-                      <Home className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-                      Home
-                    </a>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <a
-                        href="/about"
-                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        About
-                      </a>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                      <a
-                        href="/about/our-journey"
-                        className="ml-1 text-xs sm:text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        Our Journey
-                      </a>
-                    </div>
-                  </li>
-                </ol>
-              </nav>
-            </motion.header>
-          </div>
-        </section>
+
+
+         <section className="relative h-[350px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+                          {/* Background Image */}
+                          <Image
+                            src="/about/banner.jpg"
+                            alt="PCB Manufacturing"
+                            fill
+                            className="object-cover"
+                            priority
+                            quality={100}
+                          />
+                
+                          {/* Overlay */}
+                          <div className="absolute inset-0 bg-primary opacity-70" />
+                
+                          {/* Content */}
+                          <motion.header
+                            className="container relative z-10 text-primary-foreground px-4 py-4 md:py-8"
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5 }}
+                          >
+                            <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
+                              <h1 className="text-2xl md:text-4xl font-bold mt-20 md:mt-20 mb-2">
+                                   Our Journey
+                              </h1>
+                              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+                                Explore our cutting-edge PCB products for various applications
+                  in electronics manufacturing
+                              </p>
+                            </div>
+                          </motion.header>
+                        </section>
+                
+                        {/* BREADCRUMB - OUTSIDE HERO SECTION & INSIDE CONTAINER */}
+                        <nav className="w-full bg-white py-3">
+                          <div className="container  md:px-8 text-gray-700 mt-1 md:mt-5">
+                            <ol className="inline-flex items-center space-x-1 md:space-x-3">
+                              <li className="inline-flex items-center">
+                                <Link
+                                  href="/"
+                                  className="inline-flex items-center text-sm font-medium hover:text-primary"
+                                >
+                                  <Home className="w-4 h-4 mr-1" />
+                                  Home
+                                </Link>
+                              </li>
+                              <li>
+                                <div className="flex items-center">
+                                  <ChevronRight className="w-4 h-4 text-gray-500" />
+                                  <Link
+                                     href="/about"
+                                    className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
+                                  >
+                                      About
+                                  </Link>
+                                </div>
+                              </li>
+                              <li>
+                                <div className="flex items-center">
+                                  <ChevronRight className="w-4 h-4 text-gray-500" />
+                                  <Link
+                                  href="/about/our-journey"
+                                    className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
+                                  >
+                                  Our Journey
+                                  </Link>
+                                </div>
+                              </li>
+                            </ol>
+                          </div>
+                        </nav>
 
         <div className="container mx-auto py-6 sm:py-8 md:py-12 px-4 sm:px-6 md:px-8">
           {/* About Content */}

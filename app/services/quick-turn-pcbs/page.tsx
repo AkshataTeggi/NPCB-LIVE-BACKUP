@@ -173,82 +173,88 @@ export default function Component() {
     <PublicLayout>
       <div className="flex flex-col min-h-screen">
         {/* Hero Section with Breadcrumb */}
-        <section className="relative h-[450px] md:h-[520px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+       
+
+        <section className="relative h-[400px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+          {/* Background Image */}
           <Image
-            src="/services/quick-turn-pcb.jpeg"
+             src="/services/quick-turn-pcb.jpeg"
             alt="PCB Manufacturing"
             fill
             className="object-cover"
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-primary opacity-70">
-            <motion.header
-              className="container bg-primary text-primary-foreground py-4 md:py-8 px-4"
-              initial={{ opacity: 0, y: -50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="flex-1 flex flex-col justify-center items-center text-center py-2">
-                <h1 className="text-xl md:text-4xl font-bold py-2 mt-24 md:mt-32">
-                  Quick-Turn PCB Solutions
-                </h1>
-                <p className="text-sm sm:text-base md:text-lg max-w-xl text-center px-2 sm:px-4 md:mt-4">
-                 We specialize in fast-track PCB production designed to address the critical demands of different 
-                 industries. Our goal is to deliver swift, dependable, and budget-friendly solutions for your projects.
 
-                </p>
-              </div>
-               <div className="mb-4 sm:mb-6 flex justify-center">
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-primary opacity-70" />
+
+          {/* Content */}
+          <motion.header
+            className="container relative z-10 text-primary-foreground px-4 py-4 md:py-8"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
+              <h1 className="text-xl md:text-4xl font-bold mt-20 md:mt-32 mb-2">
+               Quick-Turn PCB Solutions
+              </h1>
+              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+                We specialize in fast-track PCB production designed to address
+                the critical demands of different industries. Our goal is to
+                deliver swift, dependable, and budget-friendly solutions for
+                your projects.
+              </p>
+            </div>
+            <div className="mb-4 sm:mb-6 flex justify-center">
               <Link href="/request">
-                <Button className="bg-black mt-2 text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base">
+                <Button className="bg-black mt-5 md:mt-6 text-white hover:bg-primary/90 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base">
                   Request a Quote
                 </Button>
               </Link>
             </div>
-
-              {/* Breadcrumb */}
-              <nav
-                className="relative z-10 flex mt-2 md:mt-4 -ml-10"
-                aria-label="Breadcrumb"
-              >
-                <ol className="inline-flex items-center space-x-1 md:space-x-3 mt-0 ml-16 sm:mb-5 md:mt-5">
-                  <li className="inline-flex items-center">
-                    <Link
-                      href="/"
-                      className="inline-flex items-center text-sm font-medium text-white hover:text-gray-200"
-                    >
-                      <Home className="w-4 h-4 mr-2" />
-                      Home
-                    </Link>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                      <Link
-                        href="/services"
-                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        services
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="flex items-center">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                      <Link
-                        href="/services/quick-turn-pcbs"
-                        className="ml-1 text-sm font-medium text-white hover:text-gray-200 md:ml-2"
-                      >
-                        Quick-Turn PCB
-                      </Link>
-                    </div>
-                  </li>
-                </ol>
-              </nav>
-            </motion.header>
-          </div>
+          </motion.header>
         </section>
+
+        {/* BREADCRUMB - OUTSIDE HERO SECTION & INSIDE CONTAINER */}
+        <nav className="w-full bg-white py-3">
+          <div className="container  md:px-8 text-gray-700 mt-1 md:mt-5">
+            <ol className="inline-flex items-center space-x-1 md:space-x-3">
+              <li className="inline-flex items-center">
+                <a
+                  href="/"
+                  className="inline-flex items-center text-sm font-medium hover:text-primary"
+                >
+                  <Home className="w-4 h-4 mr-1" />
+                  Home
+                </a>
+              </li>
+              <li>
+                <div className="flex items-center">
+                  <ChevronRight className="w-4 h-4 text-gray-500" />
+                  <a
+                    href="/services"
+                    className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
+                  >
+                    services
+                  </a>
+                </div>
+              </li>
+              <li>
+                <div className="flex items-center">
+                  <ChevronRight className="w-4 h-4 text-gray-500" />
+                  <a
+                    href="/services/quick-turn-pcbs"
+                    className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
+                  >
+                    Quick-Turn PCB
+                  </a>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </nav>
 
         {/* Why Choose Us Section */}
         <section className="w-full py-10 sm:py-16 md:py-20 bg-gray-100 dark:bg-gray-800 shadow-xl">
