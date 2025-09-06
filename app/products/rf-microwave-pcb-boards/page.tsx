@@ -932,7 +932,7 @@ export default function RFMicrowavePCBBoardsPage() {
           />
 
           {/* Overlay */}
-          <div className="absolute inset-0 bg-primary opacity-70" />
+          <div className="absolute inset-0 bg-black opacity-60" />
 
           {/* Content */}
           <motion.header
@@ -945,7 +945,7 @@ export default function RFMicrowavePCBBoardsPage() {
               <h1 className="text-xl md:text-4xl font-bold mt-10 md:mt-10 mb-2">
                 RF (Radio Frequency) & Microwave PCB
               </h1>
-              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+              <p className="text-sm sm:text-base md:text-xl max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
                 High-frequency circuit solutions for advanced communication
                 systems
               </p>

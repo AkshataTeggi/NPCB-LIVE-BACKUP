@@ -1,3 +1,6 @@
+
+
+
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -6,7 +9,14 @@ import { z } from "zod"
 import { useState, useEffect } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { saveEmailSettings, getEmailSettings } from "./actions"
 import { Loader2 } from "lucide-react"
@@ -28,6 +38,7 @@ type EmailSettingsFormValues = z.infer<typeof emailSettingsSchema>
 export default function ConfigurationSettings() {
   const [isLoading, setIsLoading] = useState(false)
   const [isFetching, setIsFetching] = useState(true)
+  const [displayValues, setDisplayValues] = useState<EmailSettingsFormValues | null>(null)
   const { toast } = useToast()
 
   const form = useForm<EmailSettingsFormValues>({
@@ -45,6 +56,7 @@ export default function ConfigurationSettings() {
         const settings = await getEmailSettings()
         if (settings) {
           form.reset(settings)
+          setDisplayValues(settings) // ✅ Show fetched values
         }
       } catch (error) {
         toast({
@@ -65,6 +77,7 @@ export default function ConfigurationSettings() {
     setIsLoading(true)
     try {
       await saveEmailSettings(data)
+      setDisplayValues(data) // ✅ Show saved values
       toast({
         title: "Settings saved",
         description: "Email notification settings have been updated successfully.",
@@ -91,8 +104,10 @@ export default function ConfigurationSettings() {
 
   return (
     <div className="container mx-auto p-4">
-      <div className="flex flex-col items-center max-w-2xl mx-auto mt-32">
-        <h1 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100">Email Configuration Settings</h1>
+      <div className="flex flex-col items-center max-w-2xl mx-auto mt-20">
+        <h1 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100">
+          Email Configuration Settings
+        </h1>
 
         <Card className="w-full mb-6">
           <CardContent className="mt-5">
@@ -138,9 +153,25 @@ export default function ConfigurationSettings() {
                 </Button>
               </form>
             </Form>
+
+            {/* ✅ Display Saved Email Values */}
+            {displayValues && (
+              <div className="mt-6 text-sm text-gray-700 dark:text-gray-300">
+                <p>
+                  <strong>Saved RFQ Email:</strong>{" "}
+                  {displayValues.rfqEmail || "Not set"}
+                </p>
+                <p>
+                  <strong>Saved Message Email:</strong>{" "}
+                  {displayValues.messageEmail || "Not set"}
+                </p>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
     </div>
   )
 }
+
+

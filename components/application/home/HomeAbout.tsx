@@ -264,7 +264,7 @@ export default function AboutUsPage() {
                 Pioneering PCB Excellence
               </h2>
              
-              <p className="text-black mb-2 xs:mb-3 sm:mb-4 max-w-4xl mx-auto text-xs leading-relaxed px-2">
+              <p className="text-black mb-2 xs:mb-3 sm:mb-4 max-w-4xl mx-auto text-sm leading-relaxed px-2">
                 At Network PCB, we&apos;re more than just a PCB
                 provider—we&apos;re pioneers in innovation. With over 3+ decades
                 of expertise, we continually advance the limits of PCB
@@ -272,7 +272,7 @@ export default function AboutUsPage() {
                 across the globe.
               </p>
 
-              <p className="text-black mb-4 xs:mb-6 sm:mb-8 max-w-4xl mx-auto text-xs leading-relaxed mt-2 xs:mt-4 px-2">
+              <p className="text-black mb-4 xs:mb-6 sm:mb-8 max-w-4xl mx-auto text-sm leading-relaxed mt-2 xs:mt-4 px-2">
                 Backed by modern facilities and a skilled engineering team, we
                 produce high-performance, dependable PCBs for everything from
                 everyday electronics to aerospace systems. Our unwavering focus

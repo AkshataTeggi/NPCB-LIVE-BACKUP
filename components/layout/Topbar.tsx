@@ -30,8 +30,9 @@ export function TopBar() {
     <div className="bg-green-800 py-2 text-white text-sm hidden md:block ipad-mini:hidden">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
-          <div className={`flex-1 text-center md:text-left whitespace-nowrap overflow-hidden text-ellipsis ${isVertical ? 'hidden' : 'block'} ipad-mini:hidden`}>
-            <span className="text-xs md:text-sm">Cutting-edge PCB solutions for your innovative designs.</span>
+          <div className={`flex-1 text-center md:text-left  overflow-hidden text-ellipsis ${isVertical ? 'hidden' : 'block'} ipad-mini:hidden`}>
+
+            <span className="text-[10px] md:text-[12px]">Connecting Possibilities, Delivering Certainity:We Are Your PCB & Assembly Experts!</span>
           </div>
           <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 md:mx-4 md:py-1 md:border-r md:px-4 ">
             <div className="flex items-center space-x-2 ipad-mini:space-x-0  ipad-mini:flex-row">

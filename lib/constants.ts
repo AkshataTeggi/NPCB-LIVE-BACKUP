@@ -50,3 +50,8 @@ export const getRolePermissionsAPI = (roleId: string) => `${ROLES_API}/${roleId}
 export const assignPermissionToRoleAPI = (roleId: string) => `${ROLES_API}/${roleId}/permissions`
 export const removePermissionFromRoleAPI = (roleId: string, permissionId: string) =>
   `${ROLES_API}/${roleId}/permissions/${permissionId}`
+
+
+
+
+export const API_BASE_URL = "https://networkpcb.com"

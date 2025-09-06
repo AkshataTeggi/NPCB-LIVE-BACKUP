@@ -38,35 +38,6 @@ export default function ArchivedRFQs() {
 
   const itemsPerPage = 10
 
-  // const loadArchivedRfqs = useCallback(async () => {
-  //   setLoading(true)
-  //   setError(null)
-  //   try {
-  //     console.log("Fetching Archived RFQs with filters:", { dateFilter, searchQuery, currentPage })
-  //     const data = await fetchArchivedRfqs(currentPage, itemsPerPage, dateFilter, searchQuery)
-  //     console.log("Data returned from API:", data)
-  //     if (Array.isArray(data?.data)) {
-  //       setArchivedRfqs(data.data)
-  //       setTotalPages(Math.ceil(data.total / itemsPerPage))
-  //     } else {
-  //       throw new Error("Unexpected response format")
-  //     }
-  //   } catch (error) {
-  //     const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred"
-  //     setError(errorMessage)
-  //     toast.error(`Error fetching Archived RFQs: ${errorMessage}`)
-  //   } finally {
-  //     setLoading(false)
-  //   }
-  // }, [currentPage, dateFilter, searchQuery])
-
-
-
-
-
-
-
-
 
   const loadArchivedRfqs = useCallback(async () => {
     setLoading(true)
@@ -167,28 +138,7 @@ export default function ArchivedRFQs() {
       <CardHeader className="flex flex-col sm:flex-row items-center justify-between space-y-2 sm:space-y-0">
         <CardTitle className="mr-4">Archived RFQ List</CardTitle>
         <div className="flex flex-wrap items-center space-x-2 space-y-2 sm:space-y-0 w-full sm:w-auto">
-          {/* <Input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => handleFilterChange("search", e.target.value)}
-            className="w-full sm:w-auto"
-            placeholder="Search by RFQ ID, Name, or Email"
-          />
-          <Input
-            type="date"
-            value={dateFilter}
-            onChange={(e) => handleFilterChange("date", e.target.value)}
-            className="w-full sm:w-auto"
-            placeholder="Filter by date"
-          />
-          <Button
-            onClick={clearFilters}
-            className="w-full sm:w-auto bg-white text-black border-gray-300 hover:bg-gray-800 hover:text-white transition-colors duration-200"
-            title="Clear Filters"
-          >
-            <FilterX className="h-4 w-4" />
-            <span className="sr-only">Clear Filters</span>
-          </Button> */}
+     
         </div>
       </CardHeader>
       <CardContent>
@@ -251,23 +201,6 @@ export default function ArchivedRFQs() {
   )
 }
 
-// async function fetchArchivedRfqs(page: number, limit: number, dateFilter: string, searchQuery: string) {
-//   const url = new URL("https://server.networkpcb.com/rfq/archived")
-//   url.searchParams.append("page", page.toString())
-//   url.searchParams.append("limit", limit.toString())
-//   if (dateFilter) url.searchParams.append("date", dateFilter)
-//   if (searchQuery) url.searchParams.append("search", searchQuery)
-
-//   console.log("Fetching Archived RFQs with URL:", url.toString())
-
-//   const response = await fetch(url.toString())
-//   if (!response.ok) {
-//     throw new Error(`Failed to fetch Archived RFQs: ${response.statusText}`)
-//   }
-//   const data = await response.json()
-//   console.log("API Response:", data)
-//   return data
-// }
 
 async function fetchArchivedRfqs(page: number, limit: number, dateFilter: string, searchQuery: string) {
   const url = new URL("https://server.networkpcb.com/rfq/archived")

@@ -1,0 +1,902 @@
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+Error fetching email settings: Error: Failed to fetch email settings: Not Found
+    at o (.next/server/app/admin/configuration/page.js:1:880)
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Error saving email settings: Error: Failed to save email settings: Bad Gateway
+    at s (.next/server/app/admin/configuration/page.js:1:1197)
+ ⨯ Error: Failed to save email settings: Bad Gateway
+    at s (.next/server/app/admin/configuration/page.js:1:1197) {
+  digest: '163615151'
+}
+Error saving email settings: Error: Failed to save email settings: Bad Gateway
+    at s (.next/server/app/admin/configuration/page.js:1:1197)
+ ⨯ Error: Failed to save email settings: Bad Gateway
+    at s (.next/server/app/admin/configuration/page.js:1:1197) {
+  digest: '163615151'
+}
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at ra (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:1:54253)
+    at oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54773)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)
+    at async NextNodeServer.pipeImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1003:25)
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+[Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+Authentication error: Error: Authentication failed
+    at Object.validateCredentials (.next/server/app/api/auth/[...nextauth]/route.js:368:65654)
+    at async Object.authorize (.next/server/app/api/auth/[...nextauth]/route.js:368:66975)
+    at async oH (.next/server/app/api/auth/[...nextauth]/route.js:368:45464)
+    at async oB (.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at oH (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:45603)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async oB (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:54781)
+    at async oF (/home/ubuntu/frontend/npcb_website/.next/server/app/api/auth/[...nextauth]/route.js:368:59039)
+    at async to.do (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:18605)
+    at async to.handle (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:18:23632)
+    at async doRender (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1513:42)
+    at async NextNodeServer.renderToResponseWithComponentsImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:1915:28)
+    at async NextNodeServer.renderPageComponent (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2393:24)
+    at async NextNodeServer.renderToResponseImpl (/home/ubuntu/frontend/npcb_website/node_modules/next/dist/server/base-server.js:2430:32)

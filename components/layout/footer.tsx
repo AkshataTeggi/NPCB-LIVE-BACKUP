@@ -310,7 +310,7 @@ export function LayoutFooter() {
         <div className="border-t border-gray-600 pt-6 text-center text-sm text-gray-300">
           <p>
             &copy; {new Date().getFullYear()} Network PCB. All rights reserved.{" "}
-            <span className="ml-2">{websiteVersion}</span>
+          {/*   <span className="ml-2">{websiteVersion}</span> */}
           </p>
         </div>
       </div>

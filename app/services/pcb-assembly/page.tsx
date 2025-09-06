@@ -189,7 +189,7 @@ export default function Component() {
           />
 
           {/* Overlay */}
-          <div className="absolute inset-0 bg-primary opacity-70" />
+           <div className="absolute inset-0 bg-black bg-opacity-60" />
 
           {/* Content */}
           <motion.header
@@ -199,10 +199,10 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
-              <h1 className="text-xl md:text-4xl font-bold mt-20 md:mt-32 mb-2">
+              <h1 className="text-xl md:text-5xl font-bold mt-20 md:mt-40 mb-2">
                 PCB Assembly Solutions
               </h1>
-              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+              <p className="text-sm sm:text-base md:text-xl max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
                 Dedicated to providing efficient, high-quality PCB assembly
                 services that transform your design into reality. We deliver
                 fast, quality, and scalable assembly solutions customized to fit

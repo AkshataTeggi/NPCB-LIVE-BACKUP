@@ -148,7 +148,7 @@ export function Herobanner() {
   const heroImages = [
     { src: "/home/sliders/1.jpg", alt: "PCB Manufacturing Process" },
     { src: "/home/sliders/2.jpg", alt: "Advanced PCB Technology" },
-    { src: "/home/sliders/3.jpg", alt: "Quality Control in PCB Production" },
+    { src: "/home/sliders/quality-control.webp", alt: "Quality Control in PCB Production" },
   ]
 
   const nextSlide = useCallback(() => {
@@ -192,7 +192,7 @@ export function Herobanner() {
 
   return (
     <section id="hero-section" className="relative">
-      <div className="relative h-[50vh] sm:h-[40vh] md:h-[60vh] w-full overflow-hidden">
+      <div className="relative h-[38vh] sm:h-[40vh] md:h-[60vh] w-full overflow-hidden">
         {heroImages.map((image, index) => (
           <div
             key={index}
@@ -210,13 +210,14 @@ export function Herobanner() {
           </div>
         ))}
       </div>
-      <div className="absolute inset-0 bg-black bg-opacity-10 flex items-center justify-center">
+    <div className="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
+
         <div className="text-center px-4 sm:px-6 md:px-8">
-          <h1 className="text-xl sm:text-2xl md:text-5xl mb-2 sm:mb-4 tracking-tight text-white">
+          <h1 className="text-xl sm:text-2xl md:text-5xl mb-2 font-bold sm:mb-4 tracking-tight text-white md:mt-20">
             Network PCB Manufacturing
           </h1>
           <p className="text-xs sm:text-sm md:text-2xl text-white mb-4 sm:mb-8">
-             Cutting-edge PCB solutions for your innovative designs
+             Delivering high-performance PCB solutions tailored to your technology needs.
           </p>
           <Link href="/services">
             <Button className="bg-primary text-white hover:bg-primary/90 text-xs sm:text-sm px-4 sm:px-8 py-2 sm:py-3">

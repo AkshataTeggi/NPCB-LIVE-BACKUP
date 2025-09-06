@@ -250,14 +250,14 @@ export default function BlogPage() {
         {/* Hero Section - DO NOT CHANGE */}
         <section className="relative h-[300px] md:h-[500px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
           <Image
-            src="/about/banner.jpg"
+             src="/blog.webp"
             alt="PCB Manufacturing"
             fill
             className="object-cover"
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-primary opacity-70" />
+          <div className="absolute inset-0 bg-black bg-opacity-70" />
           <motion.header
             className="container relative z-10 text-primary-foreground px-4 py-4 md:py-8"
             initial={{ opacity: 0, y: -50 }}
@@ -265,10 +265,10 @@ export default function BlogPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
-              <h1 className="text-xl md:text-4xl font-bold mt-20 md:mt-32 mb-2">
+              <h1 className="text-xl md:text-5xl font-bold mt-20 md:mt-32 mb-2">
                 Our Blog
               </h1>
-              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed">
+              <p className="text-sm sm:text-base md:text-xl max-w-3xl text-center md:mt-4 leading-relaxed">
                 Stay updated with the latest insights, trends, and innovations
                 in PCB manufacturing and electronic assembly.
               </p>
@@ -292,7 +292,7 @@ export default function BlogPage() {
               <li className="flex items-center">
                 <ChevronRight className="w-4 h-4 text-gray-500" />
                 <Link
-                  href="/about/blog"
+                  href="/blog"
                   className="ml-1 font-medium hover:text-primary md:ml-2"
                 >
                   Blog
@@ -300,9 +300,12 @@ export default function BlogPage() {
               </li>
               <li className="flex items-center">
                 <ChevronRight className="w-4 h-4 text-gray-500" />
-                <span className="ml-1 font-medium md:ml-2 text-gray-800">
+                <Link
+                  href="/blog"
+                  className="ml-1 font-medium hover:text-primary md:ml-2"
+                >
                   Our Blog
-                </span>
+                </Link>
               </li>
             </ol>
           </div>

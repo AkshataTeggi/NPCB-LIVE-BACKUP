@@ -259,10 +259,10 @@ export default function Component() {
     <PublicLayout>
       <div className="min-h-screen mt-16 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
-        <section className="relative h-[250px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+        <section className="relative h-[250px] md:h-[500px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
           {/* Background Image */}
           <Image
-            src="/about/banner.jpg"
+             src="/circuit-board.jpg"
             alt="PCB Manufacturing"
             fill
             className="object-cover"
@@ -271,7 +271,7 @@ export default function Component() {
           />
 
           {/* Overlay */}
-          <div className="absolute inset-0 bg-primary opacity-70" />
+           <div className="absolute inset-0 bg-black bg-opacity-70" />
 
           {/* Content */}
           <motion.header
@@ -281,10 +281,10 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
-              <h1 className="text-xl md:text-4xl font-bold mt-10 md:mt-10 mb-2">
+              <h1 className="text-xl md:text-5xl font-bold mt-10 md:mt-10 mb-2">
                 Circuit Board Materials
               </h1>
-              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed">
+              <p className="text-sm sm:text-base md:text-xl max-w-3xl text-center md:mt-4 leading-relaxed">
                 Explore our extensive range of high-quality circuit board
                 materials designed for optimal performance across various
                 applications and industries.

@@ -194,7 +194,7 @@ export default function ServicesPage() {
             <h2 className="text-xl sm:text-2xl md:text-4xl font-bold mb-4 sm:mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">
               Our Comprehensive PCB Services
             </h2>
-            <p className="text-muted-foreground mb-4 max-w-4xl mx-auto text-xs sm:text-sm leading-relaxed">
+            <p className="mb-4 max-w-4xl mx-auto text-sm sm:text-sm leading-relaxed">
               From initial design to final delivery, we provide end-to-end PCB
               solutions customized to your unique requirements. With deep
               industry expertise, we ensure every board meets the highest

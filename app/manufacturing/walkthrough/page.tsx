@@ -519,10 +519,10 @@ export default function ProductionWalkthrough() {
     <PublicLayout>
       <div className="min-h-screen pt-16 sm:pt-18 md:pt-20 lg:pt-22 xl:pt-24 bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
-  <section className="relative h-[300px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+  <section className="relative h-[300px] md:h-[500px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
                   {/* Background Image */}
                   <Image
-                    src="/about/banner.jpg"
+                    src="/manufacturing/productionwalkthrough.jpeg"
                     alt="PCB Manufacturing"
                     fill
                     className="object-cover"
@@ -531,7 +531,7 @@ export default function ProductionWalkthrough() {
                   />
         
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-primary opacity-70" />
+                  <div className="absolute inset-0 bg-black bg-opacity-60" />
         
                   {/* Content */}
                   <motion.header
@@ -541,10 +541,10 @@ export default function ProductionWalkthrough() {
                     transition={{ duration: 0.5 }}
                   >
                     <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
-                      <h1 className="text-2xl md:text-4xl font-bold mt-10 md:mt-10 mb-2">
+                      <h1 className="text-2xl md:text-5xl font-bold mt-10 md:mt-10 mb-2">
                        Production Walkthrough
                       </h1>
-                      <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+                      <p className="text-sm sm:text-base md:text-xl max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
                         We collaborate with industry leaders to deliver cutting-edge PCB solutions and drive innovation in electronics manufacturing.
                       </p>
                     </div>
@@ -552,43 +552,43 @@ export default function ProductionWalkthrough() {
                 </section>
         
                 {/* BREADCRUMB - OUTSIDE HERO SECTION & INSIDE CONTAINER */}
-                <nav className="w-full bg-white py-3">
-                  <div className="container  md:px-8 text-gray-700 mt-1 md:mt-5">
-                    <ol className="inline-flex items-center space-x-1 md:space-x-3">
-                      <li className="inline-flex items-center">
-                        <a
-                          href="/"
-                          className="inline-flex items-center text-sm font-medium hover:text-primary"
-                        >
-                          <Home className="w-4 h-4 mr-1" />
-                          Home
-                        </a>
-                      </li>
-                      <li>
-                        <div className="flex items-center">
-                          <ChevronRight className="w-4 h-4 text-gray-500" />
-                          <a
-                            href="/manufacturing"
-                            className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
-                          >
-                            Manufacturing
-                          </a>
-                        </div>
-                      </li>
-                      <li>
-                        <div className="flex items-center">
-                          <ChevronRight className="w-4 h-4 text-gray-500" />
-                          <a
-                             href="/manufacturing/walkthrough"
-                            className="ml-1 text-sm font-medium hover:text-primary md:ml-2"
-                          >
-                           Production Walkthrough
-                          </a>
-                        </div>
-                      </li>
-                    </ol>
-                  </div>
-                </nav>
+               
+
+
+
+                 <nav className="w-full bg-white py-3">
+                                          <div className="container md:px-8 text-gray-700 mt-1 md:mt-5">
+                                            <ol className="flex items-center space-x-1 md:space-x-3 overflow-x-auto whitespace-nowrap scrollbar-hide">
+                                              <li className="flex items-center shrink-0">
+                                                <a
+                                  href="/"
+                                  className="inline-flex items-center text-sm font-medium hover:text-primary"
+                                >
+                                  <Home className="w-4 h-4 mr-1" />
+                                  Home
+                                </a>
+                                              </li>
+                                              <li className="flex items-center shrink-0">
+                                                <ChevronRight className="w-4 h-4 text-gray-500 mx-1" />
+                                                <a
+                                                    href="/manufacturing"
+                                                  className="text-sm font-medium hover:text-primary"
+                                                >
+                                                  Manufacturing
+                                                </a>
+                                              </li>
+                                              <li className="flex items-center shrink-0">
+                                                <ChevronRight className="w-4 h-4 text-gray-500 mx-1" />
+                                                <a
+                                                   href="/manufacturing/walkthrough"
+                                                  className="text-sm font-medium hover:text-primary"
+                                                >
+                                                 Production Walkthrough
+                                                </a>
+                                              </li>
+                                            </ol>
+                                          </div>
+                                        </nav>
 
         {/* PCB Manufacturing Process - Single Box with Scrollbar and Card List Format */}
         <section className="container mx-auto py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8">

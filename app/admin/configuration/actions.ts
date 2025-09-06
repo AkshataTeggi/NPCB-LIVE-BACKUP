@@ -12,8 +12,6 @@ type EmailSettings = {
 
 export async function getEmailSettings(): Promise<EmailSettings | null> {
   try {
-    // In a real application, you would fetch this from your API
-    // This is a placeholder implementation
     const response = await fetch(`${BASE_URL}/email/recipients`, {
       method: "GET",
       headers: {
@@ -26,12 +24,20 @@ export async function getEmailSettings(): Promise<EmailSettings | null> {
       throw new Error(`Failed to fetch email settings: ${response.statusText}`)
     }
 
-    return await response.json()
+    const result = await response.json()
+
+    // ✅ Return only the 'data' field
+    return {
+      rfqEmail: result.data?.rfqEmail ?? "",
+      quoteEmail: result.data?.quoteEmail ?? "",
+      messageEmail: result.data?.messageEmail ?? "",
+    }
   } catch (error) {
     console.error("Error fetching email settings:", error)
     return null
   }
 }
+
 
 export async function saveEmailSettings(data: EmailSettings) {
   try {

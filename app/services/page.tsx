@@ -91,7 +91,7 @@ export default function Component() {
         <section className="relative h-[300px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
           {/* Background Image */}
           <Image
-            src="/about/banner.jpg"
+            src="/services/servicess-home.jpg"
             alt="PCB Manufacturing"
             fill
             className="object-cover"
@@ -100,7 +100,7 @@ export default function Component() {
           />
 
           {/* Overlay */}
-          <div className="absolute inset-0 bg-primary opacity-70" />
+           <div className="absolute inset-0 bg-black bg-opacity-70" />
 
           {/* Content */}
           <motion.header
@@ -110,10 +110,10 @@ export default function Component() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
-              <h1 className="text-2xl md:text-4xl font-bold mt-10 md:mt-10 mb-2">
+              <h1 className="text-2xl md:text-5xl font-bold mt-10 md:mt-10 mb-2">
                 Our Services
               </h1>
-              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+              <p className="text-sm sm:text-base md:text-xl max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
                 We collaborate with industry leaders to deliver cutting-edge PCB
                 solutions and drive innovation in electronics manufacturing.
               </p>

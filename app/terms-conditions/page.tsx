@@ -158,6 +158,11 @@ const TermsAndConditions: React.FC = () => {
                 By submitting a Purchase Order or accepting Products, the Buyer agrees to these Conditions.
               </p>
             </section>
+
+             <div className="mt-10 border-t border-gray-300 pt-4 text-sm text-gray-500">
+              <p><strong>Version:</strong> 1.0.0</p>
+              <p><strong>Last Updated:</strong> August 20, 2025</p>
+            </div>
           </div>
         </div>
       </div>

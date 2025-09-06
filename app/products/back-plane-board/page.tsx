@@ -730,8 +730,7 @@ export default function BackPlaneBoardPage() {
           />
 
           {/* Overlay */}
-          <div className="absolute inset-0 bg-primary opacity-70" />
-
+           <div className="absolute inset-0 bg-black bg-opacity-60" />
           {/* Content */}
           <motion.header
             className="container relative z-10 text-primary-foreground px-4 py-4 md:py-8"
@@ -740,10 +739,10 @@ export default function BackPlaneBoardPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
-              <h1 className="text-2xl md:text-4xl font-bold mt-10 md:mt-10 mb-2">
+              <h1 className="text-2xl md:text-5xl font-bold mt-10 md:mt-10 mb-2">
                 BACK PLANE BOARDS
               </h1>
-              <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+              <p className="text-sm sm:text-base md:text-xl max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
                 High-performance interconnect solutions for complex systems
               </p>
             </div>

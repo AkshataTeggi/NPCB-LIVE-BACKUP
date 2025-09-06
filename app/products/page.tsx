@@ -335,10 +335,10 @@ export default function Component() {
     <PublicLayout>
       <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
         {/* Hero Section with Breadcrumb */}
-         <section className="relative h-[350px] md:h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
+         <section className="relative h-[350px] md:h-[500px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
                   {/* Background Image */}
                   <Image
-                    src="/about/banner.jpg"
+                    src="/product/products-home.webp"
                     alt="PCB Manufacturing"
                     fill
                     className="object-cover"
@@ -347,7 +347,7 @@ export default function Component() {
                   />
         
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-primary opacity-70" />
+                  <div className="absolute inset-0 bg-black bg-opacity-60" />
         
                   {/* Content */}
                   <motion.header
@@ -357,10 +357,10 @@ export default function Component() {
                     transition={{ duration: 0.5 }}
                   >
                     <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
-                      <h1 className="text-xl md:text-4xl font-bold mt-20 md:mt-20 mb-2">
+                      <h1 className="text-xl md:text-5xl font-bold mt-20 md:mt-32 mb-2">
                       Our Products
                       </h1>
-                      <p className="text-sm sm:text-base md:text-lg max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
+                      <p className="text-sm sm:text-base md:text-xl max-w-3xl text-center md:mt-4 leading-relaxed mt-2">
                         Explore our cutting-edge PCB products for various applications
                   in electronics manufacturing
                       </p>

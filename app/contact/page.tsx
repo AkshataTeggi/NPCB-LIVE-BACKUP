@@ -35,7 +35,7 @@ export default function DynamicContactPage() {
       <section className="relative h-[250px] md:h-[400px] bg-cover bg-center flex flex-col items-center justify-center text-white overflow-hidden shadow-2xl">
                     {/* Background Image */}
                     <Image
-                      src="/about/banner.jpg"
+                      src="/contact.jpg"
                       alt="PCB Manufacturing"
                       fill
                       className="object-cover"
@@ -44,7 +44,7 @@ export default function DynamicContactPage() {
                     />
           
                     {/* Overlay */}
-                    <div className="absolute inset-0 bg-primary opacity-70" />
+                   <div className="absolute inset-0 bg-black bg-opacity-70" />
           
                     {/* Content */}
                     <motion.header
@@ -54,7 +54,7 @@ export default function DynamicContactPage() {
                       transition={{ duration: 0.5 }}
                     >
                       <div className="flex flex-col items-center justify-center text-center px-4 md:px-6">
-                        <h1 className="text-xl md:text-4xl font-bold mt-10 md:mt-20 mb-2">
+                        <h1 className="text-xl md:text-5xl font-bold mt-10 md:mt-20 mb-2">
                          Get in touch with us
                         </h1>
                        
